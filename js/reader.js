@@ -27,6 +27,11 @@
 
   // 2. Extract $$...$$ and $...$ math
   const mathBlocks = [];
+  mdText = mdText.replace(/^([ \t]*>[ \t]*)\$\$([^\n]+?)\$\$/gm, (_, quotePrefix, expr) => {
+    const idx = mathBlocks.length;
+    mathBlocks.push(expr.trim());
+    return `${quotePrefix}@@MATH_BLOCK_${idx}@@`;
+  });
   mdText = mdText.replace(/\$\$([\s\S]*?)\$\$/g, (_, expr) => {
     const idx = mathBlocks.length;
     mathBlocks.push(expr.trim());
@@ -133,8 +138,14 @@
 
   // 7. Assign heading IDs and build TOC sidebar
   const usedIds = new Set();
+  function getCleanHeadingText(el) {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.katex-mathml').forEach((n) => n.remove());
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
   function slugify(text) {
-    let s = text.toLowerCase().trim()
+    let s = text.replace(/İ/g, 'i').toLowerCase().trim()
       .replace(/[^\p{L}\p{N}\s-]/gu, '')
       .replace(/\s+/g, '-');
     if (!s) s = 'bolum';
@@ -150,14 +161,15 @@
   const tocList = document.getElementById('toc-list');
   const headings = container.querySelectorAll('h1, h2, h3');
   headings.forEach((h) => {
-    if (!h.id) h.id = slugify(h.textContent);
+    const cleanText = getCleanHeadingText(h);
+    if (!h.id) h.id = slugify(cleanText);
     if (h.tagName === 'H2' || h.tagName === 'H3') {
-      if (h.textContent.includes('İçindekiler')) return;
+      if (cleanText.includes('İçindekiler')) return;
       const li = document.createElement('li');
       li.className = `toc-item toc-level-${h.tagName === 'H2' ? 2 : 3}`;
       const a = document.createElement('a');
       a.href = `#${h.id}`;
-      a.textContent = h.textContent;
+      a.textContent = cleanText;
       li.appendChild(a);
       tocList.appendChild(li);
     }

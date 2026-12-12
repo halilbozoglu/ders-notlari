@@ -11,10 +11,10 @@
 
 ## 📑 İçindekiler
 
-1. [Bölüm 1: Manyetik Alan, Manyetik Devreler ve Temel Elektromanyetik İlkeler](#bölüm-1-manyetik-alan-manyetik-devreler-ve-temel-elektromanyetik-i̇lkeler)
+1. [Bölüm 1: Manyetik Alan, Manyetik Devreler ve Temel Elektromanyetik İlkeler](#bölüm-1-manyetik-alan-manyetik-devreler-ve-temel-elektromanyetik-ilkeler)
 2. [Bölüm 2: Transformatörler (Yapı, İdeal Model, Güç ve Empedans İndirgemesi)](#bölüm-2-transformatörler)
-3. [Bölüm 3: İdeal Olmayan Transformatörler (Tam Eşdeğer Devreler)](#bölüm-3-i̇deal-olmayan-transformatörler)
-4. [Bölüm 4: İdeal Olmayan Transformatörler — Yaklaşık Eşdeğer Devreler, Fazör Diyagramları, Gerilim Regülasyonu ve Maksimum Verim Kriteri](#bölüm-4-i̇deal-olmayan-transformatörler--yaklaşık-eşdeğer-devreler-fazör-diyagramları-gerilim-regülasyonu-ve-maksimum-verim-kriteri)
+3. [Bölüm 3: İdeal Olmayan Transformatörler (Tam Eşdeğer Devreler)](#bölüm-3-ideal-olmayan-transformatörler)
+4. [Bölüm 4: İdeal Olmayan Transformatörler — Yaklaşık Eşdeğer Devreler, Fazör Diyagramları, Gerilim Regülasyonu ve Maksimum Verim Kriteri](#bölüm-4-ideal-olmayan-transformatörler-yaklaşık-eşdeğer-devreler-fazör-diyagramları-gerilim-regülasyonu-ve-maksimum-verim-kriteri)
 5. [Bölüm 5: Transformatör Parametrelerinin Belirlenmesi ve Ototransformatörler](#bölüm-5-transformatör-parametrelerinin-belirlenmesi-ve-ototransformatörler)
 6. [Bölüm 6: Üç Fazlı Transformatörler](#bölüm-6-üç-fazlı-transformatörler)
 7. [Bölüm 7: Ölçüm Transformatörleri ve Doğru Akım (DC) Makinalarına Giriş](#bölüm-7-ölçüm-transformatörleri-ve-doğru-akım-dc-makinalarına-giriş)
@@ -43,7 +43,7 @@ Elektrik makinelerinin (motor, jeneratör ve transformatörlerin) çalışma pre
 Elektrik makinelerinde enerji dönüşümü doğrudan manyetik alan aracılığıyla gerçekleştiği için manyetik devrenin doğru modellenmesi hayati önem taşır.
 
 - **Elektrik makinelerinde manyetik alanın kaynağı nedir?** Sargılardan geçirilen elektrik akımı (elektromıknatıslar) veya kalıcı mıknatıslardır.
-- **Basit bir manyetik devre hangi parametrelerden oluşur?** Manyetomotor kuvvet ($\mathcal{F} = Ni$), manyetik akı ($\phi$), manyetik direnç yani relüktans ($\mathcal{R}$), malzemenin manyetik geçirgenliği ($\mu$), ortalama akı yolu uzunluğu ($l_c$) ve nüve kesit alanı ($A$)'dır.
+- **Basit bir manyetik devre hangi parametrelerden oluşur?** Manyetomotor kuvvet ($\mathcal{F} = Ni$), manyetik akı ($\phi$), manyetik direnç yani relüktans ($\mathcal{R}$), malzemenin manyetik geçirgenliği ($\mu$), ortalama akı yolu uzunluğu ($l_c$) ve nüve kesit alanıdır ($A$).
 - **Manyetik devre niçin önemlidir?** Makinede üretilecek akı miktarı, doyum sınırı, indüklenecek gerilim/moment büyüklüğü ve çekirdek kayıpları doğrudan manyetik devrenin geometrisine ve malzemesine bağlıdır.
 
 #### Ampere Yasası
@@ -141,7 +141,7 @@ Gerçek bir manyetik devrede hesaplamalar yapılırken ideal olmayan şu fizikse
 #### 📌 Uygulama Örneği 1: Değişken Kesitli Ferromanyetik Çekirdek
 
 **Verilenler:**
-- Ferromanyetik çekirdeğin üç kolunun kesiti eşdeğer, dördüncü (sağ) kolu biraz daha incedir.
+- Ferromanyetik çekirdeğin üç kolunun kesiti eşit, dördüncü (sağ) kolu biraz daha incedir.
 - Çekirdeğin derinliği: $10\ \text{cm}$.
 - Boyutlar:
   - Sol bacak genişliği: $15\ \text{cm}$, orta pencere genişliği: $30\ \text{cm}$, ince sağ bacak genişliği: $10\ \text{cm}$.
@@ -207,9 +207,6 @@ Nüve ($\mathcal{R}_c$) ve hava aralığı ($\mathcal{R}_a$) aynı akıyı taş�
 - **Nüve relüktansı:**
   $$\mathcal{R}_c = \frac{l_c}{\mu A_c} = \frac{l_c}{\mu_r \mu_0 A_c} = \frac{0.4\ \text{m}}{(4000)(4\pi \times 10^{-7})(0.0012\ \text{m}^2)} = 66\,300\ \text{A}\cdot\text{turns/Wb}$$
 
-> [!CAUTION]
-> **Hesaplama Uyarısı:** Örneğin orijinal yazımında $\mathcal{R}_c$ paydasındaki alan değeri basım hatası olarak `0.002 m²` yazılmıştır. Doğrusu **`0.0012 m²`** olmalıdır ($12\ \text{cm}^2 = 0.0012\ \text{m}^2$); nitekim elde edilen $66\,300\ \text{A}\cdot\text{turns/Wb}$ sonucu da $0.0012\ \text{m}^2$ ile hesaplanmıştır.
-
 - **Hava aralığı manyetik saçaklanma etkisi (etkin kesit alanı):**
   $$A_a = 1.05 \times 12\ \text{cm}^2 = 12.6\ \text{cm}^2 = 0.00126\ \text{m}^2$$
 
@@ -228,9 +225,7 @@ Hava boşluğunda $B = 0.5\ \text{T}$ elde etmek için gereken akı $\phi = B A_
 
 $$\mathcal{F} = \phi \mathcal{R} \implies N i = B A_a \mathcal{R}_{\text{eq}}$$
 
-$$i = \frac{B A \mathcal{R}}{N} = \frac{(0.5\ \text{T})(0.00126\ \text{m}^2)(383\,200\ \text{A}\cdot\text{turns/Wb})}{400\ \text{turns}} = 0.602\ \text{A}$$
-
-*(Not: Yuvarlamasız ara toplamlardan gelen $383\,200$ değeri ile hesaplanırsa $0.600\ \text{A}$, $382\,300$ ile de $0.602\ \text{A}$ çıkmaktadır.)*
+$$i = \frac{B A_a \mathcal{R}_{\text{eq}}}{N} = \frac{(0.5\ \text{T})(0.00126\ \text{m}^2)(382\,300\ \text{A}\cdot\text{turns/Wb})}{400\ \text{turns}} = 0.602\ \text{A}$$
 
 ---
 
@@ -271,13 +266,11 @@ $$i = \frac{B A \mathcal{R}}{N} = \frac{(0.5\ \text{T})(0.00126\ \text{m}^2)(383
 
    $$\phi = \frac{\mathcal{F}}{\mathcal{R}} = \frac{200\ \text{A}\cdot\text{turns}}{751\,000\ \text{A}\cdot\text{turns/Wb}} = 0.000266\ \text{Wb}$$
 
-   *(Not: Görseldeki $\phi$ satırında basım hatası olarak `0.00266 Wb` görülse de hemen altındaki $B$ hesabında doğru değer olan `0.000266 Wb` kullanılmıştır.)*
-
    $$B = \frac{\phi}{A} = \frac{0.000266\ \text{Wb}}{0.0014\ \text{m}^2} = 0.19\ \text{T}$$
 
 ---
 
-### 1.4. Ferromanyetik Malzemelerin Manyetik Davranışı ($B = \mu H$)
+### 1.4. Ferromanyetik Malzemelerin Manyetik Davranışı (B = μH)
 
 İlk örneklerde kolaylık adına $\mu_r$ sabit kabul edilmiş olsa da gerçek ferromanyetik malzemelerde bu durum geçerli değildir:
 
@@ -285,7 +278,7 @@ $$i = \frac{B A \mathcal{R}}{N} = \frac{(0.5\ \text{T})(0.00126\ \text{m}^2)(383
 - **Demir ve diğer ferromanyetik malzemelerin manyetik geçirgenlikleri sabit değildir.**
 - **Ferromanyetik malzemelerin manyetik geçirgenlikleri malzemeye uygulanan MMK ($\mathcal{F}$ veya $H$) değerine bağlıdır.**
 
-#### Mıknatıslanma Eğrisinin ($\phi - \mathcal{F}$ ve $B - H$) Bölgeleri
+#### Mıknatıslanma Eğrisinin (φ–F ve B–H) Bölgeleri
 
 Ferromanyetik bir çekirdeğe uygulanacak manyetomotor kuvvet artırıldıkça çekirdek akısı başlangıçta hızla artar, ardından bir dirsek bölgesinden geçerek neredeyse sabitlenir:
 
@@ -293,7 +286,7 @@ Ferromanyetik bir çekirdeğe uygulanacak manyetomotor kuvvet artırıldıkça �
 2. **Doyma Bölgesi:** Dirsek noktasından sonraki yataya yakınlaşan bölgedir. Bu bölgede $H$ (yani uyarma akımı) çok fazla artırılsa bile $B$ akı yoğunluğundaki artış çok küçük kalır; malzemenin manyetik geçirgenliği $\mu_r$ hızla düşer.
 3. **Elektrik makinesi hangi bölgede çalıştırılmalıdır?** Elektrik makineleri genellikle lineer bölgenin üst sınırı olan **dirsek bölgesi civarında (doyma sınırının hemen altında)** çalıştırılır. Böylece hem birim hacimden yüksek manyetik akı yoğunluğu elde edilir hem de aşırı uyarma akımı, çekirdek ısınması ve dalga şekli bozulmaları önlenir.
 
-#### $\phi - \mathcal{F}$ ve $B - H$ Eğrileri Arasındaki Dönüşüm ve Ölçeklendirme
+#### φ–F ve B–H Eğrileri Arasındaki Dönüşüm ve Ölçeklendirme
 
 Aynı malzeme için çekirdek boyutlarından bağımsız olan $B - H$ eğrisi ile belirli bir nüveye ait $\phi - \mathcal{F}$ eğrisi birebir aynı şekle sahiptir; eksenler yalnızca geometrik boyutlarla ölçeklenir:
 
@@ -302,17 +295,17 @@ Aynı malzeme için çekirdek boyutlarından bağımsız olan $B - H$ eğrisi il
 
 > [!WARNING]
 > **Uyarılma Türü ve Logaritmik Skala:**
-> 1. **Doğru gerilimle uyarılma!!!** Tek hatlı bu mıknatıslanma ($B - H$) eğrisi, çekirdeğin sıfırdan artan doğru akımla uyarılmasıyla elde edilir.
+> 1. **Doğru gerilimle uyarılma:** Tek hatlı bu mıknatıslanma ($B - H$) eğrisi, çekirdeğin sıfırdan artan doğru akımla uyarılmasıyla elde edilir.
 > 2. **Logaritmik skala!** Standart $B - H$ ve $\mu_r - H$ grafiklerinde yatay eksen ($H$, $\text{A}\cdot\text{turns/m}$) çok geniş bir aralığı ($10$'dan $5000$'e kadar) gösterebilmek amacıyla **logaritmik skala** ile çizilir; dikey eksenler ($B$ ve $\mu_r$) ise lineerdir. Grafik okurken ara değerlerin logaritmik aralıklarına dikkat edilmelidir.
 
 Bağıl geçirgenliğin ($\mu_r$) $H$ ile değişimi incelendiğinde, $\mu_r$ değeri düşük $H$ değerlerinde hızla yükselip $H \approx 90\text{–}100\ \text{A}\cdot\text{turns/m}$ civarında tepe değerine ($\mu_r \approx 6000$) ulaşır; ardından doyuma gidildikçe $H$ arttıkça $\mu_r$ sürekli olarak düşer.
 
 ---
 
-#### 📌 Uygulama Örneği 4: Mıknatıslanma Eğrisinden Bağıl Geçirgenlik ($\mu_r$) Bulma
+#### 📌 Uygulama Örneği 4: Mıknatıslanma Eğrisinden Bağıl Geçirgenlik (μᵣ) Bulma
 
-**Verilenler:** Aşağıdaki $B - H$ mıknatıslanma eğrisi verilen ferromanyetik malzeme için dört farklı manyetik alan şiddeti değeri:
-(a) $H = 50$, (b) $H = 100$, (c) $H = 500$ ve (d) $H = 1000\ \text{A}\cdot\text{Sarım/m}$.
+**Verilenler:** Standart bir ferromanyetik malzemenin $B - H$ mıknatıslanma eğrisine göre dört farklı manyetik alan şiddeti değeri:
+(a) $H = 50$, (b) $H = 100$, (c) $H = 500$ ve (d) $H = 1000\ \text{A}\cdot\text{turns/m}$.
 
 **İstenen:** Her bir $H$ noktasında malzemenin bağıl geçirgenliğini ($\mu_r$) bulunuz ve $\mu_r$'nin grafiğini çiziniz.
 
@@ -337,17 +330,17 @@ $$\mu = \frac{B}{H}, \qquad \mu_r = \frac{\mu}{\mu_0}$$
   $$\mu = \frac{B}{H} = \frac{1.51\ \text{T}}{1000\ \text{A}\cdot\text{turns/m}} = 0.00151\ \text{H/m}$$
   $$\mu_r = \frac{\mu}{\mu_0} = \frac{0.00151\ \text{H/m}}{4\pi \times 10^{-7}\ \text{H/m}} = 1200$$
 
-*(Not: Elde edilen bu değerlerle $\mu_r - H$ grafiği çizildiğinde yukarıdaki karakteristik eğri elde edilir; $\mu_r$'nin doyuma gidildikçe $5730$'dan $1200$'e düştüğü açıkça görülür.)*
+*(Not: Elde edilen bu değerlerle $\mu_r - H$ grafiği çizildiğinde tipik $\mu_r - H$ karakteristik eğrisi elde edilir; $\mu_r$'nin doyuma gidildikçe $5730$'dan $1200$'e düştüğü açıkça görülür.)*
 
 ---
 
-#### 📌 Uygulama Örneği 5: $B - H$ Eğrisi Kullanarak Akım, Geçirgenlik ve Relüktans Hesabı
+#### 📌 Uygulama Örneği 5: B–H Eğrisi Kullanarak Akım, Geçirgenlik ve Relüktans Hesabı
 
 **Verilenler:**
 - Kare manyetik çekirdeğin ortalama akı yolu uzunluğu: $l_c = 55\ \text{cm} = 0.55\ \text{m}$.
 - Kesit alanı: $A = 150\ \text{cm}^2 = 0.015\ \text{m}^2$.
 - Sarım sayısı: $N = 200\ \text{turns}$.
-- Çekirdek malzemesi ilgili $B - H$ mıknatıslanma eğrisine sahiptir.
+- Çekirdek malzemesi Uygulama Örneği 4'teki ferromanyetik malzeme ile aynı $B - H$ mıknatıslanma eğrisine sahiptir.
 - Hedeflenen manyetik akı: $\phi = 0.012\ \text{Wb}$.
 
 **İstenenler:**
@@ -361,7 +354,7 @@ $$\mu = \frac{B}{H}, \qquad \mu_r = \frac{\mu}{\mu_0}$$
   Önce çekirdekteki akı yoğunluğu bulunur:
   $$B = \frac{\phi}{A} = \frac{0.012\ \text{Wb}}{0.015\ \text{m}^2} = 0.8\ \text{T}$$
 
-  $B - H$ eğrisinden $B = 0.8\ \text{T}$ değerine karşılık gelen manyetik alan şiddeti okunur *(Manyetik akı şiddeti için $B-H$ eğrisi kullanıldı!)*:
+  $B - H$ eğrisinden $B = 0.8\ \text{T}$ değerine karşılık gelen manyetik alan şiddeti okunur *(Manyetik alan şiddeti $H$, $B-H$ eğrisinden okunmuştur.)*:
   $$H = 115\ \text{A}\cdot\text{turns/m}$$
 
   Buradan gereken MMK ve akım:
@@ -394,19 +387,19 @@ Alternatif akımla (AA) uyarılan ferromanyetik çekirdeklerde toplam enerji kay
 
 #### Manyetik Domenler ve Mıknatıslığın Bozulması
 
-Ferromanyetik malzemeler mikroskobik ölçekte atomik manyetik dipollerin oluşturduğu **manyetik domenlerden** meydana gelir (aşağıdaki domen diyagramları):
+Ferromanyetik malzemeler mikroskobik ölçekte atomik manyetik dipollerin oluşturduğu **manyetik domenlerden** meydana gelir:
 - Dış manyetik alan yokken domen içindeki dipoller rastgele yönelimlidir ve net dış akı sıfırdır.
 - Dış MMK uygulandığında dipoller uygulanan alan yönünde hizalanır.
 - **Kalıcı mıknatısta düşme, ısınma (Curie Sıcaklığı) veya bir darbeye maruz kalma ile domen içindeki dipollerin dizilişi nasıl değişir?** Mekanik darbe/düşme veya malzemenin **Curie sıcaklığına** kadar ısıtılması, hizalanmış domenlerin enerji kazanarak yeniden rastgele dizilime geçmesine neden olur ve kalıcı mıknatıslık zayıflar veya tamamen kaybolur.
 
-#### Histerezis Kaybı ($P_h$)
+#### Histerezis Kaybı (Pₕ)
 
 - Çekirdekteki domenlerin her alternatif akım çevriminde farklı bir yöne döndürülmesi mekanik/termal sürtünmeye benzer biçimde enerji gerektirir ve bu enerji ısıya dönüşerek kayba yol açar.
 - **Bir demir çekirdekteki histerezis kaybı, çekirdeğe uygulanan alternatif akımın her döngüsü sırasında alanların (domenlerin) yeniden yönlendirilmesini gerçekleştirmek için gereken enerjidir.**
-- **Histerezis döngüsünün çevrelediği alan, belirli bir AA çevriminde kaybedilen enerji ile doğru orantılıdır** ($\text{Area} \propto \text{hysteresis loss}$).
+- **Histerezis döngüsünün çevrelediği alan, belirli bir AA çevriminde kaybedilen enerji ile doğru orantılıdır** ($\text{Alan} \propto \text{histerezis kaybı}$).
 - Çekirdeğe uygulanan manyetomotor kuvvet sapmaları ne kadar küçük olursa, ortaya çıkan histerezis döngüsünün alanı o kadar küçük olur ve dolayısıyla ortaya çıkan kayıplar da o kadar küçük olur.
 
-#### Girdap (Eddy / Fuko) Akım Kaybı ($P_e$) ve Laminasyon
+#### Girdap (Eddy / Fuko) Akım Kaybı (Pₑ) ve Laminasyon
 
 - **Girdap Akım Kaybı Nedir?** Zamanla değişen manyetik akı, iletken olan demir çekirdeğin kendi gövdesi içinde de kapalı devreler hâlinde dönen gerilimler ve akımlar (**girdap akımları**) indükler. Bu akımlar çekirdek direnci üzerinde $I^2 R$ ısınmasına (enerji kaybına) yol açar.
 - **Laminasyon Nedir?** Girdap akımlarını azaltmak için ferromanyetik çekirdeğin tek parça (masif) döküm yerine, birbirinden yalıtılmış (verniklenmiş/oksitlenmiş) çok ince **silisli sac levhalar** hâlinde dilimlenip paketlenerek üretilmesine **laminasyon** denir. Bu sayede girdap akımlarının akış yolu daraltılır ve eşdeğer direnç artırılır.
@@ -420,13 +413,14 @@ Toplam demir kaybı ifadesi:
 
 $$P_i = P_h + P_e$$
 
-$$P_i = \eta B_m^{1.6} f V + K_e B_m^2 f^2 t^2 V^2$$
+$$P_i = \eta B_m^{1.6} f V + K_e B_m^2 f^2 t^2 V$$
 
 Burada:
 - $P_i$: Demir veya çekirdek kaybı (*Iron or Core loss*, $\text{W}$)
 - $P_h$: Histerezis kaybı (*Hysteresis loss*, $\text{W}$)
 - $P_e$: Girdap akım kaybı (*Eddy current loss*, $\text{W}$)
 - $\eta$: Steinmetz katsayısı (*Steinmetz coefficient*)
+- $K_e$: Girdap akımı katsayısı (*Eddy current constant*)
 - $B_m$: Maksimum manyetik akı yoğunluğu (*Max. flux density*, $\text{Wb/m}^2$ veya $\text{T}$)
 - $f$: Manyetik tersinme frekansı (*frequency of magnetic reversal*, $\text{Hz}$)
 - $V$: Malzeme hacmi (*Volume of material*, $\text{m}^3$)
@@ -448,9 +442,9 @@ $N$ sarımlı bir bobin için:
 $$e_{\text{ind}} = - N \frac{d\phi}{dt}$$
 
 > [!NOTE]
-> **Kutupluluk Notu:** Nüveye sarılı sargıda histerezis eğrisinin birinci bölgesi için düşünüldüğünde, yukarıdaki şekildeki bobinde yukarı yönlü $\phi$ akısı artarken ($\phi\ \text{increasing}$), Lenz Kanunu gereği bu artışı engellemek için bobin **aşağı yönlü** bir karşı akı (*Direction of opposing flux*) üretmek isteyecektir. Sağ el kuralına göre aşağı yönlü karşı akıyı üretecek akım ($i$) bobinin üst ucundan dışarı doğru akmalıdır; dolayısıyla indüklenen gerilimin ($e_{\text{ind}}$) üst ucu pozitif ($+$), alt ucu negatif ($-$) polariteli olur.
+> **Kutupluluk Notu:** Bir nüveye sarılı bobinde yukarı yönlü $\phi$ akısı artarken, Lenz Kanunu gereği bu artışı engellemek için bobin **aşağı yönlü** bir karşı akı üretmek isteyecektir. Sağ el kuralına göre aşağı yönlü karşı akıyı üretecek akım ($i$) bobinin üst ucundan dışarı doğru akmalıdır; dolayısıyla indüklenen gerilimin ($e_{\text{ind}}$) üst ucu pozitif ($+$), alt ucu negatif ($-$) polariteli olur.
 
-#### Her Bir Sarımı Kesen Akı ve Akı Halkalanması ($\lambda$)
+#### Her Bir Sarımı Kesen Akı ve Akı Halkalanması (λ)
 
 - **Elektrik makinesindeki her bir sargıyı kesen akı miktarı aynı mıdır?** Gerçek bir bobinde kaçak akılar ve sargıların uzamsal yerleşimi nedeniyle her bir sarımı ($i = 1, 2, \dots, N$) kesen $\phi_i$ akısı birbirine tam olarak eşit olmayabilir.
 
@@ -472,7 +466,7 @@ $$\lambda = \sum_{i=1}^{N} \phi_i \implies e_{\text{ind}} = \frac{d\lambda}{dt}$
 
 **İstenenler:**
 1. Bobinin uçlarında üretilen gerilim kaç volttur?
-2. Şekilde gösterilen referans yönünde akı artarken gerilim hangi polaritededir?
+2. Bobin içinden yukarı doğru olan referans yönünde akı artarken gerilim hangi polaritededir?
 
 **Çözüm:**
 
@@ -484,7 +478,7 @@ $$\lambda = \sum_{i=1}^{N} \phi_i \implies e_{\text{ind}} = \frac{d\lambda}{dt}$
    $$\phi = 0.05 \sin 377 t\ \text{Wb} \quad \longleftrightarrow \quad e_{\text{ind}} = 1885 \sin(377 t + 90^\circ)\ \text{V}$$
 
 2. **Polaritenin belirlenmesi:**
-   Şekildeki referans yönünde (bobin içinden yukarı doğru) akı $\phi$ artarken, Lenz Kanunu gereği bu artışı engelleyecek karşı akı (*Opposing $\phi$*) aşağı yönde olmalıdır. Sağ el kuralına göre aşağı yönde akı üretecek akım ($i$) bobinin üst terminalinden dışarı doğru akmalıdır. Bu nedenle üst uç **pozitif ($+$)**, alt uç **negatif ($-$)** polaritededir.
+   Bobin içinden yukarı doğru olan referans yönünde akı $\phi$ artarken, Lenz Kanunu gereği bu artışı engelleyecek karşı akı aşağı yönde olmalıdır. Sağ el kuralına göre aşağı yönde akı üretecek akım ($i$) bobinin üst terminalinden dışarı doğru akmalıdır. Bu nedenle üst uç **pozitif ($+$)**, alt uç **negatif ($-$)** polaritededir.
 
 > [!TIP]
 > **Faz Gösterimi Notu:** Gerilim $\sin$ veya $\cos$ olarak gösterilebilir: Yani $1885 \cos 377 t\ \text{V}$ ve $1885 \sin(377 t + 90^\circ)\ \text{V}$ ifadeleri özdeştir ve indüklenen gerilimin akıdan $90^\circ$ ileri fazda olduğunu gösterir.
@@ -527,7 +521,7 @@ Kuvvetin yönü sağ el kuralıyla $(\mathbf{l} \times \mathbf{B})$ vektörel ç
 $$F = i l B \sin\theta = (0.5\ \text{A})(1.0\ \text{m})(0.25\ \text{T}) \sin 90^\circ = 0.125\ \text{N}$$
 
 - **Yön:** Sağ el kuralı ile $\mathbf{l}$ (aşağı) $\times$ $\mathbf{B}$ (içeri) çarpımı **sağa doğru** verir:
-  $$\mathbf{F} = 0.125\ \text{N},\ \text{sağa doğru (directed to the right)}$$
+  $$\mathbf{F} = 0.125\ \text{N}$$
 
 ---
 
@@ -540,7 +534,7 @@ $$e_{\text{ind}} = (\mathbf{v} \times \mathbf{B}) \cdot \mathbf{l}$$
 Burada:
 - $\mathbf{v}$: İletkenin hareket hızı vektörü ($\text{m/s}$),
 - $\mathbf{B}$: Manyetik akı yoğunluğu vektörü ($\text{T}$),
-- $\mathbf{l}$: İletkenin boyunca uzanan uzunluk vektörüdür ($\text{m}$).
+- $\mathbf{l}$: İletken boyunca uzanan uzunluk vektörüdür ($\text{m}$).
 
 $(\mathbf{v} \times \mathbf{B})$ vektörünün gösterdiği yön, iletken içindeki pozitif yüklerin birikeceği ucu, yani indüklenen gerilimin **pozitif ($+$) polaritesini** belirler.
 
@@ -569,7 +563,7 @@ $$e_{\text{ind}} = (5.0\ \text{m/s})(0.5\ \text{T})(1.0\ \text{m}) = 2.5\ \text{
 
 ---
 
-#### 📌 Uygulama Örneği 9: Manyetik Alanda $30^\circ$ Eğik Hareket Eden İletkende Gerilim
+#### 📌 Uygulama Örneği 9: Manyetik Alanda 30° Eğik Hareket Eden İletkende Gerilim
 
 **Verilenler:**
 - Düşeyle $30^\circ$ açı yapacak şekilde eğik duran iletkenin uzunluğu: $l = 1.0\ \text{m}$.
@@ -599,7 +593,7 @@ $$e_{\text{ind}} = (10.0\ \text{m/s})(0.5\ \text{T})(1.0\ \text{m}) \cos 30^\cir
 
 **Transformatör**, aralarında doğrudan elektriksel bağlantı bulunmaksızın manyetik olarak birbirine bağlı (**kuplajlı**) bobinler içeren statik bir elektrik makinesidir. Transformatörün çalışma verimi, sargılar arasındaki manyetik akı bağlantısının (kuplajın) kalitesine doğrudan bağlıdır:
 
-* **Gevşek Kuplaj:** Bir bobin tarafından üretilen manyetik akının yalnızca bir kısmı diğer bobine bağlanıyorsa (kavramıyorsa), bobinler **gevşek kuplajlıdır**. Bu durumda sargılar arasında enerji aktarımı zayıflar ve transformatörün çalışması çok verimli değildir.
+* **Gevşek Kuplaj:** Bir bobin tarafından üretilen manyetik akının yalnızca bir kısmı diğer bobine bağlanıyorsa (diğer bobini kavrıyorsa), bobinler **gevşek kuplajlıdır**. Bu durumda sargılar arasında enerji aktarımı zayıflar ve transformatörün çalışması çok verimli değildir.
 * **Çekirdek Kullanımı ve Sıkı Kuplaj:** Bobinler arasındaki manyetik kuplajı artırmak için sargılar ortak bir çekirdek (nüve) üzerine sarılır. Çekirdek malzemesine göre transformatörler iki ana gruba ayrılır:
   1. **Hava Çekirdekli Transformatör:** Çekirdek, manyetik olmayan bir malzemeden (örneğin hava veya yalıtkan karkas) yapıldığında bu adı alır.
   2. **Demir Çekirdekli Transformatör:** Çekirdek, nispeten yüksek manyetik geçirgenliğe ($\mu$) sahip ferromanyetik bir malzemeden yapıldığında bu adı alır.
@@ -616,8 +610,8 @@ Yüksek manyetik geçirgenliğe sahip ferromanyetik bir çekirdek kullanılması
 #### Transformatör Hakkında Bilinmesi Gereken 5 Temel İlke
 
 1. Alternatif akım (AA) gerilimini (veya akımını) **aynı frekansta** farklı seviyede bir AA gerilime (veya akıma) dönüştüren elektrik makinesidir.
-2. Birbirlerinden elektriksel olarak yalıtılmış birden fazla sargıdan oluşur. *(İstisna: **Oto transformatörlerde** sargılar arasında elektriksel bağlantı da bulunur.)*
-3. Sargılar arası enerji ve bilgi ilişkisi nüvedeki manyetik akı yoluyla sağlanır. *(**Oto transformatörlerde** ise enerji hem manyetik akı hem de doğrudan elektriksel iletim yoluyla aktarılır.)*
+2. Birbirlerinden elektriksel olarak yalıtılmış birden fazla sargıdan oluşur. *(İstisna: **Ototransformatörlerde** sargılar arasında elektriksel bağlantı da bulunur.)*
+3. Sargılar arası enerji ve bilgi ilişkisi nüvedeki manyetik akı yoluyla sağlanır. *(**Ototransformatörlerde** ise enerji hem manyetik akı hem de doğrudan elektriksel iletim yoluyla aktarılır.)*
 4. **Birincil (primer / primary)** sargı enerji kaynağına bağlıdır; **ikincil (sekonder / secondary)** sargı yüke bağlıdır. Bazı transformatörlerde bulunan **üçüncül (tersiyer / tertiary)** sargı ise farklı amaçlarla (örneğin yardımcı besleme, üçüncü harmonik bastırma veya ölçme) kullanılır.
 5. **Bir fazlı ($1\sim$)** veya **üç fazlı ($3\sim$)** olabilirler.
 
@@ -680,7 +674,7 @@ Güç transformatörleri sistemdeki konumlarına ve görevlerine göre üç fark
 Laminasyonların uygun boyutlarda kesilmesi ve delinmesi, çekirdeğin manyetik özelliklerini bozarak kayıpları artıran mekanik iç gerilmelere yol açar. Bu olumsuz etkiyi ortadan kaldırmak için üç aşamalı bir ısıl işlem süreci uygulanır:
 
 1. **Laminasyonların Kesilmesi (Delme / Kesme):** Rulo halindeki sacdan veya büyük sac levhalardan çekirdek tasarımına uygun parçalar kesilir. Bu esnada delme ve kesme kuvvetleri malzemede mekanik gerilmeler oluşturur.
-2. **Tavlama İşlemi (*Annealing*):** Kesme ve delme sonrası oluşan iç gerilmeleri gidermek için laminasyonlar fırınlarda belirli bir süre yüksek sıcaklıklarda (örnek tavlama sıcaklığı: **$700 - 850\ ^\circ\text{C}$**) bekletilip ardından kontrollü biçimde soğutulur ($\text{Kesim / Delme} \rightarrow \text{Tavlama (Isıtma)} \rightarrow \text{Soğutma}$).
+2. **Tavlama İşlemi (*Annealing*):** Kesme ve delme sonrası oluşan iç gerilmeleri gidermek için laminasyonlar fırınlarda belirli bir süre yüksek sıcaklıklarda (örnek tavlama sıcaklığı: **$700\text{–}850\,^\circ\text{C}$**) bekletilip ardından kontrollü biçimde soğutulur ($\text{Kesim / Delme} \rightarrow \text{Tavlama (Isıtma)} \rightarrow \text{Soğutma}$).
 3. **Gerilmelerin Giderilmesi:** Tavlama sonrası malzeme içindeki mekanik gerilmeler azalır veya tamamen kaybolur; kristal yapı daha homojen hale gelir, manyetik özellikler iyileşir ve **çekirdek kaybı önemli ölçüde düşer**.
 
 ![Laminasyonların Kesilmesi ve Tavlama İşlemi](images/nuve_uretim_tavlama.jpg)
@@ -692,7 +686,7 @@ Laminasyonların uygun boyutlarda kesilmesi ve delinmesi, çekirdeğin manyetik 
 
 Transformatörler fiziksel nüve ve sargı yerleşimine göre iki temel yapıda imal edilir:
 
-* **Çekirdek (*Core*) Tipi Transformatör:** **Sargıların nüveyi çevrelemesinden** dolayı bu ismi alır. Tek bir kapalı dikdörtgen çerçeveden oluşan nüvenin bacakları üzerine primer ($N_p$) ve sekonder ($N_s$) sargılar sarılır.
+* **Çekirdek (*Core*) Tipi Transformatör:** **Sargıların nüveyi çevrelemesinden** dolayı bu ismi alır. Tek bir kapalı dikdörtgen çerçeveden oluşan nüvenin bacakları üzerine primer ($N_P$) ve sekonder ($N_S$) sargılar sarılır.
 * **Mantel (*Shell*) Tipi Transformatör:** **Nüvenin sargıları çevrelemesinden** dolayı bu ismi alır. Üç bacaklı (örneğin E-I kesitli) bir nüvenin orta bacağına $N_P$ ve $N_S$ sargıları yerleştirilir; yan bacaklar sargıları dışarıdan çevreleyerek manyetik akıya iki paralel dönüş yolu sunar.
 
 ![Çekirdek Tipi ve Mantel Tipi Nüve Yapıları](images/cekirdek_ve_mantel_tipi_nuve.jpg)
@@ -764,15 +758,15 @@ $$e_1 = N_1 \frac{d\Phi}{dt} = N_1 \omega \Phi_m \cos \omega t$$
 
 Bu ifadenin etkin (RMS) değer ve fazör karşılığı ($\frac{2\pi}{\sqrt{2}} \approx 4.44$):
 
-$$\tilde{E}_1 = \frac{1}{\sqrt{2}} N_1 \omega \Phi_m \angle 0^\circ = 4.44 f N_1 \Phi_m \angle 0^\circ$$
+$$\mathbf{E}_1 = \frac{1}{\sqrt{2}} N_1 \omega \Phi_m \angle 0^\circ = 4.44 f N_1 \Phi_m \angle 0^\circ$$
 
 Benzer şekilde sekonder sargı için indüklenen EMK fazörü:
 
-$$\tilde{E}_2 = 4.44 f N_2 \Phi_m \angle 0^\circ$$
+$$\mathbf{E}_2 = 4.44 f N_2 \Phi_m \angle 0^\circ$$
 
 Sonuç olarak tüm temel büyüklükler tek bir orantı zincirinde birleşir:
 
-$$\frac{v_1}{v_2} = \frac{e_1}{e_2} = \frac{N_1}{N_2} \qquad \text{ve} \qquad \frac{\tilde{V}_1}{\tilde{V}_2} = \frac{\tilde{E}_1}{\tilde{E}_2} = \frac{N_1}{N_2} = a \quad \Longleftrightarrow \quad \frac{\tilde{I}_2}{\tilde{I}_1} = \frac{N_1}{N_2} = a$$
+$$\frac{v_1}{v_2} = \frac{e_1}{e_2} = \frac{N_1}{N_2} \qquad \text{ve} \qquad \frac{\mathbf{V}_1}{\mathbf{V}_2} = \frac{\mathbf{E}_1}{\mathbf{E}_2} = \frac{N_1}{N_2} = a \quad \Longleftrightarrow \quad \frac{\mathbf{I}_2}{\mathbf{I}_1} = \frac{N_1}{N_2} = a$$
 
 ![İdeal transformatör nüve akısı ve sinüzoidal çalışma şeması](images/ideal_trafo_aki_sema.png)
 
@@ -840,7 +834,7 @@ Bir transformatörün etiketi, her bir sargının görünür güç ($S$) ve geri
 
 ---
 
-### 2.8. Ders İçi Uygulama Örnekleri
+### 2.8. Uygulama Örnekleri
 
 #### 📌 Uygulama Örneği 1: Yamuk Şekilli Manyetik Akı Değişimi ile EMK Hesabı
 
@@ -916,10 +910,10 @@ Sargılarda işaretlenen kutupsal gösterime (nokta kuralına) göre **$b$ ve $c
 
 #### 📌 Uygulama Örneği 3: İdeal Transformatör İçeren Güç İletim Devresinin Analizi
 
-**Soru:** Tek fazlı bir güç sistemi, $Z_{\text{hat}} = 0.18 + j0.24\ \Omega$ empedanslı bir iletim hattı üzerinden $Z_{\text{yük}} = 4 + j3\ \Omega$ yükünü besleyen $60\text{ Hz}$'lik bir jeneratörden oluşmaktadır. *(Not: Soru metninin orijinalinde jeneratör gerilimi yazım hatasıyla $400\text{ V}$ olarak geçse de, devre şemalarında ve adım adım çözümlerde jeneratör gerilimi $\mathbf{V} = 480 \angle 0^\circ\text{ V}$ olarak alınmıştır.)*
+**Soru:** Tek fazlı bir güç sistemi, $Z_{\text{line}} = (0.18 + j0.24)\ \Omega$ empedanslı bir iletim hattı üzerinden $Z_{\text{load}} = (4 + j3)\ \Omega$ yükünü besleyen $\mathbf{V} = 480 \angle 0^\circ\text{ V}$, $60\text{ Hz}$'lik bir jeneratörden oluşmaktadır.
 
-* **a.** Doğrudan bağlantılı (trafosuz) güç sisteminde yük gerilimi nedir? İletim hattı kayıpları ne olur?
-* **b.** İletim hattının jeneratör ucuna $1:10$ yükseltici ($T_1$) ve hattın yük ucuna $10:1$ düşürücü ($T_2$) birer ideal transformatör yerleştirildiğini varsayalım. Buna göre yük gerilimi nedir? İletim hattı kayıpları ne olur?
+* **a)** Doğrudan bağlantılı (trafosuz) güç sisteminde yük gerilimi nedir? İletim hattı kayıpları ne olur?
+* **b)** İletim hattının jeneratör ucuna $1:10$ yükseltici ($T_1$) ve hattın yük ucuna $10:1$ düşürücü ($T_2$) birer ideal transformatör yerleştirildiğini varsayalım. Buna göre yük gerilimi nedir? İletim hattı kayıpları ne olur?
 
 **Çözüm:**
 
@@ -945,13 +939,13 @@ Bu durumda jeneratör, iletim hattı ve yük birbirine seri bağlıdır ($\mathb
 
 1. **Adım 1 – Yük Empedansının İletim Hattı Seviyesine İndirgenmesi ($T_2$ Üzerinden):**
    $T_2$ transformatörü $10:1$ oranlı ($a_2 = 10/1$) olduğundan yük empedansı hat tarafına şöyle yansır:
-   $$Z'_{\text{load}} = a^2 Z_{\text{load}} = \left(\frac{10}{1}\right)^2 (4\ \Omega + j3\ \Omega) = 400\ \Omega + j300\ \Omega$$
+   $$Z'_{\text{load}} = a_2^2 Z_{\text{load}} = \left(\frac{10}{1}\right)^2 (4\ \Omega + j3\ \Omega) = 400\ \Omega + j300\ \Omega$$
    İletim hattı seviyesindeki toplam eşdeğer empedans:
-   $$Z_{\text{eq}} = Z_{\text{line}} + Z'_{\text{load}} = 400.18 + j300.24\ \Omega = 500.3 \angle 36.88^\circ\ \Omega$$
+   $$Z_{\text{eq}} = Z_{\text{line}} + Z'_{\text{load}} = (400.18 + j300.24)\ \Omega = 500.3 \angle 36.88^\circ\ \Omega$$
 
 2. **Adım 2 – Tüm Sistemin Jeneratör Seviyesine İndirgenmesi ($T_1$ Üzerinden):**
    $T_1$ transformatörü $1:10$ oranlı ($a_1 = 1/10$) olduğundan $Z_{\text{eq}}$ jeneratör tarafına indirgenir:
-   $$Z'_{\text{eq}} = a^2 Z_{\text{eq}} = a^2 (Z_{\text{line}} + Z'_{\text{load}}) = \left(\frac{1}{10}\right)^2 (0.18\ \Omega + j0.24\ \Omega + 400\ \Omega + j300\ \Omega)$$
+   $$Z'_{\text{eq}} = a_1^2 Z_{\text{eq}} = a_1^2 (Z_{\text{line}} + Z'_{\text{load}}) = \left(\frac{1}{10}\right)^2 (0.18\ \Omega + j0.24\ \Omega + 400\ \Omega + j300\ \Omega)$$
    $$Z'_{\text{eq}} = (0.0018\ \Omega + j0.0024\ \Omega + 4\ \Omega + j3\ \Omega) = 5.003 \angle 36.88^\circ\ \Omega$$
 
    ![Ortak gerilim seviyesine indirgenmiş iletim hattı eşdeğer devresi](images/iletim_hatti_indirgenmis.png)
@@ -967,15 +961,15 @@ Bu durumda jeneratör, iletim hattı ve yük birbirine seri bağlıdır ($\mathb
    * Yük gerilimi ($\mathbf{V}_{\text{load}}$):
      $$\mathbf{V}_{\text{load}} = \mathbf{I}_{\text{load}} Z_{\text{load}} = (95.94 \angle -36.88^\circ\text{ A})(5 \angle 36.87^\circ\ \Omega) = 479.7 \angle -0.01^\circ\text{ V}$$
    * İletim hattı kaybı ($P_{\text{loss}}$):
-     $$P_{\text{loss}} = (I_{\text{line}})^2 R_{\text{line}} = (9.594\text{ A})^2 (0.18\ \Omega) = 16.7\text{ W}$$
+     $$P_{\text{loss}} = (I_{\text{line}})^2 R_{\text{line}} = (9.594\text{ A})^2 (0.18\ \Omega) = 16.6\text{ W}$$
 
-#### Sonuç ve Değerlendirme
+##### Sonuç ve Değerlendirme
 
 | Karşılaştırma Ölçütü | Transformatörsüz Sistem (a) | Transformatörlü Sistem (b) | Değişim / Sonuç |
 | :--- | :---: | :---: | :--- |
 | **İletim Hattı Akımı ($I_{\text{line}}$)** | $90.8\text{ A}$ | $9.594\text{ A}$ | Akım $10$ kat mertebesinde azaldı |
 | **Yük Uç Gerilimi ($V_{\text{load}}$)** | $454\text{ V}$ | $479.7\text{ V}$ | Gerilim düşümü büyük ölçüde azaldı |
-| **İletim Hattı Kaybı ($P_{\text{loss}}$)** | $1484\text{ W}$ | $16.7\text{ W}$ | Hat kaybı yaklaşık $89$ kat azaldı |
+| **İletim Hattı Kaybı ($P_{\text{loss}}$)** | $1484\text{ W}$ | $16.6\text{ W}$ | Hat kaybı yaklaşık $90$ kat azaldı |
 
 Transformatör kullanıldığında:
 
@@ -992,7 +986,7 @@ Transformatör kullanıldığında:
 > [!NOTE]
 > **Bölüm Özeti:** Bu bölümde, ideal transformatör kabullerinde ihmal edilen fiziksel etkilerin (sargı dirençleri, kaçak akılar ve sonlu manyetik geçirgenlik ile demir kayıpları) adım adım modele dahil edilmesi ve gerçek bir transformatörün tam eşdeğer devresinin elde edilmesi incelenmektedir.
 
-İdeal transformatör analizinde sargı dirençlerinin sıfır olduğu, tüm manyetik akının nüve içinde kaldığı (kaçak akıların olmadığı) ve nüvenin sonsuz manyetik geçirgenliğe ($\mu \to \infty$) ile sıfır çekirdek kaybına sahip olduğu varsayılmıştı. Gerçek (ideal olmayan) bir transformatörde ise bu üç fiziksel olgu ihmal edilemez ve her biri eşdeğer devre üzerinde ayrı bir devre parametresiyle modellenir:
+İdeal transformatör analizinde sargı dirençlerinin sıfır olduğu, tüm manyetik akının nüve içinde kaldığı (kaçak akıların olmadığı) ve nüvenin sonsuz manyetik geçirgenliğe ($\mu \to \infty$) ve sıfır çekirdek kaybına sahip olduğu varsayılmıştı. Gerçek (ideal olmayan) bir transformatörde ise bu üç fiziksel olgu ihmal edilemez ve her biri eşdeğer devre üzerinde ayrı bir devre parametresiyle modellenir:
 
 1. **Sargı Dirençleri ($R_1, R_2$):** İletken sargıların ohmik dirençleri.
 2. **Kaçak Akılar ($X_1, X_2$):** Yolunu hava üzerinden tamamlayan akıların oluşturduğu kaçak reaktanslar.
@@ -1011,7 +1005,7 @@ Gerçek bir transformatörde kullanılan bakır veya alüminyum sargılar, küç
 
 **Sargı dirençlerinin modele eklenmesinin fiziksel sonuçları:**
 
-- Her iki sargıdan akım geçtiğinde $I_1^2 R_1$ ve $I_2^2 R_2$ şeklinde bakır (joule) kayıpları oluşur; dolayısıyla **giriş gücü, çıkış gücünden daha büyük olur** ($P_{in} > P_{out}$).
+- Her iki sargıdan akım geçtiğinde $I_1^2 R_1$ ve $I_2^2 R_2$ şeklinde bakır (Joule) kayıpları oluşur; dolayısıyla **giriş gücü, çıkış gücünden daha büyük olur** ($P_{in} > P_{out}$).
 - Sekonder sargı direnci $R_2$ üzerinde $\tilde{I}_2 R_2$ kadar gerilim düşümü meydana geldiğinden, **sekonder sargıda indüklenen emk, yük/çıkış gerilimine eşit değildir** ($E_2 > V_2$). Benzer şekilde primerde de kaynak gerilimi indüklenen emk'dan farklıdır.
 - Aktif güç kayıpları nedeniyle **ideal olmayan transformatörün verimi $\%100$'den azdır** ($\eta < \%100$).
 
@@ -1096,20 +1090,20 @@ $$\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1 \hat{Z}_1 = 2282.87\angle 2.33^\circ +
 
 **5. Adım — Yüke aktarılan çıkış aktif gücü ($P_o$):**
 - **1. Yol (Fazör çarpımı ile):**
-  $$P_o = \operatorname{Re}\!\left[\tilde{V}_2 \tilde{I}_2^*\right] = \operatorname{Re}\!\left[230 \times 75\angle -30^\circ\right] = 14{,}938.94\text{ W}$$
+  $$P_o = \operatorname{Re}\!\left[\tilde{V}_2 \tilde{I}_2^*\right] = \operatorname{Re}\!\left[230 \times 75\angle -30^\circ\right] = 14938.94\text{ W}$$
 - **2. Yol (Faz açısı farkı ile):**
   $$\varphi_2 = \theta_{V2} - \theta_{I2} = 0^\circ - 30^\circ = -30^\circ$$
-  $$P_o = V_2 \cdot I_2 \cdot \cos\varphi_2 = 230 \cdot 75 \cdot \cos(0^\circ - 30^\circ) = 230 \cdot 75 \cdot 0.866 = 14938.94\text{ W}$$
+  $$P_o = V_2 \cdot I_2 \cdot \cos\varphi_2 = 230 \cdot 75 \cdot \cos(0^\circ - 30^\circ) = 230 \cdot 75 \cdot 0.866025 \approx 14938.94\text{ W}$$
 
 **6. Adım — Girişin aktif gücü ($P_{in}$):**
 - **1. Yol (Fazör çarpımı ile):**
-  $$P_{in} = \operatorname{Re}\!\left[\tilde{V}_1 \tilde{I}_1^*\right] = \operatorname{Re}\!\left[(2269.578\angle 4.7^\circ)(7.5\angle -30^\circ)\right] = 15{,}389.14\text{ W}$$
+  $$P_{in} = \operatorname{Re}\!\left[\tilde{V}_1 \tilde{I}_1^*\right] = \operatorname{Re}\!\left[(2269.578\angle 4.7^\circ)(7.5\angle -30^\circ)\right] = 15389.14\text{ W}$$
 - **2. Yol (Faz açısı farkı ile):**
   $$\varphi_1 = \theta_{V1} - \theta_{I1} = 4.7^\circ - 30^\circ = -25.3^\circ, \qquad \cos\varphi_1 = \cos(-25.3^\circ) \approx 0.90408$$
   $$P_{in} = 2269.578 \cdot 7.5 \cdot \cos(-25.3^\circ) = 17021.835 \cdot 0.90408 = 15389.14\text{ W}$$
 
 **7. Adım — Transformatörün verimi ($\eta$):**
-$$\eta = \frac{P_o}{P_{in}} = \frac{14{,}938.94}{15{,}389.14} = 0.971 \quad \text{veya} \quad 97.1\%$$
+$$\eta = \frac{P_o}{P_{in}} = \frac{14938.94}{15389.14} = 0.971 \quad \text{veya} \quad \%97.1$$
 
 ---
 
@@ -1141,10 +1135,10 @@ Pratikte transformatörün eşdeğer devresi çizilirken kapalı nüve çerçeve
 ![Gerçek Transformatörün Tam Eşdeğer Devresi](images/tam_esdeger_devre.png)
 
 Tam eşdeğer devrede akım ilişkileri şu şekildedir:
-- Sekonder taraftaki yük akımı $\tilde{I}_2$, ideal transformatör üzerinden primer tarafa indirgenmiş/yansıtılmış yük bileşeni akımı $\tilde{I}_p$ ile gösterilir:
+- Sekonder taraftaki yük akımı $\tilde{I}_2$'nin ideal transformatör üzerinden primer tarafa indirgenmiş/yansıtılmış yük bileşeni $\tilde{I}_p$ ile gösterilir:
   $$\tilde{I}_p = \frac{\tilde{I}_2}{a}$$
-- Primer giriş akımı $\tilde{I}_1$, uyartım akımı $\tilde{I}_\Phi$ ile primer tarafa yansıtılmış yük akımı $\tilde{I}_p$'nin toplamına eşittir:
-  $$\tilde{I}_1 = \tilde{I}_\Phi + \tilde{I}_p$$
+- Primer giriş akımı $\tilde{I}_1$, uyartım akımı $\tilde{I}_\phi$ ile primer tarafa yansıtılmış yük akımı $\tilde{I}_p$'nin toplamına eşittir:
+  $$\tilde{I}_1 = \tilde{I}_\phi + \tilde{I}_p$$
 - Buradan uyarma (uyartım) akımı $\tilde{I}_\phi$ şu şekilde de ifade edilebilir:
   $$\tilde{I}_\phi = \tilde{I}_1 - \tilde{I}_p = \tilde{I}_1 - \frac{\tilde{I}_2}{a}$$
 
@@ -1168,7 +1162,7 @@ Primer taraftan bakıldığında sekonder büyüklüklerin indirgenme kuralları
 - **Sekonder yük akımı:** $\tilde{I}_p = \tilde{I}'_2 = \dfrac{1}{a}\tilde{I}_2$
 
 > [!NOTE]
-> Primer taraftaki elemanlar ($R_1, jX_1, R_{c1}, jX_{m1}$) ve büyüklükler ($\tilde{V}_1, \tilde{I}_1, \tilde{I}_\Phi, \tilde{I}_c, \tilde{I}_m$) zaten primer tarafta yer aldıkları için değerleri değişmeden kalır; yalnızca sekonder tarafta yer alan elemanlar primer tarafa indirgenir.
+> Primer taraftaki elemanlar ($R_1, jX_1, R_{c1}, jX_{m1}$) ve büyüklükler ($\tilde{V}_1, \tilde{I}_1, \tilde{I}_\phi, \tilde{I}_c, \tilde{I}_m$) zaten primer tarafta yer aldıkları için değerleri değişmeden kalır; yalnızca sekonder tarafta yer alan elemanlar primer tarafa indirgenir.
 
 #### 3.5.2. Sekondere İndirgenmiş Tam Eşdeğer Devre
 
@@ -1182,7 +1176,7 @@ Sekonder taraftan bakıldığında primer büyüklüklerin indirgenme kuralları
 - **Primer kaçak reaktansı:** $jX'_1 = j\dfrac{X_1}{a^2}$
 - **Demir kaybı direnci:** $R'_{c1} = \dfrac{R_{c1}}{a^2}$
 - **Mıknatıslanma reaktansı:** $jX'_{m1} = j\dfrac{X_{m1}}{a^2}$
-- **İndirgenmiş primer akımları:** $\tilde{I}'_1 = a\tilde{I}_1$, $\quad \tilde{I}'_\Phi = a\tilde{I}_\Phi$, $\quad \tilde{I}'_c = a\tilde{I}_c$, $\quad \tilde{I}'_m = a\tilde{I}_m$
+- **İndirgenmiş primer akımları:** $\tilde{I}'_1 = a\tilde{I}_1$, $\quad \tilde{I}'_\phi = a\tilde{I}_\phi$, $\quad \tilde{I}'_c = a\tilde{I}_c$, $\quad \tilde{I}'_m = a\tilde{I}_m$
 
 Sekonder taraftaki $R_2, jX_2, \hat{Z}_L, \tilde{V}_2, \tilde{I}_2$ büyüklükleri ise doğrudan gerçek değerleriyle devrede yer alır.
 
@@ -1199,12 +1193,12 @@ Sekonder taraftaki $R_2, jX_2, \hat{Z}_L, \tilde{V}_2, \tilde{I}_2$ büyüklükl
 Yük uçlarındaki koşullar ($\tilde{V}_2, \tilde{I}_2$) ve sekonder empedansı değişmediği için sekonderden ideal transformatör primerine kadar olan büyüklükler aynı kalır:
 $$\tilde{V}_2 = 230\angle 0^\circ\text{ V}, \qquad \tilde{I}_2 = 75\angle 30^\circ\text{ A}, \qquad \tilde{E}_2 = 228.287\angle 2.33^\circ\text{ V}$$
 $$a = 10, \qquad \tilde{E}_1 = 2282.87\angle 2.33^\circ\text{ V}, \qquad \tilde{I}_p = 7.5\angle 30^\circ\text{ A}$$
-$$P_o = 14{,}938.94\text{ W}$$
+$$P_o = 14938.94\text{ W}$$
 
 **2. Adım — Demir kaybı, mıknatıslanma ve uyarma akımlarının hesabı:**
-$$\tilde{I}_c = \frac{\tilde{E}_1}{R_{c1}} = \frac{2282.87\angle 2.33^\circ}{20{,}000} = 0.114\angle 2.33^\circ\text{ A}$$
+$$\tilde{I}_c = \frac{\tilde{E}_1}{R_{c1}} = \frac{2282.87\angle 2.33^\circ}{20000} = 0.114\angle 2.33^\circ\text{ A}$$
 
-$$\tilde{I}_m = \frac{\tilde{E}_1}{jX_{m1}} = \frac{2282.87\angle 2.33^\circ}{j15{,}000} = 0.152\angle -87.67^\circ\text{ A}$$
+$$\tilde{I}_m = \frac{\tilde{E}_1}{jX_{m1}} = \frac{2282.87\angle 2.33^\circ}{j15000} = 0.152\angle -87.67^\circ\text{ A}$$
 
 $$\tilde{I}_\phi = \tilde{I}_c + \tilde{I}_m = 0.114\angle 2.33^\circ + 0.152\angle -87.67^\circ = 0.19\angle -50.8^\circ\text{ A}$$
 
@@ -1215,7 +1209,7 @@ $$\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1 \hat{Z}_1 = 2282.87\angle 2.33^\circ +
 
 **4. Adım — Giriş aktif gücünün ($P_{in}$) hesabı:**
 - **1. Yol (Fazör çarpımı ile):**
-  $$P_{in} = \operatorname{Re}\!\left[\tilde{V}_1 \tilde{I}_1^*\right] = 15{,}645.35\text{ W}$$
+  $$P_{in} = \operatorname{Re}\!\left[\tilde{V}_1 \tilde{I}_1^*\right] = 15645.35\text{ W}$$
 - **2. Yol (Faz açısı farkı ile):**
   $$\tilde{V}_1 = 2271.9\angle 4.71^\circ\text{ V} \implies V_1 = 2271.9\text{ V}, \quad \theta_{V1} = 4.71^\circ$$
   $$\tilde{I}_1 = 7.53\angle 28.57^\circ\text{ A} \implies I_1 = 7.53\text{ A}, \quad \theta_{I1} = 28.57^\circ$$
@@ -1223,8 +1217,8 @@ $$\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1 \hat{Z}_1 = 2282.87\angle 2.33^\circ +
   $$P_{in} = V_1 \cdot I_1 \cdot \cos\varphi_1 = 2271.9 \cdot 7.53 \cdot \cos(-23.86^\circ) = 17107.41 \cdot 0.91455 \approx 15645.35\text{ W}$$
 
 **5. Adım — Transformatörün verimi ($\eta$):**
-Çıkış gücü $P_o = V_2 \cdot I_2 \cdot \cos\varphi_2 = 230 \cdot 75 \cdot \cos(0^\circ - 30^\circ) = 230 \cdot 75 \cdot 0.866 = 14938.94\text{ W}$ olduğundan:
-$$\eta = \frac{P_o}{P_{in}} = \frac{14{,}938.94}{15{,}645.35} = 0.955 \quad \text{veya} \quad 95.5\%$$
+Çıkış gücü $P_o = V_2 \cdot I_2 \cdot \cos\varphi_2 = 230 \cdot 75 \cdot \cos(0^\circ - 30^\circ) = 230 \cdot 75 \cdot 0.866025 \approx 14938.94\text{ W}$ olduğundan:
+$$\eta = \frac{P_o}{P_{in}} = \frac{14938.94}{15645.35} = 0.955 \quad \text{veya} \quad \%95.5$$
 
 > [!TIP]
 > **İki Örnek Arasındaki Fiziksel Karşılaştırma:** Aynı yük koşullarında demir kaybı direnci $R_{c1}$ ve mıknatıslanma reaktansı $X_{m1}$ ihmal edildiğinde verim $\%97.1$ ($P_{in} = 15389.14\text{ W}$) olarak hesaplanırken, tam eşdeğer devrede nüve kayıpları ve uyartım akımının primer sargı üzerindeki ek kayıp etkisi de dahil edildiğinde giriş gücü $15645.35\text{ W}$'a yükselir ve gerçekçi verim $\%95.5$'e düşer.
@@ -1233,7 +1227,7 @@ $$\eta = \frac{P_o}{P_{in}} = \frac{14{,}938.94}{15{,}645.35} = 0.955 \quad \tex
 
 ## Bölüm 4: İdeal Olmayan Transformatörler — Yaklaşık Eşdeğer Devreler, Fazör Diyagramları, Gerilim Regülasyonu ve Maksimum Verim Kriteri
 
-Bu bölümde ideal olmayan transformatörlerin **yaklaşık eşdeğer devreleri**, farklı yük tipleri için **fazör diyagramları**, **gerilim regülasyonu** tanımı ve hesaplanması ile **maksimum verim kriteri** tüm teorik türetmeleri ve ders içi sayısal örnekleriyle ele alınmaktadır.
+Bu bölümde ideal olmayan transformatörlerin **yaklaşık eşdeğer devreleri**, farklı yük tipleri için **fazör diyagramları**, **gerilim regülasyonu** tanımı ve hesaplanması ile **maksimum verim kriteri** tüm teorik türetmeleri ve çözümlü sayısal örnekleriyle ele alınmaktadır.
 
 ---
 
@@ -1312,7 +1306,7 @@ Bir transformatörün gerilim regülasyonunu belirlemek için transformatör iç
 
 - Transformatör gerilim regülasyonu analizinde uyartım kolunun etkileri ihmal edilebilir; böylece yalnızca seri empedansların göz önüne alınması yeterli olur. Yani analiz **yaklaşık eşdeğer devre** üzerinden yapılır.
 - Bir transformatörün gerilim regülasyonu hem bu seri empedansların genliğine ($R_{e1}, X_{e1}$) hem de transformatörden akan yük akımının faz açısına ($\theta$) bağlıdır.
-- Fazör diyagramlarının tümünde, yük gerilimi fazörü $V_s$ ($V_2$, primere indirgenmiş devrede $a\tilde{V}_2 = \tilde{V}_2'$) açısının **$0^\circ$** olduğu kabul edilir ve tüm gerilimler ile akımlar bu referansla karşılaştırılır.
+- Fazör diyagramlarının tümünde, yük gerilimi fazörü $\tilde{V}_2$ (primere indirgenmiş devrede $a\tilde{V}_2 = \tilde{V}_2'$) açısının **$0^\circ$** olduğu kabul edilir ve tüm gerilimler ile akımlar bu referansla karşılaştırılır.
 
 Primere indirgenmiş bir transformatör için temel gerilim denklemi:
 
@@ -1339,7 +1333,7 @@ Transformatör anma gücünün **%75'inde** çalışmaktadır. Yükün güç fak
    $$\tilde{V}_2' = a\tilde{V}_2 = 10 \times 230\angle 0^\circ = 2300\angle 0^\circ\text{ V}$$
 
 2. **Primere indirgenmiş sekonder yük akımı ($\tilde{I}_p = \tilde{I}_2'$):**
-   Anma yük akımı $I_{p,\text{anma}} = \frac{23{,}000}{2300} = 10\text{ A}$ olup %75 yüklenmede akım genliği $I_p = 0.75 \times 10 = 7.5\text{ A}$'dir. Güç faktörü $\cos\theta = 0.866$ ileri olduğundan $\theta = +30^\circ$ alınır:
+   Anma yük akımı $I_{p,\text{anma}} = \frac{23000}{2300} = 10\text{ A}$ olup %75 yüklenmede akım genliği $I_p = 0.75 \times 10 = 7.5\text{ A}$'dir. Güç faktörü $\cos\theta = 0.866$ ileri olduğundan $\theta = +30^\circ$ alınır:
    $$\tilde{I}_p = 7.5\angle 30^\circ\text{ A}$$
 
 3. **Primere indirgenmiş eşdeğer sargı direnci, reaktansı ve empedansı:**
@@ -1351,19 +1345,19 @@ Transformatör anma gücünün **%75'inde** çalışmaktadır. Yükün güç fak
    $$\tilde{V}_1 = \tilde{V}_2' + \tilde{I}_p \hat{Z}_{e1} = 2300\angle 0^\circ + (7.5\angle 30^\circ)(8 + j24) = 2269.59\angle 4.7^\circ\text{ V}$$
 
 5. **Çekirdek kaybı ($\tilde{I}_c$) ve mıknatıslanma ($\tilde{I}_m$) akımları:**
-   $$\tilde{I}_c = \frac{2269.59\angle 4.7^\circ}{20{,}000} = 0.113\angle 4.7^\circ\text{ A}$$
-   $$\tilde{I}_m = \frac{2269.59\angle 4.7^\circ}{j15{,}000} = 0.151\angle -85.3^\circ\text{ A}$$
+   $$\tilde{I}_c = \frac{2269.59\angle 4.7^\circ}{20000} = 0.113\angle 4.7^\circ\text{ A}$$
+   $$\tilde{I}_m = \frac{2269.59\angle 4.7^\circ}{j15000} = 0.151\angle -85.3^\circ\text{ A}$$
 
 6. **Primer toplam giriş akımı ($\tilde{I}_1$):**
    $$\tilde{I}_1 = \tilde{I}_p + \tilde{I}_c + \tilde{I}_m = 7.5\angle 30^\circ + 0.113\angle 4.7^\circ + 0.151\angle -85.3^\circ = 7.54\angle 28.6^\circ\text{ A}$$
 
 7. **Çıkış gücü ($P_o$), giriş gücü ($P_{in}$) ve verim ($\eta$):**
-   $$P_o = V_2' I_p \cos\theta = (2300)(7.5)\cos(0^\circ - 30^\circ) = 14{,}938.94\text{ W}$$
-   $$P_{in} = V_1 I_1 \cos\theta = (2269.59)(7.54)\cos(4.7^\circ - 28.6^\circ) = 15{,}645.36\text{ W}$$
-   $$\eta = \frac{P_o}{P_{in}} = \frac{14{,}938.94}{15{,}645.36} = 0.955 \quad (\%95.5)$$
+   $$P_o = V_2' I_p \cos\theta_2 = (2300)(7.5)\cos(0^\circ - 30^\circ) = 14938.94\text{ W}$$
+   $$P_{in} = V_1 I_1 \cos\theta_1 = (2269.59)(7.54)\cos(4.7^\circ - 28.6^\circ) = 15645.36\text{ W}$$
+   $$\eta = \frac{P_o}{P_{in}} = \frac{14938.94}{15645.36} = 0.955 \quad (\%95.5)$$
 
 8. **Fazör Diyagramı:**
-   $a\tilde{V}_2 = 2300\angle 0^\circ\text{ V}$ referansına göre $\tilde{I}_p = 7.5\angle 30^\circ\text{ A}$ ileridedir. Seri direnç düşümü $I_p R_{e1} = 7.5 \times 8 = 60\text{ V}$ ve seri reaktans düşümü $jI_p X_{e1} = j(7.5 \times 24) = j180\text{ V}$ eklendiğinde primer gerilimi $V_1 \cong 2270\text{ V}$ ($4.7^\circ$ açıda) olarak elde edilir:
+   $a\tilde{V}_2 = 2300\angle 0^\circ\text{ V}$ referansına göre $\tilde{I}_p = 7.5\angle 30^\circ\text{ A}$ ileridedir. Seri direnç düşümü $I_p R_{e1} = 7.5 \times 8 = 60\text{ V}$ ve seri reaktans düşümü genliği $I_p X_{e1} = 7.5 \times 24 = 180\text{ V}$ eklendiğinde primer gerilimi $V_1 \cong 2270\text{ V}$ ($4.7^\circ$ açıda) olarak elde edilir:
 
 ![Kapasitif Yüklü Transformatör Örneği Fazör Diyagramı](images/fazor_diyagrami_ornek_kapasitif.png)
 
@@ -1404,13 +1398,13 @@ Transformatör tam yükte **$0.707$ geride** güç faktöründe çalışmaktadı
 **Çözüm:**
 
 1. **Gerçek anma değerleri (primere indirgenmemiş büyüklükler):**
-   $$a = \frac{440}{220} = 2, \qquad \tilde{V}_2 = 220\text{ V}, \qquad S = 2200\text{ VA}, \qquad I_2 = \frac{2200}{220} = 10\text{ A}$$
+   $$a = \frac{440}{220} = 2, \qquad \tilde{V}_2 = 220\angle 0^\circ\text{ V}, \qquad S = 2200\text{ VA}, \qquad I_2 = \frac{2200}{220} = 10\text{ A}$$
 
    > [!NOTE]
    > Yukarıdaki $V_2$ ve $I_2$ değerleri sekonder taraftaki gerçek değerlerdir; primere indirgenmiş değerler değildir.
 
 2. **Yük akımı fazörü:**
-   $$\theta = \cos^{-1}(0.707) = -45^\circ \text{ (geride)} \implies \tilde{I}_2 = 10\angle -45^\circ\text{ A}$$
+   $$\theta = -\cos^{-1}(0.707) = -45^\circ \text{ (geride)} \implies \tilde{I}_2 = 10\angle -45^\circ\text{ A}$$
 
 3. **Primere indirgeme:**
    $$\tilde{I}_p = \frac{\tilde{I}_2}{a} = \frac{10\angle -45^\circ}{2} = 5\angle -45^\circ\text{ A}$$
@@ -1433,7 +1427,7 @@ Transformatör tam yükte **$0.707$ geride** güç faktöründe çalışmaktadı
 
 8. **Gerilim regülasyonu:**
    $$VR\% = \frac{V_{2NL} - V_{2FL}}{V_{2FL}} \times 100 = \frac{V_1 - aV_2}{aV_2} \times 100$$
-   $$VR\% = \frac{464.762 - 440}{440} \times 100 = 5.63\%$$
+   $$VR\% = \frac{464.762 - 440}{440} \times 100 = \%5.63$$
 
    > [!TIP]
    > Burada $V_{2NL}$ boşta çalışmadaki (primere indirgenmiş) sekonder geriliminin, $V_{2FL}$ ise tam yükteki geriliminin etkin değerleridir. Yük akımı $I_p = 0\text{ A}$ olduğunda seri empedans üzerinde gerilim düşümü olmayacağından $V_{2NL} = V_1 = 464.762\text{ V}$ olur.
@@ -1491,29 +1485,30 @@ Burada $I_{p\eta}$, maksimum verim anında primer tarafta görülen yük akımı
 
 Eğer $I_{pfl}$ primer taraftaki tam yük akımı ise, maksimum verim akımı tam yük büyüklükleri cinsinden şu şekilde de yazılabilir:
 
-$$I_{p\eta} = I_{pfl} \sqrt{\frac{P_m}{I_{pfl}^2 R_{e1}}} \quad \text{veya} \quad I_{p\eta} = I_{pfl} \sqrt{\frac{P_m}{P_{cuf1}}}$$
+$$I_{p\eta} = I_{pfl} \sqrt{\frac{P_m}{I_{pfl}^2 R_{e1}}} \quad \text{veya} \quad I_{p\eta} = I_{pfl} \sqrt{\frac{P_m}{P_{cufl}}}$$
 
 Burada tam yükteki bakır kaybı:
-$$P_{cuf1} = I_{pfl}^2 R_{e1}$$
+$$P_{cufl} = I_{pfl}^2 R_{e1}$$
 
 Üstteki eşitliğin her iki tarafı primer tarafa indirgenmiş anma gerilimi ($aV_2$) ile çarpılırsa, transformatörün maksimum verimdeki görünür gücü (anma büyüklükleri cinsinden) elde edilir:
 
-$$VA|_{\text{max.eff.}} = VA|_{\text{rated}} \sqrt{\frac{\text{magnetic loss}}{\text{full-load copper loss}}}$$
+$$\text{VA}|_{\text{maks.\ verim}} = \text{VA}|_{\text{anma}} \sqrt{\frac{\text{demir kaybı}}{\text{tam yük bakır kaybı}}}$$
 
 > [!IMPORTANT]
 > **Maksimum Verim Kriteri Özeti:**
 > 1. Değişken kayıp (bakır kaybı), sabit kayba (demir/nüve kaybı) eşit olduğunda verim maksimumdur: $P_{cu\eta} = P_m$.
-> 2. Maksimum verimdeki yüklenme oranı $\sqrt{P_m / P_{cuf1}}$ ile belirlenir.
+> 2. Maksimum verimdeki yüklenme oranı $\sqrt{P_m / P_{cufl}}$ ile belirlenir.
 
 #### 📌 Uygulama Örneği 3: Maksimum Verim Kriteri ve Kayıp Hesapları
 
 **Soru:** $120\text{ kVA}$, $2400/240\text{ V}$ gerilim düşürücü bir transformatör aşağıdaki parametrelere sahiptir:
 $$R_1 = 0.75\ \Omega, \quad X_1 = 0.8\ \Omega, \quad R_2 = 0.01\ \Omega, \quad X_2 = 0.02\ \Omega$$
 Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **maksimum verimde** çalışacak şekilde tasarlanmıştır. Buna göre:
-a) Transformatörün maksimum verimdeki $\text{kVA}$ gücünü,
-b) Maksimum verim değerini,
-c) Tam yükte $0.8$ geride güç faktöründe verimini,
-d) Eşdeğer demir kaybı direncini (yüksüz çalışmada) bulunuz.
+
+- **a)** Transformatörün maksimum verimdeki $\text{kVA}$ gücünü,
+- **b)** Maksimum verim değerini,
+- **c)** Tam yükte $0.8$ geride güç faktöründe verimini,
+- **d)** Eşdeğer demir kaybı direncini (yüksüz çalışmada) bulunuz.
 
 **Çözüm:**
 
@@ -1521,12 +1516,12 @@ d) Eşdeğer demir kaybı direncini (yüksüz çalışmada) bulunuz.
   Primer taraftan görülen anma yük gerilimi $2400\text{ V}$'tur. Dönüştürme oranı ve indirgenmiş gerilim:
   $$a = \frac{2400}{240} = 10, \qquad V_2' = aV_2 = 10 \times 240 = 2400\text{ V}$$
   Anma yük akımı (primer tarafa yansıyan):
-  $$I_p = \frac{S_{\text{anma}}}{V_2'} = \frac{S_{\text{anma}}}{aV_2} = \frac{120{,}000}{2400} = 50\text{ A}$$
+  $$I_p = \frac{S_{\text{anma}}}{V_2'} = \frac{S_{\text{anma}}}{aV_2} = \frac{120000}{2400} = 50\text{ A}$$
   Maksimum verim anındaki yük akımı (%70 yükte):
   $$I_{p\eta} = 0.7\,I_p = 0.7 \times 50 = 35\text{ A}$$
 
 - **a) Maksimum verim anındaki transformatör $\text{kVA}$ değeri:**
-  $$\text{kVA}|_{\text{max.eff.}} = \frac{35 \times 2400}{1000} = 84\text{ kVA} \qquad \big(\text{veya } \%70 \times S_n = (0.7)(120\text{ kVA}) = 84\text{ kVA}\big)$$
+  $$\text{kVA}|_{\text{maks.\ verim}} = \frac{35 \times 2400}{1000} = 84\text{ kVA} \qquad \big(\text{veya } \%70 \times S_n = (0.7)(120\text{ kVA}) = 84\text{ kVA}\big)$$
 
 - **b) Maksimum verim değeri:**
   Önce maksimum verim anındaki bakır kaybı hesaplanır:
@@ -1534,24 +1529,23 @@ d) Eşdeğer demir kaybı direncini (yüksüz çalışmada) bulunuz.
   Maksimum verim şartında bakır kaybı nüve kaybına eşit olduğundan ($P_{cu\eta} = P_m$), sabit nüve (demir) kaybı:
   $$P_m = P_{cu\eta} = 2143.75\text{ W}$$
   Maksimum verimle çalışılan andaki çıkış gücü, giriş gücü ve verim:
-  $$P_o = aV_2 \cdot I_{p\eta} \cdot \cos\varphi = 2400 \times 35 \times 0.8 = 67{,}200\text{ W}$$
-  $$P_{in} = P_o + P_m + P_{cu\eta} = 67{,}200 + 2{,}143.75 + 2{,}143.75 = 71{,}487.5\text{ W}$$
-  $$\eta_{\max} = \frac{67{,}200}{71{,}487.5} = 0.94 \quad \text{veya} \quad 94\%$$
+  $$P_o = aV_2 \cdot I_{p\eta} \cdot \cos\varphi = 2400 \times 35 \times 0.8 = 67200\text{ W}$$
+  $$P_{in} = P_o + P_m + P_{cu\eta} = 67200 + 2143.75 + 2143.75 = 71487.5\text{ W}$$
+  $$\eta_{\max} = \frac{67200}{71487.5} = 0.94 \quad \text{veya} \quad \%94$$
 
 - **c) Tam yükte ve $0.8$ geri güç katsayısındaki verim:**
-  $$P_o = aV_2 \cdot I_{p,\text{anma}} \cdot \cos\varphi = 2400 \times 50 \times 0.8 = 96{,}000\text{ W}$$
-  $$P_{cu} = I_p^2 \cdot R_{e1} = I_{p,\text{anma}}^2 \cdot (R_1 + a^2 R_2) = 50^2 \times (0.75 + 10^2 \times 0.01) = 4{,}375\text{ W}$$
-  $$\eta = \frac{96{,}000}{96{,}000 + 4{,}375 + 2{,}143.75} = 0.936 \quad \text{veya} \quad 93.6\%$$
+  $$P_o = aV_2 \cdot I_{p,\text{anma}} \cdot \cos\varphi = 2400 \times 50 \times 0.8 = 96000\text{ W}$$
+  $$P_{cu} = I_p^2 \cdot R_{e1} = I_{p,\text{anma}}^2 \cdot (R_1 + a^2 R_2) = 50^2 \times (0.75 + 10^2 \times 0.01) = 4375\text{ W}$$
+  $$\eta = \frac{96000}{96000 + 4375 + 2143.75} = 0.936 \quad \text{veya} \quad \%93.6$$
 
 - **d) Yüksüz durumdaki eşdeğer nüve (demir) kaybı direnci:**
   $$R_{c1} = \frac{V_1^2}{P_m} = \frac{2400^2}{2143.75} = 2686.88\ \Omega$$
-  (kayıp grafiği üzerinde bu transformatör için kesişim noktası **%70 yükte** ve $P_m = P_{cu} = 2143.75\text{ W}$ seviyesinde gerçekleşmektedir.)
+  (Kayıp grafiği üzerinde bu transformatör için kesişim noktası **%70 yükte** ve $P_m = P_{cu} = 2143.75\text{ W}$ seviyesinde gerçekleşmektedir.)
 
 ---
 
 ## Bölüm 5: Transformatör Parametrelerinin Belirlenmesi ve Ototransformatörler
 
-> [!NOTE]
 ### 5.1. Transformatör Parametrelerinin Belirlenmesi
 
 Bir transformatörün eşdeğer devre parametrelerinin deneysel olarak belirlenmesi için iki temel deney gerçekleştirilir:
@@ -1566,7 +1560,7 @@ Bir transformatörün eşdeğer devre parametrelerinin deneysel olarak belirlenm
 
 - Adından da anlaşılacağı üzere transformatörün **bir sargısı açık devre** bırakılırken, diğer sargısına **anma gerilimi** uygulanır.
 - Uygulanan gerilimin frekansı, transformatörün **anma frekansına** eşit olmalıdır.
-- Gerilim kaynağının transformatörün hangi tarafına uygulandığı teorik olarak önemli değildir; ancak **test kolaylığı ve güvenlik** açısından deneyin **düşük-gerilim (alçak gerilim, AG) tarafından** yapılması daha uygundur.
+- Gerilim kaynağının transformatörün hangi tarafına uygulandığı teorik olarak önemli değildir; ancak **test kolaylığı ve güvenlik** açısından deneyin **düşük gerilim (alçak gerilim, AG) tarafından** yapılması daha uygundur.
 
 ![İki sargılı transformatörün açık devre deney bağlantısı](images/acik_devre_deneyi_baglantisi.png)
 
@@ -1574,7 +1568,7 @@ Yukarıdaki deney düzeneğinde, yüksek gerilim (YG) tarafı açık devre bıra
 
 #### 5.2.2. Yaklaşık Eşdeğer Devre ve Fiziksel Yorum
 
-Yüksüz çalışmada düşük gerilim sargısındaki seri kol güç kaybı ($I_{oc}^2 R_{eL}$) ihmal edilirse, transformatörün **düşük-gerilim tarafına indirgenmiş (alçak gerilim tarafından görülen) yaklaşık eşdeğer devresi** aşağıdaki gibi elde edilir:
+Yüksüz çalışmada düşük gerilim sargısındaki seri kol güç kaybı ($I_{oc}^2 R_{eL}$) ihmal edilirse, transformatörün **düşük gerilim tarafına indirgenmiş (alçak gerilim tarafından görülen) yaklaşık eşdeğer devresi** aşağıdaki gibi elde edilir:
 
 ![Açık devre deneyinde alçak gerilim tarafına indirgenmiş yaklaşık eşdeğer devre](images/acik_devre_esdeger_ve_fazor.png)
 
@@ -1641,7 +1635,7 @@ Yukarıdaki deney düzeneğinde, alçak gerilim (AG) tarafı kısa devre edilmi�
 
 #### 5.3.2. Yaklaşık Eşdeğer Devre ve Matematiksel Bağıntılar
 
-- Uygulanan gerilim ($V_{sc}$) anma geriliminin küçük bir yüzdesi olduğundan, hem **demir kaybı** hem de **mıknatıslanma akımları** çok küçüktür ve ihmal edilebilir.
+- Uygulanan gerilim ($V_{sc}$) anma geriliminin küçük bir yüzdesi olduğundan, hem **demir kaybı** hem de **mıknatıslanma akımı** çok küçüktür ve ihmal edilebilir.
 - Başka bir deyişle, **nüve kayıpları pratik olarak sıfır**, **mıknatıslanma reaktansı ise neredeyse sonsuz** kabul edilir (paralel uyartım kolu ihmal edilir).
 - Bu durumda transformatörün **yüksek gerilim tarafından görülen yaklaşık eşdeğer devresi** yalnızca seri empedanstan oluşur ve **wattmetre tam yükteki bakır kaybını gösterir**.
 
@@ -1700,7 +1694,7 @@ $$X_H = a^2 X_L = 0.5 X_{eH}$$
 
 #### 📌 Uygulama Örneği 1: Deney Verilerinden Eşdeğer Devrelerin Elde Edilmesi
 
-**Soru:** Aşağıdaki deney verileri $48\text{-kVA}$, $4800/240\text{-V}$, gerilim düşürücü bir transformatörden elde edilmiştir:
+**Soru:** Aşağıdaki deney verileri $48\text{ kVA}$, $4800/240\text{ V}$ gerilim düşürücü bir transformatörden elde edilmiştir:
 
 | Deney Türü | Gerilim (V) | Akım (A) | Güç (W) |
 | :--- | :---: | :---: | :---: |
@@ -1783,7 +1777,7 @@ olduğundan, kısa devre testi **yüksek gerilim (YG)** tarafında gerçekleşti
 
 #### 5.4.1. Tanım, Yapısal Özellikler ve Varyak Yapısı
 
-- Şimdiye kadar ele alınan iki-sargılı transformatörün (klasik transformatör) primer sargısı sekonderden **elektriksel olarak izole** durumdaydı; çünkü iki sargı birbirine yalnızca ortak bir manyetik nüve üzerinden akuple edilmişti (elektriksel bağlantı yoktu) ve enerji transferi sadece **manyetik indüksiyon prensibi** ile sağlanmıştı.
+- Şimdiye kadar ele alınan iki sargılı transformatörün (klasik transformatör) primer sargısı sekonderden **elektriksel olarak izole** durumdaydı; çünkü iki sargı birbirine yalnızca ortak bir manyetik nüve üzerinden akuple edilmişti (elektriksel bağlantı yoktu) ve enerji transferi sadece **manyetik indüksiyon prensibi** ile sağlanmıştı.
 - Transformatörün iki sargısı **elektriksel olarak birbirine bağlandığında** **ototransformatör** olarak adlandırılır. Bu yapıda manyetik kuplaj yine vardır, ancak **elektriksel bağlılık da** mevcuttur.
 - Ototransformatörler, primer ve sekonderin her ikisinin de ortak olduğu **tek bir sargıdan** oluşturulabilir; yani tek bir sargının belirli bir kısmı hem primer hem sekonder tarafta ortak olacak şekilde kullanılabilir.
 - Sargı üzerinde belirli ayar noktaları (kademeler/sürgülü kontak) bulunuyorsa bunlardan istenilen seçilerek sekonder sargı gerilimi ayarlanabilir (**bu yapı varyak yapısını da teşkil eder**).
@@ -1792,20 +1786,20 @@ olduğundan, kısa devre testi **yüksek gerilim (YG)** tarafında gerçekleşti
 
 - Alternatif olarak **iki veya daha fazla ayrı sargıyı** ototransformatör oluşturacak şekilde aynı manyetik nüve üzerine bağlamak da mümkündür; her iki durumda da çalışma prensibi aynıdır.
 - Sargılar arasında doğrudan elektriksel bağlantı olduğundan enerji transferinin bir kısmı **elektrik iletimi yoluyla**, bir kısmı ise **indüksiyon yoluyla** sağlanır.
-- Aynı fiziksel boyuttaki 2 sargılı transformatöre göre **daha yüksek güçler** elde edilebilir ve iki-sargılı transformatörlerin kullanıldığı neredeyse tüm uygulamalarda kullanılabilir.
+- Aynı fiziksel boyuttaki 2 sargılı transformatöre göre **daha yüksek güçler** elde edilebilir ve iki sargılı transformatörlerin kullanıldığı neredeyse tüm uygulamalarda kullanılabilir.
 
 > [!WARNING]
 > **Ototransformatörün Tek Dezavantajı:** Yüksek gerilim ve düşük gerilim sargıları arasında doğrudan elektriksel bağlantı bulunduğu için **elektriksel izolasyonun kaybolmasıdır**.
 
 #### 5.4.2. İki Sargılı Transformatörün Ototransformatöre Dönüştürülmesi
 
-Aynı iki-sargılı transformatör sargılarının ototransformatör olarak bağlanması durumunda, **her iki yapı için de anma gerilimleri ve anma akımları aynı kalır**. Aynı sargı kullanıldığından bunların yalıtım ve akım taşıma dayanımları da eşittir; dolayısıyla sargılar kendi **anma gerilimlerinde ve anma akımlarında işletilmek zorundadır**.
+Aynı iki sargılı transformatör sargılarının ototransformatör olarak bağlanması durumunda, **her iki yapı için de anma gerilimleri ve anma akımları aynı kalır**. Aynı sargı kullanıldığından bunların yalıtım ve akım taşıma dayanımları da eşittir; dolayısıyla sargılar kendi **anma gerilimlerinde ve anma akımlarında işletilmek zorundadır**.
 
 ![İki sargılı transformatörün ototransformatöre bağlantı prensibi](images/ototrafo_2sargili_baglanti_prensibi.jpg)
 
 ![Ototransformatör dönüştürme oranı ve akım-gerilim bağıntıları (adım adım türetim)](images/ototrafo_el_yazisi_denklemler.jpg)
 
-Adım adım türetime göre, sarım sayıları $n_x$ (1. sargı, uçlar $1$–$2$) ve $n_y$ (2. sargı, uçlar $3$–$4$) olan bir iki-sargılı transformatör için:
+Adım adım türetime göre, sarım sayıları $n_x$ (1. sargı, uçlar $1$–$2$) ve $n_y$ (2. sargı, uçlar $3$–$4$) olan bir iki sargılı transformatör için:
 - İki-sargılı yapıda anma gerilimleri $V_1, V_2$; anma akımları $I_1, I_2$ ve dönüştürme oranı:
   $$\frac{V_1}{V_2} = \frac{n_x}{n_y} = a$$
 - 1. sargının ortak sargı olarak kullanıldığı yükseltici ototransformatör bağlantısında ($4$ ucu $1$ ucuna bağlanarak $2$–$3$ arası çıkış alındığında) anma gerilimleri $V_{1a}, V_{2a}$ ve anma akımları $I_{1a}, I_{2a}$ için:
@@ -1814,12 +1808,12 @@ Adım adım türetime göre, sarım sayıları $n_x$ (1. sargı, uçlar $1$–$2
 - Ototransformatör dönüştürme oranı ($a_T$):
   $$a_T = \frac{V_{1a}}{V_{2a}} = \frac{V_1}{V_1 + V_2} = \frac{n_x}{n_x + n_y} = \frac{n_x / n_x}{\frac{n_x}{n_x} + \frac{n_y}{n_x}} = \frac{1}{1 + 1/a} = \frac{a}{1 + a}$$
 
-#### 5.4.3. Ototransformatörlerin İki-Sargılı Transformatöre Göre Avantajları
+#### 5.4.3. Ototransformatörlerin İki Sargılı Transformatöre Göre Avantajları
 
-1. Aynı güçteki klasik iki-sargılı transformatöre göre **daha düşük maliyetlidir**.
-2. Aynı fiziksel boyutlardaki iki-sargılı transformatörden **daha fazla güç sağlar**.
-3. Aynı güç kapasitesi için ototransformatör iki-sargılı transformatörden **daha verimlidir**.
-4. Nüvede aynı akıyı oluşturmak için ototransformatör iki-sargılı transformatöre göre **daha düşük uyartım akımına ihtiyaç duyar**.
+1. Aynı güçteki klasik iki sargılı transformatöre göre **daha düşük maliyetlidir**.
+2. Aynı fiziksel boyutlardaki iki sargılı transformatörden **daha fazla güç sağlar**.
+3. Aynı güç kapasitesi için ototransformatör iki sargılı transformatörden **daha verimlidir**.
+4. Nüvede aynı akıyı oluşturmak için ototransformatör iki sargılı transformatöre göre **daha düşük uyartım akımına ihtiyaç duyar**.
 
 #### 5.4.4. İki Sargılı Bir Transformatörün 4 Farklı Bağlantı Konfigürasyonu
 
@@ -1833,7 +1827,7 @@ Adım adım türetime göre, sarım sayıları $n_x$ (1. sargı, uçlar $1$–$2
 
 #### 5.4.5. İdeal Ototransformatörde Gerilim, Akım ve Güç Aktarımı (İndüksiyon ve İletim Gücü)
 
-Örnek olarak **(a) $(V_1 + V_2)/V_2$ gerilim düşürücü bağlantı** ele alınsın. Bu yapıda iki-sargılı transformatörün **sekonderi ($N_2$)** ototransformatörün **ortak sargısıdır**.
+Örnek olarak **(a) $(V_1 + V_2)/V_2$ gerilim düşürücü bağlantı** ele alınsın. Bu yapıda iki sargılı transformatörün **sekonderi ($N_2$)** ototransformatörün **ortak sargısıdır**.
 
 **İdeal şartlar altında gerilim bağıntıları:**
 $$\tilde{V}_{1a} = \tilde{E}_{1a} = \tilde{E}_1 + \tilde{E}_2$$
@@ -1857,7 +1851,7 @@ $$S_{oa} = V_{2a} I_{2a} = \left[\frac{V_{1a}}{a_T}\right]\left[a_T I_{1a}\right
 Burada $S_{ina}$ ototransformatörün girişindeki görünür güçtür. Transformatör ideal kabul edildiği için giriş ve çıkış görünür güçleri birbirine eşittir:
 $$S_{oa} = S_{ina}$$
 
-**Görünür çıkış gücünün iki-sargılı transformatör parametreleri ($S_o$) cinsinden ifadesi:**
+**Görünür çıkış gücünün iki sargılı transformatör parametreleri ($S_o$) cinsinden ifadesi:**
 
 Ele alınan (a) konfigürasyonunda:
 $$V_{2a} = V_2, \qquad I_{2a} = a_T I_{1a} = (a + 1) I_{1a}$$
@@ -1876,7 +1870,7 @@ $$\implies S_{oa} = \underbrace{S_o}_{\text{Manyetik İndüksiyon}} + \underbrac
 
 #### 📌 Uygulama Örneği 2: 4 Farklı Ototransformatör Konfigürasyonunun Analizi
 
-**Soru:** $24\text{-kVA}$, $2400/240\text{ V}$ dağıtım transformatörü ototransformatör olarak bağlanacaktır. Olası her bir farklı kombinasyon için:
+**Soru:** $24\text{ kVA}$, $2400/240\text{ V}$ dağıtım transformatörü ototransformatör olarak bağlanacaktır. Olası her bir farklı kombinasyon için:
 - **a)** Primer sargı gerilimini ($V_{1a}$),
 - **b)** Sekonder sargı gerilimini ($V_{2a}$),
 - **c)** Dönüştürme oranını ($a_T$),
@@ -1888,44 +1882,44 @@ $$\implies S_{oa} = \underbrace{S_o}_{\text{Manyetik İndüksiyon}} + \underbrac
 
 Öncelikle iki sargılı transformatör için verilen bilgilerden sargıların anma gerilim ve akım değerleri elde edilir:
 $$V_1 = 2400\text{ V}, \qquad V_2 = 240\text{ V}, \qquad S_o = 24\text{ kVA}$$
-$$I_1 = \frac{S}{V_1} = \frac{24000}{2400} = 10\text{ A} \qquad \text{ve} \qquad I_2 = \frac{S}{V_2} = \frac{24000}{240} = 100\text{ A}$$
+$$I_1 = \frac{S_o}{V_1} = \frac{24000}{2400} = 10\text{ A} \qquad \text{ve} \qquad I_2 = \frac{S_o}{V_2} = \frac{24000}{240} = 100\text{ A}$$
 
 Toplam **4 farklı konfigürasyon** vardır:
 
 ##### 1. Konfigürasyon: `(a) (V1 + V2) / V2` Gerilim Düşürücü Bağlantı
-- Bağlantı ilişkileri: $V_{1a} = V_1 + V_2$, $\ V_{2a} = V_2$, $\ I_{1a} = I_1$, $\ I_{2a} = I_1 + I_2$
+- Bağlantı ilişkileri: $V_{1a} = V_1 + V_2$, $V_{2a} = V_2$, $I_{1a} = I_1$, $I_{2a} = I_1 + I_2$
 - **a) Primer gerilimi:** $V_{1a} = 2400 + 240 = 2640\text{ V}$
 - **b) Sekonder gerilimi:** $V_{2a} = 240\text{ V}$
 - **c) Dönüştürme oranı:** $a_T = \dfrac{2640}{240} = 11$
-- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{1a} I_{1a} = V_{1a} I_1 = 2640 \times 10 = 26,400\text{ VA} = \mathbf{26.4\text{ kVA}}$
+- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{1a} I_{1a} = V_{1a} I_1 = 2640 \times 10 = 26400\text{ VA} = \mathbf{26.4}\textbf{ kVA}$
 - **Sonuç:** Ototransformatörün nominal anma değeri **$26.4\text{ kVA}$, $2640/240\text{ V}$** olur.
 
 ##### 2. Konfigürasyon: `(b) V2 / (V1 + V2)` Gerilim Yükseltici Bağlantı
-- Bağlantı ilişkileri: $V_{1a} = V_2$, $\ V_{2a} = V_1 + V_2$, $\ I_{1a} = I_1 + I_2$, $\ I_{2a} = I_1$
+- Bağlantı ilişkileri: $V_{1a} = V_2$, $V_{2a} = V_1 + V_2$, $I_{1a} = I_1 + I_2$, $I_{2a} = I_1$
 - **a) Primer gerilimi:** $V_{1a} = 240\text{ V}$
 - **b) Sekonder gerilimi:** $V_{2a} = 2400 + 240 = 2640\text{ V}$
 - **c) Dönüştürme oranı:** $a_T = \dfrac{240}{2640} = 0.091$
-- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{2a} I_1 = 2640 \times 10 = 26,400\text{ VA} = \mathbf{26.4\text{ kVA}}$
+- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{2a} I_1 = 2640 \times 10 = 26400\text{ VA} = \mathbf{26.4}\textbf{ kVA}$
 - **Sonuç:** Ototransformatörün nominal anma değeri **$26.4\text{ kVA}$, $240/2640\text{ V}$** olur.
 
 ##### 3. Konfigürasyon: `(c) (V1 + V2) / V1` Gerilim Düşürücü Bağlantı
-- Bağlantı ilişkileri: $V_{1a} = V_1 + V_2$, $\ V_{2a} = V_1$, $\ I_{1a} = I_2$, $\ I_{2a} = I_1 + I_2$
+- Bağlantı ilişkileri: $V_{1a} = V_1 + V_2$, $V_{2a} = V_1$, $I_{1a} = I_2$, $I_{2a} = I_1 + I_2$
 - **a) Primer gerilimi:** $V_{1a} = 240 + 2400 = 2640\text{ V}$
 - **b) Sekonder gerilimi:** $V_{2a} = 2400\text{ V}$
 - **c) Dönüştürme oranı:** $a_T = \dfrac{2640}{2400} = 1.1$
-- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{1a} I_{1a} = V_{1a} I_2 = 2640 \times 100 = 264,000\text{ VA} = \mathbf{264\text{ kVA}}$
+- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{1a} I_{1a} = V_{1a} I_2 = 2640 \times 100 = 264000\text{ VA} = \mathbf{264}\textbf{ kVA}$
 - **Sonuç:** Ototransformatörün nominal anma değeri **$264\text{ kVA}$, $2640/2400\text{ V}$** olur.
 
 ##### 4. Konfigürasyon: `(d) V1 / (V1 + V2)` Gerilim Yükseltici Bağlantı
-- Bağlantı ilişkileri: $V_{1a} = V_1$, $\ V_{2a} = V_1 + V_2$, $\ I_{1a} = I_1 + I_2$, $\ I_{2a} = I_2$
+- Bağlantı ilişkileri: $V_{1a} = V_1$, $V_{2a} = V_1 + V_2$, $I_{1a} = I_1 + I_2$, $I_{2a} = I_2$
 - **a) Primer gerilimi:** $V_{1a} = 2400\text{ V}$
 - **b) Sekonder gerilimi:** $V_{2a} = 2400 + 240 = 2640\text{ V}$
 - **c) Dönüştürme oranı:** $a_T = \dfrac{2400}{2640} = 0.91$
-- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{2a} I_2 = 2640 \times 100 = 264,000\text{ VA} = \mathbf{264\text{ kVA}}$
+- **d) Anma gücü:** $S_{oa} = V_{2a} I_{2a} = V_{2a} I_2 = 2640 \times 100 = 264000\text{ VA} = \mathbf{264}\textbf{ kVA}$
 - **Sonuç:** Ototransformatörün nominal anma değeri **$264\text{ kVA}$, $2400/2640\text{ V}$** olur.
 
 > [!TIP]
-> **Önemli Gözlem:** 3. ve 4. konfigürasyonlarda (yüksek gerilimli $2400\text{ V}$ sargısının ortak sargı olarak kullanıldığı ve dönüştürme oranının $1$'e çok yakın olduğu durumlarda), güç kapasitesinin iki-sargılı transformatöre göre ($24\text{ kVA} \to 264\text{ kVA}$) tam **$11$ kat** arttığına dikkat ediniz!
+> **Önemli Gözlem:** 3. ve 4. konfigürasyonlarda (yüksek gerilimli $2400\text{ V}$ sargısının ortak sargı olarak kullanıldığı ve dönüştürme oranının $1$'e çok yakın olduğu durumlarda), güç kapasitesinin iki sargılı transformatöre göre ($24\text{ kVA} \to 264\text{ kVA}$) tam **$11$ kat** arttığına dikkat ediniz!
 
 ---
 
@@ -1942,7 +1936,7 @@ Toplam **4 farklı konfigürasyon** vardır:
 1. **Çekirdek Tipi (Core Type) Nüve:**
    - Üç bacaklı ortak bir manyetik nüve yapısına sahiptir. Her bacak üzerinde bir faza ait primer ve sekonder sargı çifti ($A_1/A_2$, $B_1/B_2$, $C_1/C_2$) aynı manyetik akıyı paylaşacak şekilde bulunur.
    - Ağırlığı azdır ve maliyeti düşüktür.
-   - Aynı güç değerleri için kıyaslama yapıldığında, çekirdek tipi nüveye sarılmış üç fazlı transformatörler mantel tipliye göre **daha ucuzdur**.
+   - Aynı güç değerleri için kıyaslama yapıldığında, çekirdek tipi nüveye sarılmış üç fazlı transformatörler mantel tipine göre **daha ucuzdur**.
    - **Daha verimlidir**; bu üstünlüklerinden dolayı pratikte **çoğu üç fazlı transformatör çekirdek tipi nüveye sahiptir**.
 
 ![Çekirdek Tipi (Core Type) Üç Fazlı Transformatör Nüvesi](images/ucfaz_cekirdek_tip_nuve.png)
@@ -1960,7 +1954,7 @@ Toplam **4 farklı konfigürasyon** vardır:
 
 ---
 
-### 6.2. Temel Sargı Bağlantı Şekilleri: Yıldız ($Y$) ve Üçgen ($\Delta$)
+### 6.2. Temel Sargı Bağlantı Şekilleri: Yıldız (Y) ve Üçgen (Δ)
 
 Üç fazlı transformatörler üçer adet primer ve sekonder sargıya sahiptir. Bu sargıların ($a, b, c$; uç numaraları $1$ ve $2$) primer ve sekonder tarafta nasıl birleştirildiği transformatörün **yıldız ($Y$)** veya **üçgen ($\Delta$)** konfigürasyonunu belirler:
 
@@ -1983,11 +1977,11 @@ flowchart LR
 
 ---
 
-### 6.3. Dört Temel Bağlantı Grubu ($Y\text{-}Y$, $\Delta\text{-}\Delta$, $Y\text{-}\Delta$, $\Delta\text{-}Y$)
+### 6.3. Dört Temel Bağlantı Grubu (Y–Y, Δ–Δ, Y–Δ, Δ–Y)
 
 Primer ve sekonder sargıların yıldız veya üçgen bağlanmasına göre dört farklı bağlantı grubu ortaya çıkar. Aşağıdaki bağıntılarda $V$ primer hat gerilimini, $I$ primer hat akımını ve $a = N_1/N_2$ her bir tek fazlı transformatörün sarım (dönüştürme) oranını göstermektedir.
 
-#### 1. $Y\text{-}Y$ (Yıldız–Yıldız) Bağlantısı
+#### 1. Y–Y (Yıldız–Yıldız) Bağlantısı
 
 ![Y/Y (Yıldız–Yıldız) Üç Fazlı Transformatör Bağlantı Şeması](images/ucfaz_yy_baglanti.jpg)
 
@@ -2000,7 +1994,7 @@ Primer ve sekonder sargıların yıldız veya üçgen bağlanmasına göre dört
 - **Ana Avantaj:** Her iki tarafta da nötr ucuna ($N$) erişim vardır ve istenildiğinde topraklanabilir.
 - **Temel Problem:** Nötr ucu topraklanmadığı zaman **sadece dengeli yükler için düzgün şekilde çalışabilir** (dengesiz yüklerde nötr noktası kayar, faz gerilimleri dengesizleşir ve harmonik/sıfır bileşen sorunları oluşur).
 
-#### 2. $\Delta\text{-}\Delta$ (Üçgen–Üçgen) Bağlantısı
+#### 2. Δ–Δ (Üçgen–Üçgen) Bağlantısı
 
 ![Δ/Δ (Üçgen–Üçgen) Üç Fazlı Transformatör Bağlantı Şeması](images/ucfaz_dd_baglanti.jpg)
 
@@ -2012,7 +2006,7 @@ Primer ve sekonder sargıların yıldız veya üçgen bağlanmasına göre dört
 - **Yük Dengesizliği ve Harmonikler:** Yükün dengesiz olması durumunda bile üç fazlı gerilimler sabit kalır. Sekonder gerilimlerinde distorsiyon oluşmaz; yük dengesizliği ve harmoniklere ilişkin problemler ortaya çıkmaz.
 - **Dezavantaj:** Her iki tarafta da **nötr noktası yoktur**.
 
-#### 3. $Y\text{-}\Delta$ (Yıldız–Üçgen) Bağlantısı
+#### 3. Y–Δ (Yıldız–Üçgen) Bağlantısı
 
 ![Y/Δ (Yıldız–Üçgen) Üç Fazlı Transformatör Bağlantı Şeması](images/ucfaz_yd_baglanti.jpg)
 
@@ -2029,7 +2023,7 @@ Primer ve sekonder sargıların yıldız veya üçgen bağlanmasına göre dört
   - Bu bağlantıda primerdeki gerilim ve akım sekonderdekilerle faz farkına sahiptir; standart sargı bağlantısına göre $\Delta$ bağlantıdan dolayı sekonder sargı gerilimi, karşılığı olan primer sargı gerilimine göre **$30^\circ$ (ileride)** faz farkına sahiptir.
   - İki ayrı transformatör ünitesi **paralel bağlanacağında**, transformatörlerin sekonderlerinin **faz açıları da aynı olmalıdır** (faz farkı yönüne dikkat edilmelidir).
 
-#### 4. $\Delta\text{-}Y$ (Üçgen–Yıldız) Bağlantısı
+#### 4. Δ–Y (Üçgen–Yıldız) Bağlantısı
 
 ![Δ/Y (Üçgen–Yıldız) Üç Fazlı Transformatör Bağlantı Şeması](images/ucfaz_dy_baglanti.jpg)
 
@@ -2065,7 +2059,7 @@ Primer ve sekonder sargıların yıldız veya üçgen bağlanmasına göre dört
 
 ### 6.4. Üç Fazlı Transformatörlerin Analizi
 
-#### 6.4.1. Faz Sırası ve $\pm 30^\circ$ Faz İlişkisi
+#### 6.4.1. Faz Sırası ve ±30° Faz İlişkisi
 
 Faz sırasına bağlı olarak, yıldız bağlı bir sargıda **faz gerilimi ($\tilde{V}_n$)** ile **hat gerilimi ($\tilde{V}_L$)** arasında $30^\circ$ faz farkı meydana gelir:
 
@@ -2087,9 +2081,9 @@ Pozitif faz sırasındaki yıldız bağlı sistemde faz gerilimleri $\tilde{V}_R
 
 ![Yıldız Sistemde Faz ve Hat Gerilimleri Fazör Diyagramı](images/ucfaz_faz_hat_fazor_1.png)
 
-![Hat Gerilimi V_AB = V_A − V_B ve 30° Faz İlişkisi](images/ucfaz_faz_hat_fazor_2.jpg)
+![Hat Gerilimi VAB = VA − VB ve 30° Faz İlişkisi](images/ucfaz_faz_hat_fazor_2.jpg)
 
-#### 6.4.2. $\Delta\text{-}Y$ Empedans Dönüşümü ve Faz Başına Eşdeğer Devre
+#### 6.4.2. Δ–Y Empedans Dönüşümü ve Faz Başına Eşdeğer Devre
 
 Üç fazlı bir transformatör, klasik dengeli üç fazlı devrelerin analiz edildiği yöntemle çözümlenebilir; yani **faz başına eşdeğer devre (per-phase equivalent circuit)** kullanılır. Bunun için tüm sistem **eşdeğer $Y\text{-}Y$ devresine** indirgenir:
 
@@ -2098,9 +2092,9 @@ Pozitif faz sırasındaki yıldız bağlı sistemde faz gerilimleri $\tilde{V}_R
 
 Genel dengesiz durumda $\Delta\text{-}Y$ empedans dönüşümü:
 
-$$\bar{Z}_A = \frac{\bar{Z}_{AB}\bar{Z}_{CA}}{\bar{Z}_{AB} + \bar{Z}_{BC} + \bar{Z}_{CA}}, \qquad \bar{Z}_B = \frac{\bar{Z}_{AB}\bar{Z}_{BC}}{\bar{Z}_{AB} + \bar{Z}_{BC} + \bar{Z}_{CA}}, \qquad \bar{Z}_C = \frac{\bar{Z}_{CA}\bar{Z}_{BC}}{\bar{Z}_{AB} + \bar{Z}_{BC} + \bar{Z}_{CA}}$$
+$$\hat{Z}_A = \frac{\hat{Z}_{AB}\hat{Z}_{CA}}{\hat{Z}_{AB} + \hat{Z}_{BC} + \hat{Z}_{CA}}, \qquad \hat{Z}_B = \frac{\hat{Z}_{AB}\hat{Z}_{BC}}{\hat{Z}_{AB} + \hat{Z}_{BC} + \hat{Z}_{CA}}, \qquad \hat{Z}_C = \frac{\hat{Z}_{CA}\hat{Z}_{BC}}{\hat{Z}_{AB} + \hat{Z}_{BC} + \hat{Z}_{CA}}$$
 
-Dengeli üç fazlı transformatörlerde ($\bar{Z}_{AB} = \bar{Z}_{BC} = \bar{Z}_{CA} = \hat{Z}_\Delta$) ise bu ifade sadeleşir ve $\hat{Z}_\Delta$ üçgen bağlı sargının empedansı olmak üzere eşdeğer yıldız empedansı $\hat{Z}_Y$:
+Dengeli üç fazlı transformatörlerde ($\hat{Z}_{AB} = \hat{Z}_{BC} = \hat{Z}_{CA} = \hat{Z}_\Delta$) ise bu ifade sadeleşir ve $\hat{Z}_\Delta$ üçgen bağlı sargının empedansı olmak üzere eşdeğer yıldız empedansı $\hat{Z}_Y$:
 
 $$\hat{Z}_Y = \frac{\hat{Z}_\Delta}{3}$$
 
@@ -2121,7 +2115,7 @@ flowchart TD
 
 ---
 
-### 6.5. Ders İçi Uygulama Örnekleri
+### 6.5. Uygulama Örnekleri
 
 #### 📌 Uygulama Örneği 1: Dört Bağlantı Grubunun Tam Analizi
 
@@ -2137,7 +2131,7 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
 
 ---
 
-##### a) $Y/Y$ Bağlantısı
+##### a) Y/Y Bağlantısı
 
 - **Giriş ve Çıkış Anma Hat Gerilimleri:**
   $$V_{1L} = \sqrt{3} \times 360 = 623.54\text{ V} \approx 624\text{ V}, \qquad V_{2L} = \sqrt{3} \times 120 = 207.85\text{ V} \approx 208\text{ V}$$
@@ -2156,7 +2150,7 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
 
 ---
 
-##### b) $\Delta/\Delta$ Bağlantısı
+##### b) Δ/Δ Bağlantısı
 
 - **Giriş ve Çıkış Anma Hat Gerilimleri:**
   Üçgen bağlantıda hat gerilimleri sargı (faz) gerilimlerine eşittir:
@@ -2164,10 +2158,8 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
 - **Nominal Değerler:** **$2.16\text{ kVA}$, $360/120\text{ V}$, $\Delta/\Delta$ bağlantısı**.
 - **Sargı Düzeni ve Eşdeğer $Y/Y$ Dönüşümü:**
   - Gerçek $\Delta$ sargı (hat) gerilimleri: Primerde $360\angle 30^\circ\text{ V}$ ($A_1$), $360\angle -90^\circ\text{ V}$ ($B_1$), $360\angle 150^\circ\text{ V}$ ($C_1$); sekonderde $120\angle 30^\circ\text{ V}$ ($A_2$), $120\angle -90^\circ\text{ V}$ ($B_2$), $120\angle 150^\circ\text{ V}$ ($C_2$).
-  - > [!NOTE]
-    > **Önemli Not:** Hat geriliminin açısından $30^\circ$ çıkararak eşdeğer yıldız faz gerilimi açıları bulunur. Hat gerilimi açısının $30^\circ$'den başlatılmasının nedeni, $30^\circ$ çıkarılınca $A$ fazının $0^\circ$ referansı olarak kabul görmesini sağlamaktır. Her iki taraf da üçgen olduğu için empedanslar $3$'e bölünmüştür.
   - Eşdeğer $Y/Y$ faz gerilimleri:
-    - Primer: $\dfrac{360}{\sqrt{3}}\angle 0^\circ\text{ V}$ ($A_1$), $\dfrac{360}{\sqrt{3}}\angle -120^\circ\text{ V}$ ($B_1$), $\dfrac{360}{\sqrt{3}}\angle +120^\circ\text{ V}$ ($C_1$)
+    - Primer: $\dfrac{360}{\sqrt{3}}\angle 0^\circ\text{ V}$ ($A_1'$), $\dfrac{360}{\sqrt{3}}\angle -120^\circ\text{ V}$ ($B_1'$), $\dfrac{360}{\sqrt{3}}\angle +120^\circ\text{ V}$ ($C_1'$)
     - Sekonder: $\dfrac{120}{\sqrt{3}}\angle 0^\circ\text{ V}$ ($A_2'$), $\dfrac{120}{\sqrt{3}}\angle -120^\circ\text{ V}$ ($B_2'$), $\dfrac{120}{\sqrt{3}}\angle +120^\circ\text{ V}$ ($C_2'$)
 - **Bir Faz Eşdeğer Devresi Parametreleri:**
   Her iki taraf $\Delta$ bağlı olduğundan tüm empedanslar $3$'e bölünür:
@@ -2176,11 +2168,14 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
   - İdeal trafo katı ($A_1' / A_2'$): $\dfrac{360}{\sqrt{3}}\text{ V} \Big/ \dfrac{120}{\sqrt{3}}\text{ V}$, $a = 3$
   - Sekonder seri empedans: $\dfrac{2.1}{3} = 0.7\ \Omega$, $\dfrac{j2.4}{3} = j0.8\ \Omega$
 
+> [!NOTE]
+> **Önemli Not:** Hat geriliminin açısından $30^\circ$ çıkarılarak eşdeğer yıldız faz gerilimi açıları bulunur. Hat gerilimi açısının $30^\circ$'den başlatılmasının nedeni, $30^\circ$ çıkarılınca $A$ fazının $0^\circ$ referansı olarak kabul görmesini sağlamaktır. Her iki taraf da üçgen olduğu için empedanslar $3$'e bölünmüştür.
+
 ![Örnek 1b: Δ/Δ Sargı Düzeni, Eşdeğer Y/Y Gösterimi ve Bir Faz Eşdeğer Devresi](images/ucfaz_ornek1_dd_devre.jpg)
 
 ---
 
-##### c) $Y/\Delta$ Bağlantısı
+##### c) Y/Δ Bağlantısı
 
 - **Giriş ve Çıkış Anma Hat Gerilimleri:**
   $$V_{1L} = \sqrt{3} \times 360 = 623.54\text{ V} \approx 624\text{ V}, \qquad V_{2L} = 120\text{ V}$$
@@ -2190,8 +2185,6 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
   - Sekonder ($\Delta$): Sargı (hat) gerilimleri aynı bacak fazıyla eşleştiğinden $120\angle 0^\circ\text{ V}$, $120\angle -120^\circ\text{ V}$, $120\angle 120^\circ\text{ V}$ alınır. Sekonderde $\Delta \to Y$ dönüşümüyle eşdeğer faz gerilimlerinden $30^\circ$ çıkarılır:
     $$\tilde{V}_{2n,A} = \frac{120}{\sqrt{3}}\angle -30^\circ\text{ V}, \quad \tilde{V}_{2n,B} = \frac{120}{\sqrt{3}}\angle -150^\circ\text{ V}, \quad \tilde{V}_{2n,C} = \frac{120}{\sqrt{3}}\angle 90^\circ\text{ V}$$
 - **Bir Faz Eşdeğer Devresi Parametreleri:**
-  > [!NOTE]
-  > **Önemli Not:** Sekonder tarafın empedansları üçgen bağlı olduğu için $3$'e bölündü; primer taraf yıldız bağlı olduğu için aynı empedanslar korundu.
   - Primer seri empedans ($Y$): $18.9\ \Omega$, $j21.6\ \Omega$
   - Mıknatıslanma kolu ($Y$): $8.64\ \text{k}\Omega$, $j6.84\ \text{k}\Omega$
   - İdeal trafo katı ($A_1 / A_2'$): $360\text{ V} \Big/ \dfrac{120}{\sqrt{3}}\text{ V}$, $a = \dfrac{360}{120/\sqrt{3}} = 3\sqrt{3} \approx 5.196$
@@ -2199,13 +2192,16 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
   - **Eşdeğer Devre Fazör İlişkileri:** Eşdeğer $Y/Y$ devresinde $\tilde{E}_{1n}$ açısı $0^\circ$, $\tilde{E}_{2n}$ açısı $-30^\circ$ olduğundan gerilim ve akım fazör bağıntıları:
     $$\tilde{E}_{1n} = a\,\tilde{E}_{2n}\angle 30^\circ, \qquad \tilde{I}_{PA} = \frac{1}{a}\,\tilde{I}_{2A}\angle 30^\circ$$
 
+> [!NOTE]
+> **Önemli Not:** Sekonder tarafın empedansları üçgen bağlı olduğu için $3$'e bölündü; primer taraf yıldız bağlı olduğu için aynı empedanslar korundu.
+
 ![Örnek 1c: Y/Δ Sargı Düzeni ve Eşdeğer Y/Y Gösterimi](images/ucfaz_ornek1_yd_sargi.png)
 
 ![Örnek 1c: Y/Δ Bir Faz Eşdeğer Devresi](images/ucfaz_ornek1_yd_devre.jpg)
 
 ---
 
-##### d) $\Delta/Y$ Bağlantısı
+##### d) Δ/Y Bağlantısı
 
 - **Giriş ve Çıkış Anma Hat Gerilimleri:**
   $$V_{1L} = 360\text{ V}, \qquad V_{2L} = \sqrt{3} \times 120 = 207.85\text{ V} \approx 208\text{ V}$$
@@ -2215,14 +2211,15 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
     $$\tilde{V}_{1n,A} = \frac{360}{\sqrt{3}}\angle -30^\circ\text{ V}, \quad \tilde{V}_{1n,B} = \frac{360}{\sqrt{3}}\angle -150^\circ\text{ V}, \quad \tilde{V}_{1n,C} = \frac{360}{\sqrt{3}}\angle 90^\circ\text{ V}$$
   - Sekonder ($Y$): Faz gerilimleri $120\angle 0^\circ\text{ V}$, $120\angle -120^\circ\text{ V}$, $120\angle 120^\circ\text{ V}$ (hat gerilimleri $208\angle 30^\circ\text{ V}$, $208\angle -90^\circ\text{ V}$, $208\angle 150^\circ\text{ V}$).
 - **Bir Faz Eşdeğer Devresi Parametreleri:**
-  > [!NOTE]
-  > **Önemli Not:** Primer tarafın empedansları üçgen bağlı olduğu için $3$'e bölündü; sekonder taraf yıldız bağlı olduğu için aynı empedanslar korundu.
   - Primer seri empedans ($\Delta \to Y$): $6.3\ \Omega$, $j7.2\ \Omega$
   - Mıknatıslanma kolu ($\Delta \to Y$): $2.88\ \text{k}\Omega$, $j2.28\ \text{k}\Omega$
-  - İdeal trafo katı ($A_1' / A_2$): $\dfrac{360}{\sqrt{3}}\text{ V} \big/ 120\text{ V}$, $a = \dfrac{360/\sqrt{3}}{120} = \sqrt{3} \approx 1.732$
+  - İdeal trafo katı ($A_1' / A_2$): $\dfrac{360}{\sqrt{3}}\text{ V} \Big/ 120\text{ V}$, $a = \dfrac{360/\sqrt{3}}{120} = \sqrt{3} \approx 1.732$
   - Sekonder seri empedans ($Y$): $2.1\ \Omega$, $j2.4\ \Omega$
   - **Eşdeğer Devre Fazör İlişkileri:** Eşdeğer $Y/Y$ devresinde $\tilde{E}_{1n}$ açısı $-30^\circ$, $\tilde{E}_{2n}$ açısı $0^\circ$ olduğundan gerilim ve akım fazör bağıntıları:
     $$\tilde{E}_{1n} = a\,\tilde{E}_{2n}\angle -30^\circ, \qquad \tilde{I}_{PA} = \frac{1}{a}\,\tilde{I}_{2A}\angle -30^\circ$$
+
+> [!NOTE]
+> **Önemli Not:** Primer tarafın empedansları üçgen bağlı olduğu için $3$'e bölündü; sekonder taraf yıldız bağlı olduğu için aynı empedanslar korundu.
 
 ![Örnek 1d: Δ/Y Sargı Düzeni ve Eşdeğer Y/Y Gösterimi](images/ucfaz_ornek1_dy_sargi.png)
 
@@ -2233,7 +2230,7 @@ $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
 
 ---
 
-#### 📌 Uygulama Örneği 2: Gerilim Yükseltici $Y/\Delta$ Transformatörün Analizi
+#### 📌 Uygulama Örneği 2: Gerilim Yükseltici Y/Δ Transformatörün Analizi
 
 **Verilenler:**
 Her biri $12\text{ kVA}$, $120/240\text{ V}$, $50\text{ Hz}$ değerlerinde üç adet tek fazlı transformatör, **gerilim yükseltici Yıldız/Üçgen ($Y/\Delta$)** üç fazlı transformatör oluşturacak şekilde bağlanmıştır. Her bir transformatörün parametreleri:
@@ -2242,7 +2239,7 @@ $$R_H = 133.5\ \text{m}\Omega, \quad X_H = 201\ \text{m}\Omega, \quad R_L = 39.5
 **İstenenler:**
 1. Üç fazlı transformatörün anma gerilimini, akımını ve görünür gücünü bulunuz.
 2. Eşdeğer $Y/Y$ bağlantı için gerilim ve akımları hesaplayınız.
-3. 3 fazlı transformatörün bir-faz eşdeğer devresini oluşturunuz.
+3. 3 fazlı transformatörün bir faz eşdeğer devresini oluşturunuz.
 
 **Çözüm:**
 
@@ -2270,7 +2267,7 @@ $$R_H = 133.5\ \text{m}\Omega, \quad X_H = 201\ \text{m}\Omega, \quad R_L = 39.5
 > [!IMPORTANT]
 > **Önemli Not:** Dönüşüm yaptıktan sonra da **hat gerilimleri ve hat akımları değişmez, aynı kalır** ($V_{1L}=208\text{ V}$, $V_{2L}=240\text{ V}$, $I_{1L}=100\text{ A}$, $I_{2L}=86.6\text{ A}$). Ancak eşdeğer $Y/Y$ durumunda sekonder **faz gerilimi ve faz akımı** sargı bağlantısına göre değişir ($240\text{ V} \to 138.564\text{ V}$ ve $50\text{ A} \to 86.6\text{ A}$).
 
-3. **Bir-Faz Eşdeğer Devre Parametreleri:**
+3. **Bir Faz Eşdeğer Devre Parametreleri:**
    - **Primer taraf ($Y$, alçak gerilim tarafı $L$):** Yıldız bağlı olduğu için empedanslar **aynen kalır**:
      $$R_1 = R_L = 39.5\ \text{m}\Omega, \qquad jX_1 = jX_L = j61.5\ \text{m}\Omega$$
      $$R_{cL} = 240\ \Omega, \qquad jX_{ML} = j290\ \Omega$$
@@ -2278,7 +2275,7 @@ $$R_H = 133.5\ \text{m}\Omega, \quad X_H = 201\ \text{m}\Omega, \quad R_L = 39.5
      $$R_2' = \frac{R_H}{3} = \frac{133.5\ \text{m}\Omega}{3} = 44.5\ \text{m}\Omega, \qquad jX_2' = \frac{jX_H}{3} = \frac{j201\ \text{m}\Omega}{3} = j67\ \text{m}\Omega$$
    - **İdeal Trafo Katı:** Primer tarafında $\tilde{E}_{1n}$ ($120\text{ V}$ mertebesinde), sekonder tarafında $\tilde{E}_{2n}$ ($138.564\text{ V}$ mertebesinde) olacak şekilde $\tilde{I}_{1A}$, $\tilde{I}_{PA}$, $\tilde{I}_{2A}$ akımları ve çıkışta $\hat{Z}_{L\phi}$ yük empedansı ile $\tilde{V}_{2n}$ gerilimi yer alır.
 
-![Örnek 2: Gerilim Yükseltici Y/Δ Üç Fazlı Transformatörün Bir-Faz Eşdeğer Devresi](images/ucfaz_ornek2_esdeger_devre.png)
+![Örnek 2: Gerilim Yükseltici Y/Δ Üç Fazlı Transformatörün Bir Faz Eşdeğer Devresi](images/ucfaz_ornek2_esdeger_devre.png)
 
 ---
 
@@ -2295,7 +2292,7 @@ $$R_H = 133.5\ \text{m}\Omega, \quad X_H = 201\ \text{m}\Omega, \quad R_L = 39.5
 Gerilim transformatörleri, iletim hatlarında gerilimin izlenmesi veya ölçülmesi ve ölçü aletlerinin yüksek gerilim hattından elektriksel olarak izole edilmesi amacıyla kullanılan **yüksek hassasiyetli** transformatörlerdir:
 
 * **Dönüştürme Oranı ve Faz Uyumu:** Primer geriliminin sekonder gerilimine oranı sabit olarak bilinir ve sekondere bağlı yük ile çok az değişir. Sekonder gerilimi, primer gerilimi ile tam olarak aynı fazda kabul edilebilir.
-* **Bağlantı Şekli ve Anma Değerleri:** Primer sargı, ölçülecek iletim hattına **paralel** olarak bağlanır. Sekonder gerilimin anma değeri genellikle **$115\text{ V}$** veya **$120\text{ V}$**'dur ve primerin anma gerilim değerine ($14.4\text{ kV}$, $69\text{ kV}$ vb.) bağlı değildir. Bu standart gerilim seviyesi, standart ölçü aletlerinin ($0\text{–}150\text{ V}$ veya $0\text{–}115\text{ V}$ voltmetreler) ve koruma rölelerinin doğrudan sekonder uçlarına bağlanmasını sağlar.
+* **Bağlantı Şekli ve Anma Değerleri:** Primer sargı, ölçülecek iletim hattına **paralel** olarak bağlanır. Sekonder gerilimin anma değeri genellikle **$115\text{ V}$** veya **$120\text{ V}$**'tur ve primerin anma gerilim değerine ($14.4\text{ kV}$, $69\text{ kV}$ vb.) bağlı değildir. Bu standart gerilim seviyesi, standart ölçü aletlerinin ($0\text{–}150\text{ V}$ veya $0\text{–}115\text{ V}$ voltmetreler) ve koruma rölelerinin doğrudan sekonder uçlarına bağlanmasını sağlar.
 * **Yalıtım ve Faz Gerilimi Ölçümü:** Yapıları klasik transformatörlere benzer; ancak primer ile sekonder arasındaki yalıtım, yüksek gerilim hattı gerilimine dayanacak düzeyde olmalıdır. Yüksek gerilim hatlarına bağlanan gerilim transformatörleri **hat-nötr faz gerilimini** ölçer. Primer sargının bir ucu toprağa bağlı olduğundan, faz geriliminin ölçülmesi iki yerine **bir adet porselen izolatör (tek buşing)** kullanılarak gerçekleştirilir (örneğin $242\text{ kV}$ tek buşing gerilim transformatörü). Primer ucu izolatörün en üstünden hatta bağlanır, diğer ucu ise topraklanır.
 
 ![242 kV Tek Buşing Gerilim Transformatörü](images/olcum_gerilim_trafosu_busing.png)
@@ -2326,7 +2323,7 @@ Akım transformatörleri, iletim hattındaki yüksek akımların ölçülmesi/iz
 
 ![Akım Trafosu Sekonder Açık Devre Doyumu ve ±2000 V Gerilim Pikleri](images/olcum_akim_trafosu_acik_devre_pik.png)
 
-* **Toroidal Akım Trafosu:** Hat akımı **$100\text{ A}$**'i geçtiği zaman bazen toroidal (halka) akım trafoları kullanılır. Transformatör nüvesi içi boş daire şeklinde şerit saçlardan yapılır. Sekonder sargı bu halka nüve üzerine sarılır; primer ise genellikle nüvenin içinden geçen tek bir ana iletkenden ($I_p$) oluşur.
+* **Toroidal Akım Trafosu:** Hat akımı **$100\text{ A}$**'i geçtiği zaman bazen toroidal (halka) akım trafoları kullanılır. Transformatör nüvesi içi boş daire şeklinde şerit saclardan yapılır. Sekonder sargı bu halka nüve üzerine sarılır; primer ise genellikle nüvenin içinden geçen tek bir ana iletkenden ($I_p$) oluşur.
 
 ![Toroidal (Halka) Akım Trafosu Yapısı ve Devre Sembolü](images/olcum_toroidal_akim_trafosu.jpg)
 
@@ -2506,7 +2503,7 @@ DC makineye harici bir yük bağlandığında endüvi (rotor) sargılarından y�
 
 ![Satürasyon Eğrisi Üzerinde Akı Zayıflaması (Δφi < Δφd)](images/dc_aki_zayiflamasi_egri.jpg)
 
-#### 7.5.2 Problem 2: $L\,\dfrac{di}{dt}$ Gerilimleri (Endüktif Tepme)
+#### 7.5.2 Problem 2: L·di/dt Gerilimleri (Endüktif Tepme)
 
 Fırçaların kısa devre ettiği komütatör dilimlerinde meydana gelen bu olay **endüktif tepme** olarak da adlandırılır. Bir komütatör dilimi fırça altından geçip kısa devre edildiğinde, ilgili endüvi çerçevesinden akan akım çok kısa sürede yön değiştirmek (tersine dönmek) zorundadır.
 
@@ -2516,7 +2513,7 @@ Fırçaların kısa devre ettiği komütatör dilimlerinde meydana gelen bu olay
   $$t = \frac{60}{50 \times 800} = 0.0015\text{ s}$$
 * Kısa devre edilmiş çerçevede akımın değişim hızı:
   $$\frac{di}{dt} = \frac{400}{0.0015} \approx 266\,667\text{ A/s}$$
-* Bu son derece yüksek $di/dt$ oranı nedeniyle, sargıdaki çok küçük bir kaçak endüktans $L$ bile çok büyük bir $L\,\dfrac{di}{dt}$ endüktif geriliminin indüklenmesine sebep olur. Endüktans akımın ideal doğrusal değişimini geciktirdiğinden, fırça komütasyon diliminin arka kenarından ayrılırken **fırçalarda kıvılcımlar (ark)** oluşur.
+* Bu son derece yüksek $di/dt$ oranı nedeniyle, sargıdaki çok küçük bir kaçak endüktans $L$ bile çok büyük bir $L\,di/dt$ endüktif geriliminin indüklenmesine sebep olur. Endüktans akımın ideal doğrusal değişimini geciktirdiğinden, fırça komütasyon diliminin arka kenarından ayrılırken **fırçalarda kıvılcımlar (ark)** oluşur.
 
 ![İdeal Doğrusal ve Gerçek (L·di/dt Gecikmeli) Komütasyon Akım Değişimi](images/dc_ldi_dt_grafik.jpg)
 
@@ -2548,7 +2545,7 @@ Yük değiştikçe fırça konumunu mekanik olarak kaydırmak pratik değildir. 
 ![Kompanzasyon Sargısı ile Endüvi Reaksiyonu MMK İptali Grafiği](images/dc_kompanzasyon_mmk_grafik.jpg)
 
 > [!WARNING]
-> **Tasarım Kuralı ve Maliyet:** Kompanzasyon sargıları kutup yüzeyleri içine işlenerek yerleştirildiği için üretim maliyeti yüksektir (pahalıdır). Ayrıca kompanzasyon sargıları yalnızca endüvi reaksiyonunu (alan bozulmasını) giderir; komütasyon sırasındaki $L\,\dfrac{di}{dt}$ endüktif tepme gerilimlerini ortadan kaldırmak için kompanzasyon sargılı bir motorun **ayrıca ara kutuplara da sahip olması gerekir**.
+> **Tasarım Kuralı ve Maliyet:** Kompanzasyon sargıları kutup yüzeyleri içine işlenerek yerleştirildiği için üretim maliyeti yüksektir (pahalıdır). Ayrıca kompanzasyon sargıları yalnızca endüvi reaksiyonunu (alan bozulmasını) giderir; komütasyon sırasındaki $L\,di/dt$ endüktif tepme gerilimlerini ortadan kaldırmak için kompanzasyon sargılı bir motorun **ayrıca ara kutuplara da sahip olması gerekir**.
 
 ![Ara Kutup ve Kompanzasyon Sargılı 6 Kutuplu DC Makine Statoru](images/dc_6kutuplu_stator_foto.jpg)
 
@@ -2569,7 +2566,7 @@ $$\eta = \frac{P_{\text{out}}}{P_{\text{in}}} \cdot 100\% = \frac{P_{\text{in}} 
    Fırçalar üzerindeki gerilim düşümü ($V_{BD}$) geniş bir endüvi akımı aralığında yaklaşık sabittir ve genellikle **$V_{BD} \approx 2\text{ V}$** kabul edilir.
 3. **Demir (Çekirdek) Kayıpları ($P_{\text{core}}$):** Histerezis ve girdap (eddy) akımı kayıplarıdır. Manyetik akı yoğunluğunun karesi ($B^2$) ve dönüş hızının $1.5$'inci kuvveti ($n^{1.5}$) ile orantılıdır:
    $$P_{\text{core}} \propto B^2 \, n^{1.5}$$
-4. **Mekanik Kayıplar ($P_{\text{mech}}$):** Mil yatağı sürtünme kayıpları ile makinenin hareketli parçaları ve gövde içindeki hava arasındaki rüzgar (ventilasyon) kayıplarını kapsar. Dönüş hızının küpü ($n^3$) ile orantılı olarak değişir:
+4. **Mekanik Kayıplar ($P_{\text{mech}}$):** Mil yatağı sürtünme kayıpları ile makinenin hareketli parçaları ve gövde içindeki hava arasındaki rüzgâr (ventilasyon) kayıplarını kapsar. Dönüş hızının küpü ($n^3$) ile orantılı olarak değişir:
    $$P_{\text{mech}} \propto n^3$$
 5. **Dağılma (Muhtelif / Stray) Kayıpları ($P_{\text{stray}}$):** İlk dört kategoride sınıflandırılamayan ve genellikle modellemedeki sapmalardan doğan kayıplardır. Çoğu makinede bu ekstra kayıplar **tam yükün $\%1$'i** olarak kabul edilir.
 
@@ -2588,7 +2585,7 @@ $$P_{\text{out}} = \tau_{\text{app}} \omega_m$$
 ```mermaid
 flowchart LR
     Pin["P_in (V_T * I_L)"] -->|"Bakır ve Fırça Kayıpları Çıkarılır"| Pconv["P_conv (E_A * I_A = tau_ind * omega_m)"]
-    Pin -.->|"Kayıp 1 ve 2"| Loss12["P_cu (I_A^2 R_A + I_F^2 R_F) ve P_BD (V_BD * I_A)"]
+    Pin -.->|"Kayıp 1 ve 2"| Loss12["P_Cu (I_A^2 R_A + I_F^2 R_F) ve P_BD (V_BD * I_A)"]
     Pconv -->|"Demir, Mekanik ve Dağılma Kayıpları Çıkarılır"| Pout["P_out (tau_app * omega_m)"]
     Pconv -.->|"Kayıp 3, 4 ve 5"| Loss345["P_core (B^2 n^1.5), P_mech (n^3), P_stray (%1)"]
 ```
@@ -2599,7 +2596,7 @@ flowchart LR
 
 ### 8.1. DA Motorlara Giriş ve Temel Kavramlar
 
-Doğru Akım (DA) makinaları elektromekanik enerji dönüşümü açısından çift yönlü çalışabilme özelliğine sahiptir; **aynı fiziksel makina motor ya da generatör olarak çalışabilir**. Bu bölümde DA motorların farklı yapıları, avantaj ve dezavantajları, eşdeğer devreleri, doğrusal olmayan mıknatıslanma analizleri, hız-moment karakteristikleri ve hız kontrol yöntemleri incelenmektedir (devamında DA generatör konusu ele alınacaktır).
+Doğru Akım (DA) makinaları elektromekanik enerji dönüşümü açısından çift yönlü çalışabilme özelliğine sahiptir; **aynı fiziksel makina motor ya da generatör olarak çalışabilir**. Bu bölümde DA motorların farklı yapıları, avantaj ve dezavantajları, eşdeğer devreleri, doğrusal olmayan mıknatıslanma analizleri, hız-moment karakteristikleri ve hız kontrol yöntemleri incelenmektedir.
 
 #### DA Motorların Tercih Edilme Nedenleri ve Endüstriyel Konumu
 
@@ -2613,11 +2610,11 @@ Doğru Akım (DA) makinaları elektromekanik enerji dönüşümü açısından �
 
 ---
 
-#### Hız Regülasyonu (Speed Regulation, $SR$)
+#### Hız Regülasyonu (Speed Regulation, SR)
 
 DA motorlar birbirleriyle veya kendi çalışma noktalarıyla yalnızca verim açısından değil, **hız regülasyonu ($SR$)** üzerinden de karşılaştırılır (transformatörlerdeki gerilim regülasyonu kavramına benzer şekilde).
 
-- **Açısal hız ($\omega$, $\text{rad/sn}$) cinsinden Hız Regülasyonu:**
+- **Açısal hız ($\omega$, $\text{rad/s}$) cinsinden Hız Regülasyonu:**
   $$SR = \frac{\omega_{nl} - \omega_{fl}}{\omega_{fl}} \times 100\%$$
 - **Devir sayısı ($n$, $\text{d/d}$ veya $\text{dev/dak}$) cinsinden Hız Regülasyonu:**
   $$SR = \frac{n_{nl} - n_{fl}}{n_{fl}} \times 100\%$$
@@ -2702,9 +2699,9 @@ Burada:
 
 #### Kararlı Durum ve Geçici Durum Dengesi
 
-Motorun miline bağlı bir yük momenti ($\tau_{yük}$) düşünüldüğünde:
+Motorun miline bağlı bir yük momenti ($\tau_{\text{yük}}$) düşünüldüğünde:
 - **Kararlı durumda** indüklenen moment yük momentine eşittir:
-  $$\tau_{ind} = \tau_{yük}$$
+  $$\tau_{ind} = \tau_{\text{yük}}$$
 - Bu momentlerden herhangi birisinde ani bir değişim meydana gelirse bir **geçici durum** oluşur ve motor hızı yeni bir denge noktasına ulaşana kadar artar veya azalır.
 
 ---
@@ -2730,8 +2727,8 @@ Bir DA motor veya generatöründe üretilen iç gerilim $E_A = K \phi \omega$ ba
 ![Belirli Bir Hızda DA Makinası Mıknatıslanma Eğrisi (EA - IF)](images/da_miknatislanma_egri_9_4.png)
 
 > [!TIP]
-> **Sınav ve Problem Çözüm Notu:**
-> - Sınavlarda uyartım akımına bağlı olarak $E_A$ geriliminin bulunması gerekiyorsa makinanın **mıknatıslanma eğrisi grafiği verilir**.
+> **Problem Çözüm Notu:**
+> - Problem çözümlerinde uyartım akımına bağlı olarak $E_A$ geriliminin bulunması gerekiyorsa makinanın **mıknatıslanma eğrisi grafiği verilir**.
 > - Eğer motor grafiğin çizildiği **referans (anma) hızında ($n_0$) çalışmıyorsa**, referans hız için grafikten okunan $E_{A0}$ değeri kullanılarak gerçek çalışma hızına ($n$) göre **orantı kurulur**:
 >   $$\frac{E_A}{E_{A0}} = \frac{n}{n_0}$$
 
@@ -2784,15 +2781,15 @@ Bir makinanın **uç karakteristiği (çıkış karakteristiği)**, makinanın �
 
 ##### Yük Değişimine Motorun Tepkisi (Fiziksel Mekanizma)
 
-Kararlı durumda $\tau_{yük} = \tau_{ind}$ iken, yük momenti anlık olarak artırılırsa ($\tau_{yük} > \tau_{ind}$):
+Kararlı durumda $\tau_{\text{yük}} = \tau_{ind}$ iken, yük momenti anlık olarak artırılırsa ($\tau_{\text{yük}} > \tau_{ind}$):
 
 1. Yük momenti indüklenen momentten büyük olduğu için rotor yavaşlar ($\omega \downarrow$).
 2. Hız azalınca iç gerilim $E_A = K\phi\omega$ düşer ($E_A \downarrow$).
 3. $I_A = \frac{V_T - E_A}{R_A}$ olduğundan, $E_A$'nın düşmesi endüvi akımını artırır ($I_A \uparrow$).
 4. Endüvi akımının artması indüklenen momenti $\tau_{ind} = K\phi I_A$ artırır ($\tau_{ind} \uparrow$).
-5. Bu süreç, yeniden $\tau_{yük} = \tau_{ind}$ kararlı durum dengesi kurulana kadar devam eder; **ancak yeni denge noktası daha düşük bir hızda gerçekleşir**.
+5. Bu süreç, yeniden $\tau_{\text{yük}} = \tau_{ind}$ kararlı durum dengesi kurulana kadar devam eder; **ancak yeni denge noktası daha düşük bir hızda gerçekleşir**.
 
-Tersine, yük azaltılırsa ($\tau_{yük} < \tau_{ind}$) motor hızlanır ($\omega \uparrow$), $E_A$ artar, $I_A$ ve $\tau_{ind}$ azalır ve daha yüksek bir hızda yeni denge sağlanır.
+Tersine, yük azaltılırsa ($\tau_{\text{yük}} < \tau_{ind}$) motor hızlanır ($\omega \uparrow$), $E_A$ artar, $I_A$ ve $\tau_{ind}$ azalır ve daha yüksek bir hızda yeni denge sağlanır.
 
 ##### Doğrusal Moment-Hız Denklemi ve Grafiği
 
@@ -2808,7 +2805,7 @@ Bu denklem, $\phi$ akısı sabit olduğunda ($\tau_{ind}$'ye karşı $\omega_m$)
 
 - Endüvi reaksiyonu, endüvi sargılarından geçen akıma bağlı olarak açığa çıkan ve **ana kutup akısını ($\phi$) azaltan** bir etkidir.
 - Yük arttığında gerçekleşen zincir:
-  $$\tau_{yük} \uparrow \;\Rightarrow\; \omega \downarrow \;\Rightarrow\; E_A \downarrow \;\Rightarrow\; I_A \uparrow \;\Rightarrow\; (\phi \downarrow \;\Rightarrow\; \omega \uparrow)$$
+  $$\tau_{\text{yük}} \uparrow \;\Rightarrow\; \omega \downarrow \;\Rightarrow\; E_A \downarrow \;\Rightarrow\; I_A \uparrow \;\Rightarrow\; (\phi \downarrow \;\Rightarrow\; \omega \uparrow)$$
 - **Akı ile hız ters orantılı** olduğundan ($\omega \propto \frac{1}{\phi}$), endüvi reaksiyonu nedeniyle akının zayıflaması motor hızının bir miktar yükselmesine yol açar.
 - Sonuç olarak hız-moment grafiğinde **"ER var"** eğrisi, **"ER yok"** (kompanzasyonlu / sabit akılı) eğrisinin **üzerinde** yer alır (yükle birlikte hız düşüşü daha azdır, hatta aşırı akı zayıflamasında eğri yukarı bile dönebilir).
 
@@ -2816,16 +2813,16 @@ Bu denklem, $\phi$ akısı sabit olduğunda ($\tau_{ind}$'ye karşı $\omega_m$)
 
 ---
 
-#### 📌 Uygulama Örneği: Kompanzasyon Sargılı Şönt DA Motorun Hız ve Moment-Hız Analizi
+#### 📌 Uygulama Örneği 1: Kompanzasyon Sargılı Şönt DA Motorun Hız ve Moment-Hız Analizi
 
 **Verilenler:**
-- $50\text{-hp}$, $250\text{-V}$, $1200\text{ dev/dak}$'lık **kompanzasyon sargılı** şönt DA motor
+- $50\text{ hp}$, $250\text{ V}$, $1200\text{ dev/dak}$'lık **kompanzasyon sargılı** şönt DA motor
 - Endüvi devresi direnci (fırçalar, kompanzasyon sargıları ve ara kutuplar dâhil): $R_A = 0.06\,\Omega$
 - Uyarma devresi toplam direnci (boşta $1200\text{ dev/dak}$ üretecek şekilde): $R_{adj} + R_F = 50\,\Omega$
 - Şönt uyarma sarım sayısı: $N_F = 1200\text{ sarım/kutup}$
 - Kaynak gerilimi: $V_T = 250\text{ V}$
 
-![Örnek 1: 50-hp Kompanzasyon Sargılı Şönt DA Motor Devresi](images/da_ornek1_sont_devre.png)
+![Örnek 1: 50 hp Kompanzasyon Sargılı Şönt DA Motor Devresi](images/da_ornek1_sont_devre.png)
 
 **İstenenler:**
 - **(a)** $I_L = 100\text{ A}$ iken motorun hızını bulunuz.
@@ -2835,7 +2832,7 @@ Bu denklem, $\phi$ akısı sabit olduğunda ($\tau_{ind}$'ye karşı $\omega_m$)
 
 **Çözüm:**
 
-Motor kompanzasyon sargılı olduğu için endüvi reaksiyonu yoktur; akı ($\phi$) sabittir. Sabit akı altında Hız-EMK oranı türetimi:
+Motor kompanzasyon sargılı olduğu için endüvi reaksiyonu yoktur; akı ($\phi$) sabittir. Sabit akı altında hız-emk oranı türetimi:
 $$E_A = k \phi n \implies E_{A1} = k \phi n_1, \quad E_{A2} = k \phi n_2 \implies \frac{E_{A2}}{E_{A1}} = \frac{k \phi n_2}{k \phi n_1} = \frac{n_2}{n_1}$$
 
 Boşta endüvi akımı sıfırdır ($I_A = 0$); dolayısıyla $n_1 = 1200\text{ dev/dak}$ iken $E_{A1} = V_T = 250\text{ V}$ olur.
@@ -2889,7 +2886,7 @@ $$I_F = \frac{V_T}{R_F} = \frac{250\text{ V}}{50\,\Omega} = 5\text{ A}$$
 Makinadaki manyetik akı ($\phi$) ve üretilen iç gerilim ($E_A$), manyetomotor kuvvetinin ($\mathcal{F}$) **doğrusal olmayan** bir fonksiyonudur. Bu nedenle manyetomotor kuvvetteki bir değişim, indüklenen gerilim üzerinde doğrusal olmayan bir etki oluşturur. Uyarma akımını veya endüvi reaksiyonunu hesaba katmanın en doğru yolu, makinanın belirli bir referans hızda ($n_0$ veya $\omega_0$) çizilmiş **mıknatıslanma eğrisini** kullanmaktır.
 
 - **Toplam (net) manyetomotor kuvvet:**
-  Bir şönt DA motorda net manyetomotor kuvvet, uyarma devresi mmk'sinden endüvi reaksiyonunun mıknatıslanma çözücü mmk'sinin ($\mathcal{F}_{AR}$ veya $\mathcal{F}_{ER}$) çıkarılmasıyla bulunur:
+  Bir şönt DA motorda net manyetomotor kuvvet, uyarma devresi mmk'den endüvi reaksiyonunun mıknatıslanma çözücü mmk'nin ($\mathcal{F}_{AR}$ veya $\mathcal{F}_{ER}$) çıkarılmasıyla bulunur:
   $$\mathcal{F}_{net} = N_F I_F - \mathcal{F}_{AR}$$
 - **Eşdeğer (etkin) uyarma akımı ($I_F^*$):**
   Net mmk'yi tek başına üretecek olan etkin uyarma akımı:
@@ -2904,10 +2901,10 @@ Makinadaki manyetik akı ($\phi$) ve üretilen iç gerilim ($E_A$), manyetomotor
 
 ---
 
-#### 📌 Uygulama Örneği: Kompanzasyon Sargısız Şönt DA Motorda Endüvi Reaksiyonu ve Doğrusal Olmayan Analiz
+#### 📌 Uygulama Örneği 2: Kompanzasyon Sargısız Şönt DA Motorda Endüvi Reaksiyonu ve Doğrusal Olmayan Analiz
 
 **Verilenler:**
-- $50\text{-hp}$, $250\text{-V}$, $1200\text{ dev/dak}$'lık **kompanzasyon sargısız** DA şönt motor (kompanzasyon sargısı olmaması dışında bir önceki örnekteki motor ile temelde özdeştir)
+- $50\text{ hp}$, $250\text{ V}$, $1200\text{ dev/dak}$'lık **kompanzasyon sargısız** DA şönt motor (kompanzasyon sargısı olmaması dışında bir önceki örnekteki motor ile temelde özdeştir)
 - $R_A = 0.06\,\Omega$ (fırça ve ara kutuplar dâhil), $R_{adj} + R_F = 50\,\Omega$, $N_F = 1200\text{ sarım/kutup}$
 - $I_L = 200\text{ A}$ yük akımında endüvi reaksiyonu $\mathcal{F}_{AR} = 840\text{ A}\cdot\text{sarım}$ değerinde mıknatıslanma çözücü mmk üretmektedir.
 - Makinanın $n_0 = 1200\text{ dev/dak}$ hızında alınmış mıknatıslanma eğrisi verilmiştir; bu eğride $I_F^* = 4.3\text{ A}$ için açık devre uç gerilimi $E_{A0} = 233\text{ V}$ okunmaktadır.
@@ -2965,7 +2962,7 @@ flowchart TD
 
 ---
 
-#### Yöntem 1: Uyartım Direnci $R_F$'nin Ayarlanması
+#### Yöntem 1: Uyartım Direncinin (RF) Ayarlanması
 
 Bu yöntemde $R_F$ değiştirilerek $I_F$ akımı ve dolayısıyla manyetik akı ($\phi$) kontrol edilir. Akı hız ile ters orantılıdır.
 
@@ -2978,10 +2975,10 @@ Bu yöntemde $R_F$ değiştirilerek $I_F$ akımı ve dolayısıyla manyetik akı
 3. Azalan $\phi$, $E_A = K\phi\omega$'yı anlık olarak düşürür.
 4. Azalan $E_A$, $I_A = \frac{V_T - E_A}{R_A}$ endüvi akımında **büyük bir artışa** yol açar.
 5. $I_A$'daki bu artış, $\phi$'deki azalış üzerine **baskın gelir** ve indüklenen momenti ($\tau_{ind} = K\phi I_A$) artırır.
-6. $\tau_{ind}$ artması ile $\tau_{ind} > \tau_{yük}$ ($\tau_{load}$) olur ve motor hızı ($\omega$) artar.
+6. $\tau_{ind}$'nin artması ile $\tau_{ind} > \tau_{\text{yük}}$ ($\tau_{load}$) olur ve motor hızı ($\omega$) artar.
 7. Hızdaki artma tekrar $E_A = K\phi\omega$'yı artırır.
 8. $E_A$'nın artması $I_A$'yı azaltır.
-9. $I_A$'nın azalması, **daha yüksek bir $\omega$ hızında** yeniden $\tau_{ind} = \tau_{yük}$ dengesi kurulana kadar devam eder.
+9. $I_A$'nın azalması, **daha yüksek bir $\omega$ hızında** yeniden $\tau_{ind} = \tau_{\text{yük}}$ dengesi kurulana kadar devam eder.
 
 ```mermaid
 flowchart LR
@@ -3018,7 +3015,7 @@ flowchart LR
 
 ---
 
-#### Yöntem 2: Endüviye Uygulanan Uç Geriliminin ($V_A$) Ayarlanması
+#### Yöntem 2: Endüviye Uygulanan Uç Geriliminin (VA) Ayarlanması
 
 Bu yöntemde uyarma devresine uygulanan gerilim değiştirilmeksizin yalnızca motorun endüvisine uygulanan gerilim ($V_A$) değiştirilir.
 
@@ -3032,9 +3029,9 @@ Bu yöntemde uyarma devresine uygulanan gerilim değiştirilmeksizin yalnızca m
 **$V_A$ artırıldığında adım adım çalışma:**
 1. $V_A \uparrow \implies I_A = \frac{V_A - E_A}{R_A} \implies I_A \uparrow$
 2. $\tau_{ind} = K\phi I_A \implies \tau_{ind} \uparrow$
-3. $\tau_{ind} > \tau_{yük} \implies \omega \uparrow \implies (E_A = K\phi\omega) \implies E_A \uparrow$
+3. $\tau_{ind} > \tau_{\text{yük}} \implies \omega \uparrow \implies (E_A = K\phi\omega) \implies E_A \uparrow$
 4. $E_A \uparrow \implies I_A = \frac{V_A - E_A}{R_A} \downarrow \implies \tau_{ind} \downarrow$
-5. Kararlı durumda yeniden $\tau_{ind} = \tau_{yük}$ dengesi kurulur, **ancak bu durum daha yüksek bir hızda sağlanır**.
+5. Kararlı durumda yeniden $\tau_{ind} = \tau_{\text{yük}}$ dengesi kurulur, **ancak bu durum daha yüksek bir hızda sağlanır**.
 
 **Karakteristik Üzerindeki Etki:** Akı ($\phi$) sabit olduğu için $-\frac{R_A}{(K\phi)^2}$ eğimi değişmez; $V_{A2} > V_{A1}$ için moment-hız karakteristikleri **birbirine paralel doğrular** şeklinde yukarı doğru kayar.
 
@@ -3078,7 +3075,7 @@ $$V_T = E_A + I_A R_A \quad \text{ve} \quad E_A = K \phi \omega \implies \omega 
 
 Bu denklemden de görüleceği üzere, bir şönt DA motorunun hızını değiştirmek için **yaygın olarak kullanılan iki temel yöntem** ve **daha az kullanılan bir yardımcı yöntem** mevcuttur:
 
-1. **Uyartım direnci ($R_F$)'nin ayarlanması** *(Akı kontrolü / Alan zayıflatma)* — **Yaygın**
+1. **Uyartım direncinin ($R_F$) ayarlanması** *(Akı kontrolü / Alan zayıflatma)* — **Yaygın**
 2. **Endüviye uygulanan uç geriliminin ($V_T$ / $V_A$) ayarlanması** *(Endüvi gerilimi kontrolü)* — **Yaygın**
 3. **Endüvi devresine seri direnç ($R_{ek}$) bağlanması** — **Nadir / Daha az kullanılan**
 
@@ -3096,13 +3093,13 @@ flowchart TD
 
 ---
 
-#### 9.1.1 Uyartım Direnci ($R_F$)'nin Ayarlanması (Akı Kontrolü)
+#### 9.1.1 Uyartım Direncinin (RF) Ayarlanması (Akı Kontrolü)
 
 Bu yöntemde hız kontrolü, makinanın **manyetik akısının ($\phi$) değiştirilmesi** ile sağlanır. Şönt motor uyarma devresinde bulunan ayarlı $R_F$ direncinin değiştirilmesi uyartım akımı $I_F$'yi değiştirir; $I_F$ ise doğrudan manyetik akıyı ($\phi$) belirler. Manyetik akı hız ile **ters orantılıdır**.
 
 Tipik bir $250\text{ V}$'luk şönt DA motorunda endüvi iç direnci çok küçüktür (örneğin $R_A = 0.25\ \Omega$, $E_A = 245\text{ V} = K\phi\omega$, $V_T = 250\text{ V}$).
 
-##### Fiziksel Neden-Etki Mekanizması ($R_F$ Artırılırsa Ne Olur?)
+##### Fiziksel Neden-Etki Mekanizması (RF Artırılırsa Ne Olur?)
 
 Uyartım direnci $R_F$ artırıldığında akış şu adımlarla gerçekleşir:
 
@@ -3146,11 +3143,11 @@ Endüvi akımındaki artış baskın olduğu için indüklenen moment artar ($\u
 2. Azalan $I_F$, $\phi$'yi azaltır.
 3. Azalan $\phi$, $E_A$ ($= K\phi\omega$)'yı anlık olarak düşürür.
 4. Azalan $E_A$, $I_A = (V_T - E_A)/R_A$'yı büyük ölçüde artırır.
-5. $I_A$'nın artması $I_A$'daki değişim ile akıdaki değişim üzerine baskın çıkar ve $\tau_{ind}$ ($= K\phi I_A$)'yı artırır.
-6. $\tau_{ind}$ artması ile $\tau_{ind} > \tau_{yük}$ ($\tau_{load}$) olur ve motor hızı $\omega$ artar.
+5. $I_A$'daki artış, akıdaki azalmaya baskın çıkar ve $\tau_{ind}$ ($= K\phi I_A$) değerini artırır.
+6. $\tau_{ind}$'nin artması ile $\tau_{ind} > \tau_{\text{yük}}$ ($\tau_{load}$) olur ve motor hızı $\omega$ artar.
 7. Hızdaki artma tekrar $E_A$ ($= K\phi\omega$)'yı artırır.
 8. $E_A$'nın artması $I_A$'yı azaltır.
-9. $I_A$'nın azalması, daha yüksek bir $\omega$ hızında yeniden $\tau_{ind} = \tau_{yük}$ ($\tau_{load}$) dengesi kurulana kadar devam eder.
+9. $I_A$'nın azalması, daha yüksek bir $\omega$ hızında yeniden $\tau_{ind} = \tau_{\text{yük}}$ ($\tau_{load}$) dengesi kurulana kadar devam eder.
 
 ```mermaid
 flowchart LR
@@ -3176,14 +3173,14 @@ Uyartım direnci kontrolünde $\omega_m - \tau_{ind}$ karakteristiği incelendi�
 
 ---
 
-#### 9.1.2 Endüviye Uygulanan Uç Geriliminin ($V_T$ / $V_A$) Ayarlanması
+#### 9.1.2 Endüviye Uygulanan Uç Geriliminin (VT / VA) Ayarlanması
 
 Hız kontrolünün ikinci yaygın biçimi, **uyarmaya uygulanan gerilimi değiştirmeksizin** yalnızca motorun endüvisine uygulanan gerilimin ($V_A$) değiştirilmesini içerir.
 
 > [!IMPORTANT]
-> **Devre Yapısı Kuralı:** Endüvi gerilimi kontrolünü uygulayabilmek için motorun **serbest uyarmalı** olması veya şönt motor düzeninde değişken gerilim kontrol edicinin (ör. DC-DC dönüştürücü) **uyarma sargısından sonra** konumlandırılması gereklidir. Kaynak gerilimi $V_T$ en sağda sabit kalırken uyartım sargısı gerilimi ve akımı ($I_F$) sabit tutulur; kontrol ediciden sonra endüviye giden $V_A$ gerilimi değiştirilir. **İki hız kontrol yöntemi aynı anda kullanılmaz.**
+> **Devre Yapısı Kuralı:** Endüvi gerilimi kontrolünü uygulayabilmek için motorun **serbest uyarmalı** olması veya şönt motor düzeninde değişken gerilim kontrol edicinin (ör. DC-DC dönüştürücü) **uyarma sargısından sonra** konumlandırılması gereklidir. Kaynak gerilimi $V_T$ sabit kalırken uyartım sargısı gerilimi ve akımı ($I_F$) sabit tutulur; kontrol ediciden sonra endüviye giden $V_A$ gerilimi değiştirilir. **İki hız kontrol yöntemi aynı anda kullanılmaz.**
 
-##### Fiziksel İşleyiş ($V_A$ Artırılırsa Ne Olur?)
+##### Fiziksel İşleyiş (VA Artırılırsa Ne Olur?)
 
 $k$ ve $\phi$ sabit tutulurken endüvi gerilimi $V_A$ artırıldığında:
 
@@ -3193,11 +3190,11 @@ $$\tau_{ind} = k \phi I_A \quad (I_A \uparrow \;\text{ise}\; \tau_{ind} \uparrow
 
 Artan moment yük momentini aştığı için hız yükselir ve kararlı durum dengesi kurulur:
 
-$$\tau_{ind} > \tau_{yük} \;\Longrightarrow\; \omega \uparrow \;\Longrightarrow\; (E_A = k\phi\omega) \;\Longrightarrow\; E_A \uparrow$$
+$$\tau_{ind} > \tau_{\text{yük}} \;\Longrightarrow\; \omega \uparrow \;\Longrightarrow\; (E_A = k\phi\omega) \;\Longrightarrow\; E_A \uparrow$$
 
 $$I_A = \frac{V_A - E_A}{R_A} \quad (E_A \uparrow \;\text{ise}\; I_A \downarrow) \;\Longrightarrow\; \tau_{ind} = k\phi I_A \downarrow$$
 
-Böylece kararlı durumda yeniden $\tau_{ind} = \tau_{yük}$ eşitliği sağlanır; ancak bu denge **daha yüksek bir hızda** gerçekleşir.
+Böylece kararlı durumda yeniden $\tau_{ind} = \tau_{\text{yük}}$ eşitliği sağlanır; ancak bu denge **daha yüksek bir hızda** gerçekleşir.
 
 ##### Moment-Hız Karakteristiği Üzerindeki Etkisi
 
@@ -3207,7 +3204,7 @@ Akı sabit olduğu için $\omega_m - \tau_{ind}$ karakteristiğinin **eğimi de�
 
 ---
 
-#### 9.1.3 Endüvi Devresine Seri Direnç ($R_{ek}$) Bağlama
+#### 9.1.3 Endüvi Devresine Seri Direnç (Rek) Bağlama
 
 Endüvi devresine seri bir $R_{ek}$ direnci eklendiğinde, endüvi uçlarındaki etkin gerilim $V_A'$ düşer ve hız azalır:
 
@@ -3233,14 +3230,14 @@ Bir DA motorunun çalışma sınırlarını belirleyen beş temel anma parametre
 * **$\tau_{\max}$:** Endüvi akımı sınırına karşılık gelen maksimum moment.
 * **$I_{F,\max}$:** Uyartım sargısından geçebilecek maksimum uyartım akımı sınırı.
 
-Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımında çalıştığında ($V_{A,\max}$ ve $I_{A,\max}$ sağlanırken), **temel hız (baz hız)** olarak da bilinen **nominal (anma) hız** değerine ($n_{anma}$ / $n_{baz}$) ulaşır.
+Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımında çalıştığında ($V_{A,\max}$ ve $I_{A,\max}$ sağlanırken), **temel hız (baz hız)** olarak da bilinen **nominal (anma) hız** değerine ($n_{\text{anma}}$ / $n_{\text{baz}}$) ulaşır.
 
 > [!IMPORTANT]
 > **Sıralı Kontrol Prensibi:** $V_A$ ve $R_F$ hız kontrol yöntemleri **eş zamanlı değil, sırasıyla dönüşümlü olarak** devreye alınır:
-> * **Anma hızına kadar ($0 \le n \le n_{baz}$):** **Endüvi gerilimi ($V_A$) kontrolü** uygulanır.
-> * **Anma hızının üzerinde ($n > n_{baz}$):** **Uyartım direnci ($R_F$) kontrolü** uygulanır.
+> * **Anma hızına kadar ($0 \le n \le n_{\text{baz}}$):** **Endüvi gerilimi ($V_A$) kontrolü** uygulanır.
+> * **Anma hızının üzerinde ($n > n_{\text{baz}}$):** **Uyartım direnci ($R_F$) kontrolü** uygulanır.
 
-##### Neden $R_F$ Direnç Kontrolü Anma Hızının Altında Kullanılamaz?
+##### Neden RF Direnç Kontrolü Anma Hızının Altında Kullanılamaz?
 * Hızın düşük olması için manyetik akının ($\phi$) yüksek olması gerekir.
 * Akının yüksek olması için $I_F$ akımının yüksek olması, yani $R_F$'nin düşük olması gerekir.
 * Motor anma hızında çalışırken $I_F$ zaten **maksimum anma değerine ($I_{F,\max}$)** ulaşmıştır.
@@ -3256,13 +3253,13 @@ Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımı
      $$P_{\max} = \tau_{\max} \omega$$
 
 2. **Anma Hızının Üzerinde ($R_F$ Kontrolü — Sabit Güç / Moment Zayıflatma Bölgesi):**
-   * Anma hızından ($n_{baz}$) itibaren güç $P_{\max}$ değerine ulaşır; anma gücünden fazlası talep edilemez ve **güç sabit kalır**.
+   * Anma hızından ($n_{\text{baz}}$) itibaren güç $P_{\max}$ değerine ulaşır; anma gücünden fazlası talep edilemez ve **güç sabit kalır**.
    * $\tau = P / \omega$ olduğundan, hız arttıkça maksimum moment hiperbolik olarak **azalır** ($\tau_{\max} \propto 1/\omega$). Bu nedenle **$R_F$ kontrolü yöntemi "moment zayıflatma yöntemi" olarak da bilinir**.
    * Anma hızının üzerine çıkılırken $R_F$ artırılır:
      $$R_F \uparrow \;\Longrightarrow\; I_F \downarrow \;\Longrightarrow\; \phi \downarrow \;\Longrightarrow\; \omega \uparrow$$
    * Burada direnç arttığı için sargıdan geçen $I_F$ akımı azaldığından uyartım sargısında **ısınma veya yanma durumu ortaya çıkmaz**.
 
-*(Not: Yukarıdaki güç sınırı grafiğinde $n > n_{baz}$ bölgesi eksen üzerinde "$V_F$ kontrol" şeklinde etiketlenmiş olsa da şönt motor anlatımında bu bölge $R_F$ direnç kontrolü ile uyartım akımının/akının azaltılmasına karşılık gelmektedir.)*
+*(Not: Aşağıdaki güç sınırı grafiğinde $n > n_{\text{baz}}$ bölgesi eksen üzerinde "$V_F$ kontrol" şeklinde etiketlenmiş olsa da şönt motor anlatımında bu bölge $R_F$ direnç kontrolü ile uyartım akımının/akının azaltılmasına karşılık gelmektedir.)*
 
 ![Endüvi Gerilimi (VA) ve Uyartım Direnci (RF) Kontrolünde Maksimum Moment Sınırı](images/da_guc_moment_siniri_moment.png)
 
@@ -3270,8 +3267,8 @@ Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımı
 
 | Hız Bölgesi | Uygulanan Yöntem | Akı ($\phi$) ve Uyartım ($I_F$) | Maksimum Moment ($\tau_{\max}$) | Maksimum Güç ($P_{\max}$) | Karakteristik Özelliği |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **$0 < n \le n_{baz}$** | Endüvi Gerilimi ($V_A$) Kontrolü | Sabit (Maksimum) | **Sabit** ($\tau_{\max} = k\phi I_{A,\max}$) | Hızla doğrusal artar ($P_{\max} = \tau_{\max}\omega$) | Sabit Moment Bölgesi |
-| **$n > n_{baz}$** | Uyartım Direnci ($R_F$) Kontrolü | $R_F \uparrow \Rightarrow I_F \downarrow \Rightarrow \phi \downarrow$ | Hız arttıkça azalır ($\tau_{\max} = P_{\max}/\omega$) | **Sabit** (Anma Gücü) | Sabit Güç / Moment Zayıflatma Bölgesi |
+| **$0 < n \le n_{\text{baz}}$** | Endüvi Gerilimi ($V_A$) Kontrolü | Sabit (Maksimum) | **Sabit** ($\tau_{\max} = k\phi I_{A,\max}$) | Hızla doğrusal artar ($P_{\max} = \tau_{\max}\omega$) | Sabit Moment Bölgesi |
+| **$n > n_{\text{baz}}$** | Uyartım Direnci ($R_F$) Kontrolü | $R_F \uparrow \Rightarrow I_F \downarrow \Rightarrow \phi \downarrow$ | Hız arttıkça azalır ($\tau_{\max} = P_{\max}/\omega$) | **Sabit** (Anma Gücü) | Sabit Güç / Moment Zayıflatma Bölgesi |
 
 ---
 
@@ -3279,7 +3276,7 @@ Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımı
 
 #### 📌 Uygulama Örneği 1: Şönt DA Motorda Uyartım Direnci Kontrolü
 
-**Soru:** $100\text{-hp}$, $250\text{ V}$, $1200\text{ d/d}$'lık, $0.03\ \Omega$ endüvi direncine ve $41.67\ \Omega$ uyartım direncine sahip bir şönt DA motoru verilmiştir. Motor kompanzasyon sargılarına sahip olduğundan endüvi reaksiyonu etkileri ihmal edililebilir. Mekanik ve demir kayıpları bu problemde ihmal edilmektedir. Motor $126\text{ A}$'lik bir giriş akımı ile bir yükü döndürmektedir ve $1103\text{ d/d}$'lık bir başlangıç hızına sahiptir. Problemi basitleştirmek için motorda endüvi akımının sabit kaldığını kabul ediniz. Mıknatıslanma eğrisi $n_0 = 1200\text{ dev/dak}$ hızında verilmiş olup uyartım direnci $50\ \Omega$'a getirildiği zaman motorun hızını bulunuz.
+**Soru:** $100\text{ hp}$, $250\text{ V}$, $1200\text{ d/d}$'lık, $0.03\ \Omega$ endüvi direncine ve $41.67\ \Omega$ uyartım direncine sahip bir şönt DA motoru verilmiştir. Motor kompanzasyon sargılarına sahip olduğundan endüvi reaksiyonu etkileri ihmal edilebilir. Mekanik ve demir kayıpları bu problemde ihmal edilmektedir. Motor $126\text{ A}$'lik bir giriş akımı ile bir yükü döndürmektedir ve $1103\text{ d/d}$'lık bir başlangıç hızına sahiptir. Problemi basitleştirmek için motorda endüvi akımının sabit kaldığını kabul ediniz. Mıknatıslanma eğrisi $n_0 = 1200\text{ dev/dak}$ hızında verilmiş olup uyartım direnci $50\ \Omega$'a getirildiği zaman motorun hızını bulunuz.
 
 **Verilenler:**
 * $V_T = 250\text{ V}$, $R_A = 0.03\ \Omega$
@@ -3319,12 +3316,12 @@ Mıknatıslanma eğrisinden:
 ![Örnek 1 İçin 1200 dev/dak Hızındaki Mıknatıslanma Eğrisi](images/da_miknatislanma_egri_9_9.png)
 
 **Adım 4 — Yeni Hızın Hesaplanması:**
-$$\frac{\phi_1}{\phi_2} = \frac{268}{250} \approx 1.076$$
-$$n_2 = \frac{\phi_1}{\phi_2} n_1 = \frac{268}{250} \times 1103 = \mathbf{1187\text{ d/d}}$$
+$$\frac{\phi_1}{\phi_2} = \frac{268}{250} = 1.072$$
+$$n_2 = \frac{\phi_1}{\phi_2} n_1 = \frac{268}{250} \times 1103 \approx \mathbf{1182\text{ d/d}}$$
 
-*(Not: $268/250$ oranı doğrudan $1.072$ ve $1.072 \times 1103 = 1182.4\text{ d/d}$ verir; grafikten okuma yuvarlamasına bağlı olarak $1.076$ ile yaklaşık $1187\text{ d/d}$ elde edilir.)*
+*(Not: Grafik üzerinden okuma hassasiyetine bağlı olarak $\phi_1/\phi_2 \approx 1.076$ alındığında hız yaklaşık $1187\text{ d/d}$ olarak da hesaplanabilir.)*
 
-**Sonuç:** Beklenildiği gibi $R_F$ direnci artırıldığında uyarma akımı ve akı azalmış, motor devri $1103\text{ d/d}$'dan $1187\text{ d/d}$'ya yükselmiştir ($R_F \uparrow \Rightarrow I_F \downarrow \Rightarrow \phi \downarrow \Rightarrow \omega \uparrow$).
+**Sonuç:** Beklenildiği gibi $R_F$ direnci artırıldığında uyarma akımı ve akı azalmış, motor devri $1103\text{ d/d}$'dan $1182\text{ d/d}$'ya yükselmiştir ($R_F \uparrow \Rightarrow I_F \downarrow \Rightarrow \phi \downarrow \Rightarrow \omega \uparrow$).
 
 ---
 
@@ -3510,7 +3507,7 @@ $$\tau_{ind} = \frac{E_A I_A}{\omega} = \frac{(246\text{ V})(50\text{ A})}{(3690
 
 1. **Uç Gerilimini ($V_T$) Değiştirmek (Etkin Yöntem):**
    $$\omega = \frac{V_T}{\sqrt{Kc}}\,\frac{1}{\sqrt{\tau_{ind}}} - \frac{R_A + R_S}{Kc}$$
-   Uç gerilimi $V_T$ artırılırsa, denklemdeki ilk terim büyür ve verilen herhangi bir yük momenti için **daha yüksek bir hız** elde edilir. Günümüzde yarıiletken güç-kontrol devrelerinin (kıyıcılar / doğrultucular) gelişmesiyle değişken uç gerilimi elde edilmesi verimli şekilde başarıyla gerçekleştirilmektedir.
+   Uç gerilimi $V_T$ artırılırsa, denklemdeki ilk terim büyür ve verilen herhangi bir yük momenti için **daha yüksek bir hız** elde edilir. Günümüzde yarı iletken güç-kontrol devrelerinin (kıyıcılar / doğrultucular) gelişmesiyle değişken uç gerilimi elde edilmesi verimli şekilde başarıyla gerçekleştirilmektedir.
 
 2. **Seri Direnç Eklemek (Yol Alma Amaçlı):**
    Motor devresine seri direnç bağlanarak da hız düşürülebilir; ancak bu teknik ilave $I_A^2 R_{ek}$ kayıpları oluşturacağından **sadece bazı motorların yol alması (kalkınması) sırasında aralıklı periyotlar için** kullanılır.
@@ -3521,7 +3518,7 @@ $$\tau_{ind} = \frac{E_A I_A}{\omega} = \frac{(246\text{ V})(50\text{ A})}{(3690
 
 | Motor Tipi | Akı Davranışı | Moment Bağıntısı | Moment-Hız Karakteristiği | Etkin Hız Kontrol Yöntemleri | Kritik İşletme Notu |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Şönt / Serbest Uyarmalı DA** | $I_F$ ile ayarlanabilir ($\phi \approx \text{sbt}$) | $\tau_{ind} = K \phi I_A$ | Doğrusal, yükle hafifçe düşen (sert karakteristik) | 1. $V_A$ kontrolü ($n \le n_{baz}$)<br>2. $R_F$ kontrolü ($n > n_{baz}$)<br>3. Seri $R_{ek}$ (müsrif/nadir) | $R_F$ kontrolü anma hızı altında sargı yakma riskinden dolayı kullanılmaz |
+| **Şönt / Serbest Uyarmalı DA** | $I_F$ ile ayarlanabilir ($\phi \approx \text{sbt}$) | $\tau_{ind} = K \phi I_A$ | Doğrusal, yükle hafifçe düşen (sert karakteristik) | 1. $V_A$ kontrolü ($n \le n_{\text{baz}}$)<br>2. $R_F$ kontrolü ($n > n_{\text{baz}}$)<br>3. Seri $R_{ek}$ (müsrif/nadir) | $R_F$ kontrolü anma hızı altında sargı yakma riskinden dolayı kullanılmaz |
 | **Kalıcı Mıknatıslı (PMDC)** | Kalıcı mıknatıs ($\phi = \text{sbt}$) | $\tau_{ind} = K \phi_{res} I_A$ | Doğrusal, şönt motor ile aynı yapıda | 1. Endüvi gerilimi ($V_A$) kontrolü<br>2. Endüvi direnci kontrolü | Uyartım bakır kaybı yok; aşırı $I_A$ ve aşırı ısınmada demanyetizasyon riski |
 | **Seri DA Motor** | Yükle değişir ($\phi = c I_A$, doymaya kadar) | $\tau_{ind} = K c I_A^2$ | Keskin düşen hiperbolik ($\omega \propto 1/\sqrt{\tau_{ind}}$) | 1. Uç gerilimi ($V_T$) kontrolü (tek etkin yol)<br>2. Seri direnç (yalnızca yol alma) | Amper başına en yüksek moment; **kesinlikle boşta çalıştırılmaz!** |
 
@@ -3575,7 +3572,7 @@ Kompunt DA motorların eşdeğer devrelerinde iki uyarma bobini ($L_S$ ve $L_F$)
 * **Diferansiyel Kompunt (Kare `■`):** Akım bir uyarma bobininde noktaya doğru akarken diğer bobinde noktadan dışa doğru akarsa, oluşan MMK'ler birbirinden **çıkarılır**. Eşdeğer devre şemalarında **kareler** diferansiyel kompunt bağlantıyı temsil eder.
 
 > [!NOTE]
-> gösterilen eşdeğer devre şemalarında hem eklemeli hem de diferansiyel durumları tek çizim üzerinde gösterebilmek için **yuvarlak noktalar** eklemeli kompuntu, **kareler** ise diferansiyel kompuntu simgeler.
+> Yukarıda gösterilen eşdeğer devre şemalarında hem eklemeli hem de diferansiyel durumları tek çizim üzerinde gösterebilmek için **yuvarlak noktalar** eklemeli kompuntu, **kareler** ise diferansiyel kompuntu simgeler.
 
 ---
 
@@ -3598,9 +3595,9 @@ $$I_F = \frac{V_T}{R_F}$$
 *(Burada $R_F$, toplam şönt uyartım devresi direncini ifade eder; ayar reostası $R_{adj}$ varsa devre direncine dahildir.)*
 
 > [!TIP]
-> **Kısa Şönt Bağlantıda Fark:** Kısa şönt bağlantıda seri sargıdan $I_A$ yerine hat akımı $I_L$ geçtiğinden, uç gerilimi denklemi $V_T = E_A + I_A R_A + I_L R_S$ ve şönt akımı $I_F = (V_T - I_L R_S)/R_F$ biçimindedir. Bununla birlikte pratik analizlerde ve ders sunumlarında standart kompunt denklemleri yukarıdaki uzun şönt formunda kullanılır.
+> **Kısa Şönt Bağlantıda Fark:** Kısa şönt bağlantıda seri sargıdan $I_A$ yerine hat akımı $I_L$ geçtiğinden, uç gerilimi denklemi $V_T = E_A + I_A R_A + I_L R_S$ ve şönt akımı $I_F = (V_T - I_L R_S)/R_F$ biçimindedir. Bununla birlikte pratik analizlerde standart kompunt denklemleri yukarıdaki uzun şönt formunda kullanılır.
 
-#### Net Manyetomotor Kuvvet ($F_{net}$) ve Etkin Şönt Uyarma Akımı ($I_F^*$)
+#### Net Manyetomotor Kuvvet ve Etkin Şönt Uyarma Akımı
 
 Kompunt motordaki net manyetomotor kuvvet ($F_{net}$), şönt MMK'si ($F_F$), seri sargı MMK'si ($F_{SE}$) ve endüvi reaksiyonu MMK'sinin ($F_{AR}$) bileşkesidir:
 
@@ -3614,7 +3611,7 @@ $$I_F^* = I_F \pm \frac{N_{SE}}{N_F} I_A - \frac{F_{AR}}{N_F}$$
 * **$-$ işareti:** **Diferansiyel kompunt** DA motor için geçerlidir (seri sargı akısı şönt akısını zayıflatır).
 * **$N_F$:** Şönt uyartım sargısının kutup başına sarım sayısı.
 * **$N_{SE}$:** Seri uyartım sargısının kutup başına sarım sayısı.
-* **$F_{AR}$:** Endüvi reaksiyonunun demagnetize edici MMK'si (kompanzasyon sargısı varsa $F_{AR} = 0$ alınır).
+* **$F_{AR}$:** Endüvi reaksiyonunun demanyetize edici MMK'si (kompanzasyon sargısı varsa $F_{AR} = 0$ alınır).
 
 ---
 
@@ -3654,7 +3651,7 @@ Diferansiyel kompunt DA motorda şönt MMK ile seri MMK birbirinden çıkarılı
 4. Hızın artması yük altında $I_A$'yı daha fazla artırır; bu da akıyı daha fazla azaltıp hızı tekrar artırır.
 
 > [!CAUTION]
-> **Kararsızlık ve Kaçma Tehlikesi:** Diferansiyel kompunt motor **kararsız ve kaçmaya meyillidir** ( görüldüğü gibi $\tau_{ind}$ arttıkça hız $n_m$ yukarı doğru bükülerek artar). Bu kararsızlık, bir şönt motorun endüvi reaksiyonundan kaynaklanan hız yükselmesinden bile çok daha kötü bir durumdur. Bu nedenle diferansiyel kompunt DA motor **herhangi bir pratik uygulama için kullanılamayacak kadar kötüdür ve kararlılık problemlerinden dolayı bilerek kullanılmaz.**
+> **Kararsızlık ve Kaçma Tehlikesi:** Diferansiyel kompunt motor **kararsız ve kaçmaya meyillidir** (aşağıdaki grafikte görüldüğü gibi $\tau_{ind}$ arttıkça hız $n_m$ yukarı doğru bükülerek artar). Bu kararsızlık, bir şönt motorun endüvi reaksiyonundan kaynaklanan hız yükselmesinden bile çok daha kötü bir durumdur. Bu nedenle diferansiyel kompunt DA motor **herhangi bir pratik uygulama için kullanılamayacak kadar kötüdür ve kararlılık problemlerinden dolayı bilerek kullanılmaz.**
 
 ![Diferansiyel Kompunt DA Motor Moment-Hız Karakteristiği](images/da_diferansiyel_kompunt_karakteristik_9_26.png)
 
@@ -3683,7 +3680,7 @@ Diferansiyel kompunt DA motorda şönt MMK ile seri MMK birbirinden çıkarılı
 #### 📌 Uygulama Örneği 1: 100-hp Kompunt DA Motor Hız Analizi
 
 **Soru Metni:**
-$100\text{-hp}$, $250\text{ V}$ **kompanzasyon sargılı** bir kompunt DA motoru, seri sargıyı kapsayacak şekilde $0.04\,\Omega$'luk bir iç dirence sahiptir. Şönt uyarmada kutup başına $1000$ sarım ($N_F = 1000$) ve seri sargıda kutup başına $3$ sarım ($N_{SE} = 3$) vardır. Makina ve $n_0 = 1200\text{ dev/dak}$ hızında alınmış mıknatıslanma eğrisi verilmiştir. **Boşta**, uyarma direnci motor $1200\text{ dev/dak}$'da dönecek şekilde ayarlanmıştır. Çekirdek, mekanik ve dağılma kayıpları ihmal edilebilir.
+$100\text{ hp}$, $250\text{ V}$ **kompanzasyon sargılı** bir kompunt DA motoru, seri sargıyı kapsayacak şekilde $0.04\,\Omega$'luk bir iç dirence sahiptir. Şönt uyarmada kutup başına $1000$ sarım ($N_F = 1000$) ve seri sargıda kutup başına $3$ sarım ($N_{SE} = 3$) vardır. Makinanın eşdeğer devresi ve $n_0 = 1200\text{ dev/dak}$ hızında alınmış mıknatıslanma eğrisi aşağıda verilmiştir. **Boşta**, uyarma direnci motor $1200\text{ dev/dak}$'da dönecek şekilde ayarlanmıştır. Çekirdek, mekanik ve dağılma kayıpları ihmal edilebilir.
 * **(a)** Makinanın **boştaki şönt uyarma akımı** nedir?
 * **(b)** Motor **eklemeli kompunt** ise $I_A = 200\text{ A}$ iken hızını bulunuz.
 * **(c)** Motor **diferansiyel kompunt** ise $I_A = 200\text{ A}$ iken hızını bulunuz.
@@ -3777,11 +3774,11 @@ flowchart LR
     Pout --> Verim["Verim (η = Pout / Pin * 100%)"]
 ```
 
-#### 1. Bakır Kayıpları ve Sargı Dirençlerinin ($R_A, R_F$) Deneysel Belirlenmesi
+#### 1. Bakır Kayıpları ve Sargı Dirençlerinin Deneysel Belirlenmesi
 
 Motordaki bakır kayıpları, makinanın akım bilgileri ile endüvi ve uyarma devresi dirençlerinden ($P_A = I_A^2 R_A$ ve $P_F = I_F^2 R_F$) hesaplanır. Bu iki direncin deneysel olarak belirlenmesi şu prosedürlerle yapılır:
 
-##### Endüvi Devresi Direncinin ($R_A$) Belirlenmesi (Kilitli Rotor Deneyi)
+##### Endüvi Devresi Direncinin Belirlenmesi (Kilitli Rotor Deneyi)
 1. Motorun dönmemesi için **rotor mekanik olarak tutulur (kilitlenir)**.
 2. Endüvi uçlarına **küçük bir doğru gerilim** uygulanır.
 3. Endüviden akan akım, makinanın **nominal (tam yük) endüvi akımına** eşit olana kadar uygulanan bu gerilim artırılıp ayarlanır.
@@ -3794,19 +3791,19 @@ Motordaki bakır kayıpları, makinanın akım bilgileri ile endüvi ve uyarma d
 > 1. **Soğutma Etkisi:** Motor normal çalışma sırasında dönerken oluşan hava akımı ve soğutma etkisi, rotor hareketsiz tutulduğu bu deney durumunda oluşmaz (sıcaklık daha yüksek çıkabilir).
 > 2. **Deri Olayı (Skin Effect):** Normal çalışma sırasında rotor iletkenlerinde alternatif (AA) gerilim ve akım değişimi indüklendiği için, iletken kesitinde akım dağılımını yüzeye iterek endüvi direncini bir miktar artıran **deri olayı** mevcuttur (DA ölçümünde bu etki görülmez).
 
-##### Uyarma Devresi Direncinin ($R_F$) Belirlenmesi
+##### Uyarma Devresi Direncinin Belirlenmesi
 * Uyarma devresine **nominal uyarma gerilimi** uygulanır ve devreden geçen uyarma akımı ölçülür.
 * Uyarma direnci $R_F$, uygulanan uyarma geriliminin oluşan uyarma akımına oranıdır:
   $$R_F = \frac{V_{F,\text{nominal}}}{I_{F,\text{nominal}}}$$
 
-#### 2. Fırça Gerilim Düşümü Kayıpları ($P_{brush}$)
+#### 2. Fırça Gerilim Düşümü Kayıpları
 
 * Fırça düşümü kayıpları kimi analizlerde bakır kayıpları ile birlikte yaklaşık olarak ele alınabilir.
 * Ayrı olarak hesaplanmak istendiğinde, kullanılan belirli bir fırça tipi için akıma karşı temas potansiyeli eğrisinden fırça gerilim düşümü ($V_{BD}$) belirlenir.
 * Fırça düşümü kayıp gücü, fırça gerilim düşümü $V_{BD}$ ile endüvi akımının çarpımına eşittir:
   $$P_{brush} = V_{BD} I_A$$
 
-#### 3. Çekirdek ve Mekanik Kayıplar: Boştaki Dönme Kayıpları ($P_{rot}$)
+#### 3. Çekirdek ve Mekanik Kayıplar: Boştaki Dönme Kayıpları
 
 Çekirdek kayıpları ($P_{core}$) ve mekanik kayıplar ($P_{mech}$) uygulamada genellikle **birlikte** belirlenir:
 * Bir motorun **boşta** ve **nominal hızına yakın bir hızda** serbestçe dönmesine izin verilirse, milde mekanik yük olmadığından motorun **çıkış gücü sıfırdır** ($P_{out} = 0$).
@@ -3832,7 +3829,7 @@ $$\eta = \frac{P_{out}}{P_{in}} \times 100\%$$
 #### 📌 Uygulama Örneği 2: 50-hp Şönt DA Motorun Çıkış Gücü ve Verimi
 
 **Soru Metni:**
-$50\text{-hp}$, $250\text{-V}$, $1200\text{ dev/dak}$ şönt DA motoru $5\text{ A}$'lik bir nominal uyarma akımına ve $170\text{ A}$ nominal endüvi akımına sahiptir. Rotor tutulduğu zaman $10.2\text{ V}$'luk bir endüvi gerilimi $170\text{ A}$'lik akım üretir ve $250\text{ V}$'luk uyarma gerilimi $5\text{ A}$'lik bir uyarma akımı akışı üretir. Fırça gerilim düşümü $2\text{ V}$ kabul edilir. Boşta $240\text{ V}$'a eşit bir uç gerilimi ile endüvi akımı $13.2\text{ A}$'e, uyarma akımı $4.8\text{ A}$'e ve motorun hızı $1150\text{ dev/dk}$'ya eşittir.
+$50\text{ hp}$, $250\text{ V}$, $1200\text{ dev/dak}$ şönt DA motoru $5\text{ A}$'lik bir nominal uyarma akımına ve $170\text{ A}$ nominal endüvi akımına sahiptir. Rotor tutulduğu zaman $10.2\text{ V}$'luk bir endüvi gerilimi $170\text{ A}$'lik akım üretir ve $250\text{ V}$'luk uyarma gerilimi $5\text{ A}$'lik bir uyarma akımı oluşturur. Fırça gerilim düşümü $2\text{ V}$ kabul edilir. Boşta $240\text{ V}$'a eşit bir uç gerilimi ile endüvi akımı $13.2\text{ A}$'e, uyarma akımı $4.8\text{ A}$'e ve motorun hızı $1150\text{ dev/dak}$'ya eşittir.
 * **(a)** Bu motorun **çıkış gücü nominal koşullarda** ne kadardır?
 * **(b)** Motorun **verimi** nedir?
 
@@ -3894,23 +3891,23 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 | **Manyetomotor Kuvvet (MMK)** | $\mathcal{F} = N i = \phi \mathcal{R} = H l_c$ | $\text{A}\cdot\text{sarım}$ ($\text{A}\cdot\text{turns}$) |
 | **Relüktans ve Permeans** | $\mathcal{R} = \dfrac{l_c}{\mu A}, \quad \mathcal{P} = \dfrac{1}{\mathcal{R}}$ | $\mu = \mu_r \mu_0$, $\mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$ |
 | **Akı Yoğunluğu ve Akı** | $B = \mu H, \quad \phi = B A = \dfrac{\mathcal{F}}{\mathcal{R}}$ | Hava aralığında saçaklanma kesit alanını büyütür |
-| **Demir (Çekirdek) Kaybı** | $P_i = P_h + P_e = \eta B_m^{1.6} f V + K_e B_m^2 f^2 t^2 V^2$ | Girdap kaybı sac kalınlığının karesiyle ($t^2$) orantılıdır |
-| **Faraday ve Lenz Yasaları** | $e_{\text{ind}} = -N \dfrac{d\phi}{dt} = \dfrac{d\lambda}{dt}$ | Eksi işareti akı değişimine karşı koyan yönü gösterir |
-| **Lorentz Kuvveti & Hareket EMK'sı** | $\mathbf{F} = i(\mathbf{l} \times \mathbf{B}), \quad e_{\text{ind}} = (\mathbf{v} \times \mathbf{B}) \cdot \mathbf{l}$ | Sırasıyla motor ve generatör çalışmasının temelidir |
+| **Demir (Çekirdek) Kaybı** | $P_i = P_h + P_e = \eta B_m^{1.6} f V + K_e B_m^2 f^2 t^2 V$ | Girdap kaybı sac kalınlığının karesiyle ($t^2$) orantılıdır |
+| **Faraday ve Lenz Yasaları** | $e_{\text{ind}} = -N \dfrac{d\phi}{dt} = -\dfrac{d\lambda}{dt}$ | Eksi işareti akı değişimine karşı koyan yönü gösterir |
+| **Lorentz Kuvveti ve Hareket EMK'sı** | $\mathbf{F} = i(\mathbf{l} \times \mathbf{B}), \quad e_{\text{ind}} = (\mathbf{v} \times \mathbf{B}) \cdot \mathbf{l}$ | Sırasıyla motor ve generatör çalışmasının temelidir |
 
 ### 11.2. Tek Fazlı Transformatörler, Deneyler ve Ototransformatörler
 
 | Konu | Temel Formüller | Kritik Kurallar |
 | :--- | :--- | :--- |
-| **İdeal Trafo & Sinüzoidal EMK** | $a = \dfrac{N_1}{N_2} = \dfrac{\tilde{E}_1}{\tilde{E}_2} = \dfrac{\tilde{I}_2}{\tilde{I}_1}, \quad E = 4.44 f N \Phi_m$ | Empedans indirgeme: $Z'_L = a^2 Z_L$ (sekonder $\to$ primer) |
-| **Gerçek Trafo & Uyartım Kolu** | $\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1(R_1 + jX_1), \quad \tilde{E}_2 = \tilde{V}_2 + \tilde{I}_2(R_2 + jX_2)$ | $\tilde{I}_\Phi = \tilde{I}_c + \tilde{I}_m, \quad \tilde{I}_1 = \tilde{I}_\Phi + \dfrac{\tilde{I}_2}{a}$ |
+| **İdeal Trafo ve Sinüzoidal EMK** | $a = \dfrac{N_1}{N_2} = \dfrac{\tilde{E}_1}{\tilde{E}_2} = \dfrac{\tilde{I}_2}{\tilde{I}_1}, \quad E = 4.44 f N \Phi_m$ | Empedans indirgeme: $Z'_L = a^2 Z_L$ (sekonder $\to$ primer) |
+| **Gerçek Trafo ve Uyartım Kolu** | $\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1(R_1 + jX_1), \quad \tilde{E}_2 = \tilde{V}_2 + \tilde{I}_2(R_2 + jX_2)$ | $\tilde{I}_\Phi = \tilde{I}_c + \tilde{I}_m, \quad \tilde{I}_1 = \tilde{I}_\Phi + \dfrac{\tilde{I}_2}{a}$ |
 | **Yaklaşık Eşdeğer Devre** | $R_{e1} = R_1 + a^2 R_2, \quad X_{e1} = X_1 + a^2 X_2$ | $\tilde{V}_1 = a\tilde{V}_2 + \tilde{I}_p(R_{e1} + jX_{e1})$ |
 | **Gerilim Regülasyonu ($VR\%$)** | $VR\% = \dfrac{V_{2NL} - V_{2FL}}{V_{2FL}} \times 100 = \dfrac{V_1 - aV_2}{aV_2} \times 100$ | Kapasitif (ileri) yükte $VR\%$ sıfır veya negatif olabilir |
-| **Verim ve Maksimum Verim** | $\eta = \dfrac{P_o}{P_o + P_m + P_{cu}}, \quad I_{p\eta} = \sqrt{\dfrac{P_m}{R_{e1}}} = I_{pfl}\sqrt{\dfrac{P_m}{P_{cuf1}}}$ | Maksimum verim şartı: $P_{cu} = P_m$ |
+| **Verim ve Maksimum Verim** | $\eta = \dfrac{P_o}{P_o + P_m + P_{cu}}, \quad I_{p\eta} = \sqrt{\dfrac{P_m}{R_{e1}}} = I_{pfl}\sqrt{\dfrac{P_m}{P_{cufl}}}$ | Maksimum verim şartı: $P_{cu} = P_m$ |
 | **Açık Devre Deneyi (AG Tarafı)** | $S_{oc} = V_{oc}I_{oc}, \quad Q_{oc} = \sqrt{S_{oc}^2 - P_{oc}^2}, \quad R_{cL} = \dfrac{V_{oc}^2}{P_{oc}}, \quad X_{mL} = \dfrac{V_{oc}^2}{Q_{oc}}$ | Anma gerilimi ve frekansında uygulanır; demir kaybını ölçer |
 | **Kısa Devre Deneyi (YG Tarafı)** | $R_{eH} = \dfrac{P_{sc}}{I_{sc}^2}, \quad Z_{eH} = \dfrac{V_{sc}}{I_{sc}}, \quad X_{eH} = \sqrt{Z_{eH}^2 - R_{eH}^2}$ | Anma akımında yapılır; bakır kaybını ölçer |
 | **Optimum Tasarım Kriteri** | $I_H^2 R_H = I_L^2 R_L \implies R_H = a^2 R_L = 0.5 R_{eH}, \quad X_H = a^2 X_L = 0.5 X_{eH}$ | DC direnç ölçülemediğinde seri parametreleri ayırır |
-| **Ototransformatör** | $S_{oa} = S_o\left(1 + \dfrac{1}{a}\right)$ *(a konfigürasyonu)*, $\quad S_{oa} = V_{1a}I_{1a} = V_{2a}I_{2a}$ | Güç aktarımında indüksiyon $+$ iletim; elektriksel izolasyon yok |
+| **Ototransformatör** | $S_{oa} = S_o\left(1 + \dfrac{1}{a}\right)$ *(gerilim düşürücü (a) bağlantısı)*; $S_{oa} = V_{1a}I_{1a} = V_{2a}I_{2a}$ | Güç aktarımında indüksiyon $+$ iletim; elektriksel izolasyon yok |
 
 ### 11.3. Üç Fazlı Transformatörler ve Ölçüm Transformatörleri
 
@@ -3921,13 +3918,13 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 | **Gerilim Trafosu (GT)** | Sekonder anma: $115\text{ V}$ veya $120\text{ V}$; hatta **paralel** bağlanır | Yayılmış kapasitans riskine karşı sekonderin bir ucu topraklanır |
 | **Akım Trafosu (AT)** | Sekonder anma: $5\text{ A}$; hatta **seri** bağlanır | Sekonderi **asla açık devre bırakılmaz** ($\pm 2000\text{ V}$ piki!) |
 
-### 11.4. Doğru Akım (DC) Makinaları
+### 11.4. Doğru Akım (DA) Makinaları
 
 | Makina / Konu | Temel Denklemler | Kritik Davranış / Kural |
 | :--- | :--- | :--- |
-| **Genel DC Makina** | $E_A = K\phi\omega = K'\phi n, \quad \tau_{\text{ind}} = K\phi I_A, \quad \dfrac{E_A}{E_{A0}} = \dfrac{n}{n_0}$ | Komütatör içteki AC'yi uçta DC'ye çevirir |
+| **Genel DA Makina** | $E_A = K\phi\omega = K'\phi n, \quad \tau_{\text{ind}} = K\phi I_A, \quad \dfrac{E_A}{E_{A0}} = \dfrac{n}{n_0}$ | Komütatör içteki AC'yi uçta DC'ye çevirir |
 | **Hız Regülasyonu ($SR$)** | $SR = \dfrac{n_{nl} - n_{fl}}{n_{fl}} \times 100\%$ | Endüvi reaksiyonu $\phi$'yi azaltır; ara kutup $L\,di/dt$'yi, kompanzasyon alan bozulmasını önler |
-| **Şönt / Serbest Uyarmalı Motor** | $V_T = E_A + I_A R_A, \quad I_L = I_A + I_F, \quad I_F^* = I_F - \dfrac{\mathcal{F}_{AR}}{N_F}$ | $n \le n_{baz}$ için $V_A$ kontrolü (sabit moment); $n > n_{baz}$ için $R_F$ kontrolü (sabit güç) |
+| **Şönt / Serbest Uyarmalı Motor** | $V_T = E_A + I_A R_A, \quad I_L = I_A + I_F, \quad I_F^* = I_F - \dfrac{\mathcal{F}_{AR}}{N_F}$ | $n \le n_{\text{baz}}$ için $V_A$ kontrolü (sabit moment); $n > n_{\text{baz}}$ için $R_F$ kontrolü (sabit güç) |
 | **Seri DA Motor** | $I_A = I_S = I_L, \quad V_T = E_A + I_A(R_A + R_S), \quad \tau_{\text{ind}} = Kc I_A^2$ | Amper başına en yüksek moment; **kesinlikle boşta çalıştırılmaz!** |
-| **Kompunt DA Motor** | $V_T = E_A + I_A(R_A + R_S), \quad I_F^* = I_F \pm \dfrac{N_{SE}}{N_F}I_A - \dfrac{F_{AR}}{N_F}$ | Eklemeli ($+$): güvenli, hız yükle düşer; Diferansiyel ($-$): kararsız, kaçmaya meyilli |
+| **Kompunt DA Motor** | $V_T = E_A + I_A(R_A + R_S), \quad I_F^* = I_F \pm \dfrac{N_{SE}}{N_F}I_A - \dfrac{\mathcal{F}_{AR}}{N_F}$ | Eklemeli ($+$): güvenli, hız yükle düşer; Diferansiyel ($-$): kararsız, kaçmaya meyilli |
 | **Kayıplar ve Verim** | $P_{\text{in}} = V_T I_L, \quad P_{\text{conv}} = E_A I_A = \tau_{\text{ind}}\omega_m, \quad \eta = \dfrac{P_{\text{out}}}{P_{\text{in}}} \times 100\%$ | 5 kayıp: Bakır ($I^2R$), Fırça ($V_{BD}I_A$), Demir ($B^2 n^{1.5}$), Mekanik ($n^3$), Dağılma ($\approx \%1$) |
