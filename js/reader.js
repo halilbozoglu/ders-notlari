@@ -1,0 +1,319 @@
+(function () {
+  const THEME_KEY = 'site-theme';
+  const rawScript = document.getElementById('md-source');
+  let mdText = (rawScript ? rawScript.textContent : '').replace(/<\\\/script/gi, '</script');
+
+  // 1. Protect code blocks, inline code and Markdown images before math extraction
+  const codeBlocks = [];
+  mdText = mdText.replace(/```[\s\S]*?```/g, (m) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(m);
+    return `@@CODE_BLOCK_${idx}@@`;
+  });
+
+  const inlineCodes = [];
+  mdText = mdText.replace(/`[^`\n]+`/g, (m) => {
+    const idx = inlineCodes.length;
+    inlineCodes.push(m);
+    return `@@INLINE_CODE_${idx}@@`;
+  });
+
+  const imgTokens = [];
+  mdText = mdText.replace(/!\[[^\]]*\]\([^)\n]+\)/g, (m) => {
+    const idx = imgTokens.length;
+    imgTokens.push(m);
+    return `@@IMG_TOKEN_${idx}@@`;
+  });
+
+  // 2. Extract $$...$$ and $...$ math
+  const mathBlocks = [];
+  mdText = mdText.replace(/\$\$([\s\S]*?)\$\$/g, (_, expr) => {
+    const idx = mathBlocks.length;
+    mathBlocks.push(expr.trim());
+    return `\n\n@@MATH_BLOCK_${idx}@@\n\n`;
+  });
+
+  const mathInlines = [];
+  mdText = mdText.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, (full, prefix, expr) => {
+    const idx = mathInlines.length;
+    mathInlines.push(expr.trim());
+    return `${prefix}@@MATH_INLINE_${idx}@@`;
+  });
+
+  // Restore protected tokens before marked.parse
+  mdText = mdText.replace(/@@IMG_TOKEN_(\d+)@@/g, (_, i) => imgTokens[Number(i)]);
+  mdText = mdText.replace(/@@INLINE_CODE_(\d+)@@/g, (_, i) => inlineCodes[Number(i)]);
+  mdText = mdText.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, i) => codeBlocks[Number(i)]);
+
+  // 3. Parse Markdown
+  marked.setOptions({ gfm: true, breaks: false });
+  let html = marked.parse(mdText);
+
+  // 4. Restore math via KaTeX
+  html = html.replace(/(?:<p>)?@@MATH_BLOCK_(\d+)@@(?:<\/p>)?/g, (_, i) => {
+    const tex = mathBlocks[Number(i)];
+    try {
+      return `<div class="katex-block">${katex.renderToString(tex, { displayMode: true, throwOnError: false })}</div>`;
+    } catch (e) {
+      return `<div class="katex-block"><code>${tex}</code></div>`;
+    }
+  });
+
+  html = html.replace(/@@MATH_INLINE_(\d+)@@/g, (_, i) => {
+    const tex = mathInlines[Number(i)];
+    try {
+      return katex.renderToString(tex, { displayMode: false, throwOnError: false });
+    } catch (e) {
+      return `<code>${tex}</code>`;
+    }
+  });
+
+  const container = document.getElementById('content');
+  container.innerHTML = html;
+
+  // 5. Convert GitHub Alerts
+  const alertMeta = {
+    NOTE: { cls: 'note', icon: 'ℹ️', label: 'Not' },
+    TIP: { cls: 'tip', icon: '💡', label: 'İpucu' },
+    IMPORTANT: { cls: 'important', icon: '📌', label: 'Önemli' },
+    WARNING: { cls: 'warning', icon: '⚠️', label: 'Uyarı' },
+    CAUTION: { cls: 'caution', icon: '🛑', label: 'Dikkat' }
+  };
+
+  container.querySelectorAll('blockquote').forEach((bq) => {
+    const firstP = bq.querySelector('p');
+    if (!firstP) return;
+    const match = firstP.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*/i);
+    if (!match) return;
+    const type = match[1].toUpperCase();
+    const meta = alertMeta[type];
+    firstP.innerHTML = firstP.innerHTML.replace(match[0], '');
+    if (!firstP.innerHTML.trim()) firstP.remove();
+
+    const wrapper = document.createElement('div');
+    wrapper.className = `markdown-alert markdown-alert-${meta.cls}`;
+    wrapper.innerHTML = `<div class="markdown-alert-title"><span>${meta.icon}</span><span>${meta.label}</span></div><div class="markdown-alert-body"></div>`;
+    const body = wrapper.querySelector('.markdown-alert-body');
+    while (bq.firstChild) body.appendChild(bq.firstChild);
+    bq.replaceWith(wrapper);
+  });
+
+  // 6. Wrap standalone images in figure cards + enable lazy loading
+  container.querySelectorAll('img').forEach((im) => {
+    im.setAttribute('loading', 'lazy');
+  });
+
+  container.querySelectorAll('p').forEach((p) => {
+    const imgs = p.querySelectorAll('img');
+    if (imgs.length === 1 && p.textContent.trim() === '') {
+      const img = imgs[0];
+      const fig = document.createElement('figure');
+      fig.className = 'figure-box';
+      const clone = img.cloneNode(true);
+      clone.setAttribute('loading', 'lazy');
+      fig.appendChild(clone);
+      if (img.alt) {
+        const cap = document.createElement('figcaption');
+        cap.className = 'figure-caption';
+        cap.textContent = img.alt;
+        fig.appendChild(cap);
+      }
+      p.replaceWith(fig);
+    }
+  });
+
+  // 6.5 Wrap tables in scrollable container for mobile
+  container.querySelectorAll('table').forEach((tbl) => {
+    if (tbl.parentElement && tbl.parentElement.classList.contains('table-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+
+  // 7. Assign heading IDs and build TOC sidebar
+  const usedIds = new Set();
+  function slugify(text) {
+    let s = text.toLowerCase().trim()
+      .replace(/[^\p{L}\p{N}\s-]/gu, '')
+      .replace(/\s+/g, '-');
+    if (!s) s = 'bolum';
+    let unique = s;
+    let n = 2;
+    while (usedIds.has(unique)) {
+      unique = `${s}-${n++}`;
+    }
+    usedIds.add(unique);
+    return unique;
+  }
+
+  const tocList = document.getElementById('toc-list');
+  const headings = container.querySelectorAll('h1, h2, h3');
+  headings.forEach((h) => {
+    if (!h.id) h.id = slugify(h.textContent);
+    if (h.tagName === 'H2' || h.tagName === 'H3') {
+      if (h.textContent.includes('İçindekiler')) return;
+      const li = document.createElement('li');
+      li.className = `toc-item toc-level-${h.tagName === 'H2' ? 2 : 3}`;
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      tocList.appendChild(li);
+    }
+  });
+
+  // 8. Prepare Mermaid diagrams
+  const mermaidBlocks = [];
+  container.querySelectorAll('pre > code.language-mermaid').forEach((codeEl) => {
+    const pre = codeEl.parentElement;
+    const src = codeEl.textContent;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'mermaid-wrapper';
+    const mPre = document.createElement('pre');
+    mPre.className = 'mermaid';
+    mPre.textContent = src;
+    mPre.dataset.source = src;
+    wrapper.appendChild(mPre);
+    pre.replaceWith(wrapper);
+    mermaidBlocks.push(mPre);
+  });
+
+  async function renderMermaid(theme) {
+    if (!window.mermaid || mermaidBlocks.length === 0) return;
+    mermaidBlocks.forEach((el) => {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.source;
+    });
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: theme === 'dark' ? 'dark' : 'default',
+      securityLevel: 'loose'
+    });
+    try {
+      await window.mermaid.run({ nodes: mermaidBlocks });
+    } catch (err) {
+      console.warn('Mermaid render warning:', err);
+    }
+  }
+
+  // 9. Controls, Theme & Mobile Responsiveness
+  const headerEl = document.querySelector('.vscode-header');
+  function syncHeaderHeight() {
+    if (!headerEl) return;
+    document.documentElement.style.setProperty('--header-h', `${headerEl.offsetHeight}px`);
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+
+  const isMobile = () => window.innerWidth <= 1024;
+  const tocSidebar = document.getElementById('toc-sidebar');
+  const tocBackdrop = document.getElementById('toc-backdrop');
+
+  function setTocOpen(open) {
+    if (!tocSidebar) return;
+    if (open) {
+      tocSidebar.classList.remove('collapsed');
+      if (isMobile() && tocBackdrop) tocBackdrop.classList.add('visible');
+    } else {
+      tocSidebar.classList.add('collapsed');
+      if (tocBackdrop) tocBackdrop.classList.remove('visible');
+    }
+  }
+
+  if (isMobile()) setTocOpen(false);
+
+  const toggleTocBtn = document.getElementById('toggle-toc');
+  if (toggleTocBtn) {
+    toggleTocBtn.addEventListener('click', () => {
+      setTocOpen(tocSidebar.classList.contains('collapsed'));
+    });
+  }
+  if (tocBackdrop) tocBackdrop.addEventListener('click', () => setTocOpen(false));
+  if (tocList) {
+    tocList.addEventListener('click', (e) => {
+      if (e.target && e.target.tagName === 'A' && isMobile()) {
+        setTocOpen(false);
+      }
+    });
+  }
+  window.addEventListener('resize', () => {
+    if (!isMobile() && tocBackdrop) tocBackdrop.classList.remove('visible');
+  });
+
+  // Image Lightbox
+  const lightbox = document.getElementById('img-lightbox');
+  const lightboxImg = document.getElementById('img-lightbox-img');
+  const lightboxCap = document.getElementById('img-lightbox-caption');
+  const lightboxClose = document.getElementById('img-lightbox-close');
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxImg) lightboxImg.src = '';
+  }
+
+  container.addEventListener('click', (e) => {
+    const target = e.target;
+    if (target && target.tagName === 'IMG' && target.closest('.figure-box')) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = target.src;
+      lightboxImg.alt = target.alt || '';
+      if (lightboxCap) lightboxCap.textContent = target.alt || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // Back to Top
+  const backToTopBtn = document.getElementById('back-to-top');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) backToTopBtn.classList.add('visible');
+      else backToTopBtn.classList.remove('visible');
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Theme with localStorage persistence
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('toggle-theme');
+  function applyTheme(theme) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    if (themeBtn) {
+      themeBtn.textContent = next === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema';
+    }
+    renderMermaid(next);
+  }
+
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  const printBtn = document.getElementById('print-btn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+})();

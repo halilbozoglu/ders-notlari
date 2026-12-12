@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mühendislik Ders Notları — Konu Anlatım Arşivi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="vscode-header">
+    <div class="vscode-tab">
+      <span>📚 Mühendislik Ders Notları</span>
+      <span class="vscode-badge">Çevrimiçi Arşiv</span>
+    </div>
+    <div class="vscode-actions">
+      <button class="vscode-btn" id="toggle-theme" type="button">☀️ Açık Tema</button>
+    </div>
+  </header>
+
+  <main class="home-container">
+    <section class="home-hero">
+      <div class="hero-pill">Sadece Konu Anlatımı • Formüller • Çözümlü Örnekler</div>
+      <h1>Ders Seçimi</h1>
+      <p class="hero-desc">
+        Aşağıdan çalışmak istediğin dersi seçerek etkileşimli konu anlatımına, formül özetlerine ve devre şemalarına doğrudan erişebilirsin.
+      </p>
+      <div class="search-bar-wrap">
+        <input
+          type="search"
+          id="course-search"
+          class="course-search-input"
+          placeholder="Ders ara (ör. Elektrik Makinaları, Transformatör, DA Motor)..."
+          aria-label="Ders ara"
+        >
+        <span class="course-count-badge" id="course-count">1 aktif ders</span>
+      </div>
+    </section>
+
+    <section class="course-grid" id="course-grid" aria-label="Ders Listesi"></section>
+  </main>
+
+  <footer class="home-footer">
+    <span>Mobil ve masaüstü tarayıcılarla tam uyumlu statik ders notu arşivi</span>
+  </footer>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
