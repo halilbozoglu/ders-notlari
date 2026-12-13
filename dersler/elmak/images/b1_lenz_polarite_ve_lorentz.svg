@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <text x="470" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Faraday–Lenz Polaritesi, Lorentz Kuvveti ve Hareketli İletkende EMK</text>
+
+  <rect x="20" y="46" width="285" height="296" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="162" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) Lenz Polaritesi (e = N·dϕ/dt)</text>
+  <rect x="112" y="115" width="100" height="125" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <line x1="162" y1="255" x2="162" y2="95" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-b)"/>
+  <text x="176" y="102" font-size="13" font-weight="700" fill="#2563eb">ϕ (artıyor)</text>
+  <path d="M 105 140 Q 162 128 218 140 M 105 170 Q 162 158 218 170 M 105 200 Q 162 188 218 200" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <line x1="218" y1="140" x2="258" y2="140" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="218" y1="200" x2="258" y2="200" stroke="#b91c1c" stroke-width="2.5"/>
+  <text x="268" y="145" font-size="15" font-weight="700" fill="#dc2626">+</text>
+  <text x="268" y="205" font-size="16" font-weight="700" fill="#2563eb">-</text>
+  <text x="270" y="176" font-size="13" font-weight="700" fill="#0f172a">e_ind</text>
+  <text x="162" y="286" text-anchor="middle" font-size="12" fill="#334155">İndüklenen gerilim, akı artışına</text>
+  <text x="162" y="304" text-anchor="middle" font-size="12" fill="#334155">karşı koyacak akımı oluşturur.</text>
+
+  <rect x="325" y="46" width="290" height="296" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="470" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(b) Lorentz Kuvveti: F = i(l × B)</text>
+  <text x="360" y="125" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <text x="360" y="175" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <text x="360" y="225" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <text x="555" y="102" font-size="12.5" font-weight="700" fill="#2563eb">B (içe)</text>
+  <rect x="380" y="160" width="180" height="18" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+  <line x1="400" y1="169" x2="540" y2="169" stroke="#ffffff" stroke-width="2.4" marker-end="url(#arr-r)"/>
+  <text x="568" y="174" font-size="13" font-weight="700" fill="#b45309">i, l</text>
+  <line x1="470" y1="160" x2="470" y2="105" stroke="#16a34a" stroke-width="3.2" marker-end="url(#arr-g)"/>
+  <text x="482" y="120" font-size="14" font-weight="700" fill="#16a34a">F = i·l·B</text>
+  <text x="470" y="286" text-anchor="middle" font-size="12" fill="#334155">Sayfadan içeri B ve sağa akım i</text>
+  <text x="470" y="304" text-anchor="middle" font-size="12" fill="#334155">iletkene yukarı yönde F kuvveti etkir.</text>
+
+  <rect x="635" y="46" width="285" height="296" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="777" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(c) Hareketli İletken: e = (v × B)·l</text>
+  <text x="665" y="125" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <text x="665" y="175" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <text x="665" y="225" font-size="16" fill="#2563eb" font-weight="700">×    ×    ×    ×    ×</text>
+  <rect x="765" y="108" width="18" height="135" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+  <text x="774" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">+</text>
+  <text x="774" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">−</text>
+  <line x1="783" y1="175" x2="865" y2="175" stroke="#16a34a" stroke-width="3" marker-end="url(#arr-g)"/>
+  <text x="872" y="180" font-size="13.5" font-weight="700" fill="#16a34a">v (0°)</text>
+  <line x1="783" y1="175" x2="852" y2="135" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-g)"/>
+  <text x="858" y="135" font-size="11.5" font-weight="600" fill="#475569">v (30°)</text>
+  <text x="777" y="286" text-anchor="middle" font-size="12" fill="#334155">e = B·l·v·cos(α)</text>
+  <text x="777" y="304" text-anchor="middle" font-size="12" fill="#334155">(v ⊥ B ise tam değer, 30°'de cos30°)</text>
+</svg>

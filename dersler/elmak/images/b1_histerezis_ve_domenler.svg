@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Histerezis Çevrimi ve Manyetik Domenlerin Hizalanması</text>
+
+  <rect x="20" y="48" width="440" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="240" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(a) Histerezis Çevrimi (B–H)</text>
+  <line x1="70" y1="210" x2="415" y2="210" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-k)"/>
+  <line x1="240" y1="340" x2="240" y2="88" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-k)"/>
+  <text x="422" y="214" font-size="13" font-weight="700" fill="#0f172a">H</text>
+  <text x="248" y="95" font-size="13" font-weight="700" fill="#0f172a">B</text>
+  <path d="M 380 112 C 300 118, 265 135, 240 148 C 200 168, 175 210, 155 245 C 135 280, 118 302, 100 308 C 180 302, 215 285, 240 272 C 280 252, 305 210, 325 175 C 345 140, 362 118, 380 112 Z" fill="#dbeafe" fill-opacity="0.45" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="240" cy="148" r="4.5" fill="#dc2626"/>
+  <text x="248" y="144" font-size="12" font-weight="700" fill="#dc2626">+B_res (Artık)</text>
+  <circle cx="176" cy="210" r="4.5" fill="#dc2626"/>
+  <text x="150" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">-H_c</text>
+  <circle cx="304" cy="210" r="4.5" fill="#dc2626"/>
+  <text x="330" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">+H_c</text>
+  <circle cx="240" cy="272" r="4.5" fill="#dc2626"/>
+  <text x="248" y="286" font-size="12" font-weight="700" fill="#dc2626">-B_res</text>
+  <text x="240" y="346" text-anchor="middle" font-size="12" font-weight="600" fill="#1e40af">Çevrim alanı = Periyot başına histerezis enerji kaybı</text>
+
+  <rect x="480" y="48" width="420" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="690" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(b) Ferromanyetik Malzemede Domen Yapısı</text>
+
+  <rect x="505" y="95" width="170" height="190" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <path d="M 505 185 L 675 160 M 580 95 L 595 285 M 530 130 L 635 245" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="535" y1="150" x2="555" y2="122" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <line x1="640" y1="120" x2="615" y2="152" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <line x1="525" y1="225" x2="560" y2="238" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <line x1="650" y1="255" x2="625" y2="215" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="590" y="308" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">Dış Alan Yok (H = 0)</text>
+  <text x="590" y="325" text-anchor="middle" font-size="11.5" fill="#64748b">Domenler rastgele yönelmiş (B ≈ 0)</text>
+
+  <rect x="705" y="95" width="170" height="190" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 705 185 L 875 160 M 785 95 L 795 285" stroke="#dbeafe" stroke-width="1.5"/>
+  <line x1="735" y1="155" x2="735" y2="115" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-b)"/>
+  <line x1="835" y1="155" x2="835" y2="115" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-b)"/>
+  <line x1="735" y1="255" x2="735" y2="215" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-b)"/>
+  <line x1="835" y1="255" x2="835" y2="215" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-b)"/>
+  <text x="790" y="308" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Güçlü Alan (H ↑)</text>
+  <text x="790" y="325" text-anchor="middle" font-size="11.5" fill="#475569">Domenler alan yönünde hizalanır</text>
+</svg>

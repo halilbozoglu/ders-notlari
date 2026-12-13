@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Tüm DA Generatör Tiplerinin Uç Gerilimi Karakteristikleri (V_T – I_L)</text>
+
+  <!-- Plot axes -->
+  <line x1="95" y1="365" x2="640" y2="365" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-k)"/>
+  <line x1="95" y1="365" x2="95" y2="60" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-k)"/>
+  <text x="650" y="370" font-size="13.5" font-weight="700" fill="#0f172a">I_L (Yük Akımı)</text>
+  <text x="72" y="68" font-size="13.5" font-weight="700" fill="#0f172a">V_T</text>
+  <line x1="560" y1="65" x2="560" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="560" y="385" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">I_L,fl (Tam Yük)</text>
+  <line x1="95" y1="180" x2="575" y2="180" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="88" y="185" text-anchor="end" font-size="12.5" font-weight="700" fill="#0f172a">V_nl</text>
+
+  <!-- 1. Over-compounded (Aşırı kompunt) -->
+  <path d="M 95 180 Q 340 128 575 118" fill="none" stroke="#16a34a" stroke-width="3"/>
+  <!-- 2. Flat-compounded (Düz kompunt) -->
+  <path d="M 95 180 Q 335 150 560 180" fill="none" stroke="#0f766e" stroke-width="3"/>
+  <!-- 3. Under-compounded (Alt kompunt) -->
+  <path d="M 95 180 Q 340 192 575 215" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+  <!-- 4. Separately excited (Serbest uyartımlı) -->
+  <path d="M 95 180 Q 350 205 575 245" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="7,4"/>
+  <!-- 5. Shunt (Şönt) -->
+  <path d="M 95 180 Q 355 220 575 288" fill="none" stroke="#9333ea" stroke-width="3"/>
+  <!-- 6. Series (Seri) -->
+  <path d="M 95 348 C 190 250, 320 110, 425 112 C 500 115, 550 175, 595 295" fill="none" stroke="#ea580c" stroke-width="3"/>
+  <!-- 7. Differential compound (Diferansiyel kompunt) -->
+  <path d="M 95 180 C 210 205, 290 265, 315 365" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+
+  <!-- Legend Card -->
+  <rect x="655" y="75" width="205" height="275" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="757" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Karakteristik Eğriler</text>
+  <line x1="670" y1="125" x2="700" y2="125" stroke="#16a34a" stroke-width="3"/>
+  <text x="708" y="129" font-size="12" font-weight="700" fill="#15803d">Aşırı Kompunt (VR &lt; 0)</text>
+  <line x1="670" y1="158" x2="700" y2="158" stroke="#0f766e" stroke-width="3"/>
+  <text x="708" y="162" font-size="12" font-weight="700" fill="#0f766e">Düz Kompunt (VR ≈ 0)</text>
+  <line x1="670" y1="191" x2="700" y2="191" stroke="#0284c7" stroke-width="2.8"/>
+  <text x="708" y="195" font-size="12" font-weight="700" fill="#0369a1">Alt Kompunt</text>
+  <line x1="670" y1="224" x2="700" y2="224" stroke="#2563eb" stroke-width="2.8" stroke-dasharray="6,3"/>
+  <text x="708" y="228" font-size="12" font-weight="700" fill="#1d4ed8">Serbest Uyartımlı</text>
+  <line x1="670" y1="257" x2="700" y2="257" stroke="#9333ea" stroke-width="3"/>
+  <text x="708" y="261" font-size="12" font-weight="700" fill="#7e22ce">Şönt Generatör</text>
+  <line x1="670" y1="290" x2="700" y2="290" stroke="#ea580c" stroke-width="3"/>
+  <text x="708" y="294" font-size="12" font-weight="700" fill="#c2410c">Seri Generatör</text>
+  <line x1="670" y1="323" x2="700" y2="323" stroke="#dc2626" stroke-width="3.2"/>
+  <text x="708" y="327" font-size="12" font-weight="700" fill="#dc2626">Diferansiyel Kompunt</text>
+
+  <text x="440" y="410" text-anchor="middle" font-size="12" fill="#475569">Diferansiyel kompunt en dik düşüşe sahiptir (ark kaynağı); düz kompunt tam yükte boşta gerilimine eşittir.</text>
+</svg>

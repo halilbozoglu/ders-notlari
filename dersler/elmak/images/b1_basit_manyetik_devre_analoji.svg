@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Basit Ferromanyetik Devre ve Elektrik Devresi Analojisi</text>
+
+  <rect x="20" y="46" width="440" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="240" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(a) N Sarımlı Ferromanyetik Çekirdek</text>
+  <rect x="115" y="100" width="250" height="210" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+  <rect x="165" y="150" width="150" height="110" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="140" y="125" width="200" height="160" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+  <line x1="215" y1="125" x2="265" y2="125" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arr-b)"/>
+  <text x="240" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">ϕ (Akı)</text>
+  <text x="240" y="200" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Ortalama akı yolu: l_c</text>
+  <text x="240" y="220" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Kesit alanı: A</text>
+  <text x="240" y="240" text-anchor="middle" font-size="12.5" fill="#475569">Geçirgenlik: μ = μᵣ · μ₀</text>
+  <path d="M 75 155 L 115 155" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-r)"/>
+  <text x="64" y="160" text-anchor="end" font-size="14" font-weight="700" fill="#dc2626">i</text>
+  <path d="M 112 162 Q 140 156 168 164 M 112 182 Q 140 176 168 184 M 112 202 Q 140 196 168 204 M 112 222 Q 140 216 168 224 M 112 242 Q 140 236 168 244" fill="none" stroke="#b91c1c" stroke-width="3"/>
+  <path d="M 115 248 L 75 248" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="88" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">N sarım</text>
+  <rect x="55" y="325" width="370" height="42" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="240" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Sağ El Kuralı: Parmaklar akım (i) yönünde sargıyı sararsa</text>
+  <text x="240" y="360" text-anchor="middle" font-size="12.5" fill="#1e40af">başparmak pozitif MMK (+) ve akı (ϕ) yönünü gösterir.</text>
+
+  <rect x="480" y="46" width="420" height="334" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="690" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(b) Elektrik ve Manyetik Devre Benzeşimi</text>
+
+  <rect x="505" y="90" width="175" height="175" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="592" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Elektrik Devresi</text>
+  <rect x="535" y="138" width="115" height="82" fill="none" stroke="#334155" stroke-width="2"/>
+  <circle cx="535" cy="179" r="17" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="535" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">+</text>
+  <text x="535" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">-</text>
+  <text x="510" y="183" text-anchor="end" font-size="13" font-weight="700" fill="#0f766e">V</text>
+  <rect x="642" y="156" width="16" height="46" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="664" y="184" font-size="13" font-weight="700" fill="#0f766e">R</text>
+  <line x1="575" y1="138" x2="605" y2="138" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="592" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">I</text>
+  <text x="592" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">V = I · R</text>
+
+  <rect x="700" y="90" width="175" height="175" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="787" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">Manyetik Devre</text>
+  <rect x="730" y="138" width="115" height="82" fill="none" stroke="#334155" stroke-width="2"/>
+  <circle cx="730" cy="179" r="17" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="730" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">+</text>
+  <text x="730" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">-</text>
+  <text x="709" y="183" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ℱ</text>
+  <rect x="837" y="156" width="16" height="46" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="859" y="184" font-size="13" font-weight="700" fill="#2563eb">ℛ</text>
+  <line x1="770" y1="138" x2="800" y2="138" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="787" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">ϕ</text>
+  <text x="787" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">ℱ = N·i = ϕ · ℛ</text>
+
+  <rect x="505" y="280" width="370" height="87" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="690" y="303" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Temel Parametre İlişkileri</text>
+  <text x="690" y="326" text-anchor="middle" font-size="13" fill="#334155">Relüktans: ℛ = l_c / (μ · A)  [A·sarım / Wb]</text>
+  <text x="690" y="349" text-anchor="middle" font-size="13" fill="#334155">Permeance (Manyetik İletkenlik): 𝒫 = 1 / ℛ</text>
+</svg>

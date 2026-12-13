@@ -82,13 +82,14 @@
     TIP: { cls: 'tip', icon: '💡', label: 'İpucu' },
     IMPORTANT: { cls: 'important', icon: '📌', label: 'Önemli' },
     WARNING: { cls: 'warning', icon: '⚠️', label: 'Uyarı' },
-    CAUTION: { cls: 'caution', icon: '🛑', label: 'Dikkat' }
+    CAUTION: { cls: 'caution', icon: '🛑', label: 'Dikkat' },
+    EXTRA: { cls: 'extra', icon: '📚', label: 'LMS Dışı Ek İçerik' }
   };
 
   container.querySelectorAll('blockquote').forEach((bq) => {
     const firstP = bq.querySelector('p');
     if (!firstP) return;
-    const match = firstP.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*/i);
+    const match = firstP.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|EXTRA)\]\s*(?:<br\s*\/?>)?\s*/i);
     if (!match) return;
     const type = match[1].toUpperCase();
     const meta = alertMeta[type];

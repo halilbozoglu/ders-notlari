@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="480" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">İdeal Olmayan (Gerçek) Ototransformatörlerin 4 Bağlantı İçin Eşdeğer Devreleri</text>
+  <text x="480" y="48" text-anchor="middle" font-size="12.5" fill="#475569">Kural: Ortak sargının indisi uyarma koluna verilir; ortak sargı çıkış (V₂ₐ) tarafındaysa a_T² ile çarpılır, giriş (V₁ₐ) tarafındaysa doğrudan bağlanır.</text>
+
+  <!-- Panel (a): (V1+V2)/V2 Step-Down -->
+  <rect x="20" y="64" width="450" height="275" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="245" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(a) (V₁+V₂)/V₂ Gerilim Düşürücü (Ortak: Sargı 2)</text>
+  <!-- Bottom ground rail -->
+  <line x1="65" y1="295" x2="435" y2="295" stroke="#334155" stroke-width="2.2"/>
+  <!-- Top left V1a terminal & shunt branch -->
+  <line x1="65" y1="120" x2="290" y2="120" stroke="#334155" stroke-width="2.2"/>
+  <line x1="290" y1="120" x2="290" y2="145" stroke="#334155" stroke-width="2"/>
+  <rect x="278" y="145" width="24" height="34" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="310" y="166" font-size="11.5" font-weight="700" fill="#dc2626">R₁, jX₁</text>
+  <line x1="290" y1="179" x2="290" y2="195" stroke="#334155" stroke-width="2"/>
+  <circle cx="290" cy="205" r="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="307" y="210" font-size="11.5" font-weight="700" fill="#ea580c">E₁</text>
+  <line x1="290" y1="215" x2="290" y2="232" stroke="#334155" stroke-width="2"/>
+  <!-- Tap to V2a -->
+  <circle cx="290" cy="224" r="4" fill="#0f172a"/>
+  <line x1="290" y1="224" x2="435" y2="224" stroke="#334155" stroke-width="2.2"/>
+  <!-- Common winding 2 -->
+  <circle cx="290" cy="244" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="307" y="249" font-size="11.5" font-weight="700" fill="#2563eb">E₂</text>
+  <line x1="290" y1="254" x2="290" y2="262" stroke="#334155" stroke-width="2"/>
+  <rect x="278" y="262" width="24" height="24" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="310" y="279" font-size="11.5" font-weight="700" fill="#2563eb">R₂, jX₂</text>
+  <line x1="290" y1="286" x2="290" y2="295" stroke="#334155" stroke-width="2"/>
+  <!-- Shunt Rc, Xm on V1a -->
+  <line x1="115" y1="120" x2="115" y2="295" stroke="#334155" stroke-width="1.6"/>
+  <line x1="175" y1="120" x2="175" y2="295" stroke="#334155" stroke-width="1.6"/>
+  <rect x="103" y="175" width="24" height="58" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="115" y="209" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">a_T²R_c2</text>
+  <rect x="163" y="175" width="24" height="58" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="175" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">ja_T²X_m2</text>
+  <text x="52" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₁ₐ</text>
+  <text x="444" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₂ₐ</text>
+  <text x="245" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Uyarma: a_T² R_c2 || j a_T² X_m2  (a_T = (V₁+V₂)/V₂)</text>
+
+  <!-- Panel (b): V2/(V1+V2) Step-Up -->
+  <rect x="490" y="64" width="450" height="275" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="715" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(b) V₂/(V₁+V₂) Gerilim Yükseltici (Ortak: Sargı 2)</text>
+  <line x1="535" y1="295" x2="905" y2="295" stroke="#334155" stroke-width="2.2"/>
+  <line x1="535" y1="210" x2="735" y2="210" stroke="#334155" stroke-width="2.2"/>
+  <!-- Common winding 2 (lower) -->
+  <line x1="735" y1="210" x2="735" y2="295" stroke="#334155" stroke-width="2"/>
+  <circle cx="735" cy="232" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="752" y="237" font-size="11.5" font-weight="700" fill="#2563eb">E₂</text>
+  <rect x="723" y="252" width="24" height="30" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="755" y="272" font-size="11.5" font-weight="700" fill="#2563eb">R₂, jX₂</text>
+  <!-- Series winding 1 (upper) -->
+  <circle cx="735" cy="210" r="4" fill="#0f172a"/>
+  <line x1="735" y1="210" x2="735" y2="120" stroke="#334155" stroke-width="2"/>
+  <circle cx="735" cy="180" r="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="752" y="185" font-size="11.5" font-weight="700" fill="#ea580c">E₁</text>
+  <rect x="723" y="132" width="24" height="32" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="755" y="152" font-size="11.5" font-weight="700" fill="#dc2626">R₁, jX₁</text>
+  <line x1="735" y1="120" x2="905" y2="120" stroke="#334155" stroke-width="2.2"/>
+  <!-- Shunt Rc2, Xm2 on V1a (210 to 295) -->
+  <line x1="585" y1="210" x2="585" y2="295" stroke="#334155" stroke-width="1.6"/>
+  <line x1="640" y1="210" x2="640" y2="295" stroke="#334155" stroke-width="1.6"/>
+  <rect x="573" y="226" width="24" height="52" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="585" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">R_c2</text>
+  <rect x="628" y="226" width="24" height="52" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="640" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">jX_m2</text>
+  <text x="522" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₁ₐ</text>
+  <text x="914" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₂ₐ</text>
+  <text x="715" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Uyarma: R_c2 || jX_m2  (a_T² çarpanı yok)</text>
+
+  <!-- Panel (c): (V1+V2)/V1 Step-Down -->
+  <rect x="20" y="355" width="450" height="285" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="245" y="379" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(c) (V₁+V₂)/V₁ Gerilim Düşürücü (Ortak: Sargı 1)</text>
+  <line x1="65" y1="590" x2="435" y2="590" stroke="#334155" stroke-width="2.2"/>
+  <line x1="65" y1="415" x2="290" y2="415" stroke="#334155" stroke-width="2.2"/>
+  <line x1="290" y1="415" x2="290" y2="590" stroke="#334155" stroke-width="2"/>
+  <rect x="278" y="438" width="24" height="34" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="310" y="459" font-size="11.5" font-weight="700" fill="#2563eb">R₂, jX₂</text>
+  <circle cx="290" cy="496" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="307" y="501" font-size="11.5" font-weight="700" fill="#2563eb">E₂</text>
+  <circle cx="290" cy="517" r="4" fill="#0f172a"/>
+  <line x1="290" y1="517" x2="435" y2="517" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="290" cy="538" r="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="307" y="543" font-size="11.5" font-weight="700" fill="#ea580c">E₁</text>
+  <rect x="278" y="556" width="24" height="24" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="310" y="573" font-size="11.5" font-weight="700" fill="#dc2626">R₁, jX₁</text>
+  <line x1="115" y1="415" x2="115" y2="590" stroke="#334155" stroke-width="1.6"/>
+  <line x1="175" y1="415" x2="175" y2="590" stroke="#334155" stroke-width="1.6"/>
+  <rect x="103" y="470" width="24" height="58" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="115" y="504" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">a_T²R_c1</text>
+  <rect x="163" y="470" width="24" height="58" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="175" y="504" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">ja_T²X_m1</text>
+  <text x="52" y="505" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₁ₐ</text>
+  <text x="444" y="556" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₂ₐ</text>
+  <text x="245" y="622" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Uyarma: a_T² R_c1 || j a_T² X_m1  (a_T = (V₁+V₂)/V₁)</text>
+
+  <!-- Panel (d): V1/(V1+V2) Step-Up -->
+  <rect x="490" y="355" width="450" height="285" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="715" y="379" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(d) V₁/(V₁+V₂) Gerilim Yükseltici (Ortak: Sargı 1)</text>
+  <line x1="535" y1="590" x2="905" y2="590" stroke="#334155" stroke-width="2.2"/>
+  <line x1="535" y1="505" x2="735" y2="505" stroke="#334155" stroke-width="2.2"/>
+  <line x1="735" y1="590" x2="735" y2="415" stroke="#334155" stroke-width="2"/>
+  <circle cx="735" cy="527" r="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="752" y="532" font-size="11.5" font-weight="700" fill="#ea580c">E₁</text>
+  <rect x="723" y="547" width="24" height="30" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="755" y="567" font-size="11.5" font-weight="700" fill="#dc2626">R₁, jX₁</text>
+  <circle cx="735" cy="505" r="4" fill="#0f172a"/>
+  <circle cx="735" cy="475" r="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="752" y="480" font-size="11.5" font-weight="700" fill="#2563eb">E₂</text>
+  <rect x="723" y="427" width="24" height="32" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="755" y="447" font-size="11.5" font-weight="700" fill="#2563eb">R₂, jX₂</text>
+  <line x1="735" y1="415" x2="905" y2="415" stroke="#334155" stroke-width="2.2"/>
+  <line x1="585" y1="505" x2="585" y2="590" stroke="#334155" stroke-width="1.6"/>
+  <line x1="640" y1="505" x2="640" y2="590" stroke="#334155" stroke-width="1.6"/>
+  <rect x="573" y="521" width="24" height="52" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="585" y="551" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">R_c1</text>
+  <rect x="628" y="521" width="24" height="52" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="640" y="551" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">jX_m1</text>
+  <text x="522" y="551" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₁ₐ</text>
+  <text x="914" y="505" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">V₂ₐ</text>
+  <text x="715" y="622" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Uyarma: R_c1 || jX_m1  (a_T² çarpanı yok)</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">100:1 GT ve 80:5 AT ile İletim Hattı Ölçüm Uygulaması Şeması</text>
+
+  <!-- Main Line -->
+  <line x1="40" y1="88" x2="260" y2="88" stroke="#0f172a" stroke-width="3.5"/>
+  <line x1="340" y1="88" x2="840" y2="88" stroke="#0f172a" stroke-width="3.5"/>
+  <line x1="40" y1="145" x2="840" y2="145" stroke="#334155" stroke-width="2.2"/>
+  <line x1="70" y1="88" x2="145" y2="88" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arr-r)"/>
+  <text x="108" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">I_hat = 64 A</text>
+  <text x="640" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb">V_hat = 11 kV  |  P_hat = 563.2 kW</text>
+
+  <!-- CT (AT 80:5) in series on top line -->
+  <rect x="260" y="64" width="80" height="48" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="300" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">AT (80:5)</text>
+  <text x="300" y="103" text-anchor="middle" font-size="11" fill="#1e40af">Seri Bağlı</text>
+  <!-- CT Secondary -->
+  <line x1="280" y1="112" x2="280" y2="275" stroke="#2563eb" stroke-width="2"/>
+  <line x1="320" y1="112" x2="320" y2="275" stroke="#2563eb" stroke-width="2"/>
+  <!-- Ground AT secondary -->
+  <line x1="320" y1="275" x2="320" y2="298" stroke="#334155" stroke-width="2"/>
+  <line x1="306" y1="298" x2="334" y2="298" stroke="#334155" stroke-width="2"/>
+  <line x1="311" y1="304" x2="329" y2="304" stroke="#334155" stroke-width="2"/>
+  <line x1="316" y1="310" x2="324" y2="310" stroke="#334155" stroke-width="2"/>
+
+  <!-- Ammeter + Shorting Switch -->
+  <line x1="280" y1="275" x2="495" y2="275" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="385" cy="275" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="385" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">A</text>
+  <text x="385" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">4 A</text>
+  <!-- Shorting switch parallel to A -->
+  <line x1="348" y1="275" x2="348" y2="232" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="422" y1="275" x2="422" y2="232" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="348" y1="232" x2="375" y2="232" stroke="#0f766e" stroke-width="2"/>
+  <line x1="375" y1="232" x2="404" y2="220" stroke="#0f766e" stroke-width="2.2"/>
+  <line x1="404" y1="232" x2="422" y2="232" stroke="#0f766e" stroke-width="2"/>
+  <text x="385" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">Kısa Devre Anahtarı</text>
+
+  <!-- Wattmeter box -->
+  <rect x="495" y="215" width="120" height="82" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2.2"/>
+  <text x="555" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">Wattmetre (W)</text>
+  <text x="555" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#a16207">352 W</text>
+  <text x="555" y="284" text-anchor="middle" font-size="10.5" fill="#713f12">Akım + Gerilim Bobini</text>
+
+  <!-- PT (GT 100:1) in parallel -->
+  <line x1="690" y1="88" x2="690" y2="170" stroke="#0f766e" stroke-width="2"/>
+  <line x1="730" y1="145" x2="730" y2="170" stroke="#0f766e" stroke-width="2"/>
+  <rect x="665" y="170" width="90" height="48" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="710" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">GT (100:1)</text>
+  <text x="710" y="209" text-anchor="middle" font-size="11" fill="#115e59">Paralel Bağlı</text>
+  <line x1="690" y1="218" x2="690" y2="275" stroke="#0f766e" stroke-width="2"/>
+  <line x1="730" y1="218" x2="730" y2="275" stroke="#0f766e" stroke-width="2"/>
+  <line x1="615" y1="242" x2="690" y2="242" stroke="#0f766e" stroke-width="2"/>
+  <line x1="615" y1="275" x2="730" y2="275" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="805" cy="258" r="22" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="805" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">V</text>
+  <text x="805" y="272" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">110 V</text>
+  <line x1="690" y1="242" x2="805" y2="242" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="730" y1="275" x2="805" y2="275" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Ground GT secondary -->
+  <line x1="730" y1="275" x2="730" y2="298" stroke="#334155" stroke-width="2"/>
+  <line x1="716" y1="298" x2="744" y2="298" stroke="#334155" stroke-width="2"/>
+  <line x1="721" y1="304" x2="739" y2="304" stroke="#334155" stroke-width="2"/>
+  <line x1="726" y1="310" x2="734" y2="310" stroke="#334155" stroke-width="2"/>
+</svg>

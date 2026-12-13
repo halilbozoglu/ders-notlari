@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Gerçek Transformatörde Akı, Mıknatıslanma Akımı i_m(t), Kayıp Akımı i_(h+e)(t) ve Uyartım Akımı i_ex(t)</text>
+
+  <rect x="60" y="48" width="770" height="110" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="80" y1="103" x2="810" y2="103" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="80" y1="55" x2="80" y2="152" stroke="#334155" stroke-width="1.5"/>
+  <line x1="250" y1="55" x2="250" y2="415" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <line x1="420" y1="55" x2="420" y2="415" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <line x1="590" y1="55" x2="590" y2="415" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <line x1="760" y1="55" x2="760" y2="415" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <path d="M 80 103 C 136 58, 194 58, 250 103 C 306 148, 364 148, 420 103 C 476 58, 534 58, 590 103 C 646 148, 704 148, 760 103" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <path d="M 80 65 C 136 65, 194 141, 250 141 C 306 141, 364 65, 420 65 C 476 65, 534 141, 590 141 C 646 141, 704 65, 760 65" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="772" y="72" font-size="12.5" font-weight="700" fill="#0f766e">e(t)</text>
+  <text x="772" y="107" font-size="12.5" font-weight="700" fill="#2563eb">ϕ(t)</text>
+  <text x="15" y="107" font-size="13" font-weight="700" fill="#0f172a">ϕ, e</text>
+
+  <rect x="60" y="176" width="770" height="110" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="80" y1="231" x2="810" y2="231" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="80" y1="183" x2="80" y2="280" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 80 231 C 115 229, 138 220, 165 184 C 192 220, 215 229, 250 231 C 285 233, 308 242, 335 278 C 362 242, 385 233, 420 231 C 455 229, 478 220, 505 184 C 532 220, 555 229, 590 231 C 625 233, 648 242, 675 278 C 702 242, 725 233, 760 231" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <path d="M 80 212 C 122 212, 138 231, 165 231 C 192 231, 208 250, 250 250 C 292 250, 308 231, 335 231 C 362 231, 378 212, 420 212 C 462 212, 478 231, 505 231 C 532 231, 548 250, 590 250 C 632 250, 648 231, 675 231 C 702 231, 718 212, 760 212" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="15" y="228" font-size="12.5" font-weight="700" fill="#dc2626">i_m</text>
+  <text x="15" y="246" font-size="12" font-weight="700" fill="#d97706">i_(h+e)</text>
+  <text x="640" y="196" font-size="11.5" font-weight="700" fill="#dc2626">Doyum nedeniyle sivri i_m(t)</text>
+
+  <rect x="60" y="304" width="770" height="114" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="80" y1="361" x2="810" y2="361" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="80" y1="311" x2="80" y2="410" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 80 342 C 110 342, 136 355, 165 314 C 192 346, 212 375, 250 380 C 282 380, 306 367, 335 408 C 362 376, 382 347, 420 342 C 450 342, 476 355, 505 314 C 532 346, 552 375, 590 380 C 622 380, 646 367, 675 408 C 702 376, 722 347, 760 342" fill="none" stroke="#7c3aed" stroke-width="2.8"/>
+  <text x="15" y="365" font-size="13" font-weight="700" fill="#7c3aed">i_ex</text>
+  <text x="440" y="442" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">Zaman (ωt) — Toplam uyartım akımı i_ex(t) = i_m(t) + i_(h+e)(t) (simetrik olmayan tepe ve 3. harmonik bileşenli)</text>
+</svg>

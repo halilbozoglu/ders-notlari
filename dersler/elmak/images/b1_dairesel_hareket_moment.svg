@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Dairesel Hareket ve Moment Kolu (τ = r · F · sin θ)</text>
+
+  <rect x="20" y="46" width="275" height="314" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="157" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(a) Eksen Doğrultusunda Kuvvet</text>
+  <circle cx="157" cy="175" r="78" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="157" cy="175" r="9" fill="#0f172a"/>
+  <line x1="157" y1="88" x2="157" y2="253" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="157" y1="305" x2="157" y2="256" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <text x="172" y="288" font-size="15" font-weight="700" fill="#dc2626">F</text>
+  <text x="157" y="332" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">d_dik = 0  ⇒  τ = 0</text>
+  <text x="157" y="350" text-anchor="middle" font-size="12" fill="#64748b">Döndürme etkisi oluşmaz</text>
+
+  <rect x="315" y="46" width="275" height="314" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="452" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(b) Eksenden Kaçık Kuvvet</text>
+  <circle cx="452" cy="175" r="78" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="452" cy="175" r="9" fill="#0f172a"/>
+  <line x1="504" y1="95" x2="504" y2="255" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="452" y1="175" x2="504" y2="175" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,3"/>
+  <text x="478" y="168" text-anchor="middle" font-size="12.5" font-weight="600" fill="#2563eb">d</text>
+  <line x1="504" y1="295" x2="504" y2="236" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <text x="518" y="275" font-size="15" font-weight="700" fill="#dc2626">F</text>
+  <path d="M 412 135 A 55 55 0 0 0 412 215" fill="none" stroke="#2563eb" stroke-width="2.6" marker-start="url(#arr-bl)"/>
+  <text x="425" y="290" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb">τ = F · d (CCW +)</text>
+  <text x="452" y="340" text-anchor="middle" font-size="12" fill="#475569">Saat yönünün tersi (+)</text>
+
+  <rect x="610" y="46" width="290" height="314" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="755" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(c) Genel Açı ve Moment Kolu</text>
+  <circle cx="755" cy="175" r="78" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="755" cy="175" r="9" fill="#0f172a"/>
+  <line x1="755" y1="175" x2="805" y2="235" stroke="#0f172a" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="768" y="216" font-size="14" font-weight="700" fill="#0f172a">r</text>
+  <line x1="805" y1="115" x2="805" y2="245" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="755" y1="175" x2="805" y2="175" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="780" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">r sin θ</text>
+  <path d="M 805 215 A 22 22 0 0 1 792 220" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text x="815" y="220" font-size="12.5" font-weight="700" fill="#0f766e">θ</text>
+  <line x1="805" y1="300" x2="805" y2="240" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <text x="819" y="278" font-size="15" font-weight="700" fill="#dc2626">F</text>
+  <text x="755" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">τ = (r sin θ) · F</text>
+  <text x="755" y="349" text-anchor="middle" font-size="12" fill="#475569">P = τ · ωₘ  (Watt)</text>
+</svg>

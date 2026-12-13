@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Hava Aralığında Manyetik Akı Saçaklanma Etkisi (Fringing)</text>
+
+  <rect x="130" y="55" width="220" height="90" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+  <text x="240" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">N</text>
+
+  <rect x="130" y="220" width="220" height="90" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>
+  <text x="240" y="274" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">S</text>
+
+  <line x1="185" y1="145" x2="185" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="212" y1="145" x2="212" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="240" y1="145" x2="240" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="268" y1="145" x2="268" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <line x1="295" y1="145" x2="295" y2="215" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+
+  <path d="M 155 145 Q 132 182 155 215" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <path d="M 135 145 Q 92 182 135 215" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <path d="M 325 145 Q 348 182 325 215" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <path d="M 345 145 Q 388 182 345 215" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-b)"/>
+
+  <rect x="430" y="65" width="360" height="235" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="610" y="96" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">Saçaklanma Etkisinin Fiziksel Anlamı</text>
+  <text x="452" y="130" font-size="13" fill="#334155">1. Akı hava aralığına çıkarken dışa doğru</text>
+  <text x="468" y="150" font-size="13" fill="#334155">bombelenerek (saçaklanarak) yayılır.</text>
+  <text x="452" y="182" font-size="13" fill="#334155">2. Hava aralığının etkin kesit alanı, demir</text>
+  <text x="468" y="202" font-size="13" fill="#334155">çekirdeğin fiziksel kesitinden daha büyüktür:</text>
+  <text x="610" y="234" text-anchor="middle" font-size="14.5" font-weight="700" fill="#dc2626">A_etkin &gt; A_nüve</text>
+  <text x="452" y="266" font-size="12.5" fill="#475569">Pratikte yaygın yaklaşım: kesit boyutlarına</text>
+  <text x="452" y="284" font-size="12.5" fill="#475569">hava aralığı uzunluğu g eklenir: (a + g)·(b + g)</text>
+</svg>

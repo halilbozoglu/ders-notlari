@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Ferromanyetik Malzemelerde Mıknatıslanma (B–H) ve Geçirgenlik (μᵣ–H) Eğrileri</text>
+
+  <rect x="20" y="48" width="430" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="235" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(a) B–H (ve ϕ–ℱ) Mıknatıslanma Eğrisi</text>
+  <rect x="75" y="95" width="110" height="220" fill="#dcfce7" opacity="0.5"/>
+  <rect x="185" y="95" width="75" height="220" fill="#fef9c3" opacity="0.55"/>
+  <rect x="260" y="95" width="160" height="220" fill="#fee2e2" opacity="0.45"/>
+  <line x1="75" y1="315" x2="420" y2="315" stroke="#334155" stroke-width="2" marker-end="url(#arr-k)"/>
+  <line x1="75" y1="315" x2="75" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arr-k)"/>
+  <text x="424" y="320" font-size="13" font-weight="700" fill="#0f172a">H (ℱ)</text>
+  <text x="58" y="102" font-size="13" font-weight="700" fill="#0f172a">B (ϕ)</text>
+  <path d="M 75 315 C 115 265, 165 180, 195 152 C 225 124, 265 118, 405 110" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+  <line x1="185" y1="95" x2="185" y2="315" stroke="#94a3b8" stroke-dasharray="4,4"/>
+  <line x1="260" y1="95" x2="260" y2="315" stroke="#94a3b8" stroke-dasharray="4,4"/>
+  <text x="130" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Doğrusal Bölge</text>
+  <text x="222" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">Diz Bölgesi</text>
+  <text x="340" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Doyum Bölgesi</text>
+  <text x="340" y="138" text-anchor="middle" font-size="11.5" fill="#991b1b">H artsa da B çok az artar</text>
+
+  <rect x="470" y="48" width="430" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="685" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">(b) Bağıl Geçirgenlik (μᵣ – H) Değişimi</text>
+  <line x1="525" y1="315" x2="870" y2="315" stroke="#334155" stroke-width="2" marker-end="url(#arr-k)"/>
+  <line x1="525" y1="315" x2="525" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arr-k)"/>
+  <text x="875" y="320" font-size="13" font-weight="700" fill="#0f172a">H</text>
+  <text x="502" y="102" font-size="13" font-weight="700" fill="#0f172a">μᵣ</text>
+  <path d="M 525 278 Q 565 110 615 115 Q 675 122 740 240 T 860 302" fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <circle cx="603" cy="114" r="5" fill="#dc2626"/>
+  <text x="618" y="108" font-size="12" font-weight="700" fill="#dc2626">μᵣ,maks (Doğrusal bölge)</text>
+  <text x="770" y="210" font-size="12" fill="#334155">Doyuma girdikçe</text>
+  <text x="770" y="227" font-size="12" fill="#334155">μᵣ hızla düşer (μᵣ → 1)</text>
+</svg>

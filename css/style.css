@@ -30,6 +30,9 @@
   --caution-border: #f85149;
   --caution-bg: rgba(248, 81, 73, 0.12);
   --caution-title: #ff7b72;
+  --extra-border: #14b8a6;
+  --extra-bg: rgba(20, 184, 166, 0.12);
+  --extra-title: #2dd4bf;
 }
 
 [data-theme="light"] {
@@ -64,6 +67,9 @@
   --caution-border: #cf222e;
   --caution-bg: #ffebe9;
   --caution-title: #cf222e;
+  --extra-border: #0f766e;
+  --extra-bg: #ccfbf1;
+  --extra-title: #0f766e;
 }
 
 * { box-sizing: border-box; }
@@ -512,6 +518,8 @@ tr:nth-child(even) { background-color: var(--table-row-alt); }
 .markdown-alert-warning .markdown-alert-title { color: var(--warning-title); }
 .markdown-alert-caution { border-left-color: var(--caution-border); background-color: var(--caution-bg); }
 .markdown-alert-caution .markdown-alert-title { color: var(--caution-title); }
+.markdown-alert-extra { border-left-color: var(--extra-border); background-color: var(--extra-bg); }
+.markdown-alert-extra .markdown-alert-title { color: var(--extra-title); }
 
 blockquote {
   margin: 1em 0;
