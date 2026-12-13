@@ -275,6 +275,15 @@
     });
     try {
       await window.mermaid.run({ nodes: mermaidBlocks });
+      mermaidBlocks.forEach((el) => {
+        const svg = el.querySelector('svg');
+        if (svg) {
+          svg.removeAttribute('width');
+          svg.style.width = '100%';
+          svg.style.maxWidth = '100%';
+          svg.style.height = 'auto';
+        }
+      });
     } catch (err) {
       console.warn('Mermaid render warning:', err);
     }
@@ -290,6 +299,7 @@
   window.addEventListener('resize', syncHeaderHeight);
 
   const isMobile = () => window.innerWidth <= 1024;
+  const pageLayout = document.querySelector('.page-layout');
   const tocSidebar = document.getElementById('toc-sidebar');
   const tocBackdrop = document.getElementById('toc-backdrop');
 
@@ -297,9 +307,11 @@
     if (!tocSidebar) return;
     if (open) {
       tocSidebar.classList.remove('collapsed');
+      if (pageLayout) pageLayout.classList.remove('toc-collapsed');
       if (isMobile() && tocBackdrop) tocBackdrop.classList.add('visible');
     } else {
       tocSidebar.classList.add('collapsed');
+      if (pageLayout) pageLayout.classList.add('toc-collapsed');
       if (tocBackdrop) tocBackdrop.classList.remove('visible');
     }
   }
@@ -359,9 +371,8 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // Back to Top & Reading Progress Bar + Active TOC Highlight
+  // Back to Top + Active TOC Highlight
   const backToTopBtn = document.getElementById('back-to-top');
-  const progressBar = document.getElementById('reading-progress');
   const tocAnchors = tocList ? Array.from(tocList.querySelectorAll('a')) : [];
   const tocAnchorMap = new Map(tocAnchors.map((a) => [a.getAttribute('href').slice(1), a]));
 
@@ -395,11 +406,6 @@
     if (backToTopBtn) {
       if (window.scrollY > 400) backToTopBtn.classList.add('visible');
       else backToTopBtn.classList.remove('visible');
-    }
-    if (progressBar) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
-      progressBar.style.width = `${pct.toFixed(1)}%`;
     }
     if (!('IntersectionObserver' in window) && observedHeadings.length > 0) {
       const offset = (headerEl ? headerEl.offsetHeight : 50) + 24;
