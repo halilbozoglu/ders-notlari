@@ -521,6 +521,45 @@ tr:nth-child(even) { background-color: var(--table-row-alt); }
 .markdown-alert-extra { border-left-color: var(--extra-border); background-color: var(--extra-bg); }
 .markdown-alert-extra .markdown-alert-title { color: var(--extra-title); }
 
+/* Start-to-End LMS-Disi Boundary Frame */
+.lms-extra-region {
+  margin: 1.8em 0;
+  border: 1.5px solid var(--extra-border);
+  border-left: 5px solid var(--extra-border);
+  border-radius: 10px;
+  background: rgba(20, 184, 166, 0.045);
+  overflow: hidden;
+}
+[data-theme="light"] .lms-extra-region {
+  background: rgba(15, 118, 110, 0.035);
+}
+.lms-extra-boundary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  color: var(--extra-title);
+  background: var(--extra-bg);
+}
+.lms-extra-start {
+  border-bottom: 1px solid var(--extra-border);
+}
+.lms-extra-end {
+  border-top: 1px solid var(--extra-border);
+}
+.lms-extra-arrow {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.lms-extra-content {
+  padding: 6px 20px 10px 20px;
+}
+.lms-extra-content > :first-child { margin-top: 0.7em; }
+.lms-extra-content > :last-child { margin-bottom: 0.7em; }
+
 blockquote {
   margin: 1em 0;
   padding: 0.5em 1.2em;
@@ -725,6 +764,8 @@ blockquote {
   table { font-size: 13px; }
   th, td { padding: 7px 9px; }
   .katex-block .katex { font-size: 0.94em; }
+  .lms-extra-content { padding: 4px 11px 8px 11px; }
+  .lms-extra-boundary { padding: 7px 10px; font-size: 11.8px; }
 }
 
 @media (max-width: 480px) {
@@ -739,4 +780,5 @@ blockquote {
   body { background: #ffffff !important; color: #000000 !important; font-size: 11.5pt; }
   .markdown-body { max-width: 100% !important; padding: 0 !important; }
   h4, .markdown-alert, .figure-box, table, tr { page-break-inside: avoid; }
+  .lms-extra-region { border: 1.5px solid #0f766e; border-left-width: 5px; overflow: visible; }
 }

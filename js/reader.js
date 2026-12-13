@@ -137,6 +137,76 @@
     wrap.appendChild(tbl);
   });
 
+  // 6.8 Wrap LMS_EXTRA_START .. LMS_EXTRA_END regions with clear start/end frames
+  function extractLmsMarker(node) {
+    if (!node) return null;
+    if (node.nodeType === 8) {
+      const m = node.nodeValue.match(/^\s*LMS_EXTRA_(START|END):\s*(.+?)\s*$/);
+      return m ? { type: m[1], label: m[2] } : null;
+    }
+    if (node.nodeType === 1 && node.tagName === 'P' && node.childNodes.length === 1 && node.firstChild.nodeType === 8) {
+      const m = node.firstChild.nodeValue.match(/^\s*LMS_EXTRA_(START|END):\s*(.+?)\s*$/);
+      return m ? { type: m[1], label: m[2] } : null;
+    }
+    return null;
+  }
+
+  const rootNodes = Array.from(container.childNodes);
+  for (let i = 0; i < rootNodes.length; i++) {
+    const startInfo = extractLmsMarker(rootNodes[i]);
+    if (!startInfo || startInfo.type !== 'START') continue;
+
+    let endIdx = -1;
+    let endInfo = null;
+    for (let j = i + 1; j < rootNodes.length; j++) {
+      const candidate = extractLmsMarker(rootNodes[j]);
+      if (candidate && candidate.type === 'END') {
+        endIdx = j;
+        endInfo = candidate;
+        break;
+      }
+    }
+    if (endIdx === -1) continue;
+
+    const section = document.createElement('section');
+    section.className = 'lms-extra-region';
+
+    const startBanner = document.createElement('div');
+    startBanner.className = 'lms-extra-boundary lms-extra-start';
+    const startArrow = document.createElement('span');
+    startArrow.className = 'lms-extra-arrow';
+    startArrow.textContent = '▼';
+    const startText = document.createElement('span');
+    startText.textContent = `📚 LMS DIŞI EK İÇERİK BAŞLANGICI — ${startInfo.label}`;
+    startBanner.appendChild(startArrow);
+    startBanner.appendChild(startText);
+
+    const bodyWrap = document.createElement('div');
+    bodyWrap.className = 'lms-extra-content';
+    for (let k = i + 1; k < endIdx; k++) {
+      bodyWrap.appendChild(rootNodes[k]);
+    }
+
+    const endBanner = document.createElement('div');
+    endBanner.className = 'lms-extra-boundary lms-extra-end';
+    const endArrow = document.createElement('span');
+    endArrow.className = 'lms-extra-arrow';
+    endArrow.textContent = '▲';
+    const endText = document.createElement('span');
+    endText.textContent = `✅ LMS DIŞI EK İÇERİK BİTİŞİ — ${endInfo.label}`;
+    endBanner.appendChild(endArrow);
+    endBanner.appendChild(endText);
+
+    section.appendChild(startBanner);
+    section.appendChild(bodyWrap);
+    section.appendChild(endBanner);
+
+    container.insertBefore(section, rootNodes[i]);
+    rootNodes[i].remove();
+    rootNodes[endIdx].remove();
+    i = endIdx;
+  }
+
   // 7. Assign heading IDs and build TOC sidebar
   const usedIds = new Set();
   function getCleanHeadingText(el) {

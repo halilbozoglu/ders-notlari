@@ -25,9 +25,32 @@
 11. [Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı Ek)](#bölüm-11-doğru-akım-da-generatörleri-lms-dışı-ek)
 12. [Bölüm 12: Tüm Dönem Hızlı Başvuru Formül ve Kavram Özeti](#bölüm-12-tüm-dönem-hızlı-başvuru-formül-ve-kavram-özeti)
 
+> [!EXTRA]
+> **🗺️ LMS Dışı Eklenen İçerikler — Nereden Nereye Haritası:**
+> Aşağıdaki tabloda LMS dışındaki ek kaynaklardan derlenen tüm içeriklerin **tam olarak nerede başlayıp nerede bittiği** gösterilmektedir. Okuma sırasında her ek bölüm, üstte **`▼ 📚 LMS DIŞI EK İÇERİK BAŞLANGICI`** ve altta **`▲ ✅ LMS DIŞI EK İÇERİK BİTİŞİ`** şeritleriyle kesintisiz bir çerçeve içine alınmıştır.
+>
+> | # | Bölüm | Başlangıç (Nereden) | Bitiş (Nereye) |
+> | :---: | :--- | :--- | :--- |
+> | 1 | Bölüm 1 | `1.0. Dairesel Hareket, Moment, Newton Kanunu ve Mekanik Güç` başlangıcı | `1.1.` başına kadar |
+> | 2 | Bölüm 1 | `1.3.` içinde Sağ El Kuralı altı (*Basit Manyetik Devre Analojisi* görseli) | *Manyetik Devrede İdeal Olmayan Durumlar* başına kadar |
+> | 3 | Bölüm 1 | `1.3.` içinde Saçaklanma maddesi altı (*Hava Aralığı Saçaklanma* görseli) | *Uygulama Örneği 1* başına kadar |
+> | 4 | Bölüm 1 | `1.4.` içinde $\mu_r-H$ paragrafı altı (*B–H ve μᵣ–H Eğrileri* grafiği) | *Uygulama Örneği 4* başına kadar |
+> | 5 | Bölüm 1 | `1.5.` içinde Manyetik Domenler altı (*Histerezis & Domenler* görseli) | *Histerezis Kaybı* başına kadar |
+> | 6 | Bölüm 1 | `1.8.` Uygulama Örneği 9 altı (*Lenz & Lorentz* özet şeması) | `Bölüm 2` başına kadar |
+> | 7 | Bölüm 3 | `3.3.1. Gerçek Transformatörde Mıknatıslanma Akımı Dalga Şekli ve Harmonikler` başlangıcı | `3.4.` başına kadar |
+> | 8 | Bölüm 4 | `4.4.` içinde *Uygulama Örneği 4 (250 kVA Maksimum Verim)* başlangıcı | `Bölüm 5` başına kadar |
+> | 9 | Bölüm 5 | `5.4.6. İdeal Olmayan (Gerçek) Ototransformatörler` ve *Uygulama Örneği 3* başlangıcı | `Bölüm 6` başına kadar |
+> | 10 | Bölüm 7 | `7.1.3.` şeması altı (*Ampermetre Kısa Devre Anahtarı* notu + *Ölçüm Trafosu Örneği*) | `7.2.` başına kadar |
+> | 11 | Bölüm 9 | `9.1.6. DA Motor Sürücülerinde Yol Verme ve Hızlanma/Yavaşlama (Rampa) Devresi` başlangıcı | `9.2.` başına kadar |
+> | 12 | Bölüm 11 | `Bölüm 11: Doğru Akım (DA) Generatörleri` başlangıcı (`11.1`–`11.6` tamamı) | `Bölüm 12` başına kadar |
+>
+> *(Not: Bölüm 12 hızlı başvuru özet tablolarındaki ek formül satırları satır içinde ayrıca **`*(LMS Dışı Ek)***` ibaresiyle belirtilmiştir.)*
+
 ---
 
 ## Bölüm 1: Manyetik Alan, Manyetik Devreler ve Temel Elektromanyetik İlkeler
+
+<!-- LMS_EXTRA_START: Bölüm 1.0 — Dairesel Hareket, Moment ve Mekanik Güç (1.1 başına kadar) -->
 
 ### 1.0. Dairesel Hareket, Moment, Newton Kanunu ve Mekanik Güç (LMS Dışı Ek)
 
@@ -56,6 +79,8 @@ Hemen hemen tüm elektrik makinaları (motorlar ve generatörler) sabit bir **mi
 | **SI Birim Sistemi** | $\text{Watt (W)}$ | $\text{N}\cdot\text{m}$ | $\omega_m\ (\text{rad/s})$ | $P = \tau\omega_m = \tau \cdot \dfrac{2\pi n_m}{60}$ |
 | **İngiliz Birim Sistemi** | $\text{Watt (W)}$ | $\text{lb}\cdot\text{ft}$ | $n_m\ (\text{d/d})$ | $P(\text{W}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{7.04}$ |
 | **Beygir Gücü (hp)** | $\text{hp}$ ($1\text{ hp} = 746\text{ W}$) | $\text{lb}\cdot\text{ft}$ | $n_m\ (\text{d/d})$ | $P(\text{hp}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{5252}$ |
+
+<!-- LMS_EXTRA_END: Bölüm 1.0 Bitti → 1.1 itibarıyla temel LMS notu devam eder -->
 
 ---
 
@@ -158,10 +183,14 @@ $$\frac{1}{\mathcal{R}_{\text{eq}}} = \frac{1}{\mathcal{R}_1} + \frac{1}{\mathca
 > [!TIP]
 > **Sağ El Kuralı (Akı ve MMK Yönünün Belirlenmesi):** Sağ elin dört parmağı, bobin sarımlarından geçen $i$ akımının yönünde nüveyi kavrayacak şekilde tutulursa, açılan başparmak nüve içindeki manyetik akı ($\phi$) yönünü ve eşdeğer manyetik devredeki $\mathcal{F}$ kaynağının pozitif ($+$) kutbunu gösterir.
 
+<!-- LMS_EXTRA_START: Bölüm 1.3 Ek Görsel — Basit Manyetik Devre ve Analoji -->
+
 > [!EXTRA]
 > Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan Bölüm 1'i görselleştirmek amacıyla eklenmiştir.
 
 ![Basit Ferromanyetik Devre, Sağ El Kuralı ve Elektrik Devresi Analojisi (LMS Dışı Ek)](images/b1_basit_manyetik_devre_analoji.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 1.3 Ek Görsel Bitti → Temel LMS notu devam eder -->
 
 #### Manyetik Devrede Gerçekleşen İdeal Olmayan Durumlar ve Varsayımlar
 
@@ -173,10 +202,14 @@ Gerçek bir manyetik devrede hesaplamalar yapılırken ideal olmayan şu fizikse
 4. **Hava Aralığında Saçaklanma (Fringing):** Manyetik devrede akı hava aralığından geçerken yanlara doğru taşar; bu nedenle hava aralığının etkin kesit alanı nüve kesit alanından daha büyük olur.
 5. **Varsayımlara Dayalı Analiz:** İdeal olmayan bu nedenlerden dolayı manyetik devrede nüve akısı hesabı belirli mühendislik varsayımlarına (düzgün akı dağılımı, ortalama yol uzunluğu, ihmal edilen kaçak akı veya sabit $\mu_r$ gibi) dayanır.
 
+<!-- LMS_EXTRA_START: Bölüm 1.3 Ek Görsel — Hava Aralığı Saçaklanma Etkisi -->
+
 > [!EXTRA]
 > Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan hava aralığı saçaklanma etkisini göstermek amacıyla eklenmiştir.
 
 ![Hava Aralığında Manyetik Akı Saçaklanma Etkisi (LMS Dışı Ek)](images/b1_hava_araligi_sacaklanma.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 1.3 Ek Görsel Bitti → Uygulama Örneği 1 (LMS) devam eder -->
 
 ---
 
@@ -342,10 +375,14 @@ Aynı malzeme için çekirdek boyutlarından bağımsız olan $B - H$ eğrisi il
 
 Bağıl geçirgenliğin ($\mu_r$) $H$ ile değişimi incelendiğinde, $\mu_r$ değeri düşük $H$ değerlerinde hızla yükselip $H \approx 90\text{–}100\ \text{A}\cdot\text{turns/m}$ civarında tepe değerine ($\mu_r \approx 6000$) ulaşır; ardından doyuma gidildikçe $H$ arttıkça $\mu_r$ sürekli olarak düşer.
 
+<!-- LMS_EXTRA_START: Bölüm 1.4 Ek Görsel — B–H ve μᵣ–H Eğrileri -->
+
 > [!EXTRA]
 > Bu grafik, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan $B-H$ ve $\mu_r-H$ davranışını görselleştirmek amacıyla eklenmiştir.
 
 ![Ferromanyetik Malzemelerde B-H ve μᵣ-H Eğrileri (LMS Dışı Ek)](images/b1_bh_mur_egrileri.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 1.4 Ek Görsel Bitti → Uygulama Örneği 4 (LMS) devam eder -->
 
 ---
 
@@ -439,10 +476,14 @@ Ferromanyetik malzemeler mikroskobik ölçekte atomik manyetik dipollerin oluşt
 - Dış MMK uygulandığında dipoller uygulanan alan yönünde hizalanır.
 - **Kalıcı mıknatısta düşme, ısınma (Curie Sıcaklığı) veya bir darbeye maruz kalma ile domen içindeki dipollerin dizilişi nasıl değişir?** Mekanik darbe/düşme veya malzemenin **Curie sıcaklığına** kadar ısıtılması, hizalanmış domenlerin enerji kazanarak yeniden rastgele dizilime geçmesine neden olur ve kalıcı mıknatıslık zayıflar veya tamamen kaybolur.
 
+<!-- LMS_EXTRA_START: Bölüm 1.5 Ek Görsel — Histerezis Çevrimi ve Domenler -->
+
 > [!EXTRA]
 > Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan histerezis çevrimi ve manyetik domen davranışını göstermek amacıyla eklenmiştir.
 
 ![Histerezis Çevrimi ve Manyetik Domenlerin Hizalanması (LMS Dışı Ek)](images/b1_histerezis_ve_domenler.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 1.5 Ek Görsel Bitti → Histerezis Kaybı (LMS) devam eder -->
 
 #### Histerezis Kaybı (Pₕ)
 
@@ -637,10 +678,14 @@ $$e_{\text{ind}} = (10.0\ \text{m/s})(0.5\ \text{T})(1.0\ \text{m}) \cos 30^\cir
 
 - **Polarite:** $\mathbf{v} \times \mathbf{B}$ vektörü aşağı yönlü olduğu için pozitif yükler ($+++$) alt uçta, negatif yükler ($---$) üst uçta toplanır; yani **alt uç $+$, üst uç $-$** polaritelidir.
 
+<!-- LMS_EXTRA_START: Bölüm 1.8 Ek Görsel — Lenz Polaritesi, Lorentz ve Hareketli İletken -->
+
 > [!EXTRA]
 > Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan Lenz polaritesi, Lorentz kuvveti ve hareketli iletkende gerilim indüklenmesini özetlemek amacıyla eklenmiştir.
 
 ![Lenz Polaritesi, Lorentz Kuvveti ve Hareketli İletken Şeması (LMS Dışı Ek)](images/b1_lenz_polarite_ve_lorentz.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 1.8 Ek Görsel Bitti → Bölüm 2 (LMS) başlar -->
 
 ---
 
@@ -1179,6 +1224,8 @@ Burada:
   $$X_{m1} = \frac{\tilde{E}_1}{j\tilde{I}_m} \quad \Longleftrightarrow \quad \tilde{I}_m = \frac{\tilde{E}_1}{jX_{m1}}$$
 - **$\tilde{I}_\phi$ (Uyartım / Uyarma akımı):** Nüve etkilerini temsil eden toplam şönt kol akımıdır.
 
+<!-- LMS_EXTRA_START: Bölüm 3.3.1 — Mıknatıslanma Akımı Dalga Şekli ve Harmonikler (3.4 başına kadar) -->
+
 #### 3.3.1. Gerçek Transformatörde Mıknatıslanma Akımı Dalga Şekli ve Harmonikler (LMS Dışı Ek)
 
 > [!EXTRA]
@@ -1191,6 +1238,8 @@ Transformatörün primerine sinüzoidal bir $v_1(t)$ gerilimi uygulandığında 
 3. **Toplam uyartım akımı $i_{ex}(t)$:** Bu iki bileşenin toplamıdır ($i_{ex}(t) = i_m(t) + i_{h+e}(t)$). Kayıp akımı ile doyuma bağlı sivri mıknatıslanma akımının birleşimi nedeniyle toplam boşta akımı da simetrik olmayan, harmonik bileşenli bir dalga şekline sahiptir.
 
 ![Gerçek Transformatörde Mıknatıslanma, Kayıp ve Toplam Uyartım Akımı Dalga Şekilleri (LMS Dışı Ek)](images/b3_miknatislanma_akimi_dalga_sekli.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 3.3.1 Bitti → 3.4 (LMS) devam eder -->
 
 ---
 
@@ -1614,6 +1663,8 @@ Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **m
 
 ---
 
+<!-- LMS_EXTRA_START: Bölüm 4.4 Ek Örnek — 250 kVA Maksimum Verim Hesabı (Bölüm 5 başına kadar) -->
+
 #### 📌 Uygulama Örneği 4: 250 kVA Transformatörde Maksimum Verim Yük Gücü ve Verim Hesabı (LMS Dışı Ek)
 
 > [!EXTRA]
@@ -1638,6 +1689,8 @@ Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **m
   $$P_o = S_{\eta_{\max}} \cos\varphi = 204.1241 \times 0.8 = 163.30\text{ kW}$$
   $$P_{in} = P_o + P_{\text{kayıp,top}} = 163.30 + 4 = 167.30\text{ kW}$$
   $$\eta_{\max} = \frac{163.30}{167.30} \times 100\% = \mathbf{97.61\%}$$
+
+<!-- LMS_EXTRA_END: Bölüm 4.4 Ek Örnek Bitti → Bölüm 5 (LMS) başlar -->
 
 ---
 
@@ -2020,6 +2073,8 @@ Toplam **4 farklı konfigürasyon** vardır:
 
 ---
 
+<!-- LMS_EXTRA_START: Bölüm 5.4.6 ve Örnek 3 — İdeal Olmayan (Gerçek) Ototransformatörler (Bölüm 6 başına kadar) -->
+
 #### 5.4.6. İdeal Olmayan (Gerçek) Ototransformatörler ve Eşdeğer Devreleri (LMS Dışı Ek)
 
 > [!EXTRA]
@@ -2086,6 +2141,8 @@ Bu transformatör **$120/480\text{ V}$ gerilim yükseltici ototransformatör** o
    $$\eta = \frac{P_o}{P_{in}} \times 100\% = \frac{678.82}{845.40} \times 100\% = \mathbf{80.30\%}$$
    $$V_{2a,\text{nl}} = \frac{V_{1a}}{a_T} = \frac{121.5136}{0.25} = \mathbf{486.06\text{ V}}$$
    $$\%VR = \frac{V_{2a,\text{nl}} - V_{2a,\text{fl}}}{V_{2a,\text{fl}}} \times 100\% = \frac{486.06 - 480}{480} \times 100\% = \mathbf{1.26\%}$$
+
+<!-- LMS_EXTRA_END: Bölüm 5.4.6 ve Örnek 3 Bitti → Bölüm 6 (LMS) başlar -->
 
 ---
 
@@ -2511,6 +2568,8 @@ flowchart LR
     AT -->|"Sekonder (Bir Ucu Topraklı, I_2)"| AB["Ampermetre (0-5 A) ve Sayacın I Bobini (Seri)"]
 ```
 
+<!-- LMS_EXTRA_START: Bölüm 7.1 Ek Not ve Örnek — Kısa Devre Anahtarı ve 100:1 GT / 80:5 AT Uygulaması (7.2 başına kadar) -->
+
 > [!EXTRA]
 > **Ampermetre Kısa Devre Anahtarı (LMS Dışı Ek Not):** Yüksek gerilimli hatlarda akım trafosuna bağlı ampermetre veya akım ölçer sökülürken ya da bakıma alınırken sekonderin asla açık kalmaması için ampermetreye paralel bir **kısa devre anahtarı (shorting switch)** bağlanır. Aşağıdaki sayısal uygulama örneği de LMS'ye yüklenen slaytlar dışındaki ek kaynaklardan derlenmiştir.
 
@@ -2533,6 +2592,8 @@ Dönüştürme oranları $a_{\text{GT}} = 100$ ve $a_{\text{AT}} = \dfrac{80}{5}
   $$V_{\text{hat}} = V_V \times a_{\text{GT}} = 110 \times 100 = \mathbf{11\,000\text{ V}} = \mathbf{11\text{ kV}}$$
 - **c) İletim hattındaki güç:**
   $$P_{\text{hat}} = P_W \times a_{\text{GT}} \times a_{\text{AT}} = 352 \times 100 \times 16 = \mathbf{563\,200\text{ W}} = \mathbf{563.2\text{ kW}}$$
+
+<!-- LMS_EXTRA_END: Bölüm 7.1 Ek Not ve Örnek Bitti → 7.2 (LMS) devam eder -->
 
 ---
 
@@ -3545,6 +3606,8 @@ $$n_2 = \frac{E_{A2}}{E_{A1}} n_1 = \frac{196.4}{246.4} \times 1103 = \mathbf{87
 
 ---
 
+<!-- LMS_EXTRA_START: Bölüm 9.1.6 — DA Motor Sürücülerinde Yol Verme ve Rampa Devresi (9.2 başına kadar) -->
+
 #### 9.1.6. DA Motor Sürücülerinde Yol Verme ve Hızlanma/Yavaşlama (Rampa) Devresi (LMS Dışı Ek)
 
 > [!EXTRA]
@@ -3554,6 +3617,8 @@ Modern yarı iletkenli DA motor sürücülerinde motorun mekanik ve elektriksel 
 * Motorun hızlanma ve yavaşlama ivmesini güvenli bir üst sınırda tutar.
 * Kullanıcı veya kontrolör tarafından ani ve büyük bir hız değişim komutu verildiğinde devreye girer; hızın eski değerden yeni değere **düzgün (rampa şeklinde)** geçmesini sağlayarak motorda aşırı endüvi akımı ($I_A$) darbelerinin oluşmasını önler.
 * Motora **yol verme** işlemi de sıfır hızdan nominal hıza büyük bir hız değişimi komutu olduğu için, hızlanma devresi hızı zamanla kademeli artırarak yol verme akımını güvenli seviyede sınırlar ve **harici yol verme direnci gereksinimini ortadan kaldırır**.
+
+<!-- LMS_EXTRA_END: Bölüm 9.1.6 Bitti → 9.2 (LMS) devam eder -->
 
 ---
 
@@ -4081,6 +4146,8 @@ $$\eta = \frac{36820\text{ W}}{43750\text{ W}} \times 100\% = 84.2\%$$
 
 ---
 
+<!-- LMS_EXTRA_START: Bölüm 11 Tamamı (11.1–11.6) — Doğru Akım (DA) Generatörleri (Bölüm 12 başına kadar) -->
+
 ## Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı Ek)
 
 > [!EXTRA]
@@ -4248,6 +4315,8 @@ Seri sargı MMK'sı şönt sargı MMK'sına zıttır. Yük akımı $I_L$ arttık
 | **Seri** | $I_A = I_S = I_L$, $V_T = E_A - I_A(R_A+R_S)$ | Boşta $\approx 0$, önce yükselen sonra doyup düşen | Seri gerilim yükseltici (*booster*), sabit akım uygulamaları |
 | **Eklemeli Kompunt** | $I_F^* = I_F + \frac{N_{SE}}{N_F}I_A - \frac{\mathcal{F}_{AR}}{N_F}$ | Alt ($VR>0$), Düz ($VR\approx 0$), Aşırı ($VR<0$) | Düz/aşırı sabit gerilimli dağıtım sistemleri ve uzun hat beslemeleri |
 | **Diferansiyel Kompunt** | $I_F^* = I_F - \frac{N_{SE}}{N_F}I_A - \frac{\mathcal{F}_{AR}}{N_F}$ | Çok dik düşen, kendi kendini sınırlayan | Doğru akım elektrik ark kaynağı makinaları |
+
+<!-- LMS_EXTRA_END: Bölüm 11 Tamamı Bitti → Bölüm 12 (Hızlı Başvuru Formül Özeti) başlar -->
 
 ---
 
