@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elektrik Makinaları I — Ders Notu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
   <link rel="stylesheet" href="../../css/style.css">
 </head>
@@ -19,6 +22,7 @@
       <button class="vscode-btn" id="print-btn" type="button">🖨️ Yazdır / PDF</button>
     </div>
   </header>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
   <div class="toc-backdrop" id="toc-backdrop"></div>
 
@@ -51,7 +55,7 @@
 > **📌 Kapsam ve İçerik Notu:**
 > * Bu çalışma notu; manyetik devrelerden transformatörlere, ölçüm transformatörlerinden doğru akım makinalarının motor ve generatör analizlerine kadar **Elektrik Makinaları I** müfredatının tüm konularını kapsayan eksiksiz konu anlatımı ve çözümlü örnek rehberidir.
 > * İçerik yalnızca teorik konu anlatımlarını, devre modellerini ve çözümlü uygulama örneklerini (`📌 Uygulama Örneği`) içerir.
-> * Başlığında **(LMS Dışı Ek)** ibaresi veya **📚 LMS Dışı Ek İçerik** bilgi kutusu bulunan konular, örnekler ve görseller; LMS'ye yüklenen temel ders sunumlarının dışındaki ek ders notları ve kaynaklardan konuyu bütünleştirmek amacıyla derlenmiştir.
+> * **✈️ Telegram Arşivi Ek İçeriği (LMS Dışı)** çerçevesiyle işaretlenen bölüm, örnek ve görseller; LMS sistemine yüklenen temel ders dokümanlarında yer almayıp **Telegram ders arşivindeki** notlardan konuyu bütünleştirmek amacıyla derlenmiştir.
 
 ---
 
@@ -67,40 +71,20 @@
 8. [Bölüm 8: DA Motorlar ve Generatörler](#bölüm-8-da-motorlar-ve-generatörler)
 9. [Bölüm 9: Şönt DA Motorlarının Hız Kontrolü, Kalıcı Mıknatıslı DA Motorlar ve Seri DA Motorlar](#bölüm-9-şönt-da-motorlarının-hız-kontrolü-kalıcı-mıknatıslı-da-motorlar-ve-seri-da-motorlar)
 10. [Bölüm 10: Kompunt DA Motorlar ve DA Motor Verim Hesaplamaları](#bölüm-10-kompunt-da-motorlar-ve-da-motor-verim-hesaplamaları)
-11. [Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı Ek)](#bölüm-11-doğru-akım-da-generatörleri-lms-dışı-ek)
+11. [Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı • Telegram Arşivi)](#bölüm-11-doğru-akım-da-generatörleri-lms-dışı-telegram-arşivi)
 12. [Bölüm 12: Tüm Dönem Hızlı Başvuru Formül ve Kavram Özeti](#bölüm-12-tüm-dönem-hızlı-başvuru-formül-ve-kavram-özeti)
-
-> [!EXTRA]
-> **🗺️ LMS Dışı Eklenen İçerikler — Nereden Nereye Haritası:**
-> Aşağıdaki tabloda LMS dışındaki ek kaynaklardan derlenen tüm içeriklerin **tam olarak nerede başlayıp nerede bittiği** gösterilmektedir. Okuma sırasında her ek bölüm, üstte **`▼ 📚 LMS DIŞI EK İÇERİK BAŞLANGICI`** ve altta **`▲ ✅ LMS DIŞI EK İÇERİK BİTİŞİ`** şeritleriyle kesintisiz bir çerçeve içine alınmıştır.
->
-> | # | Bölüm | Başlangıç (Nereden) | Bitiş (Nereye) |
-> | :---: | :--- | :--- | :--- |
-> | 1 | Bölüm 1 | `1.0. Dairesel Hareket, Moment, Newton Kanunu ve Mekanik Güç` başlangıcı | `1.1.` başına kadar |
-> | 2 | Bölüm 1 | `1.3.` içinde Sağ El Kuralı altı (*Basit Manyetik Devre Analojisi* görseli) | *Manyetik Devrede İdeal Olmayan Durumlar* başına kadar |
-> | 3 | Bölüm 1 | `1.3.` içinde Saçaklanma maddesi altı (*Hava Aralığı Saçaklanma* görseli) | *Uygulama Örneği 1* başına kadar |
-> | 4 | Bölüm 1 | `1.4.` içinde $\mu_r-H$ paragrafı altı (*B–H ve μᵣ–H Eğrileri* grafiği) | *Uygulama Örneği 4* başına kadar |
-> | 5 | Bölüm 1 | `1.5.` içinde Manyetik Domenler altı (*Histerezis & Domenler* görseli) | *Histerezis Kaybı* başına kadar |
-> | 6 | Bölüm 1 | `1.8.` Uygulama Örneği 9 altı (*Lenz & Lorentz* özet şeması) | `Bölüm 2` başına kadar |
-> | 7 | Bölüm 3 | `3.3.1. Gerçek Transformatörde Mıknatıslanma Akımı Dalga Şekli ve Harmonikler` başlangıcı | `3.4.` başına kadar |
-> | 8 | Bölüm 4 | `4.4.` içinde *Uygulama Örneği 4 (250 kVA Maksimum Verim)* başlangıcı | `Bölüm 5` başına kadar |
-> | 9 | Bölüm 5 | `5.4.6. İdeal Olmayan (Gerçek) Ototransformatörler` ve *Uygulama Örneği 3* başlangıcı | `Bölüm 6` başına kadar |
-> | 10 | Bölüm 7 | `7.1.3.` şeması altı (*Ampermetre Kısa Devre Anahtarı* notu + *Ölçüm Trafosu Örneği*) | `7.2.` başına kadar |
-> | 11 | Bölüm 9 | `9.1.6. DA Motor Sürücülerinde Yol Verme ve Hızlanma/Yavaşlama (Rampa) Devresi` başlangıcı | `9.2.` başına kadar |
-> | 12 | Bölüm 11 | `Bölüm 11: Doğru Akım (DA) Generatörleri` başlangıcı (`11.1`–`11.6` tamamı) | `Bölüm 12` başına kadar |
->
-> *(Not: Bölüm 12 hızlı başvuru özet tablolarındaki ek formül satırları satır içinde ayrıca **`*(LMS Dışı Ek)***` ibaresiyle belirtilmiştir.)*
+13. [Bölüm 13: Çalışma Soruları ve Uygulama Seti](#bölüm-13-çalışma-soruları-ve-uygulama-seti)
 
 ---
 
 ## Bölüm 1: Manyetik Alan, Manyetik Devreler ve Temel Elektromanyetik İlkeler
 
-<!-- LMS_EXTRA_START: Bölüm 1.0 — Dairesel Hareket, Moment ve Mekanik Güç (1.1 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 1.0 — Dairesel Hareket, Moment ve Mekanik Güç -->
 
-### 1.0. Dairesel Hareket, Moment, Newton Kanunu ve Mekanik Güç (LMS Dışı Ek)
+### 1.0. Dairesel Hareket, Moment, Newton Kanunu ve Mekanik Güç (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu giriş bölümü, LMS'ye yüklenen temel slaytların dışındaki ek ders dokümanlarından derlenmiştir; dönen elektrik makinalarında mekanik hız, moment ve güç dönüşümlerinin temelini oluşturur.
+> Bu giriş bölümü LMS'de yer almamaktadır; Telegram ders arşivindeki notlardan dönen elektrik makinalarında mekanik hız, moment ve güç temellerini bütünleştirmek amacıyla derlenmiştir.
 
 Hemen hemen tüm elektrik makinaları (motorlar ve generatörler) sabit bir **mil ekseni** etrafında döner. Makinaların çalışmasında saat ibresinin dönüş yönünün tersi (**CCW**) pozitif ($+$), saat ibresi dönüş yönü (**CW**) negatif ($-$) kabul edilir.
 
@@ -112,7 +96,7 @@ Hemen hemen tüm elektrik makinaları (motorlar ve generatörler) sabit bir **mi
 - **Moment ($\tau$):** Cisme dönme eğilimi kazandıran *"bükme kuvveti"* etkisidir. Kuvvetin büyüklüğü $F$, dönme ekseninden uygulama noktasına olan konum vektörü $r$ ve ikisi arasındaki açı $\theta$ olmak üzere:
   $$\tau = (\text{kuvvet}) \times (\text{dik mesafe}) = r F \sin\theta \quad (\text{N}\cdot\text{m})$$
 
-![Dairesel Hareket ve Moment Kolu Diyagramı (LMS Dışı Ek)](images/b1_dairesel_hareket_moment.svg)
+![Dairesel Hareket ve Moment Kolu Diyagramı (LMS Dışı • Telegram)](images/b1_dairesel_hareket_moment.svg)
 
 - **Newton'un Dönme Kanunu:** Doğrusal $F = ma$ yasasının dönme hareketindeki karşılığıdır ($J$: cismin atalet momenti, $\text{kg}\cdot\text{m}^2$):
   $$\tau = J \alpha$$
@@ -125,7 +109,7 @@ Hemen hemen tüm elektrik makinaları (motorlar ve generatörler) sabit bir **mi
 | **İngiliz Birim Sistemi** | $\text{Watt (W)}$ | $\text{lb}\cdot\text{ft}$ | $n_m\ (\text{d/d})$ | $P(\text{W}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{7.04}$ |
 | **Beygir Gücü (hp)** | $\text{hp}$ ($1\text{ hp} = 746\text{ W}$) | $\text{lb}\cdot\text{ft}$ | $n_m\ (\text{d/d})$ | $P(\text{hp}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{5252}$ |
 
-<!-- LMS_EXTRA_END: Bölüm 1.0 Bitti → 1.1 itibarıyla temel LMS notu devam eder -->
+<!-- LMS_EXTRA_END: Bölüm 1.0 Bitti → 1.1 itibarıyla LMS ders notu devam eder -->
 
 ---
 
@@ -231,11 +215,11 @@ $$\frac{1}{\mathcal{R}_{\text{eq}}} = \frac{1}{\mathcal{R}_1} + \frac{1}{\mathca
 <!-- LMS_EXTRA_START: Bölüm 1.3 Ek Görsel — Basit Manyetik Devre ve Analoji -->
 
 > [!EXTRA]
-> Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan Bölüm 1'i görselleştirmek amacıyla eklenmiştir.
+> Bu görsel LMS sunumlarında yer almamaktadır; konuyu görselleştirmek amacıyla Telegram ders arşivindeki notlardan uyarlanarak eklenmiştir.
 
-![Basit Ferromanyetik Devre, Sağ El Kuralı ve Elektrik Devresi Analojisi (LMS Dışı Ek)](images/b1_basit_manyetik_devre_analoji.svg)
+![Basit Ferromanyetik Devre, Sağ El Kuralı ve Elektrik Devresi Analojisi (LMS Dışı • Telegram)](images/b1_basit_manyetik_devre_analoji.svg)
 
-<!-- LMS_EXTRA_END: Bölüm 1.3 Ek Görsel Bitti → Temel LMS notu devam eder -->
+<!-- LMS_EXTRA_END: Bölüm 1.3 Ek Görsel Bitti → LMS ders notu devam eder -->
 
 #### Manyetik Devrede Gerçekleşen İdeal Olmayan Durumlar ve Varsayımlar
 
@@ -250,9 +234,9 @@ Gerçek bir manyetik devrede hesaplamalar yapılırken ideal olmayan şu fizikse
 <!-- LMS_EXTRA_START: Bölüm 1.3 Ek Görsel — Hava Aralığı Saçaklanma Etkisi -->
 
 > [!EXTRA]
-> Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan hava aralığı saçaklanma etkisini göstermek amacıyla eklenmiştir.
+> Bu görsel LMS sunumlarında yer almamaktadır; hava aralığı saçaklanma etkisini görselleştirmek amacıyla Telegram ders arşivindeki notlardan uyarlanarak eklenmiştir.
 
-![Hava Aralığında Manyetik Akı Saçaklanma Etkisi (LMS Dışı Ek)](images/b1_hava_araligi_sacaklanma.svg)
+![Hava Aralığında Manyetik Akı Saçaklanma Etkisi (LMS Dışı • Telegram)](images/b1_hava_araligi_sacaklanma.svg)
 
 <!-- LMS_EXTRA_END: Bölüm 1.3 Ek Görsel Bitti → Uygulama Örneği 1 (LMS) devam eder -->
 
@@ -423,9 +407,9 @@ Bağıl geçirgenliğin ($\mu_r$) $H$ ile değişimi incelendiğinde, $\mu_r$ de
 <!-- LMS_EXTRA_START: Bölüm 1.4 Ek Görsel — B–H ve μᵣ–H Eğrileri -->
 
 > [!EXTRA]
-> Bu grafik, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan $B-H$ ve $\mu_r-H$ davranışını görselleştirmek amacıyla eklenmiştir.
+> Bu grafik LMS sunumlarında yer almamaktadır; $B-H$ ve $\mu_r-H$ davranışını görselleştirmek amacıyla Telegram ders arşivindeki notlardan uyarlanarak eklenmiştir.
 
-![Ferromanyetik Malzemelerde B-H ve μᵣ-H Eğrileri (LMS Dışı Ek)](images/b1_bh_mur_egrileri.svg)
+![Ferromanyetik Malzemelerde B-H ve μᵣ-H Eğrileri (LMS Dışı • Telegram)](images/b1_bh_mur_egrileri.svg)
 
 <!-- LMS_EXTRA_END: Bölüm 1.4 Ek Görsel Bitti → Uygulama Örneği 4 (LMS) devam eder -->
 
@@ -524,9 +508,9 @@ Ferromanyetik malzemeler mikroskobik ölçekte atomik manyetik dipollerin oluşt
 <!-- LMS_EXTRA_START: Bölüm 1.5 Ek Görsel — Histerezis Çevrimi ve Domenler -->
 
 > [!EXTRA]
-> Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan histerezis çevrimi ve manyetik domen davranışını göstermek amacıyla eklenmiştir.
+> Bu görsel LMS sunumlarında yer almamaktadır; histerezis çevrimi ve manyetik domen davranışını görselleştirmek amacıyla Telegram ders arşivindeki notlardan uyarlanarak eklenmiştir.
 
-![Histerezis Çevrimi ve Manyetik Domenlerin Hizalanması (LMS Dışı Ek)](images/b1_histerezis_ve_domenler.svg)
+![Histerezis Çevrimi ve Manyetik Domenlerin Hizalanması (LMS Dışı • Telegram)](images/b1_histerezis_ve_domenler.svg)
 
 <!-- LMS_EXTRA_END: Bölüm 1.5 Ek Görsel Bitti → Histerezis Kaybı (LMS) devam eder -->
 
@@ -726,9 +710,9 @@ $$e_{\text{ind}} = (10.0\ \text{m/s})(0.5\ \text{T})(1.0\ \text{m}) \cos 30^\cir
 <!-- LMS_EXTRA_START: Bölüm 1.8 Ek Görsel — Lenz Polaritesi, Lorentz ve Hareketli İletken -->
 
 > [!EXTRA]
-> Bu görsel, LMS'ye yüklenen ders sunumları dışındaki ek dokümanlardan Lenz polaritesi, Lorentz kuvveti ve hareketli iletkende gerilim indüklenmesini özetlemek amacıyla eklenmiştir.
+> Bu görsel LMS sunumlarında yer almamaktadır; Lenz polaritesi, Lorentz kuvveti ve hareketli iletkende gerilim indüklenmesini özetlemek amacıyla Telegram ders arşivindeki notlardan uyarlanarak eklenmiştir.
 
-![Lenz Polaritesi, Lorentz Kuvveti ve Hareketli İletken Şeması (LMS Dışı Ek)](images/b1_lenz_polarite_ve_lorentz.svg)
+![Lenz Polaritesi, Lorentz Kuvveti ve Hareketli İletken Şeması (LMS Dışı • Telegram)](images/b1_lenz_polarite_ve_lorentz.svg)
 
 <!-- LMS_EXTRA_END: Bölüm 1.8 Ek Görsel Bitti → Bölüm 2 (LMS) başlar -->
 
@@ -1269,12 +1253,12 @@ Burada:
   $$X_{m1} = \frac{\tilde{E}_1}{j\tilde{I}_m} \quad \Longleftrightarrow \quad \tilde{I}_m = \frac{\tilde{E}_1}{jX_{m1}}$$
 - **$\tilde{I}_\phi$ (Uyartım / Uyarma akımı):** Nüve etkilerini temsil eden toplam şönt kol akımıdır.
 
-<!-- LMS_EXTRA_START: Bölüm 3.3.1 — Mıknatıslanma Akımı Dalga Şekli ve Harmonikler (3.4 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 3.3.1 — Mıknatıslanma Akımı Dalga Şekli ve Harmonikler -->
 
-#### 3.3.1. Gerçek Transformatörde Mıknatıslanma Akımı Dalga Şekli ve Harmonikler (LMS Dışı Ek)
+#### 3.3.1. Gerçek Transformatörde Mıknatıslanma Akımı Dalga Şekli ve Harmonikler (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu alt başlık ve dalga şekli grafiği, LMS'ye yüklenen sunumların dışındaki ek kaynaklardan gerçek transformatör uyartım akımının harmonikli yapısını açıklamak amacıyla eklenmiştir.
+> Bu alt başlık ve dalga şekli grafiği LMS sunumlarında yer almamaktadır; gerçek transformatör uyartım akımının harmonikli yapısını açıklamak için Telegram ders arşivinden derlenmiştir.
 
 Transformatörün primerine sinüzoidal bir $v_1(t)$ gerilimi uygulandığında nüvedeki manyetik akı $\phi(t)$ ve indüklenen EMK $e(t)$ de **sinüzoidal** olur; ancak ferromanyetik çekirdeğin **$B-H$ (ve $\phi-\mathcal{F}$) eğrisi doğrusal olmadığı** için uyartım akımı sinüzoidal **olamaz**:
 
@@ -1282,7 +1266,7 @@ Transformatörün primerine sinüzoidal bir $v_1(t)$ gerilimi uygulandığında 
 2. **Çekirdek kaybı akımı $i_{h+e}(t)$:** Histerezis ve girdap akımı kayıplarını karşılayan bu aktif bileşen, indüklenen gerilim $e(t)$ ile aynı fazda olup akının sıfır geçişlerinde ($d\phi/dt$ maksimumken) tepe değerine ulaşır.
 3. **Toplam uyartım akımı $i_{ex}(t)$:** Bu iki bileşenin toplamıdır ($i_{ex}(t) = i_m(t) + i_{h+e}(t)$). Kayıp akımı ile doyuma bağlı sivri mıknatıslanma akımının birleşimi nedeniyle toplam boşta akımı da simetrik olmayan, harmonik bileşenli bir dalga şekline sahiptir.
 
-![Gerçek Transformatörde Mıknatıslanma, Kayıp ve Toplam Uyartım Akımı Dalga Şekilleri (LMS Dışı Ek)](images/b3_miknatislanma_akimi_dalga_sekli.svg)
+![Gerçek Transformatörde Mıknatıslanma, Kayıp ve Toplam Uyartım Akımı Dalga Şekilleri (LMS Dışı • Telegram)](images/b3_miknatislanma_akimi_dalga_sekli.svg)
 
 <!-- LMS_EXTRA_END: Bölüm 3.3.1 Bitti → 3.4 (LMS) devam eder -->
 
@@ -1708,12 +1692,12 @@ Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **m
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 4.4 Ek Örnek — 250 kVA Maksimum Verim Hesabı (Bölüm 5 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 4.4 Ek Örnek — 250 kVA Maksimum Verim Hesabı -->
 
-#### 📌 Uygulama Örneği 4: 250 kVA Transformatörde Maksimum Verim Yük Gücü ve Verim Hesabı (LMS Dışı Ek)
+#### 📌 Uygulama Örneği 4: 250 kVA Transformatörde Maksimum Verim Yük Gücü ve Verim Hesabı (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu uygulama örneği, LMS'ye yüklenen slaytların dışındaki ek ders notlarından maksimum verim kriterini pekiştirmek amacıyla eklenmiştir.
+> Bu uygulama örneği LMS sunumlarında yer almamaktadır; maksimum verim kriterini pekiştirmek amacıyla Telegram ders arşivindeki notlardan eklenmiştir.
 
 **Soru:** $250\text{ kVA}$ gücünde bir transformatörün tam yükte bakır kayıpları $3\text{ kW}$, demir kayıpları $2\text{ kW}$ olarak verilmiştir.
 * **a)** Transformatör veriminin maksimum olduğu durumdaki görünür ($\text{kVA}$) gücünü,
@@ -2118,12 +2102,12 @@ Toplam **4 farklı konfigürasyon** vardır:
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 5.4.6 ve Örnek 3 — İdeal Olmayan (Gerçek) Ototransformatörler (Bölüm 6 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 5.4.6 ve Örnek 3 — İdeal Olmayan (Gerçek) Ototransformatörler -->
 
-#### 5.4.6. İdeal Olmayan (Gerçek) Ototransformatörler ve Eşdeğer Devreleri (LMS Dışı Ek)
+#### 5.4.6. İdeal Olmayan (Gerçek) Ototransformatörler ve Eşdeğer Devreleri (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu alt başlık, eşdeğer devre diyagramı ve sayısal fazör örneği; LMS'ye yüklenen temel slaytların dışındaki ek ders notlarından gerçek ototransformatör analizini tamamlamak amacıyla eklenmiştir.
+> Bu alt başlık, eşdeğer devre diyagramı ve çözümlü fazör örneği LMS sunumlarında yer almamaktadır; gerçek ototransformatör analizini tamamlamak amacıyla Telegram ders arşivinden derlenmiştir.
 
 Gerçek (ideal olmayan) bir ototransformatörde sargı dirençleri ($R_1, R_2$), kaçak reaktanslar ($jX_1, jX_2$), demir kaybı direnci ($R_c$) ve mıknatıslanma reaktansı ($jX_m$) ihmal edilmez. İki sargılı bir transformatörün 4 farklı ototransformatör bağlantısı için eşdeğer devresi kurulurken şu iki kural uygulanır:
 
@@ -2139,20 +2123,20 @@ Gerçek (ideal olmayan) bir ototransformatörde sargı dirençleri ($R_1, R_2$),
 | **c) $(V_1+V_2)/V_1$ Düşürücü** | $V_1+V_2$ | $V_1$ | $\dfrac{V_1+V_2}{V_1}$ | Sargı 1 | $a_T^2 R_{c1} \parallel j\,a_T^2 X_{m1}$ |
 | **d) $V_1/(V_1+V_2)$ Yükseltici** | $V_1$ | $V_1+V_2$ | $\dfrac{V_1}{V_1+V_2}$ | Sargı 1 | $R_{c1} \parallel jX_{m1}$ |
 
-![İdeal Olmayan Ototransformatörlerin 4 Bağlantı Konfigürasyonu İçin Eşdeğer Devreleri (LMS Dışı Ek)](images/b5_gercek_ototrafo_4_esdeger_devre.svg)
+![İdeal Olmayan Ototransformatörlerin 4 Bağlantı Konfigürasyonu İçin Eşdeğer Devreleri (LMS Dışı • Telegram)](images/b5_gercek_ototrafo_4_esdeger_devre.svg)
 
 ---
 
-#### 📌 Uygulama Örneği 3: Gerçek (İdeal Olmayan) Yükseltici Ototransformatörde Verim ve Gerilim Regülasyonu (LMS Dışı Ek)
+#### 📌 Uygulama Örneği 3: Gerçek (İdeal Olmayan) Yükseltici Ototransformatörde Verim ve Gerilim Regülasyonu (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu çözümlü fazör örneği, LMS'ye yüklenen ders sunumları dışındaki ek ders notlarından alınmıştır.
+> Bu çözümlü fazör örneği LMS sunumlarında yer almamaktadır; Telegram ders arşivindeki ders notlarından eklenmiştir.
 
 **Soru:** $720\text{ VA}$, $360/120\text{ V}$'luk iki sargılı bir transformatör aşağıdaki parametrelere sahiptir:
 $$R_L = 2.1\ \Omega, \quad X_L = 2.4\ \Omega, \quad R_H = 18.9\ \Omega, \quad X_H = 21.6\ \Omega, \quad R_{cH} = 8.64\text{ k}\Omega, \quad X_{mH} = 6.84\text{ k}\Omega$$
 Bu transformatör **$120/480\text{ V}$ gerilim yükseltici ototransformatör** olarak bağlanmıştır. Ototransformatör tam yükte **$0.707$ ileri** güç faktörlü bir yükü beslediğine göre **verimini ($\eta$)** ve **gerilim regülasyonunu ($\%VR$)** hesaplayınız.
 
-![720 VA Gerçek Yükseltici Ototransformatör Eşdeğer Devresi (LMS Dışı Ek)](images/b5_gercek_ototrafo_ornek_720va.svg)
+![720 VA Gerçek Yükseltici Ototransformatör Eşdeğer Devresi (LMS Dışı • Telegram)](images/b5_gercek_ototrafo_ornek_720va.svg)
 
 **Çözüm:**
 
@@ -2613,19 +2597,19 @@ flowchart LR
     AT -->|"Sekonder (Bir Ucu Topraklı, I_2)"| AB["Ampermetre (0-5 A) ve Sayacın I Bobini (Seri)"]
 ```
 
-<!-- LMS_EXTRA_START: Bölüm 7.1 Ek Not ve Örnek — Kısa Devre Anahtarı ve 100:1 GT / 80:5 AT Uygulaması (7.2 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 7.1 Ek Not ve Örnek — Kısa Devre Anahtarı ve 100:1 GT / 80:5 AT Uygulaması -->
 
 > [!EXTRA]
-> **Ampermetre Kısa Devre Anahtarı (LMS Dışı Ek Not):** Yüksek gerilimli hatlarda akım trafosuna bağlı ampermetre veya akım ölçer sökülürken ya da bakıma alınırken sekonderin asla açık kalmaması için ampermetreye paralel bir **kısa devre anahtarı (shorting switch)** bağlanır. Aşağıdaki sayısal uygulama örneği de LMS'ye yüklenen slaytlar dışındaki ek kaynaklardan derlenmiştir.
+> **Ampermetre Kısa Devre Anahtarı ve Uygulama Örneği:** Bu güvenlik notu ile aşağıdaki sayısal uygulama örneği LMS sunumlarında yer almamaktadır; Telegram ders arşivinden derlenmiştir. Yüksek gerilimli hatlarda akım trafosuna bağlı ampermetre veya akım ölçer sökülürken ya da bakıma alınırken sekonderin asla açık kalmaması için ampermetreye paralel bir **kısa devre anahtarı (shorting switch)** bağlanır.
 
-#### 📌 Uygulama Örneği: Ölçüm Transformatörleri ile Hat Akımı, Gerilimi ve Gücü Hesabı (LMS Dışı Ek)
+#### 📌 Uygulama Örneği: Ölçüm Transformatörleri ile Hat Akımı, Gerilimi ve Gücü Hesabı (LMS Dışı • Telegram)
 
 **Soru:** $100:1$ gerilim transformatörü (GT) ve $80:5$ akım transformatörü (AT) içeren bir uygulamada ampermetre $4\text{ A}$, voltmetre $110\text{ V}$ ve vatmetre $352\text{ W}$ değerlerini gösterdiğine göre;
 * **a)** Hat akımını,
 * **b)** Hat gerilimini,
 * **c)** İletim hattındaki gücü hesaplayınız.
 
-![100:1 GT ve 80:5 AT İletim Hattı Ölçüm Uygulaması Şeması (LMS Dışı Ek)](images/b7_olcum_trafo_ornek_devre.svg)
+![100:1 GT ve 80:5 AT İletim Hattı Ölçüm Uygulaması Şeması (LMS Dışı • Telegram)](images/b7_olcum_trafo_ornek_devre.svg)
 
 **Çözüm:**
 
@@ -3651,12 +3635,12 @@ $$n_2 = \frac{E_{A2}}{E_{A1}} n_1 = \frac{196.4}{246.4} \times 1103 = \mathbf{87
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 9.1.6 — DA Motor Sürücülerinde Yol Verme ve Rampa Devresi (9.2 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 9.1.6 — DA Motor Sürücülerinde Yol Verme ve Rampa Devresi -->
 
-#### 9.1.6. DA Motor Sürücülerinde Yol Verme ve Hızlanma/Yavaşlama (Rampa) Devresi (LMS Dışı Ek)
+#### 9.1.6. DA Motor Sürücülerinde Yol Verme ve Hızlanma/Yavaşlama (Rampa) Devresi (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu alt başlık, LMS'ye yüklenen ders sunumlarının dışındaki ek kaynaklardan endüstriyel DA motor sürücülerindeki koruma/yol verme mantığını özetlemek amacıyla eklenmiştir.
+> Bu alt başlık LMS sunumlarında yer almamaktadır; endüstriyel DA motor sürücülerindeki yol verme ve rampa koruma mantığını özetlemek amacıyla Telegram ders arşivinden eklenmiştir.
 
 Modern yarı iletkenli DA motor sürücülerinde motorun mekanik ve elektriksel açıdan korunması için **hızlanma/yavaşlama (rampa) sınırlama devresi** kullanılır:
 * Motorun hızlanma ve yavaşlama ivmesini güvenli bir üst sınırda tutar.
@@ -4191,12 +4175,12 @@ $$\eta = \frac{36820\text{ W}}{43750\text{ W}} \times 100\% = 84.2\%$$
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 11 Tamamı (11.1–11.6) — Doğru Akım (DA) Generatörleri (Bölüm 12 başına kadar) -->
+<!-- LMS_EXTRA_START: Bölüm 11 Tamamı (11.1–11.6) — Doğru Akım (DA) Generatörleri -->
 
-## Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı Ek)
+## Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı • Telegram Arşivi)
 
 > [!EXTRA]
-> **LMS Dışı Ek Bölüm:** Bu bölümün tamamı (teori, eşdeğer devreler, $V_T - I_L$ karakteristikleri ve 172 kW'lık tam çözümlü örnek), LMS'ye yüklenen temel sunumların dışındaki ek ders notları ve kaynaklardan müfredatı bütünleştirmek amacıyla derlenmiştir.
+> **LMS Dışı Bölüm (Telegram Arşivi):** Bu bölümün tamamı (teori, eşdeğer devreler, $V_T - I_L$ karakteristikleri ve 172 kW'lık tam çözümlü örnek) LMS'de yer almamaktadır; Telegram ders arşivindeki ek ders notlarından müfredatı bütünleştirmek amacıyla derlenmiştir.
 
 ### 11.1. DA Generatörlere Giriş, Temel Denklemler, Güç Akışı ve Gerilim Regülasyonu
 
@@ -4219,7 +4203,7 @@ Doğru akım (DA) generatörleri, dış bir tahrik makinasından (türbin, dizel
 Generatörde güç akışı motorun tam tersi yönde (**Mekanik Giriş $\to$ Elektromekanik Dönüşüm $\to$ Elektriksel Çıkış**) ilerler:
 $$P_{in} = \tau_{\text{uyg}}\omega_m, \qquad P_{\text{conv}} = \tau_{\text{ind}}\omega_m = E_A I_A, \qquad P_{out} = V_T I_L, \qquad \eta = \frac{P_{out}}{P_{in}} \times 100\%$$
 
-![Doğru Akım (DA) Generatörü Güç Akış Diyagramı (LMS Dışı Ek)](images/da_gen_guc_akis_diyagrami.svg)
+![Doğru Akım (DA) Generatörü Güç Akış Diyagramı (LMS Dışı • Telegram)](images/da_gen_guc_akis_diyagrami.svg)
 
 Bir DA generatörün yük altındaki uç gerilimi kararlılığı **Gerilim Regülasyonu ($VR$)** ile ölçülür:
 $$VR = \frac{V_{\text{nl}} - V_{\text{fl}}}{V_{\text{fl}}} \times 100\%$$
@@ -4232,7 +4216,7 @@ $$VR = \frac{V_{\text{nl}} - V_{\text{fl}}}{V_{\text{fl}}} \times 100\%$$
 **Serbest uyartımlı DA generatörde** uyarma devresi, endüviden tamamen bağımsız ayrı bir doğru gerilim kaynağından ($V_F$) beslenir. Endüvi akımı doğrudan yük akımına eşittir:
 $$I_L = I_A, \qquad I_F = \frac{V_F}{R_F + R_{\text{adj}}}, \qquad V_T = E_A - I_A R_A$$
 
-![Serbest Uyartımlı DA Generatör Eşdeğer Devresi ve Uç Karakteristiği (LMS Dışı Ek)](images/da_gen_serbest_esdeger_ve_karakteristik.svg)
+![Serbest Uyartımlı DA Generatör Eşdeğer Devresi ve Uç Karakteristiği (LMS Dışı • Telegram)](images/da_gen_serbest_esdeger_ve_karakteristik.svg)
 
 * **Uç Karakteristiği ($V_T - I_L$):**
   * **Kompanzasyon sargılı makinada** endüvi reaksiyonu yoktur ($\phi$ sabittir); yük akımı $I_L$ arttıkça $V_T$, yalnızca doğrusal $I_A R_A$ omik gerilim düşümü kadar azalır.
@@ -4243,10 +4227,10 @@ $$I_L = I_A, \qquad I_F = \frac{V_F}{R_F + R_{\text{adj}}}, \qquad V_T = E_A - I
 
 ---
 
-#### 📌 Uygulama Örneği 1: 172 kW Serbest Uyartımlı DA Generatör Analizi (LMS Dışı Ek)
+#### 📌 Uygulama Örneği 1: 172 kW Serbest Uyartımlı DA Generatör Analizi (LMS Dışı • Telegram)
 
 > [!EXTRA]
-> Bu 5 şıklı tam çözümlü örnek, LMS sunumlarının dışındaki ek ders notları ve problem föylerinden alınmıştır.
+> Bu 5 şıklı tam çözümlü örnek LMS sunumlarında yer almamaktadır; Telegram ders arşivindeki ders notlarından eklenmiştir.
 
 **Soru:** Serbest uyartımlı bir DA generatörü $172\text{ kW}$, $430\text{ V}$, $400\text{ A}$ ve $1800\text{ d/d}$ anma değerlerine sahiptir. Generatörün $n_0 = 1800\text{ d/d}$ hızı için mıknatıslanma eğrisi aşağıda verilmiştir. Makine parametreleri:
 $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}300\ \Omega, \quad V_F = 430\text{ V}, \quad N_F = 1000\ \text{sarım/kutup}$$
@@ -4257,7 +4241,7 @@ $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}
 * **d)** Uç gerilimini (a) şıkkındaki boştaki değere geri getirmek için nasıl bir ayarlama yapılmalıdır? Açıklayınız.
 * **e)** Uç gerilimini boştaki değerine getirmek için ne kadarlık uyarma akımı gerekir ve $R_{\text{adj}}$ direnci kaça ayarlanmalıdır? *(Kompanzasyon sargısının var olduğunu kabul ediniz.)*
 
-![172 kW Serbest Uyartımlı DA Generatör Mıknatıslanma Eğrisi (1800 d/d) (LMS Dışı Ek)](images/da_gen_miknatislanma_172kw.png)
+![172 kW Serbest Uyartımlı DA Generatör Mıknatıslanma Eğrisi (1800 d/d) (LMS Dışı • Telegram)](images/da_gen_miknatislanma_172kw.png)
 
 **Çözüm:**
 
@@ -4296,7 +4280,7 @@ $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}
 **Şönt DA generatörde** uyarma sargısı endüvi uçlarına paralel bağlıdır; harici bir $V_F$ kaynağı gerekmez, kendi uyarma akımını kendi uç geriliminden besler:
 $$I_A = I_L + I_F, \qquad I_F = \frac{V_T}{R_F + R_{\text{adj}}}, \qquad V_T = E_A - I_A R_A$$
 
-![Şönt DA Generatör Eşdeğer Devresi ve Kendi Kendine Gerilim Oluşumu (LMS Dışı Ek)](images/da_gen_sont_buildup_kritik_direnc.svg)
+![Şönt DA Generatör Eşdeğer Devresi ve Kendi Kendine Gerilim Oluşumu (LMS Dışı • Telegram)](images/da_gen_sont_buildup_kritik_direnc.svg)
 
 #### Kendi Kendine Uyarılma (Gerilim Oluşumu / Build-up) Mekanizması
 1. Makina dönerken kutup nüvelerindeki **artık manyetizma ($\phi_{\text{res}}$)** nedeniyle başlangıçta küçük bir artık iç gerilim ($E_{A,\text{res}} = K\phi_{\text{res}}\omega_m \approx 2\text{–}5\text{ V}$) indüklenir.
@@ -4336,7 +4320,7 @@ $$I_A = I_S = I_L, \qquad V_T = E_A - I_A (R_A + R_S)$$
 **Kompunt DA generatörlerde** hem şönt ($N_F$) hem seri ($N_{SE}$) uyarma sargısı bulunur. Uzun-şönt bağlantıda temel denklemler:
 $$I_A = I_L + I_F, \qquad V_T = E_A - I_A (R_A + R_S), \qquad I_F^* = I_F \pm \frac{N_{SE}}{N_F} I_A - \frac{\mathcal{F}_{AR}}{N_F}$$
 
-![Seri ve Uzun-Şönt Kompunt DA Generatör Eşdeğer Devreleri (LMS Dışı Ek)](images/da_gen_seri_ve_kompunt_devreler.svg)
+![Seri ve Uzun-Şönt Kompunt DA Generatör Eşdeğer Devreleri (LMS Dışı • Telegram)](images/da_gen_seri_ve_kompunt_devreler.svg)
 
 #### 1. Eklemeli Kompunt DA Generatör (+ işareti)
 Seri sargı MMK'sı şönt sargı MMK'sını destekler; yük akımı arttıkça $I_A(R_A+R_S)$ düşümüne karşın ek seri akı sayesinde gerilim düşüşü dengelenebilir veya aşılabilir. Seri sargı sarım sayısına ($N_{SE}$) veya paralel bağlanan şöntleyici (*diverter*) dirence ($R_{\text{div}}$) göre üç alt tipe ayrılır:
@@ -4347,7 +4331,7 @@ Seri sargı MMK'sı şönt sargı MMK'sını destekler; yük akımı arttıkça 
 #### 2. Diferansiyel Kompunt DA Generatör (− işareti)
 Seri sargı MMK'sı şönt sargı MMK'sına zıttır. Yük akımı $I_L$ arttıkça hem $I_A(R_A+R_S)$ gerilim düşümü artar hem de $I_F^*$ net akıyı azaltarak $E_A$'yı düşürür. Bu iki etki aynı yönde çalıştığı için $V_T$ yük arttıkça **çok dik biçimde düşer** ve kısa devreye yaklaşırken akım kendi kendini sınırlar. Bu özelliği sayesinde **DA elektrik ark kaynağı makinalarında** tercih edilir (boşta yüksek gerilimle ark tutuşması kolaylaşır, kısa devre anında akım güvenli sınıra düşer).
 
-![Tüm DA Generatör Tiplerinin Uç Gerilimi Karakteristikleri (VT - IL) (LMS Dışı Ek)](images/da_gen_tum_tipler_vt_il_karakteristik.svg)
+![Tüm DA Generatör Tiplerinin Uç Gerilimi Karakteristikleri (VT - IL) (LMS Dışı • Telegram)](images/da_gen_tum_tipler_vt_il_karakteristik.svg)
 
 ---
 
@@ -4373,7 +4357,7 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 
 | Kavram / Büyüklük | Formül / İfade | Birim / Kritik Not |
 | :--- | :--- | :--- |
-| **Dairesel Hareket ve Güç *(LMS Dışı Ek)*** | $\omega_m = \dfrac{2\pi n_m}{60}, \quad \tau = rF\sin\theta = J\alpha, \quad P = \tau\omega_m$ | $P(\text{hp}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{5252}$, $1\text{ hp} = 746\text{ W}$ |
+| **Dairesel Hareket ve Güç *(LMS Dışı • Telegram)*** | $\omega_m = \dfrac{2\pi n_m}{60}, \quad \tau = rF\sin\theta = J\alpha, \quad P = \tau\omega_m$ | $P(\text{hp}) = \dfrac{\tau(\text{lb}\cdot\text{ft})\,n_m}{5252}$, $1\text{ hp} = 746\text{ W}$ |
 | **Manyetomotor Kuvvet (MMK)** | $\mathcal{F} = N i = \phi \mathcal{R} = H l_c$ | $\text{A}\cdot\text{sarım}$ ($\text{A}\cdot\text{turns}$) |
 | **Relüktans ve Permeans** | $\mathcal{R} = \dfrac{l_c}{\mu A}, \quad \mathcal{P} = \dfrac{1}{\mathcal{R}}$ | $\mu = \mu_r \mu_0$, $\mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$ |
 | **Akı Yoğunluğu ve Akı** | $B = \mu H, \quad \phi = B A = \dfrac{\mathcal{F}}{\mathcal{R}}$ | Hava aralığında saçaklanma kesit alanını büyütür |
@@ -4386,14 +4370,14 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 | Konu | Temel Formüller | Kritik Kurallar |
 | :--- | :--- | :--- |
 | **İdeal Trafo ve Sinüzoidal EMK** | $a = \dfrac{N_1}{N_2} = \dfrac{\tilde{E}_1}{\tilde{E}_2} = \dfrac{\tilde{I}_2}{\tilde{I}_1}, \quad E = 4.44 f N \Phi_m$ | Empedans indirgeme: $Z'_L = a^2 Z_L$ (sekonder $\to$ primer) |
-| **Gerçek Trafo ve Uyartım Kolu** | $\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1(R_1 + jX_1), \quad \tilde{E}_2 = \tilde{V}_2 + \tilde{I}_2(R_2 + jX_2)$ | $\tilde{I}_\Phi = \tilde{I}_c + \tilde{I}_m$ (doyumla sivri $i_m$, 3. harmonik — *LMS Dışı Ek*) |
+| **Gerçek Trafo ve Uyartım Kolu** | $\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1(R_1 + jX_1), \quad \tilde{E}_2 = \tilde{V}_2 + \tilde{I}_2(R_2 + jX_2)$ | $\tilde{I}_\Phi = \tilde{I}_c + \tilde{I}_m$ (doyumla sivri $i_m$, 3. harmonik — *LMS Dışı • Telegram*) |
 | **Yaklaşık Eşdeğer Devre** | $R_{e1} = R_1 + a^2 R_2, \quad X_{e1} = X_1 + a^2 X_2$ | $\tilde{V}_1 = a\tilde{V}_2 + \tilde{I}_p(R_{e1} + jX_{e1})$ |
 | **Gerilim Regülasyonu ($VR\%$)** | $VR\% = \dfrac{V_{2NL} - V_{2FL}}{V_{2FL}} \times 100 = \dfrac{V_1 - aV_2}{aV_2} \times 100$ | Kapasitif (ileri) yükte $VR\%$ sıfır veya negatif olabilir |
 | **Verim ve Maksimum Verim** | $\eta = \dfrac{P_o}{P_o + P_m + P_{cu}}, \quad I_{p\eta} = \sqrt{\dfrac{P_m}{R_{e1}}} = I_{pfl}\sqrt{\dfrac{P_m}{P_{cufl}}}$ | Maksimum verim şartı: $P_{cu} = P_m$; $S_{\eta_{\max}} = S_n\sqrt{P_m/P_{cufl}}$ |
 | **Açık Devre Deneyi (AG Tarafı)** | $S_{oc} = V_{oc}I_{oc}, \quad Q_{oc} = \sqrt{S_{oc}^2 - P_{oc}^2}, \quad R_{cL} = \dfrac{V_{oc}^2}{P_{oc}}, \quad X_{mL} = \dfrac{V_{oc}^2}{Q_{oc}}$ | Anma gerilimi ve frekansında uygulanır; demir kaybını ölçer |
 | **Kısa Devre Deneyi (YG Tarafı)** | $R_{eH} = \dfrac{P_{sc}}{I_{sc}^2}, \quad Z_{eH} = \dfrac{V_{sc}}{I_{sc}}, \quad X_{eH} = \sqrt{Z_{eH}^2 - R_{eH}^2}$ | Anma akımında yapılır; bakır kaybını ölçer |
 | **Optimum Tasarım Kriteri** | $I_H^2 R_H = I_L^2 R_L \implies R_H = a^2 R_L = 0.5 R_{eH}, \quad X_H = a^2 X_L = 0.5 X_{eH}$ | DC direnç ölçülemediğinde seri parametreleri ayırır |
-| **İdeal & Gerçek Ototrafo *(LMS Dışı Ek)*** | $S_{oa} = V_{1a}I_{1a} = V_{2a}I_{2a}$, ortak sargı indisi uyarma koluna verilir | Düşürücüde $a_T^2 R_c \parallel j a_T^2 X_m$; yükselticide $R_c \parallel j X_m$ |
+| **İdeal & Gerçek Ototrafo *(LMS Dışı • Telegram)*** | $S_{oa} = V_{1a}I_{1a} = V_{2a}I_{2a}$, ortak sargı indisi uyarma koluna verilir | Düşürücüde $a_T^2 R_c \parallel j a_T^2 X_m$; yükselticide $R_c \parallel j X_m$ |
 
 ### 12.3. Üç Fazlı Transformatörler ve Ölçüm Transformatörleri
 
@@ -4414,7 +4398,14 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 | **Seri DA Motor** | $I_A = I_S = I_L, \quad V_T = E_A + I_A(R_A + R_S), \quad \tau_{\text{ind}} = Kc I_A^2$ | Amper başına en yüksek moment; **kesinlikle boşta çalıştırılmaz!** |
 | **Kompunt DA Motor** | $V_T = E_A + I_A(R_A + R_S), \quad I_F^* = I_F \pm \dfrac{N_{SE}}{N_F}I_A - \dfrac{\mathcal{F}_{AR}}{N_F}$ | Eklemeli ($+$): güvenli, hız yükle düşer; Diferansiyel ($-$): kararsız, kaçmaya meyilli |
 | **Kayıplar ve Verim** | $P_{\text{in}} = V_T I_L, \quad P_{\text{conv}} = E_A I_A = \tau_{\text{ind}}\omega_m, \quad \eta = \dfrac{P_{\text{out}}}{P_{\text{in}}} \times 100\%$ | 5 kayıp: Bakır ($I^2R$), Fırça ($V_{BD}I_A$), Demir ($B^2 n^{1.5}$), Mekanik ($n^3$), Dağılma ($\approx \%1$) |
-| **DA Generatörler *(LMS Dışı Ek)*** | $V_T = E_A - I_A R_A$ *(seri: $-I_A(R_A+R_S)$)*, $VR = \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100\%$ | Şönt build-up şartı $R_F < R_{\text{kritik}}$; düz kompunt $VR \approx 0\%$; diferansiyel kaynakta |
+| **DA Generatörler *(LMS Dışı • Telegram)*** | $V_T = E_A - I_A R_A$ *(seri: $-I_A(R_A+R_S)$)*, $VR = \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100\%$ | Şönt build-up şartı $R_F < R_{\text{kritik}}$; düz kompunt $VR \approx 0\%$; diferansiyel kaynakta |
+
+---
+
+## Bölüm 13: Çalışma Soruları ve Uygulama Seti
+
+> [!NOTE]
+> **📝 Çalışma Soruları Alanı:** Bu bölüm, ders konularını pekiştirmeye yönelik özel çalışma soruları ve adım adım çözümler için hazırlanmıştır. Sorular eklendikçe burada düzenli alt başlıklar hâlinde yer alacaktır.
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>

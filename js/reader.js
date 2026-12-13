@@ -83,7 +83,7 @@
     IMPORTANT: { cls: 'important', icon: '📌', label: 'Önemli' },
     WARNING: { cls: 'warning', icon: '⚠️', label: 'Uyarı' },
     CAUTION: { cls: 'caution', icon: '🛑', label: 'Dikkat' },
-    EXTRA: { cls: 'extra', icon: '📚', label: 'LMS Dışı Ek İçerik' }
+    EXTRA: { cls: 'extra', icon: '✈️', label: 'Telegram Arşivi Ek İçeriği (LMS Dışı)' }
   };
 
   container.querySelectorAll('blockquote').forEach((bq) => {
@@ -177,7 +177,7 @@
     startArrow.className = 'lms-extra-arrow';
     startArrow.textContent = '▼';
     const startText = document.createElement('span');
-    startText.textContent = `📚 LMS DIŞI EK İÇERİK BAŞLANGICI — ${startInfo.label}`;
+    startText.textContent = `📚 LMS Dışı • Telegram Arşivi Başlangıcı — ${startInfo.label}`;
     startBanner.appendChild(startArrow);
     startBanner.appendChild(startText);
 
@@ -193,7 +193,7 @@
     endArrow.className = 'lms-extra-arrow';
     endArrow.textContent = '▲';
     const endText = document.createElement('span');
-    endText.textContent = `✅ LMS DIŞI EK İÇERİK BİTİŞİ — ${endInfo.label}`;
+    endText.textContent = `✅ LMS Dışı • Telegram Arşivi Bitişi — ${endInfo.label}`;
     endBanner.appendChild(endArrow);
     endBanner.appendChild(endText);
 
@@ -359,13 +359,62 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
-  // Back to Top
+  // Back to Top & Reading Progress Bar + Active TOC Highlight
   const backToTopBtn = document.getElementById('back-to-top');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
+  const progressBar = document.getElementById('reading-progress');
+  const tocAnchors = tocList ? Array.from(tocList.querySelectorAll('a')) : [];
+  const tocAnchorMap = new Map(tocAnchors.map((a) => [a.getAttribute('href').slice(1), a]));
+
+  function setActiveToc(id) {
+    if (!id || !tocAnchorMap.has(id)) return;
+    tocAnchors.forEach((a) => a.classList.remove('active'));
+    const activeLink = tocAnchorMap.get(id);
+    activeLink.classList.add('active');
+    if (tocSidebar && !tocSidebar.classList.contains('collapsed') && !isMobile()) {
+      const linkRect = activeLink.getBoundingClientRect();
+      const sideRect = tocSidebar.getBoundingClientRect();
+      if (linkRect.top < sideRect.top + 32 || linkRect.bottom > sideRect.bottom - 32) {
+        activeLink.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }
+
+  const observedHeadings = Array.from(headings).filter((h) => (h.tagName === 'H2' || h.tagName === 'H3') && tocAnchorMap.has(h.id));
+  if ('IntersectionObserver' in window && observedHeadings.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((en) => en.isIntersecting);
+      if (visible.length > 0) {
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        setActiveToc(visible[0].target.id);
+      }
+    }, { rootMargin: '-70px 0px -68% 0px', threshold: 0 });
+    observedHeadings.forEach((h) => observer.observe(h));
+  }
+
+  function onScrollUpdate() {
+    if (backToTopBtn) {
       if (window.scrollY > 400) backToTopBtn.classList.add('visible');
       else backToTopBtn.classList.remove('visible');
-    }, { passive: true });
+    }
+    if (progressBar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    }
+    if (!('IntersectionObserver' in window) && observedHeadings.length > 0) {
+      const offset = (headerEl ? headerEl.offsetHeight : 50) + 24;
+      let currentId = observedHeadings[0].id;
+      for (const h of observedHeadings) {
+        if (h.getBoundingClientRect().top <= offset) currentId = h.id;
+      }
+      setActiveToc(currentId);
+    }
+  }
+
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  onScrollUpdate();
+
+  if (backToTopBtn) {
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
