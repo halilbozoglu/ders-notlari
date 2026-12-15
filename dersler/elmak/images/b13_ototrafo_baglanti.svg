@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320">
+  <defs>
+    <marker id="arrBlu" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrRed" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Soru 4.1 — 12 kVA, 240/480 V Trafonun Ototransformatör Bağlantıları</text>
+
+  <!-- LEFT: STEP-UP 480/720 V -->
+  <rect x="20" y="44" width="352" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="196" y="65" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">a) Yükseltici Bağlantı (480 / 720 V)</text>
+
+  <!-- Common winding (bottom): x=175, y=190..246; Series winding (top): x=175, y=94..150 -->
+  <line x1="175" y1="150" x2="175" y2="190" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="175" y1="246" x2="175" y2="262" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="175" y1="94" x2="175" y2="86" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Coils (loops) -->
+  <path d="M 175 94 C 193 94, 193 108, 175 108 C 193 108, 193 122, 175 122 C 193 122, 193 136, 175 136 C 193 136, 193 150, 175 150" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <path d="M 175 190 C 193 190, 193 204, 175 204 C 193 204, 193 218, 175 218 C 193 218, 193 232, 175 232 C 193 232, 193 246, 175 246" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <!-- Polarity dots -->
+  <circle cx="163" cy="96" r="4" fill="#0f172a"/>
+  <circle cx="163" cy="192" r="4" fill="#0f172a"/>
+
+  <!-- Left terminals (480 V input) -->
+  <line x1="88" y1="170" x2="175" y2="170" stroke="#1d4ed8" stroke-width="2.2"/>
+  <line x1="88" y1="262" x2="305" y2="262" stroke="#0f172a" stroke-width="2.2"/>
+  <circle cx="88" cy="170" r="4" fill="#1d4ed8"/>
+  <circle cx="88" cy="262" r="4" fill="#0f172a"/>
+  <line x1="100" y1="170" x2="140" y2="170" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlu)"/>
+  <text x="115" y="160" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">I₁ₐ = 75 A</text>
+  <text x="60" y="220" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">V₁ₐ =</text>
+  <text x="60" y="236" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">480 V</text>
+
+  <!-- Right terminals (720 V output) -->
+  <line x1="175" y1="86" x2="305" y2="86" stroke="#dc2626" stroke-width="2.2"/>
+  <circle cx="305" cy="86" r="4" fill="#dc2626"/>
+  <circle cx="305" cy="262" r="4" fill="#0f172a"/>
+  <line x1="225" y1="86" x2="275" y2="86" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="250" y="106" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">I₂ₐ = 50 A</text>
+  <text x="330" y="170" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626">V₂ₐ =</text>
+  <text x="330" y="186" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626">720 V</text>
+
+  <!-- Winding labels -->
+  <text x="200" y="122" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">Seri (240 V, 50 A)</text>
+  <text x="200" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Ortak (480 V, 25 A↑)</text>
+  <rect x="40" y="272" width="312" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="196" y="287" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1e40af">S_oa = 36 kVA (S_ilet = 24 kVA, S_ind = 12 kVA)</text>
+
+  <!-- RIGHT: STEP-DOWN 720/240 V -->
+  <rect x="388" y="44" width="352" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="564" y="65" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#991b1b">b) Düşürücü Bağlantı (720 / 240 V)</text>
+
+  <!-- Winding vertical line -->
+  <line x1="565" y1="150" x2="565" y2="190" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="565" y1="246" x2="565" y2="262" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="565" y1="94" x2="565" y2="86" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Coils -->
+  <path d="M 565 94 C 583 94, 583 108, 565 108 C 583 108, 583 122, 565 122 C 583 122, 583 136, 565 136 C 583 136, 583 150, 565 150" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <path d="M 565 190 C 583 190, 583 204, 565 204 C 583 204, 583 218, 565 218 C 583 218, 583 232, 565 232 C 583 232, 583 246, 565 246" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+  <circle cx="553" cy="96" r="4" fill="#0f172a"/>
+  <circle cx="553" cy="192" r="4" fill="#0f172a"/>
+
+  <!-- Left terminals (720 V input) -->
+  <line x1="455" y1="86" x2="565" y2="86" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="455" y1="262" x2="675" y2="262" stroke="#0f172a" stroke-width="2.2"/>
+  <circle cx="455" cy="86" r="4" fill="#dc2626"/>
+  <circle cx="455" cy="262" r="4" fill="#0f172a"/>
+  <line x1="470" y1="86" x2="520" y2="86" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="495" y="106" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">I₁ₐ = 25 A</text>
+  <text x="425" y="170" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626">V₁ₐ =</text>
+  <text x="425" y="186" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#dc2626">720 V</text>
+
+  <!-- Right terminals (240 V output) -->
+  <line x1="565" y1="170" x2="675" y2="170" stroke="#1d4ed8" stroke-width="2.2"/>
+  <circle cx="675" cy="170" r="4" fill="#1d4ed8"/>
+  <circle cx="675" cy="262" r="4" fill="#0f172a"/>
+  <line x1="595" y1="170" x2="645" y2="170" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlu)"/>
+  <text x="625" y="160" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">I₂ₐ = 75 A</text>
+  <text x="705" y="214" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">V₂ₐ =</text>
+  <text x="705" y="230" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">240 V</text>
+
+  <!-- Winding labels -->
+  <text x="588" y="122" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">Seri (480 V, 25 A)</text>
+  <text x="588" y="218" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Ortak (240 V, 50 A↑)</text>
+  <rect x="408" y="272" width="312" height="22" rx="4" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="564" y="287" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">S_oa = 18 kVA (S_ilet = 6 kVA, S_ind = 12 kVA)</text>
+</svg>

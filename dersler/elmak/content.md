@@ -4355,5 +4355,814 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 
 ## Bölüm 13: Çalışma Soruları ve Uygulama Seti
 
+> [!IMPORTANT]
+> **Bu Bölüm Nasıl Hazırlandı?**
+> Bu bölümde Elektrik Makinaları I dersinin tüm sınav soru kalıpları konu bazında sınıflandırılmış, aynı mantıktaki soru tipleri birleştirilerek **tamamen özgün sayısal verilere sahip 15 kapsamlı problem** ve **14 sözel/kavramsal/grafik sorusu** oluşturulmuştur. Her konunun başında sınavda hangi soru kalıplarının gelebileceği özetlenmiş, her çözüm **strateji + formül seçimi + adım adım hesaplama + kritik tuzak uyarısı** düzeninde konu anlatımlı olarak verilmiştir.
+
+---
+
+### 13.0. Sınav Stratejisi: Hangi Konudan Ne Tip Sorular Çıkar?
+
+Elektrik Makinaları I sınavlarında (Vize ve Final) soru dağılımı belirli çekirdek kalıplar etrafında şekillenir. Aşağıdaki matris, tüm konu kategorilerinin sınavlardaki ağırlığını, beklenen soru tiplerini ve en kritik tuzakları özetler:
+
+| Konu Kategorisi | Vize Olasılığı | Final Olasılığı | Beklenen Ana Soru Kalıpları | En Kritik Sınav Tuzağı |
+| :--- | :---: | :---: | :--- | :--- |
+| **Manyetik Devreler & İndüksiyon** | **Orta** *(güncel dönemlerde artan)* | **Düşük** | Hava aralıklı çekirdekte relüktans/akı bulma, Lorentz ($F=IlB$), Faraday ($e=Blv$) | $\text{cm}^2 \to \text{m}^2$ ve $\text{mm} \to \text{m}$ dönüşümü; saçaklanma yüzdesi verilip verilmediği |
+| **İdeal Trafo & Kademeli Hat** | **Orta** | **Düşük** | Temel $a, I_1, P, Q, \Phi_{\max}$ hesabı veya 2 trafolu iletim hattında geriye indirgeme | Empedans indirgemede $a^2$ yönünü karıştırmak ($Z_1 = a^2 Z_2$); güç faktörü açısının işareti |
+| **Gerçek Tek Fazlı Trafo** | **Çok Yüksek (~%90+)** | **Yüksek** | Yaklaşık devre ile $\%VR, \eta, P_{\text{Fe}}, P_{\text{Cu}}$, fazör diyagramı, $\eta_{\max}$ koşulundan parametre/kVA bulma, kayıp ayrıştırma | İleri PF'de $+\theta$ yerine $-\theta$ yazmak; $\text{m}\Omega$ birimini $\Omega$'ya çevirmeyi unutmak; kısmi yükte $P_{\text{Cu}} \propto k^2$ |
+| **Açık Devre & Kısa Devre Deneyi** | **Çok Yüksek (~%90+)** | **Düşük–Orta** | Tablodan taraf tespiti yapıp AG/YG yaklaşık devre ile 50/50 Tam (T) eşdeğer devre çıkarma | Deney tarafı gizliyken yanlış tarafa indirgemek; **yükseltici** trafoda $a<1$ yüzünden $a^2$'yi ters çarpmak |
+| **Ototransformatörler** | **Yüksek (~%65)** | **Orta** | 2 sargılı trafodan yükseltici/düşürücü bağlantı çizme, $S_{oa}$, iletilen vs indüklenen güç, empedanslı yükte % yüklenme | Seri sargı ile ortak sargıyı karıştırmak; yüklenme oranını $P_{\text{yük}}/S_{oa}$ sanmak *(doğrusu $S_{\text{yük}}/S_{oa}$)* |
+| **Üç Fazlı Trafolar (Y / Δ)** | **Orta** | **Çok Yüksek** | 3 tek fazlı trafodan banka kurma (V/I/kVA tablosu) ve faz başı eşdeğer devreden $\eta, \%VR$ bulma | $S_{3\phi}$ toplam gücünü 3'e bölmemek; Δ sargıda hat–faz gerilim/akım $\sqrt{3}$ çarpanını unutmak |
+| **Ölçü Transformatörleri (AT/GT)** | **Düşük** | **Orta** | AT/GT dönüştürme oranıyla gerçek hat $V, I, P$ bulma ve **AT sekonderi neden açık bırakılmaz?** | AT sekonderini voltmetre gibi açık bırakmanın $\pm 2000\text{ V}$ pik ve doyum tehlikesini eksik yazmak |
+| **Şönt & Serbest Uyartımlı DA Motor** | *Vize Dışı* | **Çok Yüksek (Garanti)** | Mıknatıslanma eğrili $F_{AR}$ analizi, $R_F$ veya $V_A$ ile hız kontrolü, sabit moment vs sabit $I_A$ | Sabit momentte $\Phi$ değişince $I_A$'nın da değişeceğini unutmak; $V_{A2}$ yerine $E_{A2}$'de durmak |
+| **Seri & Kompunt DA Motor + Verim** | *Vize Dışı* | **Yüksek** | Seri motorda $I_A$ değişimi/seri direnç; eklemeli–diferansiyel kompunt hız/$SR$; kilitli rotor + boşta testten verim | Seri motorda hız oranında $\Phi_1/\Phi_2 = I_{A1}/I_{A2}$ çarpanını unutmak; 5 kayıp kalemini eksik toplamak |
+| **DA Generatörler** | *Vize Dışı* | **Çok Yüksek (Garanti)** | Serbest uyartımlıda eğri + farklı hızda boşta aralık + $F_{AR}$ altında geriye doğru $R_{\text{adj}}$ bulma; şönt/kompunt teorik ve eğri yorumu | Eğri referans hızı $n_0$'a ölçeklememek; $E_A = V_T + I_A R_A$ (+) işaretini motorla karıştırmak; geriye doğru $I_F = I_F^* + F_{AR}/N_F$ adımını atlamak |
+| **Sözel, Kavramsal & Grafik** | **Yüksek** | **Yüksek** | Fazör diyagramı, kayıp–verim eğrisi, güç akışı, girdap/histerezis, $F_{AR}$, şönt build-up ve karakteristik eğriler | Yalnızca formül yazıp fiziksel neden–sonuç zincirini ($\text{sebep} \to \text{ara etki} \to \text{sonuç}$) açıklamamak |
+
+> [!WARNING]
+> **Sınavlarda En Sık Yapılan 10 Kritik Hata ve Tuzak:**
+> 1. **Gizli deney tarafı:** Açık devre deneyi genellikle AG tarafında ($V_{oc} \approx V_L$), kısa devre deneyi YG tarafında ($I_{sc} \approx S_n/V_H$) yapılır; tabloda yazmasa bile önce anma akım/gerilimlerinden tarafı doğrulayın.
+> 2. **Yükseltici trafo ($V_1 < V_2$) tuzağı:** $a = V_1/V_2 < 1$ olsa bile empedans dönüştürmede **büyük gerilim tarafındaki empedans her zaman daha büyüktür**: $Z_H = (V_H/V_L)^2 Z_L$.
+> 3. **Birim tuzakları:** Sekonder $R_2, X_2$ değerleri sıkça $\text{m}\Omega$, alan kesitleri $\text{cm}^2$, hava aralıkları $\text{mm}$, motor güçleri $\text{HP}$ ($1\text{ HP} = 745.7\text{ W}$) verilir.
+> 4. **Güç faktörü açısı:** Geri (endüktif) yükte $\vec{I}_p = I_p \angle -\theta$, ileri (kapasitif) yükte $\vec{I}_p = I_p \angle +\theta$ yazılır; $+\theta$ ileri yükte $\%VR$ negatif çıkabilir.
+> 5. **3 fazlı trafolarda 3'e bölme unutulması:** Etiket gücü $S_{3\phi}$ verilince her bir tek fazlı trafonun gücü $S_{1\phi} = S_{3\phi}/3$'tür; üçgenden yıldıza empedans dönüşümünde de $\hat{Z}_Y = \hat{Z}_\Delta / 3$ uygulanır.
+> 6. **Ototransformatör yüklenme oranı:** Yükün çektiği aktif güç $P_{\text{yük}}$ değil, görünür güç $S_{\text{yük}} = V_{2a} I_{\text{yük}}$ anma görünür gücü $S_{oa}$'ya bölünür.
+> 7. **Sabit moment ile sabit akımı karıştırmak:** Şönt motorda "sabit yük momenti" denirse $\tau_{\text{ind}} = K\Phi I_A = \text{sbt}$ gereği akı $\Phi$ azaldığında $I_A$ ters orantılı artar; seri motorda ise $\tau = KcI_A^2$ olduğu için sabit momentte hem $I_A$ hem $\Phi$ sabit kalır.
+> 8. **Seri motorda akı oranı:** Akım $I_{A1}$'den $I_{A2}$'ye değiştiğinde lineer bölgede $\frac{n_2}{n_1} = \frac{E_{A2}}{E_{A1}} \cdot \frac{I_{A1}}{I_{A2}}$ olmalıdır ($\Phi_1/\Phi_2$ çarpanını atlamak en yaygın vize/final hatasıdır).
+> 9. **Orantı yönünü ters kurmak:** Daima $\frac{E_A}{E_{A0}} = \frac{n}{n_0}$ yazın; mıknatıslanma eğrisinden okunan $E_{A0}$ yalnızca grafiğin üzerindeki $n_0$ hızı içindir.
+> 10. **DA generatörde geriye doğru $I_F$ hesabı:** Sabit $V_T$ için yeni $R_{\text{adj}}$ istendiğinde eski $I_F$ kullanılmaz; önce $E_A = V_T + I_A R_A$ ve $E_{A0}$ ile eğriden **etkin akım $I_F^*$** okunur, sonra $I_F = I_F^* + \frac{\mathcal{F}_{AR}}{N_F}$ ile reosta bulunur.
+
+---
+
+### 13.1. Manyetik Devreler, Faraday–Lenz ve Lorentz Kuvveti
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Sayısal kalıp 1 (Manyetik devre):** Boyutları, $\mu_r$'si ve hava aralığı ($g$) verilen tek gözlü veya T-gözlü bir çekirdeğin manyetik eşdeğer devresinin çizilmesi, toplam relüktans $\mathcal{R}_{\text{eş}}$, akı $\Phi$, akı yoğunluğu $B$ ve hava aralığı yokkenki $\Phi$ artış oranının sorulması (bazen %5–%10 saçaklanma faktörü veya endüktans $L = N^2/\mathcal{R}_{\text{eş}}$ eklenebilir).
+> * **Sayısal kalıp 2 (Lorentz & Faraday):** Düzgün $\vec{B}$ alanı içindeki iletkene etkiyen kuvvetin şiddeti/yönü ve $v$ hızıyla hareket eden iletkendeki indüklenen gerilimin genliği/polaritesi.
+> * **Sözel:** Relüktansın neden hava aralığında yoğunlaştığı, saçaklanma etkisi, artık akı ve giderilme yolları, laminasyon/silisli sac amacı.
+
+#### Soru 1.1: Hava Aralıklı Ferromanyetik Çekirdek ve Manyetik Eşdeğer Devre Analizi
+
+Kare olmayan dikdörtgen kesitli ferromanyetik bir çekirdeğin ortalama manyetik yol uzunluğu $l_c = 48\text{ cm}$, kesit alanı $A_c = 4\text{ cm} \times 5\text{ cm} = 20\text{ cm}^2$ ve bağıl manyetik geçirgenliği $\mu_r = 2500$'dür. Çekirdeğin sağ bacağında uzunluğu $g = 1.5\text{ mm}$ olan bir hava aralığı açılmış, sol bacağına ise $N = 500$ sarımlı bir bobin sarılıp üzerinden $I = 2.0\text{ A}$ doğru akım geçirilmektedir. Hava aralığında saçaklanma ihmal edilecektir ($\mu_0 = 4\pi \times 10^{-7}\text{ H/m}$).
+
+* **a)** Sistemin manyetik eşdeğer devresini çiziniz.
+* **b)** Çekirdek relüktansını ($\mathcal{R}_c$), hava aralığı relüktansını ($\mathcal{R}_g$) ve toplam eşdeğer relüktansı ($\mathcal{R}_{\text{eş}}$) hesaplayınız. Hava aralığı toplam manyetik direncin yüzde kaçını oluşturmaktadır?
+* **c)** Çekirdek içindeki manyetik akıyı ($\Phi$) ve akı yoğunluğunu ($B$) bulunuz.
+* **d)** Hava aralığı tamamen kapatılırsa ($g = 0$) aynı bobin akımında manyetik akı kaç katına çıkar? Yorumlayınız.
+
+![Soru 1.1 — Hava Aralıklı Ferromanyetik Çekirdek ve Manyetik Eşdeğer Devresi](images/b13_manyetik_devre.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Manyetik devreler, elektriksel DC devrelere birebir analogdur. Sargının ürettiği manyetomotor kuvvet $\mathcal{F} = N \cdot I$ gerilim kaynağı gibi davranırken, çekirdek ve hava aralığı akı yolu boyunca **seri** bağlı iki relüktans ($\mathcal{R} = \frac{l}{\mu A}$) oluşturur. Tüm uzunluklar metreye ($\text{m}$), alanlar metrekareye ($\text{m}^2$) çevrilmeden hesap yapılmamalıdır.
+
+1. **a) Manyetik Eşdeğer Devre ve Birim Dönüşümleri:**
+   * $l_c = 0.48\text{ m}$, $\quad g = 1.5 \times 10^{-3}\text{ m}$, $\quad A_c = 20 \times 10^{-4}\text{ m}^2 = 0.002\text{ m}^2$.
+   * Manyetomotor kuvvet (MMK):
+     $$\mathcal{F} = N \cdot I = 500 \times 2.0 = 1000\text{ At}$$
+   * Devre, $\mathcal{F} = 1000\text{ At}$ kaynağı ile seri bağlı $\mathcal{R}_c$ ve $\mathcal{R}_g$ relüktanslarından oluşur (yukarıdaki şemanın sağ yarısı).
+
+2. **b) Relüktansların Hesaplanması:**
+   * Çekirdek relüktansı ($\mu_c = \mu_0 \mu_r$):
+     $$\mathcal{R}_c = \frac{l_c}{\mu_0 \mu_r A_c} = \frac{0.48}{(4\pi \times 10^{-7}) \cdot 2500 \cdot 0.002} = \frac{0.48}{6.2832 \times 10^{-6}} \approx 76394.4\text{ At/Wb}$$
+   * Hava aralığı relüktansı ($\mu_{\text{hava}} \approx \mu_0$):
+     $$\mathcal{R}_g = \frac{g}{\mu_0 A_c} = \frac{1.5 \times 10^{-3}}{(4\pi \times 10^{-7}) \cdot 0.002} = \frac{0.0015}{2.5133 \times 10^{-9}} \approx 596831.0\text{ At/Wb}$$
+   * Toplam eşdeğer relüktans ve hava aralığının payı:
+     $$\mathcal{R}_{\text{eş}} = \mathcal{R}_c + \mathcal{R}_g = 76394.4 + 596831.0 = 673225.4\text{ At/Wb}$$
+     $$\text{Hava aralığı payı} = \frac{596831.0}{673225.4} \times 100 = \%88.65$$
+
+3. **c) Manyetik Akı ve Akı Yoğunluğu:**
+   * Hopkinson (Manyetik Ohm) Yasası:
+     $$\Phi = \frac{\mathcal{F}}{\mathcal{R}_{\text{eş}}} = \frac{1000}{673225.4} = 1.4854 \times 10^{-3}\text{ Wb} = 1.4854\text{ mWb}$$
+   * Kesit sabit ve saçaklanma ihmal edildiğinden akı yoğunluğu:
+     $$B = \frac{\Phi}{A_c} = \frac{1.4854 \times 10^{-3}}{0.002} = 0.7427\text{ T}$$
+
+4. **d) Hava Aralığı Sıfırlandığında ($g = 0$) Akı Değişimi:**
+   $$\Phi_0 = \frac{\mathcal{F}}{\mathcal{R}_c} = \frac{1000}{76394.4} = 13.090\text{ mWb}, \qquad \frac{\Phi_0}{\Phi} = \frac{13.090}{1.4854} \approx 8.81\text{ kat}$$
+   * **Mühendislik Yorumu:** Yalnızca $1.5\text{ mm}$'lik küçücük bir hava aralığı, geçirgenliği demirden $2500$ kat düşük olduğu için manyetik devrenin toplam direncinin $\%88.65$'ini üstlenir ve akıyı yaklaşık $8.81$ kat bastırır.
+
+> [!WARNING]
+> **Kritik Tuzak:** Sınavda "hava aralığında %10 saçaklanma dikkate alınacaktır" denirse yalnızca $\mathcal{R}_g$ hesabında etkin alan $A_g = 1.10 \, A_c$ alınır; çekirdek relüktansı $\mathcal{R}_c$ ve $B_c = \Phi / A_c$ hesapları yine gerçek çekirdek alanı $A_c$ üzerinden yapılır.
+
+---
+
+#### Soru 1.2: Düzgün Manyetik Alanda Lorentz Kuvveti ve Hareketle İndüklenen Gerilim
+
+Sayfa düzleminden **içeri doğru ($\otimes$)** yönelmiş, akı yoğunluğu $B = 0.6\text{ T}$ olan düzgün bir manyetik alan bölgesinde, aktif boyu $l = 0.40\text{ m}$ olan düz bir bakır iletken yatay eksende konumlandırılmıştır.
+
+* **a)** İletkenden soldan sağa doğru $I = 15\text{ A}$ sabit doğru akım geçirilirse iletkene etkiyen kuvvetin büyüklüğünü ve yönünü bulunuz.
+* **b)** İletkenin akımı kesilip dış bir mekanik kuvvetle sayfa düzleminde **yukarı doğru** $v = 8.0\text{ m/s}$ sabit hızla hareket ettirilirse uçlarında indüklenen gerilimin genliğini ve hangi ucun (+) pozitif polaritede olacağını belirleyiniz.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Motor ilkesi ($\vec{F} = I(\vec{l} \times \vec{B})$) ile generatör ilkesi ($e_{\text{ind}} = (\vec{v} \times \vec{B}) \cdot \vec{l}$) aynı fiziksel olgunun iki yüzüdür. Vektörlerin birbirine dik ($\theta = 90^\circ$) olduğu durumda $\sin 90^\circ = 1$ alınır ve yönler sağ el kuralıyla bulunur.
+
+1. **a) Lorentz Kuvveti (Motor Etkisi):**
+   * $\vec{l}$ vektörü sağa ($+\hat{i}$), $\vec{B}$ vektörü sayfa içine ($-\hat{k}$) doğrudur. Aralarındaki açı $90^\circ$'dir:
+     $$F = I \cdot l \cdot B \cdot \sin 90^\circ = 15 \times 0.40 \times 0.6 = 3.60\text{ N}$$
+   * **Yön (Sağ El Kuralı):** Başparmak akım yönünü (sağa), dört parmak manyetik alan yönünü (sayfa içine) gösterdiğinde avuç içi **yukarı doğru ($+\hat{j}$)** bakar; $\hat{i} \times (-\hat{k}) = +\hat{j}$.
+
+2. **b) Hareketle İndüklenen Gerilim (Generatör Etkisi):**
+   * Hız $\vec{v}$ yukarı ($+\hat{j}$), manyetik alan $\vec{B}$ sayfa içine ($-\hat{k}$) ve iletken yatay doğrultudadır:
+     $$e_{\text{ind}} = v \cdot B \cdot l = 8.0 \times 0.6 \times 0.40 = 1.92\text{ V}$$
+   * **Polarite:** $\vec{v} \times \vec{B} = (+\hat{j}) \times (-\hat{k}) = -\hat{i}$, yani elektrik alan ve pozitif yük itkisi **sola** doğrudur. Bu nedenle iletkenin **sol ucu pozitif ($+$)**, sağ ucu negatif ($-$) olur.
+
+---
+
+### 13.2. Tek Fazlı Transformatörler: İdeal Model, Eşdeğer Devre, Fazör, Gerilim Regülasyonu ve Verim
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Vizenin ana omurgası (~%90+ çıkma olasılığı):** Eşdeğer devre parametreleri verilen trafoda belirli yük (%75, %80, %100) ve güç faktöründe (geri, birim veya ileri) **verim ($\eta$), gerilim regülasyonu ($\%VR$) ve fazör diyagramı** çizimi.
+> * **Ters/tasarım soruları:** Maksimum verimin oluştuğu yük yüzdesi verildiğinde $R_{e1}$ veya $R_{c1}$'i bulma, $P_{\text{Cu}}$'yu yarıya düşürmek için gereken çıkış kVA'sını hesaplama, iki farklı yükteki verimden $P_{\text{Fe}}$ ve $P_{\text{Cu,tam}}$'ı ayrıştırma, 24 saatlik günlük enerji verimi.
+> * **İletim hattı:** İki ideal trafo arasına $Z_{\text{hat}}$ yerleştirip kaynak akımı, hat kaybı ve yük gerilimi bulma.
+
+#### Soru 2.1: İdeal Transformatör, Çekirdek Maksimum Akısı ve İki Trafolu Kademeli İletim Hattı
+
+* **Bölüm A (Tekil İdeal Trafo):** Primer sarım sayısı $N_1 = 800$, sekonder sarım sayısı $N_2 = 200$ olan $50\text{ Hz}$'lik ideal bir transformatörün primerine $V_1 = 2400\angle 0^\circ\text{ V}$ uygulanmaktadır. Sekonder uçlarına $I_2 = 40\text{ A}$ çeken ve güç faktörü $\cos\theta = 0.8$ **geri** olan bir yük bağlanmıştır. Dönüştürme oranını ($a$), $V_2$'yi, primer akımı fazörünü ($\vec{I}_1$), yüke aktarılan aktif/reaktif güçleri ($P, Q$) ve çekirdekteki maksimum manyetik akıyı ($\Phi_{\max}$) bulunuz.
+* **Bölüm B (Kademeli Güç İletim Hattı):** Aşağıdaki devrede $\vec{V}_G = 400\angle 0^\circ\text{ V}$ kaynak gerilimi, dönüştürme oranı $1:8$ olan T1 yükseltici ideal trafosu üzerinden $\hat{Z}_{\text{hat}} = 16 + j32\,\Omega$ empedanslı iletim hattını beslemekte; hat sonunda $16:1$ oranlı T2 düşürücü ideal trafosu ile $\hat{Z}_{\text{yük}} = 8\angle 30^\circ\,\Omega$ yüküne bağlanmaktadır. Buna göre: (1) tüm devre elemanlarını kaynak tarafına (Bölge 1) indirgeyerek eşdeğer empedansı ($\hat{Z}_{\text{eş}}$) ve kaynak akımını ($\vec{I}_G$), (2) hat akımını ($I_{\text{hat}}$) ve hatta harcanan aktif güç kaybını ($P_{\text{hat}}$), (3) yük akımı ($I_{\text{yük}}$) ile yük uç gerilimini ($\vec{V}_{\text{yük}}$) hesaplayınız.
+
+![Soru 2.1 (B) — İki İdeal Transformatörlü Kademeli Güç İletim Hattı](images/b13_kademeli_hat.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Bölüm A'da doğrudan sarım oranı ve $E = 4.44 f N \Phi_{\max}$ çekirdek denklemi kullanılır. Bölüm B'de ise **en sondaki yükten başlayıp geriye doğru adım adım indirgeme** yapılır: önce T2 trafosunun sekonderinden orta bölgeye (Bölge 2), ardından Bölge 2 toplamı T1 trafosundan kaynağa (Bölge 1) taşınır.
+
+**Bölüm A Çözümü:**
+1. **Dönüştürme Oranı, Sekonder Gerilimi ve Primer Akımı:**
+   $$a = \frac{N_1}{N_2} = \frac{800}{200} = 4, \qquad V_2 = \frac{V_1}{a} = \frac{2400}{4} = 600\text{ V}$$
+   $$\theta = \cos^{-1}(0.8) = 36.87^\circ \implies \vec{I}_2 = 40\angle -36.87^\circ\text{ A}, \qquad \vec{I}_1 = \frac{\vec{I}_2}{a} = 10\angle -36.87^\circ\text{ A}$$
+2. **Aktif ve Reaktif Güç:**
+   $$P = V_2 I_2 \cos\theta = 600 \times 40 \times 0.8 = 19200\text{ W} = 19.2\text{ kW}$$
+   $$Q = V_2 I_2 \sin\theta = 600 \times 40 \times 0.6 = 14400\text{ VAr} = 14.4\text{ kVAr}$$
+3. **Çekirdek Maksimum Akısı ($\Phi_{\max}$):**
+   $$E_1 \approx V_1 = 4.44 \cdot f \cdot N_1 \cdot \Phi_{\max} \implies \Phi_{\max} = \frac{2400}{4.44 \times 50 \times 800} = 1.3514 \times 10^{-2}\text{ Wb} = 13.51\text{ mWb}$$
+
+**Bölüm B Çözümü:**
+1. **Yük Empedansının Orta Bölgeye (Hat Tarafına) İndirgenmesi ($a_2 = 16$):**
+   $$\hat{Z}_{\text{yük}} = 8\angle 30^\circ = 6.928 + j4.000\,\Omega$$
+   $$\hat{Z}_{\text{yük}}' = a_2^2 \hat{Z}_{\text{yük}} = 16^2 (6.928 + j4.000) = 1773.62 + j1024.00\,\Omega$$
+2. **Hat Bölgesindeki Toplam Empedans ve Kaynak Tarafına İndirgenmesi ($a_1 = 1/8$):**
+   $$\hat{Z}_{\text{orta}} = \hat{Z}_{\text{hat}} + \hat{Z}_{\text{yük}}' = (16 + 1773.62) + j(32 + 1024.00) = 1789.62 + j1056.00\,\Omega$$
+   $$\hat{Z}_{\text{eş}} = a_1^2 \hat{Z}_{\text{orta}} = \left(\frac{1}{8}\right)^2 (1789.62 + j1056.00) = 27.963 + j16.500\,\Omega = 32.468\angle 30.54^\circ\,\Omega$$
+3. **Kaynak, Hat ve Yük Akımları ile Güç Kaybı:**
+   $$\vec{I}_G = \frac{\vec{V}_G}{\hat{Z}_{\text{eş}}} = \frac{400\angle 0^\circ}{32.468\angle 30.54^\circ} = 12.320\angle -30.54^\circ\text{ A}$$
+   * T1 yükseltici ($1:8$) olduğundan hat akımı $8$ kat düşer:
+     $$\vec{I}_{\text{hat}} = a_1 \vec{I}_G = \frac{12.320\angle -30.54^\circ}{8} = 1.540\angle -30.54^\circ\text{ A}$$
+     $$P_{\text{hat}} = I_{\text{hat}}^2 R_{\text{hat}} = (1.540)^2 \times 16 = 37.94\text{ W}$$
+   * T2 düşürücü ($16:1$) olduğundan yük akımı $16$ kat artar:
+     $$\vec{I}_{\text{yük}} = a_2 \vec{I}_{\text{hat}} = 16 \times 1.540\angle -30.54^\circ = 24.640\angle -30.54^\circ\text{ A}$$
+     $$\vec{V}_{\text{yük}} = \vec{I}_{\text{yük}} \cdot \hat{Z}_{\text{yük}} = (24.640\angle -30.54^\circ)(8\angle 30^\circ) = 197.12\angle -0.54^\circ\text{ V}$$
+
+> [!WARNING]
+> **Kritik Tuzak:** T1 $1:8$ oranlı yükseltici olduğundan akımı $1/8$'e indirir ama empedansı kaynağa taşırken $(1/8)^2 = 1/64$ ile çarpar! Ayrıca $V_{\text{yük}}$ değerinin $200\text{ V}$ ideal beklentisinin ($400 \times 8 / 16 = 200\text{ V}$) hemen altında ($197.12\text{ V}$) çıkması aradaki küçük hat empedans düşümünü fiziksel olarak doğrular.
+
+---
+
+#### Soru 2.2: Gerçek Tek Fazlı Transformatörde Yaklaşık Eşdeğer Devre, İleri/Geri Güç Faktörü, Fazör Diyagramı ve Verim
+
+$40\text{ kVA}$, $2000/400\text{ V}$, $50\text{ Hz}$'lik tek fazlı bir transformatörün sargı ve çekirdek parametreleri aşağıda verilmiştir:
+$$R_1 = 1.2\,\Omega, \quad X_1 = 3.0\,\Omega, \quad R_2 = 48\text{ m}\Omega, \quad X_2 = 120\text{ m}\Omega, \quad R_{c1} = 10\text{ k}\Omega, \quad X_{m1} = 4\text{ k}\Omega$$
+
+Primere indirgenmiş **yaklaşık eşdeğer devreyi** kullanarak ve yük uç geriliminin anma değerinde ($V_2 = 400\text{ V}$) sabit tutulduğunu kabul ederek aşağıdakileri hesaplayınız:
+
+* **a)** Primere indirgenmiş toplam eşdeğer seri direnci ($R_{e1}$) ve reaktansı ($X_{e1}$) bulunuz.
+* **b)** Transformatör anma gücünün **%80'inde** ve güç faktörü **$\cos\theta = 0.8$ geri** iken; giriş gerilimini ($\vec{V}_1$), yüzde gerilim regülasyonunu ($\%VR$), çekirdek kaybını ($P_{\text{Fe}}$), bakır kaybını ($P_{\text{Cu}}$) ve verimi ($\eta$) hesaplayınız.
+* **c)** Aynı **%80** yük oranında güç faktörü **$\cos\theta = 0.8$ ileri (kapasitif)** yapılırsa $\vec{V}_1$ ve $\%VR$ ne olur? Her iki güç faktörü durumu için fazör diyagramını çizip kıyaslayınız.
+* **d)** Tam yükteki bakır kaybını yarıya düşürmek için transformatörün çıkış görünür gücü ($S_{\text{yeni}}$) kaç $\text{kVA}$ olmalıdır?
+
+![Soru 2.2 — Geri ve İleri Güç Faktörlerinde Fazör Diyagramı](images/b13_fazor_diyagrami.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Yaklaşık eşdeğer devrede uyartım kolu ($R_{c1} \parallel jX_{m1}$) doğrudan giriş terminali $V_1$'e bağlı kabul edilir. Bu nedenle çekirdek kaybı $P_{\text{Fe}} = V_1^2 / R_{c1}$ üzerinden hesaplanır; yük kolundan yalnızca $\vec{I}_p$ akımı geçer ve $\vec{V}_1 = \vec{V}_2' + \vec{I}_p(R_{e1} + jX_{e1})$ denklemi sağlanır.
+
+1. **a) Primere İndirgenmiş Seri Parametreler:**
+   * $a = \frac{2000}{400} = 5$, $\quad R_2 = 0.048\,\Omega$, $\quad X_2 = 0.120\,\Omega$:
+     $$R_{e1} = R_1 + a^2 R_2 = 1.2 + 25 \times 0.048 = 1.2 + 1.2 = 2.40\,\Omega$$
+     $$X_{e1} = X_1 + a^2 X_2 = 3.0 + 25 \times 0.120 = 3.0 + 3.0 = 6.00\,\Omega$$
+
+2. **b) %80 Yük ve $\cos\theta = 0.8$ Geri Durumu:**
+   * Referans fazör: $\vec{V}_2' = a \vec{V}_2 = 5 \times 400\angle 0^\circ = 2000\angle 0^\circ\text{ V}$.
+   * %80 yükteki indirgenmiş yük akımı genliği ve açısı ($\theta = \cos^{-1}(0.8) = 36.87^\circ$):
+     $$I_{p} = 0.80 \times \frac{S_n}{V_{1n}} = 0.80 \times \frac{40000}{2000} = 16.0\text{ A} \implies \vec{I}_p = 16\angle -36.87^\circ = 12.80 - j9.60\text{ A}$$
+   * Giriş gerilimi:
+     $$\vec{V}_1 = \vec{V}_2' + \vec{I}_p(R_{e1} + jX_{e1}) = 2000 + (12.80 - j9.60)(2.40 + j6.00)$$
+     $$\vec{V}_1 = 2000 + (30.72 + 57.60) + j(76.80 - 23.04) = 2088.32 + j53.76 = 2089.01\angle 1.47^\circ\text{ V}$$
+   * Yüzde Gerilim Regülasyonu:
+     $$\%VR = \frac{|\vec{V}_1| - aV_2}{aV_2} \times 100 = \frac{2089.01 - 2000}{2000} \times 100 = +4.45\%$$
+   * Kayıplar, Çıkış Gücü ve Verim:
+     $$P_{\text{Fe}} = \frac{V_1^2}{R_{c1}} = \frac{(2089.01)^2}{10000} = 436.40\text{ W}$$
+     $$P_{\text{Cu}} = I_p^2 R_{e1} = (16)^2 \times 2.40 = 614.40\text{ W}$$
+     $$P_{\text{out}} = 0.80 \cdot S_n \cdot \cos\theta = 0.80 \times 40000 \times 0.8 = 25600\text{ W}$$
+     $$\eta = \frac{P_{\text{out}}}{P_{\text{out}} + P_{\text{Fe}} + P_{\text{Cu}}} \times 100 = \frac{25600}{25600 + 436.40 + 614.40} \times 100 = \frac{25600}{26650.80} \times 100 = 96.06\%$$
+
+3. **c) %80 Yük ve $\cos\theta = 0.8$ İleri (Kapasitif) Durumu:**
+   * Kapasitif yükte akım gerilimden ileri fazdadır: $\vec{I}_p = 16\angle +36.87^\circ = 12.80 + j9.60\text{ A}$.
+     $$\vec{V}_1 = 2000 + (12.80 + j9.60)(2.40 + j6.00) = 2000 + (30.72 - 57.60) + j(76.80 + 23.04)$$
+     $$\vec{V}_1 = 1973.12 + j99.84 = 1975.64\angle 2.90^\circ\text{ V}$$
+     $$\%VR = \frac{1975.64 - 2000}{2000} \times 100 = -1.22\%$$
+   * **Fiziksel Yorum:** Yukarıdaki fazör diyagramının sağ panelinde görüldüğü gibi, ileri güç faktöründe $j\vec{I}_p X_{e1}$ düşümü sola (geri) doğru döndüğü için $|\vec{V}_1| < aV_2$ olur ve **negatif gerilim regülasyonu** ortaya çıkar; yani kapasitif yükte sekonder uç gerilimi boştaki değerin üzerine yükselir.
+
+4. **d) Bakır Kaybını Yarıya İndiren Çıkış Görünür Gücü:**
+   * Bakır kaybı akımın karesiyle orantılıdır ($P_{\text{Cu}} = I_p^2 R_{e1}$):
+     $$\frac{P_{\text{Cu,yeni}}}{P_{\text{Cu,tam}}} = \left(\frac{I_{p,\text{yeni}}}{I_{p,\text{tam}}}\right)^2 = \frac{1}{2} \implies \frac{S_{\text{yeni}}}{S_n} = \frac{1}{\sqrt{2}} \implies S_{\text{yeni}} = \frac{40}{\sqrt{2}} = 28.28\text{ kVA}$$
+
+> [!WARNING]
+> **Kritik Tuzak:** Bazı öğrenciler $\text{m}\Omega$ cinsinden verilen $R_2, X_2$ değerlerini $\Omega$ gibi çarparak $R_{e1}$'i $1000$ kat büyük bulmaktadır. Her zaman $R_1 \approx a^2 R_2$ mertebe kontrolü yapın ($1.2\,\Omega$ ile $1.2\,\Omega$ uyumu!).
+
+---
+
+#### Soru 2.3: Maksimum Verim Tasarımından Eşdeğer Parametre Bulma ve Kayıp–Verim Grafiği
+
+$160\text{ kVA}$, $4000/400\text{ V}$, $50\text{ Hz}$'lik tek fazlı bir güç transformatörü, anma gücünün **%75'inde** ve $\cos\theta = 0.8$ geri güç faktöründe **maksimum verimle** çalışacak şekilde tasarlanmıştır. Bu transformatörün çekirdek (demir) kaybı $P_{\text{Fe}} = 1800\text{ W}$ ve uyartım kolu anma primer gerilimi ($4000\text{ V}$) altındadır.
+
+* **a)** Maksimum verimin oluştuğu görünür gücü ($S_{\eta\max}$), aktif çıkış gücünü ve maksimum verimi ($\eta_{\max}$) hesaplayınız.
+* **b)** Primere indirgenmiş eşdeğer direnci ($R_{e1}$) ve çekirdek kaybı direncini ($R_{c1}$) bulunuz.
+* **c)** Tam yükte (%100 yük) ve $\cos\theta = 0.8$ geri güç faktöründe bakır kaybını ($P_{\text{Cu,tam}}$) ve verimi ($\eta_{\text{tam}}$) hesaplayınız.
+* **d)** Demir kaybı, bakır kaybı ve verimin yüzde yüke göre değişim grafiklerini çizerek maksimum verim noktasını işaretleyiniz.
+
+![Soru 2.3 — Yüke Bağlı Kayıp (Demir & Bakır) ve Verim Değişim Grafiği](images/b13_kayip_verim_grafigi.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Maksimum verim ancak sabit kayıpların değişken kayıplara eşit olduğu noktada ($P_{\text{Fe}} = P_{\text{Cu}}$) gerçekleşir. Bu kritik eşitlik bilindiğinde geriye doğru giderek $R_{e1}$ ve tam yük bakır kaybı tek hamlede bulunur.
+
+1. **a) Maksimum Verim Noktası ve $\eta_{\max}$:**
+   $$S_{\eta\max} = 0.75 \times S_n = 0.75 \times 160 = 120\text{ kVA}$$
+   $$P_{\text{out},\max} = S_{\eta\max} \cos\theta = 120 \times 0.8 = 96\text{ kW}$$
+   * Maksimum verimde $P_{\text{Cu}} = P_{\text{Fe}} = 1.80\text{ kW}$ olduğundan toplam kayıp $2P_{\text{Fe}} = 3.60\text{ kW}$ olur:
+     $$\eta_{\max} = \frac{96}{96 + 3.60} \times 100 = \frac{96}{99.6} \times 100 = 96.39\%$$
+
+2. **b) Eşdeğer Devre Parametreleri ($R_{e1}$ ve $R_{c1}$):**
+   * Maksimum verim noktasındaki primer akımı:
+     $$I_{p,\eta\max} = \frac{S_{\eta\max}}{V_{1n}} = \frac{120000}{4000} = 30.0\text{ A}$$
+   * Bakır kaybı eşitliğinden eşdeğer direnç:
+     $$P_{\text{Cu},\eta\max} = I_{p,\eta\max}^2 R_{e1} = P_{\text{Fe}} \implies R_{e1} = \frac{1800}{30^2} = 2.00\,\Omega$$
+   * Çekirdek kaybı direnci:
+     $$R_{c1} = \frac{V_{1n}^2}{P_{\text{Fe}}} = \frac{4000^2}{1800} = 8888.89\,\Omega$$
+
+3. **c) Tam Yük (%100) Analizi:**
+   * Tam yük akımı $I_{p,\text{tam}} = 160000 / 4000 = 40.0\text{ A}$ (veya $k_{\eta} = 0.75 \implies P_{\text{Cu,tam}} = P_{\text{Fe}}/k_{\eta}^2 = 1800 / 0.75^2$):
+     $$P_{\text{Cu,tam}} = 40^2 \times 2.00 = 3200\text{ W} = 3.20\text{ kW}$$
+     $$P_{\text{out,tam}} = 160 \times 0.8 = 128\text{ kW}$$
+     $$\eta_{\text{tam}} = \frac{128}{128 + 1.80 + 3.20} \times 100 = \frac{128}{133.0} \times 100 = 96.24\%$$
+
+4. **d) Grafik Yorumu:**
+   * Çekirdek kaybı $P_{\text{Fe}} = 1.80\text{ kW}$ yükten bağımsız sabit bir yatay doğrudur. Bakır kaybı $P_{\text{Cu}}(k) = 3.20\,k^2$ ise orijinden başlayan bir paraboldür. İki eğri **$k = \%75$ ($120\text{ kVA}$)** yükte kesişir ve verim eğrisi tam bu noktada tepe değerine ($\eta_{\max} = \%96.39$) ulaşır.
+
+---
+
+#### Soru 2.4: İki Çalışma Noktasından Kayıp Ayrıştırma ve 24 Saatlik Günlük Verim
+
+* **Bölüm A (Kayıp Ayrıştırma):** $200\text{ kVA}$ gücündeki tek fazlı bir transformatörün tam yük ve $\cos\theta = 0.8$ geri güç faktöründeki verimi $\eta_1 = \%98.20$, yarım yük ($k = 0.5$) ve birim güç faktöründeki ($\cos\theta = 1.0$) verimi ise $\eta_2 = \%98.60$ olarak ölçülmüştür. Bu transformatörün çekirdek kaybını ($P_{\text{Fe}}$) ve tam yük bakır kaybını ($P_{\text{Cu,tam}}$) bulunuz.
+* **Bölüm B (Günlük Enerji Verimi):** Çekirdek kaybı $P_{\text{Fe}} = 1.2\text{ kW}$, tam yük bakır kaybı $P_{\text{Cu,tam}} = 2.0\text{ kW}$ olan $100\text{ kVA}$'lık bir dağıtım transformatörü 24 saatlik bir günde şu profille çalışmaktadır: **10 saat** tam yük ($\cos\theta = 0.8$), **8 saat** yarım yük ($\cos\theta = 1.0$) ve **6 saat** boşta çalışma (uyartım devrede, yük bağlı değil). Transformatörün **24 saatlik günlük (all-day) enerji verimini** hesaplayınız.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Verim denkleminden $\sum P_{\text{kayıp}} = P_{\text{out}} \left(\frac{1}{\eta} - 1\right)$ bağıntısıyla her yük noktasındaki toplam kayıp çekilir. Çekirdek kaybı sabit, bakır kaybı ise yük oranının karesiyle ($k^2$) ölçeklendiği için iki bilinmeyenli basit bir denklem takımı kurulur. Günlük verimde ise güç değil **24 saat boyunca harcanan ve aktarılan toplam enerji ($\text{kWh}$)** oranlanır.
+
+**Bölüm A Çözümü:**
+1. **İki Noktadaki Toplam Kayıplar:**
+   * Tam yük ($k_1 = 1$, $\cos\theta_1 = 0.8$, $P_{\text{out},1} = 200 \times 0.8 = 160\text{ kW} = 160000\text{ W}$):
+     $$P_{\text{kayıp},1} = P_{\text{Fe}} + P_{\text{Cu,tam}} = 160000 \left(\frac{1}{0.9820} - 1\right) = 2932.79\text{ W}$$
+   * Yarım yük ($k_2 = 0.5$, $\cos\theta_2 = 1.0$, $P_{\text{out},2} = 0.5 \times 200 \times 1.0 = 100\text{ kW} = 100000\text{ W}$):
+     $$P_{\text{kayıp},2} = P_{\text{Fe}} + (0.5)^2 P_{\text{Cu,tam}} = P_{\text{Fe}} + 0.25\,P_{\text{Cu,tam}} = 100000 \left(\frac{1}{0.9860} - 1\right) = 1419.88\text{ W}$$
+2. **Ayrıştırma:**
+   * İki denklemi taraf tarafa çıkarırsak:
+     $$(1 - 0.25)\,P_{\text{Cu,tam}} = 2932.79 - 1419.88 = 1512.91\text{ W} \implies P_{\text{Cu,tam}} = \frac{1512.91}{0.75} = 2017.22\text{ W}$$
+     $$P_{\text{Fe}} = 2932.79 - 2017.22 = 915.57\text{ W}$$
+
+**Bölüm B Çözümü:**
+1. **Günlük Çıkış Enerjisi ($E_{\text{out}}$):**
+   $$E_{\text{out}} = (100 \times 0.8) \times 10 + (50 \times 1.0) \times 8 + 0 \times 6 = 800 + 400 + 0 = 1200\text{ kWh}$$
+2. **Günlük Çekirdek ve Bakır Kayıp Enerjileri ($E_{\text{Fe}}, E_{\text{Cu}}$):**
+   * Trafo 24 saat boyunca şebekeye bağlı kaldığı için çekirdek kaybı aralıksız 24 saat işler:
+     $$E_{\text{Fe}} = 1.2\text{ kW} \times 24\text{ h} = 28.80\text{ kWh}$$
+   * Bakır kaybı yalnızca yüklü saatlerde ve $k^2$ ile orantılı oluşur:
+     $$E_{\text{Cu}} = (2.0\text{ kW}) \times 10\text{ h} + (0.5^2 \times 2.0\text{ kW}) \times 8\text{ h} + 0 = 20.0 + 4.0 = 24.00\text{ kWh}$$
+3. **24 Saatlik Günlük Enerji Verimi:**
+   $$\eta_{\text{günlük}} = \frac{E_{\text{out}}}{E_{\text{out}} + E_{\text{Fe}} + E_{\text{Cu}}} \times 100 = \frac{1200}{1200 + 28.80 + 24.00} \times 100 = \frac{1200}{1252.80} \times 100 = 95.79\%$$
+
 > [!NOTE]
-> **📝 Çalışma Soruları Alanı:** Bu bölüm, ders konularını pekiştirmeye yönelik özel çalışma soruları ve adım adım çözümler için hazırlanmıştır. Sorular eklendikçe burada düzenli alt başlıklar hâlinde yer alacaktır.
+> **Sınav İpucu:** Soru metninde özel olarak *"her dilimdeki verimlerin zaman ağırlıklı ortalaması"* istenmiyorsa, standart günlük verim tanımı daima **$\sum E_{\text{out}} / \sum E_{\text{in}}$** enerji oranıdır. Boşta kalınan 6 saatte $E_{\text{out}}=0$ olduğu hâlde $E_{\text{Fe}}$ akmaya devam ettiğinden dağıtım trafolarında $P_{\text{Fe}}$'nin küçük tutulması bu yüzden hayati önem taşır.
+
+---
+
+### 13.3. Açık Devre ve Kısa Devre Deneyleri ile Eşdeğer Devre Çıkarımı
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Vizede neredeyse garanti soru:** $S_n, V_1/V_2, f$ ve OC/SC tablosu verilip (genellikle deneyin hangi tarafta yapıldığı gizlenir!) **AG'ye indirgenmiş, YG'ye indirgenmiş ve 50/50 paylaşımlı Tam (T) eşdeğer devrenin** değerleriyle çizilmesi.
+> * **Sözel alt şık:** Açık devre deneyinde okunan gücün hangi kayıpları verdiği ve neden sekonder akımının sıfır olduğu.
+> * **Dikkat:** Bazı sorularda OC deneyi anma geriliminin biraz altında yapılabilir; yine de hesap daima gerçek ölçüm değerleriyle ($R_c = V_{oc}^2/P_{oc}$) yürütülür.
+
+#### Soru 3.1: Deney Tarafı Gizli Yükseltici Transformatörde Açık/Kısa Devre Deneyi Analizi
+
+$60\text{ kVA}$, $600/3000\text{ V}$ (gerilim yükseltici), $50\text{ Hz}$'lik tek fazlı bir transformatöre yapılan açık devre (boşta çalışma) ve kısa devre deneylerinin ölçüm sonuçları hangi sargıda yapıldığı belirtilmeden aşağıda verilmiştir:
+
+| Deney Türü | Gerilim ($V$) | Akım ($I$) | Aktif Güç ($P$) |
+| :--- | :---: | :---: | :---: |
+| **Açık Devre (OC)** | $600\text{ V}$ | $4.0\text{ A}$ | $480\text{ W}$ |
+| **Kısa Devre (SC)** | $150\text{ V}$ | $20.0\text{ A}$ | $1200\text{ W}$ |
+
+* **a)** Deneylerin hangi tarafta (AG veya YG) yapıldığını anma değerleriyle kanıtlayınız; açık devre vatmetresinin gösterdiği $480\text{ W}$ gücün transformatördeki hangi kayıpları temsil ettiğini açıklayınız.
+* **b)** Alçak gerilim (AG / primer) tarafına indirgenmiş **yaklaşık eşdeğer devreyi** (parametre değerleriyle) belirleyiniz.
+* **c)** Yüksek gerilim (YG / sekonder) tarafına indirgenmiş **yaklaşık eşdeğer devreyi** belirleyiniz.
+* **d)** Seri empedansın sargılar arasında eşit paylaştırıldığı ($R_H = k^2 R_L$, $X_H = k^2 X_L$) **tam (T) eşdeğer devre** parametrelerini ($R_L, X_L, R_H, X_H, R_{cL}, X_{mL}$) bulunuz.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Önce anma akımları ($I_{L,n} = S_n/V_L$ ve $I_{H,n} = S_n/V_H$) bulunur ve tablo değerleriyle karşılaştırılır. Ardından OC verileri bulunduğu tarafta $(R_c, X_m)$, SC verileri ise bulunduğu tarafta $(R_e, X_e)$ değerlerini üretir. Empedans aktarımı yaparken trafo ister yükseltici ister düşürücü olsun **daima YG tarafındaki empedanslar $(V_H/V_L)^2$ kat daha büyüktür**.
+
+1. **a) Deney Tarafının Kanıtlanması ve Kayıp Yorumu:**
+   * Anma akımları:
+     $$I_{L,n} = \frac{60000}{600} = 100\text{ A}, \qquad I_{H,n} = \frac{60000}{3000} = 20\text{ A}$$
+   * Açık devre gerilimi $600\text{ V} = V_{L,n}$ olduğu için **OC deneyi AG (600 V) tarafında** yapılmıştır (YG uçları açıktır).
+   * Kısa devre akımı $20.0\text{ A} = I_{H,n}$ ve kısa devre gerilimi $150\text{ V} \ll 3000\text{ V}$ (anma geriliminin %5'i) olduğu için **SC deneyi YG (3000 V) tarafında** yapılmıştır (AG uçları kısa devredir).
+   * **OC Vatmetre Yorumu:** Boşta çalışmada diğer sargı açık olduğundan yük akımı sıfırdır; primerden çekilen $4.0\text{ A}$ boşta akımının bakır kaybı ($4^2 \times 0.12 \approx 1.9\text{ W}$) ihmal edilebilir düzeydedir. Bu nedenle $480\text{ W}$ pratik olarak transformatörün anma gerilimindeki **demir (çekirdek) kayıplarını** (histerezis + girdap akımı kayıpları) verir.
+
+2. **b) Doğrudan Ölçümler ve AG Tarafına İndirgenmiş Devre:**
+   * **OC (AG tarafında ölçüm $\to$ doğrudan AG uyartım kolu):**
+     $$R_{cL} = \frac{V_{oc}^2}{P_{oc}} = \frac{600^2}{480} = 750.00\,\Omega$$
+     $$S_{oc} = V_{oc} I_{oc} = 600 \times 4.0 = 2400\text{ VA}$$
+     $$Q_{oc} = \sqrt{S_{oc}^2 - P_{oc}^2} = \sqrt{2400^2 - 480^2} = 2351.51\text{ VAr}$$
+     $$X_{mL} = \frac{V_{oc}^2}{Q_{oc}} = \frac{600^2}{2351.51} = 153.09\,\Omega$$
+   * **SC (YG tarafında ölçüm $\to$ önce YG seri parametreleri):**
+     $$R_{eH} = \frac{P_{sc}}{I_{sc}^2} = \frac{1200}{20^2} = 3.00\,\Omega, \qquad Z_{eH} = \frac{V_{sc}}{I_{sc}} = \frac{150}{20} = 7.50\,\Omega$$
+     $$X_{eH} = \sqrt{Z_{eH}^2 - R_{eH}^2} = \sqrt{7.50^2 - 3.00^2} = \sqrt{47.25} = 6.874\,\Omega$$
+   * **AG Tarafına Aktarım ($k_{HL} = V_H / V_L = 3000 / 600 = 5 \implies k_{HL}^2 = 25$):**
+     $$R_{eL} = \frac{R_{eH}}{25} = \frac{3.00}{25} = 0.120\,\Omega, \qquad X_{eL} = \frac{X_{eH}}{25} = \frac{6.874}{25} = 0.2750\,\Omega$$
+   * Böylece AG yaklaşık devresi: Paralel kolda $R_{cL} = 750\,\Omega \parallel jX_{mL} = j153.09\,\Omega$, seri kolda $R_{eL} + jX_{eL} = 0.120 + j0.2750\,\Omega$.
+
+3. **c) YG Tarafına İndirgenmiş Devre:**
+   * Seri parametreler zaten YG tarafındadır ($R_{eH} = 3.00\,\Omega$, $X_{eH} = 6.874\,\Omega$).
+   * Uyartım kolu AG'den YG'ye $k_{HL}^2 = 25$ ile çarpılarak taşınır:
+     $$R_{cH} = 25 \times 750.00 = 18750\,\Omega = 18.75\text{ k}\Omega, \qquad X_{mH} = 25 \times 153.09 = 3827.33\,\Omega \approx 3.83\text{ k}\Omega$$
+
+4. **d) 50/50 Paylaşımlı Tam (T) Eşdeğer Devre:**
+   * Seri direnç ve reaktans her iki tarafa eşit bölüştürülür (optimum tasarım kabulü):
+     $$R_L = \frac{R_{eL}}{2} = 0.0600\,\Omega, \qquad X_L = \frac{X_{eL}}{2} = 0.1375\,\Omega$$
+     $$R_H = \frac{R_{eH}}{2} = 1.50\,\Omega, \qquad X_H = \frac{X_{eH}}{2} = 3.437\,\Omega$$
+   * Uyartım kolu kendi ölçüldüğü AG tarafında kalır: $R_{cL} = 750.00\,\Omega$, $X_{mL} = 153.09\,\Omega$ (ortadaki ideal trafo oranı $1:5$ şeklindedir).
+
+> [!WARNING]
+> **Kritik Tuzak (Yükseltici Trafolarda $a$ Oranı):** Trafo yükseltici ($600/3000\text{ V}$) olduğunda $a = V_1/V_2 = 0.2$ çıkar. Ezberden "$Z_2' = a^2 Z_2$" formülünü uygularken YG değerini $0.04$ ile çarpıp küçültmek sıkça yapılan bir hatadır! Kendinizi kontrol etmek için daima şu fizik kuralını doğrulayın: **Yüksek gerilim tarafının empedansı daima büyük, alçak gerilim tarafının empedansı daima küçüktür** ($18750\,\Omega \gg 750\,\Omega$ ve $3.00\,\Omega \gg 0.12\,\Omega$).
+
+---
+
+### 13.4. Ototransformatörler
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Standart kalıp (Vize ve Finalde sık):** İki sargılı $S_{2w}, V_L/V_H$ trafosunu **yükseltici** veya **düşürücü** ototransformatöre dönüştürme, bağlantı şemasını çizme, yeni görünür güç ($S_{oa}$), primer/sekonder hat akımları ve gücün neden arttığının açıklanması.
+> * **Yüklü varyant:** Sekondere $\hat{Z}_L = R + jX$ bağlandığında ototransformatörün **anma gücünün yüzde kaçında** ve hangi $\cos\theta$ ile çalıştığının hesaplanması.
+> * **Ek kalıp:** Gücün ne kadarının **elektriksel iletimle**, ne kadarının **manyetik indüksiyonla** aktarıldığının bulunması (bazen ileri güç faktörü veya sargı empedansı dahil edilerek %VR/verim iyileşmesi sorulabilir).
+
+#### Soru 4.1: İki Sargılı Trafodan Yükseltici/Düşürücü Ototransformatör Tasarımı ve Empedanslı Yük
+
+Anma değerleri $12\text{ kVA}$, $240/480\text{ V}$, $50\text{ Hz}$ olan iki sargılı ideal bir transformatör, sargıları polariteye uygun biçimde seri bağlanarak ototransformatör olarak kullanılmak istenmektedir.
+
+* **a)** Bu sargılardan **$480/720\text{ V}$ gerilim yükseltici** bir ototransformatör elde etmek için gerekli bağlantı şemasını çiziniz; $I_{1a}$, $I_{2a}$ anma akımlarını, toplam anma görünür gücünü ($S_{oa}$) ve bu gücün kaç kVA'sının **iletkenle (doğrudan)**, kaç kVA'sının **manyetik indüksiyonla** aktarıldığını bulunuz.
+* **b)** Aynı trafoyla **$720/240\text{ V}$ gerilim düşürücü** ototransformatör bağlantısını çizip anma akımlarını ve yeni anma gücünü ($S_{oa,\text{düş}}$) hesaplayınız.
+* **c)** (b) şıkkındaki $720/240\text{ V}$ düşürücü ototransformatörün sekonder uçlarına $\hat{Z}_L = 6 + j8\,\Omega$ değerinde bir yük bağlanırsa, ototransformatör anma gücünün **yüzde kaçında** ve **hangi güç faktöründe** çalışır?
+
+![Soru 4.1 — 12 kVA, 240/480 V Trafonun Ototransformatör Bağlantıları](images/b13_ototrafo_baglanti.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Her ototransformatör problemi ilk adımda sargıların **kendi başına taşıyabileceği maksimum anma akımlarını** bulmakla başlar ($I = S_{2w}/E_{\text{sargı}}$). İkinci adımda, düşük taraf gerilimine eşit sargı **ortak sargı**, $V_H - V_L$ farkını veren diğer sargı ise **seri sargı** seçilir. Yükselticinin çıkışından (veya düşürücünün girişinden) **yalnızca seri sargı akımı** geçebileceği için hat akımları ve yeni güç $S_{oa}$ buradan otomatik çıkar.
+
+1. **Çift Sargılı Anma Akımları (Asla Değişmeyen Sargı Limitleri):**
+   $$I_{240} = \frac{12000}{240} = 50\text{ A}, \qquad I_{480} = \frac{12000}{480} = 25\text{ A}$$
+
+2. **a) 480 / 720 V Gerilim Yükseltici Bağlantı:**
+   * $V_L = 480\text{ V}$ $\implies$ **$480\text{ V}$ sargısı ortak sargı**, $V_H - V_L = 720 - 480 = 240\text{ V}$ $\implies$ **$240\text{ V}$ sargısı seri sargı** olur.
+   * Çıkışa yalnızca seri sargı bağlandığından sekonder anma akımı:
+     $$I_{2a} = I_{\text{seri}} = I_{240} = 50\text{ A}$$
+   * Düğüm noktasında primer akımı ortak ve seri sargı akımlarının toplamıdır:
+     $$I_{1a} = I_{\text{ortak}} + I_{\text{seri}} = 25 + 50 = 75\text{ A}$$
+   * Yeni anma gücü:
+     $$S_{oa} = V_{1a} I_{1a} = 480 \times 75 = 36\text{ kVA} \quad (= V_{2a} I_{2a} = 720 \times 50 = 36\text{ kVA})$$
+   * Gücün bileşenleri:
+     * **Manyetik indüksiyonla aktarılan güç:** Çift sargı sargılarından endüklenen güç değişmez: $S_{\text{ind}} = S_{2w} = 12\text{ kVA}$ (toplam gücün $1/3$'ü).
+     * **Doğrudan iletimle (galvanik) aktarılan güç:** $S_{\text{ilet}} = S_{oa} - S_{\text{ind}} = 36 - 12 = 24\text{ kVA}$ (toplam gücün $2/3$'ü).
+
+3. **b) 720 / 240 V Gerilim Düşürücü Bağlantı:**
+   * Burada alçak gerilim tarafı $V_L = 240\text{ V}$ olduğu için **$240\text{ V}$ ($50\text{ A}$) sargısı ortak**, **$480\text{ V}$ ($25\text{ A}$) sargısı seri** sargı yapılır!
+   * Yüksek gerilim ($720\text{ V}$) girişinde yalnızca seri sargı bulunduğundan:
+     $$I_{1a} = I_{\text{seri}} = I_{480} = 25\text{ A}, \qquad I_{2a} = I_{\text{ortak}} + I_{\text{seri}} = 50 + 25 = 75\text{ A}$$
+     $$S_{oa,\text{düş}} = 720 \times 25 = 240 \times 75 = 18\text{ kVA}$$
+     *(Görüldüğü gibi aynı iki sargılı trafo yükselticide $36\text{ kVA}$, düşürücüde $18\text{ kVA}$ verebilir; çünkü $S_{oa} = S_{2w} \cdot \frac{V_H}{V_H - V_L}$ oranında yüksek olan $V_L = 480\text{ V}$ ortak seçildiğinde güç kazancı 3 kata, $240\text{ V}$ ortak seçildiğinde 1.5 kata çıkar.)*
+
+4. **c) Düşürücüde $\hat{Z}_L = 6 + j8\,\Omega$ Yükü Altında Çalışma:**
+   * $|\hat{Z}_L| = \sqrt{6^2 + 8^2} = 10.0\,\Omega$ ve empedans açısı $\theta = \tan^{-1}(8/6) = 53.13^\circ$.
+   * Yük akımı ve yükün çektiği görünür güç ($V_{2a} = 240\text{ V}$):
+     $$I_{\text{yük}} = \frac{240}{10.0} = 24.0\text{ A}, \qquad S_{\text{yük}} = V_{2a} I_{\text{yük}} = 240 \times 24.0 = 5760\text{ VA} = 5.76\text{ kVA}$$
+   * Anma gücünün çalışma yüzdesi ve güç faktörü:
+     $$\text{Yüklenme Oranı} = \frac{S_{\text{yük}}}{S_{oa,\text{düş}}} \times 100 = \frac{5.76}{18.0} \times 100 = \%32.00 \quad \left(\text{veya } \frac{24}{75} = \%32.00\right)$$
+     $$\cos\theta = \frac{R}{|\hat{Z}_L|} = \frac{6}{10} = 0.60\text{ geri (endüktif)}$$
+
+> [!WARNING]
+> **Kritik Tuzak:** Yüklenme yüzdesi sorulduğunda $P_{\text{yük}} / S_{oa} = 3456/18000 = \%19.2$ almak yaygın bir hatadır! Bir transformatörün yüklenme oranını (sargı akım zorlanmasını) belirleyen büyüklük aktif güç değil **görünür güç ($S_{\text{yük}} / S_{oa}$)** veya akım oranıdır ($I_{\text{yük}} / I_{2a}$).
+
+---
+
+### 13.5. Üç Fazlı Transformatörler ve Ölçüm Transformatörleri
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Banka tasarımı (Çok sık):** $S_{3\phi}$ ve hat gerilimleri verilip Δ–Y, Y–Δ, Δ–Δ veya Y–Y bağlantı için her tek fazlı trafonun $S_{1\phi}$, faz gerilimi, faz akımı ve dönüştürme oranının bulunması (veya tersi: 3 tek fazlı trafo verilip 3 fazlı tablo doldurulması).
+> * **3-fazlı eşdeğer devre (Finalde yüksek olasılık):** Y–Δ veya Δ–Y trafoda faz başı eşdeğer devre yardımıyla $\%VR$, $P_{\text{Fe}}, P_{\text{Cu}}$ ve verim ($\eta$) hesabı.
+> * **Ölçüm trafoları:** Akım ve gerilim trafosu üzerinden yüksek gerilim hattı ölçümlerinin hesaplanması ve **AT sekonderinin asla açık devre edilmemesi gerektiği** sözel sorusu.
+
+#### Soru 5.1: Üç Fazlı Trafo Bankası Tasarımı ve Faz Başı Eşdeğer Devre Analizi
+
+* **Bölüm A (Tekil Trafo Değerleri Belirleme):** $300\text{ kVA}$, $13.8\text{ kV} / 400\text{ V}$, $50\text{ Hz}$ değerlerindeki 3 fazlı bir güç sistemi, 3 adet özdeş tek fazlı transformatörün bağlanmasıyla beslenecektir. (1) **Δ–Y** ve (2) **Y–Δ** bağlantılarının her biri için tek bir transformatörün anma görünür gücünü ($S_{1\phi}$), primer ve sekonder sargı (faz) gerilimlerini ($V_{p1}, V_{p2}$), sargı akımlarını ($I_{p1}, I_{p2}$) ve dönüştürme oranını ($a$) bulunuz.
+* **Bölüm B (3-Fazlı Eşdeğer Devreden Verim ve Regülasyon):** $90\text{ kVA}$, $6000/400\text{ V}$, $50\text{ Hz}$, **Y–Δ** bağlı 3 fazlı gerilim düşürücü bir transformatörün YG (Y bağlı primer) tarafına indirgenmiş **faz başı** eşdeğer devre parametreleri $R_{eqH} = 6.0\,\Omega$, $X_{eqH} = 18.0\,\Omega$ ve $R_{cH} = 240\text{ k}\Omega$'dır. Transformatör tam yükte, anma sekonder geriliminde ($400\text{ V}$ hat) ve $\cos\theta = 0.85$ geri güç faktöründe çalışmaktadır. Primer ve sekonder hat akımlarını ($I_{L1}, I_{L2}$), faz başı primer gerilimini ($\vec{V}_{1p}$), yüzde gerilim regülasyonunu ($\%VR$), toplam 3-fazlı kayıpları ($P_{\text{Fe},3\phi}, P_{\text{Cu},3\phi}$) ve verimi ($\eta$) hesaplayınız.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** 3 fazlı transformatörlerin etiket gerilimleri aksi belirtilmedikçe **hat (fazlar arası) gerilimleridir**. Bağlantı Δ ise hat gerilimi faz gerilimine eşittir ($V_L = V_p$, akımda $\sqrt{3}$ çarpanı vardır); bağlantı Y ise hat akımı faz akımına eşittir ($I_L = I_p$, gerilimde $\sqrt{3}$ çarpanı vardır). 3 fazlı eşdeğer devre çözümünde ise her şey **tek bir eşdeğer faz (Y–Y eşdeğeri)** üzerinden çözülür.
+
+**Bölüm A Çözümü:**
+Her bir tek fazlı trafonun görünür gücü toplam 3 fazlı gücün **üçte biridir**:
+$$S_{1\phi} = \frac{S_{3\phi}}{3} = \frac{300\text{ kVA}}{3} = 100\text{ kVA}$$
+
+1. **Δ–Y Bağlantı:**
+   * Primer (Δ): $V_{p1} = V_{L1} = 13800\text{ V}$, $\quad I_{p1} = \frac{S_{1\phi}}{V_{p1}} = \frac{100000}{13800} = 7.246\text{ A}$ $\quad (I_{L1} = \sqrt{3}\,I_{p1} = 12.55\text{ A})$.
+   * Sekonder (Y): $V_{p2} = \frac{V_{L2}}{\sqrt{3}} = \frac{400}{\sqrt{3}} = 230.94\text{ V}$, $\quad I_{p2} = \frac{100000}{230.94} = 433.01\text{ A}$ $\quad (= I_{L2})$.
+   * Dönüştürme oranı: $a = \frac{V_{p1}}{V_{p2}} = \frac{13800}{230.94} = 59.76$.
+
+2. **Y–Δ Bağlantı:**
+   * Primer (Y): $V_{p1} = \frac{13800}{\sqrt{3}} = 7967.43\text{ V}$, $\quad I_{p1} = \frac{100000}{7967.43} = 12.551\text{ A}$ $\quad (= I_{L1})$.
+   * Sekonder (Δ): $V_{p2} = 400\text{ V}$, $\quad I_{p2} = \frac{100000}{400} = 250.00\text{ A}$ $\quad (I_{L2} = \sqrt{3}\times 250 = 433.01\text{ A})$.
+   * Dönüştürme oranı: $a = \frac{7967.43}{400} = 19.92$.
+
+**Bölüm B Çözümü:**
+1. **Faz Başı Değerler ve Hat Akımları:**
+   $$S_{1\phi} = \frac{90\text{ kVA}}{3} = 30\text{ kVA}, \qquad V_{p1} = \frac{V_{L1}}{\sqrt{3}} = \frac{6000}{\sqrt{3}} = 3464.10\text{ V}$$
+   $$I_{p1} = I_{L1} = \frac{S_{1\phi}}{V_{p1}} = \frac{30000}{3464.10} = 8.660\text{ A}, \qquad I_{L2} = \frac{S_{3\phi}}{\sqrt{3}\,V_{L2}} = \frac{90000}{\sqrt{3}\times 400} = 129.90\text{ A}$$
+   *(Eğer yük ya da seri empedans Δ bağlı sekonder tarafında verilseydi, faz başı Y eşdeğerine geçmek için $\hat{Z}_Y = \hat{Z}_\Delta / 3$ dönüşümü yapılacaktı.)*
+
+2. **Faz Başı Gerilim ve $\%VR$ ($\theta = \cos^{-1}(0.85) = 31.79^\circ$):**
+   $$\vec{V}_{2p}' = 3464.10\angle 0^\circ\text{ V}, \qquad \vec{I}_{p1} = 8.660\angle -31.79^\circ = 7.361 - j4.562\text{ A}$$
+   $$\vec{V}_{1p} = 3464.10 + (7.361 - j4.562)(6.0 + j18.0) = 3464.10 + (44.17 + 82.12) + j(132.50 - 27.37)$$
+   $$\vec{V}_{1p} = 3590.39 + j105.13 = 3591.93\angle 1.68^\circ\text{ V}$$
+   $$\%VR = \frac{|\vec{V}_{1p}| - |\vec{V}_{2p}'|}{|\vec{V}_{2p}'|} \times 100 = \frac{3591.93 - 3464.10}{3464.10} \times 100 = 3.69\%$$
+
+3. **Kayıplar (1 Faz ve 3 Faz) ve Verim:**
+   $$P_{\text{Fe},1\phi} = \frac{V_{1p}^2}{R_{cH}} = \frac{(3591.93)^2}{240000} = 53.76\text{ W} \implies P_{\text{Fe},3\phi} = 3 \times 53.76 = 161.27\text{ W}$$
+   $$P_{\text{Cu},1\phi} = I_{p1}^2 R_{eqH} = (8.660)^2 \times 6.0 = 450.00\text{ W} \implies P_{\text{Cu},3\phi} = 3 \times 450.00 = 1350.00\text{ W}$$
+   $$P_{\text{out},1\phi} = 30000 \times 0.85 = 25500\text{ W} \implies \eta = \frac{25500}{25500 + 53.76 + 450.00} \times 100 = 98.06\%$$
+
+> [!WARNING]
+> **Kritik Tuzak:** Y–Δ bağlantıda $a_{\text{faz}} = V_{p1}/V_{p2} = 3464.10 / 400 = 8.660$ iken **hat gerilimleri oranı** $V_{L1}/V_{L2} = 6000/400 = 15$'tir ($15 = \sqrt{3} \times 8.660$). Faz başı güç daima toplam gücün $1/3$'üdür ($30\text{ kVA}$).
+
+---
+
+#### Soru 5.2: Ölçüm Transformatörleri (GT ve AT) ile Hat Ölçümü ve Güvenlik İlkesi
+
+Tek fazlı bir yüksek gerilim besleme hattına $15000/100\text{ V}$ oranlı bir Gerilim Trafosu (GT) ile $400/5\text{ A}$ oranlı bir Akım Trafosu (AT) bağlanmıştır. Sekonder taraftaki ölçü aletlerinde $V_{\text{ölç}} = 96\text{ V}$, $I_{\text{ölç}} = 3.5\text{ A}$ ve $P_{\text{ölç}} = 285.6\text{ W}$ okunmuştur.
+
+* **a)** Hattın gerçek gerilimini ($V_{\text{hat}}$), gerçek akımını ($I_{\text{hat}}$), çekilen gerçek aktif gücü ($P_{\text{hat}}$) ve yükün güç faktörünü ($\cos\theta$) hesaplayınız.
+* **b)** Ölçüm sırasında akım transformatörünün sekonder uçları neden **kesinlikle açık devre bırakılmamalıdır**? Fiziksel mekanizmasıyla açıklayınız.
+
+##### Konu Anlatımlı Çözüm
+
+1. **a) Gerçek Hat Değerleri:**
+   * Dönüştürme oranları: $k_{\text{GT}} = \frac{15000}{100} = 150$, $\quad k_{\text{AT}} = \frac{400}{5} = 80$.
+   * Gerçek hat büyüklükleri:
+     $$V_{\text{hat}} = k_{\text{GT}} \cdot V_{\text{ölç}} = 150 \times 96 = 14400\text{ V} = 14.4\text{ kV}$$
+     $$I_{\text{hat}} = k_{\text{AT}} \cdot I_{\text{ölç}} = 80 \times 3.5 = 280\text{ A}$$
+     $$P_{\text{hat}} = k_{\text{GT}} \cdot k_{\text{AT}} \cdot P_{\text{ölç}} = 150 \times 80 \times 285.6 = 3427200\text{ W} = 3427.2\text{ kW}$$
+     $$\cos\theta = \frac{P_{\text{hat}}}{V_{\text{hat}} I_{\text{hat}}} = \frac{3427200}{14400 \times 280} = 0.850$$
+
+2. **b) Akım Trafosu Sekonderinin Açık Bırakılmama Nedeni:**
+   * AT primeri ana güç hattına **seri** bağlı olduğundan primer akımı $I_1$ yük tarafından dayatılır. Normal çalışmada sekonder amper-sarımı $N_2 I_2$ primer amper-sarımını $N_1 I_1$ neredeyse tamamen dengeler ve çekirdek akısı küçük kalır.
+   * Sekonder açık devre edilirse $I_2 = 0$ olur; artık primer akımının tamamı ($N_1 I_1$) **mıknatıslama akımına** dönüşür. Bu durum çekirdeği aşırı derecede **doyuma** sürükler, düzleşen tepe ve dik geçişli akı dalgası ($d\Phi/dt$) sekonder uçlarda **$\pm 2000\text{ V}$'a varan ölümcül gerilim pikleri** indükler ve yüksek histerezis/girdap kayıpları nedeniyle izolasyonu yakar. Bu yüzden ampermetre sökülmeden önce sekonder uçlar mutlaka **kısa devre anahtarıyla** köprülenir.
+
+---
+
+### 13.6. Doğru Akım Motorları: Şönt, Serbest Uyartımlı ve Hız Kontrolü
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Finalin bir numaralı garanti sorusu:** Mıknatıslanma eğrisi ($n_0$ hızında $E_{A0}-I_F$) verilen şönt veya serbest uyartımlı DA motor için boşta hız, yüklü durumda $F_{AR}$ (endüvi reaksiyonu) etkisiyle hız, kompanzasyonlu vs kompanzasyonsuz **hesaplamadan karşılaştırma** ve istenen hedef hız için **tersinden $R_F$ bulma**.
+> * **Sabit moment hız kontrolü:** Lineer akılı şönt motorda $R_F$ değiştirildiğinde ($\tau_{\text{ind}} = \text{sbt}$ şartıyla $I_{A2} = (\Phi_1/\Phi_2) I_{A1}$ hesabıyla!) yeni hızı bulma; serbest uyartımlı motorda $V_A$ gerilimiyle hız düşürme.
+
+#### Soru 6.1: Mıknatıslanma Eğrili Şönt DA Motor — Endüvi Reaksiyonu, Kompanzasyon ve Alan Zayıflatma
+
+$240\text{ V}$, $40\text{ HP}$ anma değerlerine sahip şönt bir DA motorun endüvi devresi direnci $R_A = 0.12\,\Omega$, kutup başına şönt uyartım sarım sayısı $N_F = 1000\text{ sarım/kutup}$ ve başlangıçtaki toplam uyartım direnci $R_F + R_{\text{adj}} = 60\,\Omega$'dır. Motorun $n_0 = 1500\text{ d/d}$ sabit hızındaki mıknatıslanma eğrisi aşağıda verilmiştir.
+
+* **a)** Motor boşta çalışırken (dönme kayıpları ve $I_{A,nl} \approx 0$ kabulüyle) boşta devir sayısını ($n_{nl}$) bulunuz.
+* **b)** Motor **kompanzasyon sargısına sahip değilken** hattan $I_L = 124\text{ A}$ akım çektiğinde endüvi reaksiyonunun alanı zayıflatıcı MMK etkisi $\mathcal{F}_{AR} = 600\text{ As/kutup}$'tur. Bu çalışma noktasında motor hızını ($n_b$) ve indüklenen momenti ($\tau_{\text{ind},b}$) hesaplayınız.
+* **c)** Motor aynı hat akımında ($I_L = 124\text{ A}$) **kompanzasyon sargılı** olsaydı hızı (b) şıkkına göre nasıl değişirdi? Önce **hesaplama yapmadan fiziksel olarak yorumlayınız**, ardından sayısal değerini ($n_c, \tau_{\text{ind},c}$) hesaplayarak doğrulayınız.
+* **d)** Kompanzasyonlu motorda endüvi akımı $I_A = 120\text{ A}$'da sabit kalacak biçimde devir sayısını $n_d = 1800\text{ d/d}$ değerine yükseltmek için toplam uyartım direnci ($R_{F,\text{top}}$) kaç $\Omega$'a ayarlanmalıdır?
+
+![Soru 6.1 ve 7.2 — DA Motor Mıknatıslanma Eğrisi (n₀ = 1500 d/d)](images/b13_da_motor_egrisi.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Şönt motorda uyartım devresi doğrudan kaynak gerilimine ($V_T = 240\text{ V}$) bağlıdır. Endüvi reaksiyonu net alan akısını sanki uyartım akımı $\Delta I_F = \mathcal{F}_{AR}/N_F$ kadar azalmış gibi zayıflatır; bu yüzden mıknatıslanma eğrisine $I_F$ yerine **etkin uyartım akımı $I_F^* = I_F - \mathcal{F}_{AR}/N_F$** ile girilir. Eğriden okunan $E_{A0}$ değeri daima $n_0 = 1500\text{ d/d}$ referansı içindir ve gerçek hıza $n = n_0 \frac{E_A}{E_{A0}}$ oranıyla geçilir.
+
+1. **a) Boşta Çalışma Hızı:**
+   * Uyartım akımı: $I_F = \frac{V_T}{R_F + R_{\text{adj}}} = \frac{240}{60} = 4.0\text{ A}$.
+   * Boşta $I_A \approx 0 \implies E_{A,nl} = V_T = 240\text{ V}$.
+   * Mıknatıslanma eğrisinde $I_F = 4.0\text{ A}$ için $E_{A0} = 240\text{ V}$ okunur:
+     $$n_{nl} = n_0 \frac{E_{A,nl}}{E_{A0}} = 1500 \times \frac{240}{240} = 1500\text{ d/d}$$
+
+2. **b) Kompanzasyonsuz ($F_{AR} = 600\text{ As}$) Yüklü Çalışma:**
+   * Endüvi akımı ve zıt EMK:
+     $$I_A = I_L - I_F = 124 - 4.0 = 120\text{ A}$$
+     $$E_A = V_T - I_A R_A = 240 - 120 \times 0.12 = 240 - 14.4 = 225.60\text{ V}$$
+   * Etkin uyartım akımı:
+     $$I_F^* = I_F - \frac{\mathcal{F}_{AR}}{N_F} = 4.0 - \frac{600}{1000} = 3.4\text{ A}$$
+   * Grafikte $I_F^* = 3.4\text{ A}$ değerine karşılık $E_{A0} = 224\text{ V}$ okunur. Hız ve indüklenen moment:
+     $$n_b = 1500 \times \frac{225.60}{224} = 1510.71\text{ d/d}$$
+     $$\omega_b = \frac{2\pi n_b}{60} = 158.20\text{ rad/s}, \qquad \tau_{\text{ind},b} = \frac{E_A I_A}{\omega_b} = \frac{225.60 \times 120}{158.20} = 171.12\text{ N}\cdot\text{m}$$
+
+3. **c) Kompanzasyon Sargılı Durum ($\mathcal{F}_{AR} = 0$):**
+   * **Fiziksel Yorum:** Endüvi reaksiyonu kutup akısını $\Phi$ azaltarak hızı yükseltici bir etki yapar ($\omega \propto E_A / \Phi$). Kompanzasyon sargısı $\mathcal{F}_{AR}$'yi ortadan kaldırınca akı yüksek değerinde korunur; dolayısıyla kompanzasyonlu motor **daha düşük hızda** ve daha yüksek momentle döner.
+   * **Doğrulama:** $I_F^* = I_F = 4.0\text{ A} \implies E_{A0} = 240\text{ V}$:
+     $$n_c = 1500 \times \frac{225.60}{240} = 1410.00\text{ d/d}, \qquad \tau_{\text{ind},c} = \frac{225.60 \times 120}{\frac{2\pi}{60}(1410)} = 183.35\text{ N}\cdot\text{m}$$
+
+4. **d) $n_d = 1800\text{ d/d}$ Hedefi İçin Tersinden $R_{F,\text{top}}$ Ayarı:**
+   * Endüvi akımı $I_A = 120\text{ A}$ sabit tutulduğundan $E_A = 225.60\text{ V}$ sabit kalır.
+   * Hedef hızda eğrinin $1500\text{ d/d}$ referans karşılığı olan gerilim:
+     $$E_{A0,d} = E_A \cdot \frac{n_0}{n_d} = 225.60 \times \frac{1500}{1800} = 188.00\text{ V}$$
+   * Grafikte $E_{A0,d} = 188\text{ V}$ değerine karşılık gelen uyartım akımı $I_{F,d} = 2.5\text{ A}$ okunur:
+     $$R_{F,\text{top}} = \frac{V_T}{I_{F,d}} = \frac{240}{2.5} = 96.0\,\Omega \quad (+36\,\Omega\text{ reosta eklenmelidir})$$
+
+---
+
+#### Soru 6.2: Sabit Moment Altında Hız Kontrolü (Alan Zayıflatma ve Endüvi Gerilimi Yöntemleri)
+
+* **Bölüm A (Lineer Akılı Şönt Motorda Sabit Moment Altında $R_F$ Kontrolü):** Kompanzasyonlu bir şönt DA motor $V_T = 250\text{ V}$ kaynak altında $n_1 = 1200\text{ d/d}$ hızla çalışırken hattan $I_{L1} = 62.5\text{ A}$ akım çekmektedir. Motor parametreleri $R_A = 0.25\,\Omega$ ve $R_{F1} = 100\,\Omega$'dır. Mıknatıslanma eğrisinin **doğrusal ($\Phi \propto I_F$)** olduğu ve motor üzerindeki **yük momentinin sabit** kaldığı kabul edilerek, uyartım devresine seri $25\,\Omega$ ek direnç bağlandığında ($R_{F2} = 125\,\Omega$) motorun yeni çalışma hızını ($n_2$) bulunuz.
+* **Bölüm B (Serbest Uyartımlı Motorda Sabit Moment Altında $V_A$ Kontrolü):** Kompanzasyonlu serbest uyartımlı bir DA motor sabit uyartım altında $V_{A1} = 240\text{ V}$ endüvi gerilimiyle $I_A = 80\text{ A}$ çekerek $n_1 = 1200\text{ d/d}$ hızda dönmektedir ($R_A = 0.20\,\Omega$). Sabit yük momenti altında motor hızını $n_2 = 900\text{ d/d}$ değerine düşürmek için uygulanması gereken yeni endüvi gerilimi ($V_{A2}$) kaç Volt olmalıdır?
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** İki yöntem arasındaki kritik fark **endüvi akımı $I_A$** davranışıdır:
+* **$R_F$ kontrolünde** akı $\Phi$ azaldığı için sabit moment ($\tau = K\Phi I_A = \text{sbt}$) adına **endüvi akımı $I_A$ artmak zorundadır**!
+* **$V_A$ kontrolünde** uyartım akısı $\Phi$ sabit tutulduğu için sabit moment ($K\Phi I_A = \text{sbt}$) doğrudan **$I_A$ akımını da sabit kılar** ($I_{A2} = I_{A1}$).
+
+**Bölüm A Çözümü:**
+1. **Başlangıç Durumu:**
+   $$I_{F1} = \frac{250}{100} = 2.5\text{ A}, \qquad I_{A1} = I_{L1} - I_{F1} = 62.5 - 2.5 = 60.0\text{ A}$$
+   $$E_{A1} = V_T - I_{A1} R_A = 250 - 60.0 \times 0.25 = 235.00\text{ V}$$
+2. **Yeni Uyartım ve Sabit Momentten Gelen Yeni $I_{A2}$:**
+   $$I_{F2} = \frac{250}{125} = 2.0\text{ A} \implies \frac{\Phi_2}{\Phi_1} = \frac{I_{F2}}{I_{F1}} = \frac{2.0}{2.5} = 0.80$$
+   $$\tau_1 = \tau_2 \implies \Phi_1 I_{A1} = \Phi_2 I_{A2} \implies I_{A2} = I_{A1} \frac{\Phi_1}{\Phi_2} = \frac{60.0}{0.80} = 75.0\text{ A}$$
+3. **Yeni Zıt EMK ve Hız:**
+   $$E_{A2} = 250 - 75.0 \times 0.25 = 231.25\text{ V}$$
+   $$n_2 = n_1 \cdot \frac{E_{A2}}{E_{A1}} \cdot \frac{\Phi_1}{\Phi_2} = 1200 \times \frac{231.25}{235.00} \times \frac{2.5}{2.0} = 1476.06\text{ d/d}$$
+   *(Eğer dikkatsizce $I_A$ sabit sansaydık $E_{A2}=E_{A1}$ alıp $1200 \times 1.25 = 1500\text{ d/d}$ bulurduk; artan $I_A R_A$ düşümü yüzünden gerçek hız $1476.06\text{ d/d}$ çıkar.)*
+
+**Bölüm B Çözümü:**
+1. Başlangıç zıt EMK: $E_{A1} = V_{A1} - I_A R_A = 240 - 80 \times 0.20 = 224.0\text{ V}$.
+2. Uyartım akısı $\Phi$ sabit ve yük momenti sabit olduğundan $I_A = 80\text{ A}$ değişmez:
+   $$E_{A2} = E_{A1} \frac{n_2}{n_1} = 224.0 \times \frac{900}{1200} = 168.0\text{ V}$$
+3. **Gerekli Terminal Gerilimi ($E_{A2}$ değil $V_{A2}$!):**
+   $$V_{A2} = E_{A2} + I_A R_A = 168.0 + 80 \times 0.20 = 184.0\text{ V}$$
+
+> [!WARNING]
+> **Kritik Tuzak:** $V_A$ ile hız düşürme sorularında çözümlerin bir kısmında $E_{A2} = 168\text{ V}$ bulunup işlem yarıda bırakılmaktadır. Kaynaktan uygulanacak terminal gerilimi mutlaka $V_{A2} = E_{A2} + I_A R_A$ şeklinde tamamlanmalıdır.
+
+---
+
+### 13.7. Seri ve Kompunt DA Motorlar ile Verim/Kayıp Analizi
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Seri motor:** Hat akımı yarıya düştüğünde veya arttığında yeni hız ve moment (lineer bölgede $\tau \propto I_A^2$) ya da sabit moment altında endüvi devresine $R_{\text{ext}}$ direnci bağlandığında yeni hız.
+> * **Uzun şönt kompunt motor:** Boşta $n_0$ hızına ayarlanan motorda **eklemeli** vs **diferansiyel** bağlantı için $I_F^* = I_F \pm \frac{N_{SE}}{N_F} I_A$ formülüyle hız ve hız regülasyonu ($SR$) kıyası.
+> * **Deneysel verim sorusu:** Kilitli rotor testi + boşta çalışma testi + fırça düşümü ($V_{BD}$) + %1 dağılma kaybı verilerek tam güç akışının ve verimin çıkarılması.
+
+#### Soru 7.1: Seri DA Motorda Akım Değişimi ve Sabit Momentte Harici Direnç Bağlantısı
+
+$440\text{ V}$'luk bir şebekeden beslenen seri DA motorun endüvi direnci $R_A = 0.25\,\Omega$, seri alan direnci $R_S = 0.15\,\Omega$'dır. Motor tam yükte $I_{A1} = 100\text{ A}$ çekerek $n_1 = 800\text{ d/d}$ hızda dönmektedir. Manyetik devrenin **doymamış ($\Phi \propto I_A$ lineer)** bölgede çalıştığı kabul edilerek:
+
+* **a)** Tam yükte zıt EMK'yı ($E_{A1}$), mekaniğe dönüştürülen gücü ($P_{\text{conv},1}$) ve indüklenen momenti ($\tau_{\text{ind},1}$) hesaplayınız.
+* **b)** Yük azaltılıp akım $I_{A2} = 50\text{ A}$'e düştüğünde yeni hızı ($n_2$) ve yeni indüklenen momenti ($\tau_{\text{ind},2}$) bulunuz.
+* **c)** Motor tam yükteki **sabit yük momentini** taşırken akımını/hızını sınırlandırmak için devreye $R_{\text{ext}} = 1.60\,\Omega$ değerinde harici bir seri direnç bağlanırsa yeni devir sayısı ($n_3$) kaç $\text{d/d}$ olur?
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Seri motorda alan akımı endüvi akımının ta kendisidir ($I_F = I_A$). Akım değişirse akı da değişir ve $\tau_{\text{ind}} = K c I_A^2$ karesel bağıntısı geçerlidir. Tersine, **"yük momenti sabit"** denirse $\tau_{\text{ind}} = \text{sbt} \implies$ **akım $I_A$ ve akı $\Phi$ aynı anda sabit kalmak zorundadır** (bu kural seri motorun en pratik çözüm anahtarıdır!).
+
+1. **a) Tam Yük ($I_{A1} = 100\text{ A}$):**
+   $$E_{A1} = V_T - I_{A1}(R_A + R_S) = 440 - 100(0.25 + 0.15) = 440 - 40 = 400\text{ V}$$
+   $$P_{\text{conv},1} = E_{A1} I_{A1} = 400 \times 100 = 40000\text{ W} = 40\text{ kW}$$
+   $$\tau_{\text{ind},1} = \frac{40000}{\frac{2\pi}{60}(800)} = \frac{40000}{83.776} = 477.46\text{ N}\cdot\text{m}$$
+
+2. **b) Akım Yarıya Düştüğünde ($I_{A2} = 50\text{ A}$):**
+   $$E_{A2} = 440 - 50(0.40) = 420\text{ V}$$
+   * Lineer bölgede $\frac{\Phi_1}{\Phi_2} = \frac{I_{A1}}{I_{A2}} = \frac{100}{50} = 2$:
+     $$n_2 = n_1 \cdot \frac{E_{A2}}{E_{A1}} \cdot \frac{\Phi_1}{\Phi_2} = 800 \times \frac{420}{400} \times 2 = 1680.0\text{ d/d}$$
+     $$\tau_{\text{ind},2} = \frac{E_{A2} I_{A2}}{\frac{2\pi}{60}(1680)} = \frac{420 \times 50}{175.93} = 119.37\text{ N}\cdot\text{m} \quad \left(= \frac{\tau_{\text{ind},1}}{4}\right)$$
+   *(Akım yarıya inince akı da yarıya indiği için moment dörtte birine düşmüş, hız ise 2 katından biraz fazlaya fırlamıştır — seri motorun boşta tehlikeli hızlanma nedeni budur.)*
+
+3. **c) Sabit Yük Momentinde $R_{\text{ext}} = 1.60\,\Omega$ Bağlanması:**
+   * $\tau_{\text{ind}} = \text{sabit} \implies I_{A3} = I_{A1} = 100\text{ A}$ ve $\Phi_3 = \Phi_1$ sabit kalır!
+     $$E_{A3} = V_T - I_{A3}(R_A + R_S + R_{\text{ext}}) = 440 - 100(0.40 + 1.60) = 440 - 200 = 240\text{ V}$$
+     $$n_3 = n_1 \cdot \frac{E_{A3}}{E_{A1}} = 800 \times \frac{240}{400} = 480.0\text{ d/d}$$
+
+---
+
+#### Soru 7.2: Uzun Şönt Kompunt DA Motor — Eklemeli vs Diferansiyel Karşılaştırma
+
+$240\text{ V}$ kaynakla çalışan, kompanzasyonlu ve ara kutuplu ($\mathcal{F}_{AR} = 0$) uzun şönt kompunt bir DA motorun toplam endüvi+seri alan direnci $R_A + R_S = 0.15\,\Omega$, şönt sarım sayısı $N_F = 1000\text{ sarım/kutup}$, seri sarım sayısı $N_{SE} = 10\text{ sarım/kutup}$'tur. Motorun boşta devir sayısı $R_{\text{adj}}$ yardımıyla $1500\text{ d/d}$'ya ayarlanmıştır. **Soru 6.1'deki $n_0 = 1500\text{ d/d}$ mıknatıslanma eğrisini** kullanarak:
+
+* **a)** Boştaki şönt uyartım akımını ($I_F$) belirleyiniz.
+* **b)** Motor **eklemeli (kümülatif) kompunt** bağlanıp $I_A = 100\text{ A}$ çektiğinde motor hızını ($n_{\text{ekl}}$) ve hız regülasyonunu ($SR_{\text{ekl}}$) bulunuz.
+* **c)** Motor aynı $I_A = 100\text{ A}$ yükünde **diferansiyel (ters) kompunt** bağlansaydı hızı ($n_{\text{dif}}$) ve hız regülasyonu ($SR_{\text{dif}}$) ne olurdu? Kararlılık açısından yorumlayınız.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Uzun şönt bağlantıda şönt sargı kaynağın dış uçlarına bağlıdır, yani $I_F$ yükle değişmez. Yalnızca seri sargıdan geçen $I_A$ akımı, eklemeli modda uyartım MMK'sını güçlendirir ($+$), diferansiyel modda zayıflatır ($-$): $I_F^* = I_F \pm \frac{N_{SE}}{N_F} I_A$.
+
+1. **a) Boştaki Şönt Akımı:**
+   * Boşta $I_A \approx 0 \implies E_{A,nl} = V_T = 240\text{ V}$. Motor tam $n_0 = 1500\text{ d/d}$'da döndüğüne göre eğriden $E_{A0} = 240\text{ V}$ karşılığı $I_F = 4.0\text{ A}$ okunur.
+
+2. **b) Eklemeli (Kümülatif) Kompunt ($I_A = 100\text{ A}$):**
+   $$E_A = V_T - I_A(R_A + R_S) = 240 - 100 \times 0.15 = 225.0\text{ V}$$
+   $$I_F^* = I_F + \frac{N_{SE}}{N_F} I_A = 4.0 + \frac{10 \times 100}{1000} = 4.0 + 1.0 = 5.0\text{ A}$$
+   * Soru 6.1 grafiğinden $I_F^* = 5.0\text{ A}$ için $E_{A0} = 260\text{ V}$ okunur:
+     $$n_{\text{ekl}} = 1500 \times \frac{225.0}{260} = 1298.08\text{ d/d}$$
+     $$SR_{\text{ekl}} = \frac{1500 - 1298.08}{1298.08} \times 100 = +15.56\%$$
+
+3. **c) Diferansiyel Kompunt ($I_A = 100\text{ A}$):**
+   $$I_F^* = I_F - \frac{N_{SE}}{N_F} I_A = 4.0 - \frac{10 \times 100}{1000} = 3.0\text{ A}$$
+   * Grafikte $I_F^* = 3.0\text{ A}$ için $E_{A0} = 210\text{ V}$ okunur ($E_A = 225.0\text{ V}$ aynıdır):
+     $$n_{\text{dif}} = 1500 \times \frac{225.0}{210} = 1607.14\text{ d/d}$$
+     $$SR_{\text{dif}} = \frac{1500 - 1607.14}{1607.14} \times 100 = -6.67\%$$
+   * **Kararlılık Yorumu:** Diferansiyel kompundda yük arttıkça seri sargı ana akıyı zayıflatır; hız yükseldikçe motor daha fazla yük akımı ister, bu da akıyı daha da düşürerek **pozitif geri beslemeli hız kaçmasına (kararsızlığa)** sürükler. Bu yüzden motor olarak kullanılması sakıncalıdır.
+
+---
+
+#### Soru 7.3: Kilitli Rotor ve Boşta Çalışma Deneylerinden Tam Kayıp Ayrıştırma ve Verim
+
+$240\text{ V}$ şebekeden beslenen şönt bir DA motorun tam yükteki endüvi akımı $I_A = 100\text{ A}$ ve uyartım akımı $I_F = 4.0\text{ A}$'dir. Motor üzerinde yapılan test verileri aşağıdadır:
+* **Kilitli (durdurulmuş) rotor testi:** Endüvi uçlarına $V_{\text{kilit}} = 18.0\text{ V}$ DC uygulandığında (fırçalar hariç endüvi sargısı üzerinden) $I_{A,\text{kilit}} = 90.0\text{ A}$ akmaktadır.
+* **Fırça gerilim düşümü:** $V_{BD} = 2.0\text{ V}$ sabit kabul edilecektir.
+* **Boşta çalışma testi ($240\text{ V}$, aynı uyartımda):** Endüvi boşta $I_{A0} = 6.0\text{ A}$ çekmektedir.
+* **Dağılma (ekstra) yük kaybı:** Giriş gücünün **%1'i** kabul edilmektedir.
+
+Buna göre tüm kayıp bileşenlerini ayrı ayrı hesaplayarak motorun **net mekanik çıkış gücünü ($P_{\text{out}}$ in $\text{W}$ ve $\text{HP}$)** ve **verimini ($\eta$)** bulunuz.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** DA motorlarda 5 temel kayıp kalemi vardır: (1) Endüvi bakır kaybı $I_A^2 R_A$, (2) Uyartım bakır kaybı $I_F^2 R_F = V_T I_F$, (3) Fırça temas kaybı $V_{BD} I_A$, (4) Dönme (demir + sürtünme + vantilasyon) kayıpları, (5) Dağılma (stray-load) kayıpları.
+
+1. **Dirençler ve Giriş Gücü:**
+   $$R_A = \frac{V_{\text{kilit}}}{I_{A,\text{kilit}}} = \frac{18.0}{90.0} = 0.20\,\Omega, \qquad R_F = \frac{V_T}{I_F} = \frac{240}{4.0} = 60.0\,\Omega$$
+   $$P_{\text{in}} = V_T (I_A + I_F) = 240 \times (100 + 4.0) = 24960\text{ W}$$
+
+2. **Beş Kayıp Bileşeninin Hesaplanması:**
+   * **Endüvi bakır kaybı:** $P_{\text{Cu},A} = I_A^2 R_A = 100^2 \times 0.20 = 2000.0\text{ W}$.
+   * **Uyartım bakır kaybı:** $P_{\text{Cu},F} = I_F^2 R_F = 4^2 \times 60 = 960.0\text{ W}$ *(dikkat: bu bir bakır kaybıdır, demir kaybı değildir)*.
+   * **Fırça temas kaybı:** $P_{\text{fırça}} = V_{BD} \cdot I_A = 2.0 \times 100 = 200.0\text{ W}$.
+   * **Ekstra (dağılma) kayıp:** $P_{\text{ekstra}} = 0.01 \cdot P_{\text{in}} = 0.01 \times 24960 = 249.6\text{ W}$.
+   * **Dönme kayıpları ($P_{\text{Fe}} + P_{\text{mek}}$):** Boşta mekanik çıkış sıfır olduğundan endüviye giren gücün tamamı kayba gider. Yaklaşık yöntemde doğrudan $P_{\text{dönme}} \approx V_T I_{A0} = 240 \times 6.0 = 1440.0\text{ W}$ alınır. *(Hassas çözümde boşta endüvi bakır ve fırça kaybı düşülür: $1440 - 6^2(0.20) - 2(6) = 1420.8\text{ W}$.)*
+
+3. **Çıkış Gücü ve Verim:**
+   * Yaklaşık dönme kaybıyla ($1440.0\text{ W}$):
+     $$\sum P_{\text{kayıp}} = 2000.0 + 960.0 + 200.0 + 249.6 + 1440.0 = 4849.6\text{ W}$$
+     $$P_{\text{out}} = 24960 - 4849.6 = 20110.4\text{ W} \approx 26.97\text{ HP} \quad (1\text{ HP} = 745.7\text{ W})$$
+     $$\eta = \frac{20110.4}{24960} \times 100 = 80.57\%$$
+   *(Hassas dönme kaybı $1420.8\text{ W}$ ile $P_{\text{out}} = 20129.6\text{ W} \approx 26.99\text{ HP}$ ve $\eta = 80.65\%$ elde edilir.)*
+
+---
+
+### 13.8. Doğru Akım (DA) Generatörleri
+
+> [!TIP]
+> **🎯 Sınavda Neler Sorulabilir?**
+> * **Serbest uyartımlı DA generatör (Sayısal ağırlıklı):** Mıknatıslanma eğrisi verilerek (1) farklı bir hızda $R_{\text{adj}}$ aralığıyla elde edilecek boşta $V_T$ gerilim aralığı, (2) yüklü çalışmada farklı hızda istenen $V_T$ için gerekli $I_F$, (3) endüvi reaksiyonu ($\mathcal{F}_{AR}$) varken $V_T$'yi boştaki değerde tutacak yeni $R_{\text{adj}}$ reosta ayarı.
+> * **Şönt, Seri ve Kompunt DA generatörler (Özellikle sözel & karakteristik eğri ağırlıklı!):** Şönt generatörde kendiliğinden uyartım (**build-up**) şartları ve $R_{\text{kritik}}$, voltajın yükselmeme nedenleri, $V_T - I_L$ dış karakteristiklerinin çizilip kıyaslanması (ayrıca basit şönt düğüm hesabı $I_A = I_L + I_F$, $E_A = V_T + I_A R_A$).
+
+#### Soru 8.1: Serbest Uyartımlı DA Generatörde Farklı Hızda Gerilim Aralığı ve Endüvi Reaksiyonu Telafisi
+
+$250\text{ V}$, $50\text{ kW}$, $200\text{ A}$, $1800\text{ d/d}$ anma değerlerine sahip serbest uyartımlı bir DA generatörün endüvi direnci $R_A = 0.08\,\Omega$'dır ve **kompanzasyon sargısı yoktur**. Uyartım devresi $V_F = 240\text{ V}$ sabit dış kaynaktan beslenmekte olup sargı direnci $R_F = 40\,\Omega$, seri ayar reostası $R_{\text{adj}} \in [0, 80]\,\Omega$ aralığında değişmekte ve kutup başına sarım sayısı $N_F = 800\text{ sarım/kutup}$'tur. Generatörün $n_0 = 1800\text{ d/d}$ hızındaki mıknatıslanma eğrisi aşağıdadır.
+
+* **a)** Generatör **boşta** ve **$1500\text{ d/d}$** sabit tahrik hızında döndürülürken reosta ayarıyla elde edilebilecek minimum ve maksimum uç gerilimlerini ($V_{T,\min}, V_{T,\max}$) bulunuz.
+* **b)** Tahrik hızı $1800\text{ d/d}$'ya getirilip $R_{\text{adj}} = 20\,\Omega$ ayarlandığında boştaki uç gerilimi ($V_{T,nl}$) kaç Volt olur?
+* **c)** Generatör $1800\text{ d/d}$ hızda ve $I_A = 160\text{ A}$ yük akımı basarken endüvi reaksiyonunun alanı zayıflatıcı etkisi $\mathcal{F}_{AR} = 400\text{ As/kutup}$ olarak ölçülmüştür. Yük altında uç geriliminin tekrar (b) şıkkındaki değerde ($V_{T,nl}$) sabit kalabilmesi için uyartım reostası $R_{\text{adj}}$ kaç $\Omega$'a ayarlanmalıdır?
+
+![Soru 8.1 — DA Generatör Mıknatıslanma Eğrisi (n₀ = 1800 d/d)](images/b13_da_gen_egrisi.svg)
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** Generatörde endüvi akımı dışarı doğru akar; bu nedenle iç gerilim uç geriliminden büyüktür: $E_A = V_T + I_A R_A$. (a) ve (b) şıklarında verilen dirençten **ileri yönde** gerilim bulunur. (c) şıkkında ise istenen hedef gerilimi elde etmek için **geriye doğru** akım aranır: önce $E_A$ bulunur, eğriden **etkin akım $I_F^*$** okunur, sonra gerçek uyartım akımı $I_F = I_F^* + \mathcal{F}_{AR}/N_F$ hesaplanır.
+
+1. **a) $1500\text{ d/d}$ Hızda Boşta Gerilim Aralığı:**
+   * Uyartım akımı sınırları:
+     $$I_{F,\min} = \frac{V_F}{R_F + R_{\text{adj},\max}} = \frac{240}{40 + 80} = 2.0\text{ A}, \qquad I_{F,\max} = \frac{240}{40 + 0} = 6.0\text{ A}$$
+   * $1800\text{ d/d}$ eğrisinden okunan açık devre gerilimleri: $E_{A0}(2.0\text{ A}) = 174\text{ V}$ ve $E_{A0}(6.0\text{ A}) = 288\text{ V}$.
+   * $1500\text{ d/d}$ hızına ölçekleme ($V_{T,nl} = E_A = E_{A0} \cdot \frac{n}{n_0}$):
+     $$V_{T,\min} = 174 \times \frac{1500}{1800} = 145.0\text{ V}, \qquad V_{T,\max} = 288 \times \frac{1500}{1800} = 240.0\text{ V}$$
+
+2. **b) $1800\text{ d/d}$ Hızda ve $R_{\text{adj}} = 20\,\Omega$ İken Boşta Gerilim:**
+   $$I_F = \frac{240}{40 + 20} = 4.0\text{ A} \implies \text{eğriden } V_{T,nl} = E_{A0}(4.0\text{ A}) = 252.0\text{ V}$$
+
+3. **c) $I_A = 160\text{ A}$ Yükte Aynı $V_T = 252.0\text{ V}$ İçin Yeni $R_{\text{adj}}$:**
+   * Gerekli iç indüklenen gerilim (**generatör denklemi + işareti!**):
+     $$E_A = V_T + I_A R_A = 252.0 + 160 \times 0.08 = 252.0 + 12.8 = 264.8\text{ V}$$
+   * Hız $n = n_0 = 1800\text{ d/d}$ olduğundan $E_{A0} = 264.8\text{ V}$ alınır. Eğriden bu gerilimi üreten **etkin uyartım akımı**:
+     $$I_F^* = 4.5\text{ A}$$
+   * Endüvi reaksiyonu $400/800 = 0.5\text{ A}$'lik uyartımı sildiği için gerçek uyartım akımı bundan $0.5\text{ A}$ **daha büyük** olmalıdır:
+     $$I_{F,\text{yeni}} = I_F^* + \frac{\mathcal{F}_{AR}}{N_F} = 4.5 + \frac{400}{800} = 5.0\text{ A}$$
+   * Gerekli reosta değeri:
+     $$R_{\text{adj,yeni}} = \frac{V_F}{I_{F,\text{yeni}}} - R_F = \frac{240}{5.0} - 40 = 48.0 - 40 = 8.0\,\Omega$$
+   * **Yorum:** Yük altında hem $I_A R_A$ direnç düşümünü hem de $\mathcal{F}_{AR}$ akı zayıflamasını telafi etmek için ayar reostası $20\,\Omega$'dan $8\,\Omega$'a **azaltılarak** uyartım akımı artırılmalıdır.
+
+> [!WARNING]
+> **Kritik Tuzak:** Soru 8.1(c) gibi ters problemlerde ilk baştaki $I_F = 4.0\text{ A}$'den $I_F^* = 4.0 - 0.5 = 3.5\text{ A}$ çıkarıp uç gerilimini bulmak yanlış yöne gitmektir; çünkü soru yeni $V_T$'yi değil **eski $V_T = 252\text{ V}$ değerini korumak için gereken yeni $R_{\text{adj}}$** direncini sormaktadır!
+
+---
+
+#### Soru 8.2: Şönt DA Generatör İç Güç Hesabı ve Kendiliğinden Uyartım (Build-Up) Koşulları
+
+* **Bölüm A (Sayısal Düğüm Analizi):** $240\text{ V}$ uç geriliminde $24\text{ kW}$ yük besleyen şönt bir DA generatörün endüvi direnci $R_A = 0.15\,\Omega$ ve toplam uyartım devresi direnci $R_F = 60\,\Omega$'dır. Yük akımını ($I_L$), uyartım akımını ($I_F$), endüvi akımını ($I_A$), endüvide indüklenen gerilimi ($E_A$) ve mekanikten elektriğe dönüştürülen toplam iç gücü ($P_{\text{conv}}$) hesaplayınız.
+* **Bölüm B (Teorik / Sınavda Beklenen Soru):** Bir şönt DA generatörün yüksüz olarak döndürüldüğünde uçlarında anma gerilimini kendi kendine oluşturabilmesi (**kendiliğinden uyartım / build-up**) için sağlanması gereken **3 temel koşulu** yazınız ve generatör gerilim üretemiyorsa sırayla ne yapılabileceğini açıklayınız.
+
+##### Konu Anlatımlı Çözüm
+
+**Bölüm A Çözümü:**
+* Yük ve uyartım akımları:
+  $$I_L = \frac{P_{\text{out}}}{V_T} = \frac{24000}{240} = 100.0\text{ A}, \qquad I_F = \frac{V_T}{R_F} = \frac{240}{60} = 4.0\text{ A}$$
+* **Generatör düğüm denklemi** (motordan farklı olarak endüvi hem yükü hem kendi şönt sargısını besler):
+  $$I_A = I_L + I_F = 100.0 + 4.0 = 104.0\text{ A}$$
+* Endüvi iç gerilimi ve dönüştürülen toplam elektriksel güç:
+  $$E_A = V_T + I_A R_A = 240 + 104.0 \times 0.15 = 240 + 15.6 = 255.60\text{ V}$$
+  $$P_{\text{conv}} = E_A I_A = 255.60 \times 104.0 = 26582.4\text{ W} \approx 26.582\text{ kW}$$
+
+**Bölüm B Çözümü (Kendiliğinden Uyartım Şartları):**
+1. **Çekirdekte artık (kalıcı) mıknatıslık akısı bulunmalıdır:** Başlangıçta $I_F = 0$ iken tahrik dönmesiyle oluşan küçük $E_{\text{res}}$ gerilimi şönt akımını başlatır.
+2. **Uyartım sargısının kutup bağlantısı artık akıyı destekleyici (artırıcı) yönde olmalıdır:** Ters bağlanırsa oluşan $I_F$ artık akıyı sıfırlar ve gerilim tamamen söner.
+3. **Toplam uyartım devresi direnci kritik direncin altında kalmalıdır ($R_F + R_{\text{adj}} < R_{\text{kritik}}$):** $E_A = I_F R_{\text{top}}$ alanı doğrusu, mıknatıslanma eğrisinin doğrusal bölgesine teğet olan $R_{\text{kritik}}$ eğiminden daha yatık olmalıdır ki iki eğri doyma bölgesinde kesişip kararlı bir $V_{T,nl}$ üretebilsin.
+
+* **Gerilim Oluşmama Durumunda Çözüm:** (a) $R_{\text{adj}}$ azaltılır ve nominal hız doğrulanır, (b) sorun sürerse uyartım uçları ters çevrilir, (c) artık akı tamamen silinmişse harici bir DC kaynakla kısa süreli **alan flaşı (flashing the field)** uygulanır.
+
+---
+
+### 13.9. Sözel, Kavramsal ve Grafik Çizim Soruları Bankası
+
+Sınavların yaklaşık %25–35'ini oluşturan tüm sözel, kavramsal, karşılaştırma ve grafik çizimi kalıpları aşağıda tam cevaplarıyla derlenmiştir:
+
+1. **Artık (Kalıcı) Akı Nedir ve Nasıl Giderilir?**
+   * *Cevap:* Ferromanyetik bir çekirdeğe uygulanan dış manyetik alan ($H$) tamamen sıfırlansa bile çekirdeğin içinde kalan manyetik akıya **artık akı** denir (şönt generatörlerin kendi kendine uyartımı buna dayanır). İstenmediği durumlarda gidermek için üç yöntem kullanılır: (1) malzemeyi Curie sıcaklığının üzerine **ısıtmak**, (2) güçlü **mekanik darbe/titreşim** uygulamak, (3) genliği giderek azalan **ters/alternatif manyetik alan** uygulamak.
+
+2. **Transformatörde Girdap (Eddy/Fuko) Akımı Kayıpları Neden Oluşur ve Nasıl Azaltılır?**
+   * *Cevap:* Zamanla değişen çekirdek akısı, iletken olan demir çekirdeğin kendi kütlesi içinde dairesel kapalı akımlar (girdap akımları) indükler ve $I^2 R$ ısınmasına yol açar ($P_e \propto f^2 B_{\max}^2 t^2$). Bunu azaltmak için çekirdek tek parça dökme demir yerine **birbirinden vernik/oksit tabakasıyla yalıtılmış ince silisli sacların (laminasyonların)** akıya paralel istiflenmesiyle yapılır; böylece akım yolunun kesiti küçülüp direnci katlanarak artar (ayrıca %3–4 silis katkısı özdirenci yükseltir).
+
+3. **Kaçak Akı Nedir ve Eşdeğer Devrede Neden İdeal Bir Bobin ($jX$) ile Gösterilir?**
+   * *Cevap:* Primer sargı akımının oluşturduğu akının büyük kısmı çekirdek üzerinden sekondere ulaşırken, hava üzerinden kapanıp yalnızca primer sargıyı halkalayan kısmına **primer kaçak akısı ($\Phi_{L1}$)** denir (sekonder akımının çekirdekten taşan kısmı da $\Phi_{L2}$'dir). Kaçak akının yolu büyük ölçüde **hava** olduğundan doymaya girmez ve akımla doğrusal orantılıdır ($\Phi_L = c \cdot i$); bu nedenle yarattığı gerilim düşümü $e_L = L \frac{di}{dt}$ tam anlamıyla **sabit değerli doğrusal bir endüktans (bobin $X = \omega L$)** gibi davranır.
+
+4. **Ototransformatörün Görünür Gücü Aynı Boyuttaki Çift Sargılı Trafoya Göre Neden Artar?**
+   * *Cevap:* İki sargılı transformatörde gücün %100'ü manyetik akı üzerinden çekirdekten aktarılmak zorundadır. Ototransformatörde ise sargılar elektriksel olarak da birleştirildiği için gücün yalnızca $S_{2w}$ kadarı manyetik indüksiyonla çekirdekten geçer; geri kalan kısmı ($S_{\text{ilet}}$) çekirdeği hiç yormadan **doğrudan iletken bağlantısı üzerinden** yük tarafına aktarılır. Bu nedenle aynı kesit ve aynı çekirdekle $S_{oa} = S_{2w}\frac{V_H}{V_H - V_L}$ katı kadar daha yüksek güç iletilir. *(Dezavantajı: primer ile sekonder arasındaki **galvanik elektriksel izolasyon ortadan kalkar**.)*
+
+5. **Gerçek Bir Transformatörün Güç Akış Diyagramı ve Kayıp Bileşenleri Nelerdir?**
+   * *Cevap:* Giriş elektrik gücü $P_{\text{in}} = V_1 I_1 \cos\theta_1 \longrightarrow$ **Primer bakır kaybı ($I_1^2 R_1$)** çıkar $\longrightarrow$ **Çekirdek kaybı ($P_{\text{Fe}} = P_{\text{histerezis}} + P_{\text{girdap}}$)** çıkar $\longrightarrow$ Hava aralığından/çekirdekten manyetik güç $P_{\text{akt}}$ geçer $\longrightarrow$ **Sekonder bakır kaybı ($I_2^2 R_2$)** çıkar $\longrightarrow$ Çıkış gücü $P_{\text{out}} = V_2 I_2 \cos\theta_2$ elde edilir.
+
+6. **Kısa Devre Deneyi Neden Genellikle YG Tarafında, Açık Devre Deneyi Neden AG Tarafında Yapılır?**
+   * *Cevap:* Kısa devre deneyinde amaç anma akımını küçük bir gerilimle akıtmaktır; YG tarafının anma akımı daha küçük ve kısa devre empedans gerilimi ($\%4\text{–}8 \cdot V_H$) laboratuvarda rahatça üretilip hassas ölçülebilecek değerde olduğu için SC deneyi YG tarafında yapılır. Açık devre deneyinde ise anma gerilimi uygulamak gerektiğinden, $V_L$ gerilimini üretmek ve yalıtım/güvenlik açısından kullanmak çok daha kolay olduğu için OC deneyi AG tarafında yapılır.
+
+7. **Tek Fazlı Trafoda $V_1/V_2$ Gerilimi Sabit Tutularak Frekans Yükseltilirse/Düşürülürse Demir Kaybı ve $\Phi_{\max}$ Nasıl Değişir?**
+   * *Cevap:* $V \approx 4.44 f N \Phi_{\max} \implies \Phi_{\max} \propto V/f$. Gerilim sabitken frekans düşürülürse $\Phi_{\max}$ artar, çekirdek **doyuma girip** mıknatıslama akımını aşırı büyütür ve histerezis/girdap dengesi bozulur. Frekans yükselirse $\Phi_{\max}$ ve mıknatıslama akımı düşer (ancak girdap $f^2 B^2$ dengesi korunur).
+
+8. **DA Motorlarında Endüvi Reaksiyonu (ER) Nedir? Moment–Hız Karakteristiğini Nasıl Etkiler ve Nasıl Önlenir?**
+   * *Cevap:* Endüvi akımının yarattığı mıknatıslandırma kuvveti, ana kutupların manyetik alanını bozarak iki olumsuz sonuç doğurur: (1) **Manyetik nötr düzlem kayması** (fırçalarda ark/kıvılcım), (2) kutup uçlarının erken doyması nedeniyle **net akı zayıflaması ($\Phi \downarrow$)**. Şönt motorda akı zayıflayınca $\omega \propto E_A/\Phi$ nedeniyle yük arttıkça hız düşeceğine **yukarı doğru tırmanır ve kararsızlık doğurur**; ayrıca $\tau = K\Phi I_A$ azaldığı için akım başına üretilen moment düşer. **Önleme yolları:** Komütasyon sırasındaki $L\,di/dt$ kıvılcımını sönümlemek için **ara kutup (interpole)**, ana alan bozulmasını ve akı zayıflamasını tamamen gidermek için ise kutup pabucu oyuklarına endüvi akımına ters yönde sarılan **kompanzasyon sargısı** eklenir.
+
+9. **Şönt DA Motorda Hız Kontrolü İçin $V_A$ Kontrolü ile $R_F$ Kontrolü Hangi Hız Bölgelerinde Kullanılır ve Neden?**
+   * *Cevap:* Anma hızının **altında ($0 \le n \le n_{\text{baz}}$)** uyartım akısı maksimum anma değerinde sabit tutulup endüvi gerilimi $V_A$ düşürülür; buna **sabit moment (sürekli tork) bölgesi** denir çünkü $I_A$ sınırında $\tau_{\max} = K\Phi_{\max} I_{A,n}$ korunur. Anma hızının **üzerinde ($n > n_{\text{baz}}$)** $V_A$ yalıtım nedeniyle daha fazla artırılamayacağından $R_F$ artırılarak uyartım akımı zayıflatılır (**alan zayıflatma**); hız yükseldikçe tork kapasitesi düşer ve **sabit güç ($P = \tau\omega \approx \text{sbt}$) bölgesi** oluşur.
+
+10. **Seri DA Motor Neden Asla Boşta (Yüksüz) Çalıştırılmamalıdır? Hangi Uygulamalarda Tercih Edilir?**
+    * *Cevap:* Seri motorda $\Phi \propto I_A$ olduğundan yük boşaldığında $I_A \to 0$ ile birlikte kutup akısı $\Phi \to 0$ olur. $n \propto E_A/\Phi$ denkleminde payda sıfıra yaklaştığı için devir sayısı mekanik sınırların çok ötesine fırlar ve rotor santrifüj kuvvetle dağılabilir. Öte yandan $\tau \propto I_A^2$ olduğu için kalkışta **amper başına en yüksek başlangıç momentini** üretir; bu nedenle tramvay, metro cer motoru, vinç ve marş motorlarında kullanılır.
+
+11. **Kompunt DA Motorda Alan Zayıflatma (Hız Artışı) İle Eklemeli vs Diferansiyel Bağlantı Farkı Nedir?**
+    * *Cevap:* Şönt motorda $R_F$ artırıldığında akı azalır ve hız artar. Kompunt motorda ise yük akımı arttığında: **eklemeli bağlantıda** seri sargı ana akıyı güçlendirdiği için hız boşta değerinin belirgin biçimde altına iner (güvenli ve kararlı hız düşüşü, yüksek kalkış momenti); **diferansiyel bağlantıda** ise seri sargı ana akıyı zayıflattığından yük bindikçe hız artar (negatif hız regülasyonu ve kaçma riski).
+
+12. **Komütatör ve Fırça Mekanizması DA Makinasında Tam Olarak Ne İş Yapar?**
+    * *Cevap:* Dönen endüvi sargılarının her bir iletkeni bir N kutbu ve bir S kutbu önünden geçerken içinde fiziksel olarak **alternatif (AC) gerilim** indüklenir. Mekanik doğrultucu görevi gören bakır dilimli **komütatör** ve sabit karbon **fırçalar**, iletken kutup değiştirirken devreyi senkron şekilde ters çevirerek dış uçlarda gerilimi **tek yönlü doğru akıma (DC)** dönüştürür (motorda ise dış DC gerilimini sargı içinde AC'ye çevirerek tek yönlü sürekli tork üretir).
+
+13. **Sınavda Çizilmesi İstenen 4 Temel Karakteristik Grafik Özeti (Hızlı Kontrol Listesi):**
+    * **Geri vs İleri Güç Faktörü Fazör Diyagramı:** Referans $\vec{V}_2'$ yatay; geri PF'de $\vec{I}_p$ aşağıda ($-\theta$), $|\vec{V}_1| > V_2'$ ($\%VR > 0$); ileri PF'de $\vec{I}_p$ yukarıda ($+\theta$), $j\vec{I}_p X_{e1}$ sola döndüğü için $|\vec{V}_1| < V_2'$ olabilir ($\%VR < 0$).
+    * **Trafo Kayıp & Verim – Yük (%) Grafiği:** $P_{\text{Fe}}$ yatay doğru, $P_{\text{Cu}}$ orijinden çıkan parabol; kesiştikleri $k = \sqrt{P_{\text{Fe}}/P_{\text{Cu,tam}}}$ noktasında $\eta(k)$ eğrisi tepe yapar.
+    * **DA Motor Moment – Hız ($n - \tau_{\text{ind}}$) Karakteristikleri:**
+      * *Eklemeli Kompunt:* Yüksek başlangıç momenti, yükle hız en belirgin şekilde düşer.
+      * *Şönt / Serbest (kompanzasyonlu):* Yükle hız çok az ve doğrusal düşer (sert karakteristik).
+      * *Seri Motor:* Hiperbolik ($n \propto 1/\sqrt{\tau}$), $\tau \to 0$'da hız sonsuza gider.
+      * *Diferansiyel Kompunt:* Yük/moment arttıkça hız yükselir (yukarı eğimli, kararsız).
+    * **DA Generatör Dış Karakteristiği ($V_T - I_L$):**
+      * *Serbest uyartımlı:* En hafif düşüş ($I_A R_A + \mathcal{F}_{AR}$).
+      * *Şönt:* $V_T$ düştükçe $I_F = V_T/R_F$ de düştüğü için eğri daha dik aşağı kıvrılır (devrilme/kısa devre akımı $I_{\max}$ sonrası geri döner).
+      * *Aşırı Kompunt / Düz Kompunt / Eksik Kompunt:* Sırasıyla tam yükte $V_{fl} > V_{nl}$, $V_{fl} \approx V_{nl}$ ($VR \approx 0$), $V_{fl} < V_{nl}$ seyreder.
+      * *Seri Generatör:* $I_L = 0$'da neredeyse sıfır, yük akımıyla yükselip doymaya girer ve ardından $I_A R$ düşümüyle aşağı bükülür.
+      * *Diferansiyel Kompunt:* Yük akımı arttıkça hızla sıfıra çöker (ark kaynağı makinasında sabit akım sınırlaması amacıyla kullanılır).
+
+14. **DA Motor ve DA Generatör Denklem İşaretleri Tek Bakışta Nasıl Ayırt Edilir?**
+    * *Cevap:* Enerjinin akış yönüne bakılır. **Motorda** şebeke besler, bu yüzden uç gerilimi iç gerilimden büyüktür ve hat akımı kollara ayrılır: $V_T = E_A + I_A R_A \implies E_A = V_T - I_A R_A$ ve $I_L = I_A + I_F$. **Generatörde** endüvi üretir, bu yüzden iç gerilim uç geriliminden büyüktür ve endüvi akımı hem yükü hem şöntü besler: $E_A = V_T + I_A R_A \implies V_T = E_A - I_A R_A$ ve $I_A = I_L + I_F$.
+

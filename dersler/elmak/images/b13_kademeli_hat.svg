@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <rect width="760" height="250" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Soru 2.1 (B) — İki İdeal Transformatörlü Kademeli Güç İletim Hattı</text>
+
+  <!-- Zone backgrounds -->
+  <rect x="20" y="46" width="160" height="178" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="100" y="65" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#166534">Bölge 1: Kaynak</text>
+
+  <rect x="255" y="46" width="250" height="178" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="380" y="65" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">Bölge 2: Yüksek Gerilim Hattı</text>
+
+  <rect x="580" y="46" width="160" height="178" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="660" y="65" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Bölge 3: Yük</text>
+
+  <!-- Source -->
+  <circle cx="66" cy="142" r="22" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <path d="M 55 142 Q 60 132, 66 142 T 77 142" fill="none" stroke="#15803d" stroke-width="2"/>
+  <text x="66" y="182" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#166534">V_G = 400∠0° V</text>
+
+  <!-- Top & bottom wires Bölge 1 -> T1 -->
+  <polyline points="66,120 66,95 190,95" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <polyline points="66,164 66,190 190,190" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="122,90 134,95 122,100" fill="#15803d"/>
+  <text x="128" y="85" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#15803d">I_G</text>
+
+  <!-- Trafo 1 symbol (1:8) -->
+  <rect x="188" y="85" width="60" height="115" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="206" cy="142" r="16" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="230" cy="142" r="16" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="218" y="108" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">T1</text>
+  <text x="218" y="182" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">1 : 8</text>
+
+  <!-- Line wires & Zhat -->
+  <line x1="248" y1="95" x2="320" y2="95" stroke="#0f172a" stroke-width="2"/>
+  <rect x="320" y="81" width="120" height="28" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+  <text x="380" y="100" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">Z_hat = 16+j32 Ω</text>
+  <line x1="440" y1="95" x2="512" y2="95" stroke="#0f172a" stroke-width="2"/>
+  <line x1="248" y1="190" x2="512" y2="190" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="282,90 294,95 282,100" fill="#1d4ed8"/>
+  <text x="288" y="85" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">I_hat</text>
+  <text x="380" y="148" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af">I_hat = I_G / 8 = 1.540 A</text>
+  <text x="380" y="166" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af">P_kayıp = I_hat² · 16 = 37.94 W</text>
+
+  <!-- Trafo 2 symbol (16:1) -->
+  <rect x="512" y="85" width="60" height="115" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <circle cx="530" cy="142" r="16" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="554" cy="142" r="16" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <text x="542" y="108" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">T2</text>
+  <text x="542" y="182" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#991b1b">16 : 1</text>
+
+  <!-- Load wires & Zload -->
+  <polyline points="572,95 692,95 692,115" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <polyline points="572,190 692,190 692,169" fill="none" stroke="#0f172a" stroke-width="2"/>
+  <rect x="652" y="115" width="80" height="54" rx="5" fill="#ffffff" stroke="#991b1b" stroke-width="2"/>
+  <text x="692" y="138" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#991b1b">Z_yük</text>
+  <text x="692" y="155" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#991b1b">8∠30° Ω</text>
+  <polygon points="616,90 628,95 616,100" fill="#991b1b"/>
+  <text x="622" y="85" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">I_yük</text>
+  <text x="620" y="210" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#991b1b">V_yük = 197.12 V</text>
+</svg>
