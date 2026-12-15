@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280">
+  <defs>
+    <marker id="arrD" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+    </marker>
+    <marker id="arrY" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect width="760" height="280" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Soru S6 — Üç Fazlı Δ–Y Transformatör Sargı Bağlantı Şeması (3 × 60 VA, 120/208 V)</text>
+
+  <!-- LEFT PANEL: PRIMER DELTA -->
+  <rect x="20" y="42" width="352" height="220" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="196" y="64" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#991b1b">Primer Tarafı (Δ Bağlantı)</text>
+
+  <!-- Triangle vertices: A1=(145, 92), B1=(215, 212), C1=(75, 212) -->
+  <!-- Edge A1-B1 (right leg) -->
+  <line x1="145" y1="92" x2="165" y2="126" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M 165 126 C 178 122, 184 134, 173 140 C 186 136, 192 148, 181 154 C 194 150, 200 162, 189 168" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+  <line x1="189" y1="168" x2="215" y2="212" stroke="#dc2626" stroke-width="2.2"/>
+
+  <!-- Edge A1-C1 (left leg) -->
+  <line x1="145" y1="92" x2="125" y2="126" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M 125 126 C 112 122, 106 134, 117 140 C 104 136, 98 148, 109 154 C 96 150, 90 162, 101 168" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+  <line x1="101" y1="168" x2="75" y2="212" stroke="#dc2626" stroke-width="2.2"/>
+
+  <!-- Edge C1-B1 (bottom leg) -->
+  <line x1="75" y1="212" x2="120" y2="212" stroke="#dc2626" stroke-width="2.2"/>
+  <path d="M 120 212 C 120 198, 136 198, 136 212 C 136 198, 152 198, 152 212 C 152 198, 168 198, 168 212" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+  <line x1="168" y1="212" x2="215" y2="212" stroke="#dc2626" stroke-width="2.2"/>
+
+  <!-- Line leads out from A1, B1, C1 to right edge of Δ zone -->
+  <line x1="145" y1="92" x2="285" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arrD)"/>
+  <line x1="215" y1="212" x2="285" y2="212" stroke="#0f172a" stroke-width="2" marker-end="url(#arrD)"/>
+  <line x1="75" y1="212" x2="48" y2="212" stroke="#0f172a" stroke-width="1.8"/>
+  <polyline points="48,212 48,152 285,152" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrD)"/>
+
+  <!-- Nodes & labels -->
+  <circle cx="145" cy="92" r="4" fill="#0f172a"/>
+  <circle cx="215" cy="212" r="4" fill="#0f172a"/>
+  <circle cx="75" cy="212" r="4" fill="#0f172a"/>
+  <text x="145" y="82" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A₁</text>
+  <text x="223" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">B₁</text>
+  <text x="68" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">C₁</text>
+
+  <!-- Winding voltage/current labels -->
+  <text x="88" y="140" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V</text>
+  <text x="196" y="138" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V</text>
+  <text x="145" y="230" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V (I₁φ = 0.50 A)</text>
+
+  <!-- Hat labels right side -->
+  <text x="326" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L1 = 120 V</text>
+  <text x="326" y="146" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hat Gerilimi)</text>
+  <text x="326" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626">I_L1 = 0.866 A</text>
+  <text x="196" y="251" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Δ'da V_L1 = V_φ1 ve I_L1 = √3 · I_φ1</text>
+
+  <!-- RIGHT PANEL: SEKONDER Y -->
+  <rect x="388" y="42" width="352" height="220" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="564" y="64" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Sekonder Tarafı (Y Bağlantı)</text>
+
+  <!-- Neutral N=(542, 165) -->
+  <!-- Top leg A2: N(542,165) -> A2(542,92) -->
+  <line x1="542" y1="165" x2="542" y2="146" stroke="#1d4ed8" stroke-width="2.2"/>
+  <path d="M 542 146 C 556 146, 556 134, 542 134 C 556 134, 556 122, 542 122 C 556 122, 556 110, 542 110" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+  <line x1="542" y1="110" x2="542" y2="92" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Bottom-left leg C2: N(542,165) -> C2(466,210) -->
+  <line x1="542" y1="165" x2="516" y2="180" stroke="#1d4ed8" stroke-width="2.2"/>
+  <path d="M 516 180 C 510 168, 498 175, 504 187 C 498 175, 486 182, 492 194" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+  <line x1="492" y1="194" x2="466" y2="210" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Bottom-right leg B2: N(542,165) -> B2(618,210) -->
+  <line x1="542" y1="165" x2="568" y2="180" stroke="#1d4ed8" stroke-width="2.2"/>
+  <path d="M 568 180 C 574 168, 586 175, 580 187 C 586 175, 598 182, 592 194" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+  <line x1="592" y1="194" x2="618" y2="210" stroke="#1d4ed8" stroke-width="2.2"/>
+
+  <!-- Neutral dot & lines out -->
+  <circle cx="542" cy="165" r="4.5" fill="#0f172a"/>
+  <text x="542" y="182" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">N (Nötr)</text>
+
+  <line x1="542" y1="92" x2="660" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arrY)"/>
+  <line x1="618" y1="210" x2="660" y2="210" stroke="#0f172a" stroke-width="2" marker-end="url(#arrY)"/>
+  <polyline points="466,210 436,210 436,152 660,152" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrY)"/>
+
+  <circle cx="542" cy="92" r="4" fill="#0f172a"/>
+  <circle cx="618" cy="210" r="4" fill="#0f172a"/>
+  <circle cx="466" cy="210" r="4" fill="#0f172a"/>
+  <text x="530" y="88" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">A₂</text>
+  <text x="620" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">B₂</text>
+  <text x="466" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">C₂</text>
+
+  <!-- Winding voltage labels -->
+  <text x="562" y="130" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
+  <text x="485" y="176" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
+  <text x="598" y="176" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
+
+  <!-- Hat labels right side -->
+  <text x="698" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L2 = 360.27 V</text>
+  <text x="698" y="146" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hat Gerilimi)</text>
+  <text x="698" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">I_L2 = 0.2885 A</text>
+  <text x="564" y="251" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Y'de V_L2 = √3 · V_φ2 ve I_L2 = I_φ2 = 0.2885 A</text>
+</svg>
