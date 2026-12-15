@@ -2170,12 +2170,12 @@ Bu transformatör **$120/480\text{ V}$ gerilim yükseltici ototransformatör** o
 
 ```mermaid
 flowchart LR
-    P["Üç Fazlı Sargılar (A1, B1, C1 / A2, B2, C2)"] --> Y["Yıldız Bağlantı (Y)"]
-    P --> D["Üçgen Bağlantı (Delta)"]
-    Y --> Y1["2 Uçları Ortak Nötr (N) Noktasında Birleşir"]
-    Y --> Y2["V_hat = sqrt(3) * V_faz | I_hat = I_faz"]
+    P["Üç Fazlı Sargılar (A₁, B₁, C₁ / A₂, B₂, C₂)"] --> Y["Yıldız Bağlantı (Y)"]
+    P --> D["Üçgen Bağlantı (Δ)"]
+    Y --> Y1["A₂, B₂, C₂ Uçları Ortak Nötr (N) Noktasında Birleşir"]
+    Y --> Y2["V(hat) = √3 · V(faz)  |  I(hat) = I(faz)"]
     D --> D1["Uçlar Kapalı Döngü Oluşturur (Nötr Yok)"]
-    D --> D2["V_hat = V_faz | I_hat = sqrt(3) * I_faz"]
+    D --> D2["V(hat) = V(faz)  |  I(hat) = √3 · I(faz)"]
 ```
 
 ---
@@ -2308,12 +2308,12 @@ $$\hat{Z}_Y = \frac{\hat{Z}_\Delta}{3}$$
 
 ```mermaid
 flowchart TD
-    S1["1. Gerçek Trafo Bağlantısını Belirle (Y-Y, Delta-Delta, Y-Delta, Delta-Y)"] --> S2["2. Anma Gücü: S_3faz = 3 * S_1faz"]
-    S2 --> S3["3. Y Bağlı Taraf Empedanslarını Aynen Koru"]
-    S2 --> S4["4. Delta Bağlı Taraf Empedanslarını 3'e Böl (Z_Y = Z_Delta / 3)"]
-    S3 --> S5["5. Eşdeğer Y-Y İdeal Dönüştürme Oranını Bul (V_1n / V_2n)"]
+    S1["Adım 1 — Gerçek Trafo Bağlantısını Belirle (Y–Y, Δ–Δ, Y–Δ, Δ–Y)"] --> S2["Adım 2 — Anma Gücü: S(3φ) = 3 · S(1φ)"]
+    S2 --> S3["Adım 3 — Y Bağlı Taraf Empedanslarını Aynen Koru"]
+    S2 --> S4["Adım 4 — Δ Bağlı Taraf Empedanslarını 3'e Böl (Z(Y) = Z(Δ) / 3)"]
+    S3 --> S5["Adım 5 — Eşdeğer Y–Y İdeal Dönüştürme Oranını Bul (V₁n / V₂n)"]
     S4 --> S5
-    S5 --> S6["6. Tek Faz Eşdeğer Devreyi Çöz ve Gerçek Hat/Faz Değerlerine Geç"]
+    S5 --> S6["Adım 6 — Tek Faz Eşdeğer Devreyi Çöz ve Gerçek Hat/Faz Değerlerine Geç"]
 ```
 
 ---
@@ -2541,11 +2541,11 @@ Bir güç hattında ($14.4\text{ kV}$) gerilim, akım, güç ($\text{kW}$, $\tex
 
 ```mermaid
 flowchart LR
-    Hat["İletim Hattı (14.4 kV / I_1)"] -->|"Hatta Seri"| AT["Akım Trafosu (100 A / 5 A)"]
+    Hat["İletim Hattı (14.4 kV / I₁)"] -->|"Hatta Seri"| AT["Akım Trafosu (100 A / 5 A)"]
     AT -->|"Hat Devamı"| Yuk["Yük"]
     Hat -.->|"Hatta Paralel"| GT["Gerilim Trafosu (14400 V / 115 V)"]
-    GT -->|"Sekonder (Bir Ucu Topraklı)"| VB["Voltmetre (0-115 V) ve Sayacın V Bobini (Paralel)"]
-    AT -->|"Sekonder (Bir Ucu Topraklı, I_2)"| AB["Ampermetre (0-5 A) ve Sayacın I Bobini (Seri)"]
+    GT -->|"Sekonder (Bir Ucu Topraklı)"| VB["Voltmetre (0–115 V) ve Sayacın V Bobini (Paralel)"]
+    AT -->|"Sekonder (Bir Ucu Topraklı, I₂)"| AB["Ampermetre (0–5 A) ve Sayacın I Bobini (Seri)"]
 ```
 
 <!-- LMS_EXTRA_START: Bölüm 7.1 Ek Not ve Örnek — Kısa Devre Anahtarı ve 100:1 GT / 80:5 AT Uygulaması -->
@@ -2814,10 +2814,10 @@ $$P_{\text{out}} = \tau_{\text{app}} \omega_m$$
 
 ```mermaid
 flowchart LR
-    Pin["P_in (V_T * I_L)"] -->|"Bakır ve Fırça Kayıpları Çıkarılır"| Pconv["P_conv (E_A * I_A = tau_ind * omega_m)"]
-    Pin -.->|"Kayıp 1 ve 2"| Loss12["P_Cu (I_A^2 R_A + I_F^2 R_F) ve P_BD (V_BD * I_A)"]
-    Pconv -->|"Demir, Mekanik ve Dağılma Kayıpları Çıkarılır"| Pout["P_out (tau_app * omega_m)"]
-    Pconv -.->|"Kayıp 3, 4 ve 5"| Loss345["P_core (B^2 n^1.5), P_mech (n^3), P_stray (%1)"]
+    Pin["P(in) = V(T) · I(L)"] -->|"Bakır ve Fırça Kayıpları Çıkarılır"| Pconv["P(conv) = E(A) · I(A) = τ(ind) · ω(m)"]
+    Pin -.->|"Kayıp 1 ve 2"| Loss12["P(Cu) = I(A)²·R(A) + I(F)²·R(F)  ve  P(BD) = V(BD)·I(A)"]
+    Pconv -->|"Demir, Mekanik ve Dağılma Kayıpları Çıkarılır"| Pout["P(out) = τ(yük) · ω(m)"]
+    Pconv -.->|"Kayıp 3, 4 ve 5"| Loss345["P(demir) ∝ B²·n¹·⁵  |  P(mek) ∝ n³  |  P(dağılma) ≈ %1"]
 ```
 
 ---
@@ -3182,12 +3182,12 @@ Makinadaki manyetik akı ($\phi$) ve üretilen iç gerilim ($E_A$), manyetomotor
 
 ```mermaid
 flowchart TD
-    A["Şönt DA Motor Hız Kontrol Yöntemleri"] --> B["1. Uyartım Direnci R_F Ayarı (Akı Kontrolü)"]
-    A --> C["2. Endüvi Gerilimi V_A Ayarı (Gerilim Kontrolü)"]
-    A --> D["3. Endüviye Seri Direnç Ekleme (Kayıplı Yöntem)"]
+    A["Şönt DA Motor Hız Kontrol Yöntemleri"] --> B["Yöntem 1 — Uyartım Direnci R(F) Ayarı (Akı Kontrolü)"]
+    A --> C["Yöntem 2 — Endüvi Gerilimi V(A) Ayarı (Gerilim Kontrolü)"]
+    A --> D["Yöntem 3 — Endüviye Seri Direnç Ekleme (Kayıplı Yöntem)"]
     B --> B1["Anma hızının ÜZERİNDE hız kontrolü, eğim artar"]
     C --> C1["Anma hızının ALTINDA/ÜZERİNDE paralel eğriler, serbest uyarma gerekir"]
-    D --> D1["Yüksek I^2 R kaybı nedeniyle müsrif ve nadir"]
+    D --> D1["Yüksek I²·R kaybı nedeniyle verimsiz ve nadir"]
 ```
 
 ---
@@ -3212,13 +3212,13 @@ Bu yöntemde $R_F$ değiştirilerek $I_F$ akımı ve dolayısıyla manyetik akı
 
 ```mermaid
 flowchart LR
-    S1["R_F artar"] --> S2["I_F azalır"]
-    S2 --> S3["Akı (phi) azalır"]
-    S3 --> S4["E_A anlık düşer"]
-    S4 --> S5["I_A çok büyük artar (baskın etki)"]
-    S5 --> S6["t_ind > t_yük olur ve hız (w) artar"]
-    S6 --> S7["E_A yükselir, I_A azalır"]
-    S7 --> S8["Daha yüksek hızda yeni t_ind = t_yük dengesi"]
+    S1["R(F) artar"] --> S2["I(F) azalır"]
+    S2 --> S3["Akı (Φ) azalır"]
+    S3 --> S4["E(A) anlık düşer"]
+    S4 --> S5["I(A) büyük oranda artar (baskın etki)"]
+    S5 --> S6["τ(ind) > τ(yük) olur ve hız (ω) artar"]
+    S6 --> S7["E(A) yükselir, I(A) azalır"]
+    S7 --> S8["Daha yüksek hızda yeni τ(ind) = τ(yük) dengesi"]
 ```
 
 ---
@@ -3313,9 +3313,9 @@ Bu denklemden de görüleceği üzere, bir şönt DA motorunun hızını değiş
 flowchart TD
     A["Şönt DA Motor Hız Kontrol Yöntemleri"] --> B["Yaygın Yöntemler"]
     A --> C["Daha Az Kullanılan Yöntem"]
-    B --> B1["1. Uyartım Direnci (RF) Ayarlanması"]
-    B --> B2["2. Endüvi Uç Gerilimi (VT / VA) Ayarlanması"]
-    C --> C1["3. Endüvi Devresine Seri Direnç (Rek) Bağlama"]
+    B --> B1["Yöntem 1 — Uyartım Direnci R(F) Ayarlanması"]
+    B --> B2["Yöntem 2 — Endüvi Uç Gerilimi V(T) / V(A) Ayarlanması"]
+    C --> C1["Yöntem 3 — Endüvi Devresine Seri Direnç R(ek) Bağlama"]
     B1 --> D1["Anma Hızı Üzeri Kontrol (Sabit Güç Bölgesi)"]
     B2 --> D2["Anma Hızına Kadar Kontrol (Sabit Moment Bölgesi)"]
     C1 --> D3["Yüksek Kayıplar Nedeniyle Nadir Kullanım"]
@@ -3381,15 +3381,15 @@ Endüvi akımındaki artış baskın olduğu için indüklenen moment artar ($\u
 
 ```mermaid
 flowchart LR
-    S1["RF artırılır"] --> S2["IF azalır"]
-    S2 --> S3["Akı (phi) azalır"]
-    S3 --> S4["EA anlık düşer"]
-    S4 --> S5["IA baskın biçimde artar"]
-    S5 --> S6["tau_ind artar ve tau_yük değerini aşar"]
-    S6 --> S7["Hız (omega) artar"]
-    S7 --> S8["EA yükselir"]
-    S8 --> S9["IA ve tau_ind düşer"]
-    S9 --> S10["Daha yüksek hızda tau_ind = tau_yük dengesi"]
+    S1["R(F) artırılır"] --> S2["I(F) azalır"]
+    S2 --> S3["Akı (Φ) azalır"]
+    S3 --> S4["E(A) anlık düşer"]
+    S4 --> S5["I(A) baskın biçimde artar"]
+    S5 --> S6["τ(ind) artar ve τ(yük) değerini aşar"]
+    S6 --> S7["Hız (ω) artar"]
+    S7 --> S8["E(A) yükselir"]
+    S8 --> S9["I(A) ve τ(ind) düşer"]
+    S9 --> S10["Daha yüksek hızda τ(ind) = τ(yük) dengesi"]
 ```
 
 ##### Moment-Hız Karakteristiği Üzerindeki Etkisi
@@ -3793,17 +3793,17 @@ Kompunt DA motorlar, şönt sargının seri sargı ve endüviye bağlanma şekli
 ```mermaid
 flowchart LR
     subgraph UzunSont["Uzun Şönt Bağlantı"]
-        VT1["Kaynak (VT, IL)"] --> Node1["Düğüm"]
-        Node1 -->|"IF"| Shunt1["Şönt Kolu (Radj, RF, LF)"]
-        Node1 -->|"IA = IL - IF"| Series1["Seri Sargı (RS, LS)"]
-        Series1 -->|"IA"| Arm1["Endüvi (RA, EA)"]
+        VT1["Kaynak (V(T), I(L))"] --> Node1["Düğüm"]
+        Node1 -->|"I(F)"| Shunt1["Şönt Kolu (R(adj), R(F), L(F))"]
+        Node1 -->|"I(A) = I(L) − I(F)"| Series1["Seri Sargı (R(S), L(S))"]
+        Series1 -->|"I(A)"| Arm1["Endüvi (R(A), E(A))"]
     end
 
     subgraph KisaSont["Kısa Şönt Bağlantı"]
-        VT2["Kaynak (VT, IL)"] -->|"IL"| Series2["Seri Sargı (RS, LS)"]
+        VT2["Kaynak (V(T), I(L))"] -->|"I(L)"| Series2["Seri Sargı (R(S), L(S))"]
         Series2 --> Node2["Düğüm"]
-        Node2 -->|"IF"| Shunt2["Şönt Kolu (Radj, RF, LF)"]
-        Node2 -->|"IA = IL - IF"| Arm2["Endüvi (RA, EA)"]
+        Node2 -->|"I(F)"| Shunt2["Şönt Kolu (R(adj), R(F), L(F))"]
+        Node2 -->|"I(A)"| Arm2["Endüvi (R(A), E(A))"]
     end
 ```
 
@@ -4010,14 +4010,14 @@ Bir doğru akım motorunun verimini ($\eta$) tam ve doğru biçimde hesaplayabil
 
 ```mermaid
 flowchart LR
-    Pin["Giriş Gücü (Pin = VT * IL)"] --> Step1["Bakır ve Fırça Kayıpları Sonrası"]
-    Pin -.->|"PA = IA^2 * RA ve PF = IF^2 * RF"| L1["1. Bakır Kayıpları (PCu)"]
-    Pin -.->|"Pbrush = VBD * IA"| L2["2. Fırça Düşümü Kayıpları"]
+    Pin["Giriş Gücü (P(in) = V(T) · I(L))"] --> Step1["Bakır ve Fırça Kayıpları Sonrası"]
+    Pin -.->|"P(A) = I(A)²·R(A) ve P(F) = I(F)²·R(F)"| L1["Kayıp 1 — Bakır Kayıpları (P(Cu))"]
+    Pin -.->|"P(fırça) = V(BD) · I(A)"| L2["Kayıp 2 — Fırça Düşümü Kayıpları"]
     Step1 --> Step2["Dönme ve Dağılma Kayıpları Sonrası"]
-    Step1 -.->|"Prot = Pcore + Pmech"| L3["3. Mekanik ve 4. Çekirdek Kayıpları"]
-    Step1 -.->|"Pstray (ör. %1 Pin)"| L4["5. Dağılma Kayıpları"]
-    Step2 --> Pout["Mekanik Çıkış Gücü (Pout)"]
-    Pout --> Verim["Verim (η = Pout / Pin * 100%)"]
+    Step1 -.->|"P(rot) = P(demir) + P(mek)"| L3["Kayıp 3 ve 4 — Mekanik ve Çekirdek Kayıpları"]
+    Step1 -.->|"P(dağılma) ≈ %1 · P(in)"| L4["Kayıp 5 — Dağılma Kayıpları"]
+    Step2 --> Pout["Mekanik Çıkış Gücü (P(out))"]
+    Pout --> Verim["Verim: η = (P(out) / P(in)) · %100"]
 ```
 
 #### 1. Bakır Kayıpları ve Sargı Dirençlerinin Deneysel Belirlenmesi

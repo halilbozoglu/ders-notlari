@@ -268,10 +268,56 @@
       el.removeAttribute('data-processed');
       el.textContent = el.dataset.source;
     });
+    const isDark = theme === 'dark';
     window.mermaid.initialize({
       startOnLoad: false,
-      theme: theme === 'dark' ? 'dark' : 'default',
-      securityLevel: 'loose'
+      theme: 'base',
+      securityLevel: 'loose',
+      flowchart: {
+        curve: 'basis',
+        padding: 14
+      },
+      themeVariables: isDark
+        ? {
+            background: '#0f172a',
+            primaryColor: '#1e293b',
+            primaryBorderColor: '#38bdf8',
+            primaryTextColor: '#f1f5f9',
+            secondaryColor: '#0f172a',
+            secondaryBorderColor: '#64748b',
+            secondaryTextColor: '#e2e8f0',
+            tertiaryColor: '#172033',
+            tertiaryBorderColor: '#475569',
+            tertiaryTextColor: '#e2e8f0',
+            lineColor: '#94a3b8',
+            textColor: '#e2e8f0',
+            mainBkg: '#1e293b',
+            nodeBorder: '#38bdf8',
+            clusterBkg: '#111827',
+            clusterBorder: '#334155',
+            edgeLabelBackground: '#0f172a',
+            fontFamily: 'Inter, Segoe UI, sans-serif'
+          }
+        : {
+            background: '#ffffff',
+            primaryColor: '#ffffff',
+            primaryBorderColor: '#2563eb',
+            primaryTextColor: '#0f172a',
+            secondaryColor: '#f8fafc',
+            secondaryBorderColor: '#94a3b8',
+            secondaryTextColor: '#1e293b',
+            tertiaryColor: '#eff6ff',
+            tertiaryBorderColor: '#93c5fd',
+            tertiaryTextColor: '#1e293b',
+            lineColor: '#475569',
+            textColor: '#0f172a',
+            mainBkg: '#ffffff',
+            nodeBorder: '#2563eb',
+            clusterBkg: '#f8fafc',
+            clusterBorder: '#cbd5e1',
+            edgeLabelBackground: '#f8fafc',
+            fontFamily: 'Inter, Segoe UI, sans-serif'
+          }
     });
     try {
       await window.mermaid.run({ nodes: mermaidBlocks });
