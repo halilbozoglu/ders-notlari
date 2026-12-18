@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Soru 3.1 — Öteleme (−2, 3) ve 45° Döndürme İşlemlerinde Sıra Farkı</text>
+
+  <!-- Sol Grafik: orijin (430, 345), ölçek 52px/birim -->
+  <rect x="20" y="44" width="560" height="368" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Izgara: x in [-5..2], y in [0..5] -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="170" y1="65" x2="170" y2="380"/>
+    <line x1="222" y1="65" x2="222" y2="380"/>
+    <line x1="274" y1="65" x2="274" y2="380"/>
+    <line x1="326" y1="65" x2="326" y2="380"/>
+    <line x1="378" y1="65" x2="378" y2="380"/>
+    <line x1="482" y1="65" x2="482" y2="380"/>
+    <line x1="120" y1="293" x2="540" y2="293"/>
+    <line x1="120" y1="241" x2="540" y2="241"/>
+    <line x1="120" y1="189" x2="540" y2="189"/>
+    <line x1="120" y1="137" x2="540" y2="137"/>
+    <line x1="120" y1="85" x2="540" y2="85"/>
+  </g>
+
+  <line x1="110" y1="345" x2="548" y2="345" stroke="#475569" stroke-width="1.6"/>
+  <line x1="430" y1="60" x2="430" y2="388" stroke="#475569" stroke-width="1.6"/>
+  <text x="542" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#334155">x</text>
+  <text x="438" y="72" font-size="11.5" font-weight="600" fill="#334155">y</text>
+
+  <text x="378" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">−1</text>
+  <text x="326" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">−2</text>
+  <text x="274" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">−3</text>
+  <text x="222" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">−4</text>
+  <text x="482" y="361" text-anchor="middle" font-size="10.5" fill="#64748b">1</text>
+  <text x="438" y="297" font-size="10.5" fill="#64748b">1</text>
+  <text x="438" y="245" font-size="10.5" fill="#64748b">2</text>
+  <text x="438" y="193" font-size="10.5" fill="#64748b">3</text>
+  <text x="438" y="141" font-size="10.5" fill="#64748b">4</text>
+
+  <!-- Orijinal ABCD: (430,345), (482,345), (482,293), (430,293) -->
+  <rect x="430" y="293" width="52" height="52" fill="#cbd5e1" fill-opacity="0.55" stroke="#0f172a" stroke-width="2"/>
+  <text x="456" y="323" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ABCD</text>
+
+  <!-- Durum (a): A'(-3.535, 0.707)->(246.2, 308.2), B'(-2.828, 1.414)->(282.9, 271.5), C'(-3.535, 2.121)->(246.2, 234.7), D'(-4.242, 1.414)->(209.4, 271.5) -->
+  <polygon points="246.2,308.2 282.9,271.5 246.2,234.7 209.4,271.5" fill="#fecaca" fill-opacity="0.55" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="246" y="322" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">A'</text>
+  <text x="290" y="275" font-size="11" font-weight="700" fill="#dc2626">B'</text>
+  <text x="246" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">C'</text>
+  <text x="198" y="275" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">D'</text>
+
+  <!-- Durum (b): A''(-2,3)->(326,189), B''(-1.293,3.707)->(362.8,152.2), C''(-2,4.414)->(326,115.5), D''(-2.707,3.707)->(289.2,152.2) -->
+  <polygon points="326,189 362.8,152.2 326,115.5 289.2,152.2" fill="#bfdbfe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="326" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">A''</text>
+  <text x="370" y="156" font-size="11" font-weight="700" fill="#1d4ed8">B''</text>
+  <text x="326" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">C''</text>
+  <text x="280" y="156" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">D''</text>
+
+  <!-- Sağ Bilgi Kutuları -->
+  <rect x="600" y="44" width="300" height="174" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="750" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">(a) Önce Ötele (−2, 3), Sonra 45° Döndür</text>
+  <text x="616" y="94" font-size="12" fill="#334155">P' = R(45°) · (p + t)</text>
+  <text x="616" y="120" font-size="11.5" font-weight="600" fill="#0f172a">A' = (−3.535, 0.707)</text>
+  <text x="616" y="140" font-size="11.5" font-weight="600" fill="#0f172a">B' = (−2.828, 1.414)</text>
+  <text x="616" y="160" font-size="11.5" font-weight="600" fill="#0f172a">C' = (−3.535, 2.121)</text>
+  <text x="616" y="180" font-size="11.5" font-weight="600" fill="#0f172a">D' = (−4.242, 1.414)</text>
+  <text x="616" y="204" font-size="11" fill="#64748b">Ötelenen kare orijinden uzakta döndü.</text>
+
+  <rect x="600" y="236" width="300" height="176" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="750" y="262" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">(b) Önce 45° Döndür, Sonra Ötele (−2, 3)</text>
+  <text x="616" y="286" font-size="12" fill="#334155">P'' = R(45°) · p + t</text>
+  <text x="616" y="312" font-size="11.5" font-weight="600" fill="#0f172a">A'' = (−2.000, 3.000)</text>
+  <text x="616" y="332" font-size="11.5" font-weight="600" fill="#0f172a">B'' = (−1.293, 3.707)</text>
+  <text x="616" y="352" font-size="11.5" font-weight="600" fill="#0f172a">C'' = (−2.000, 4.414)</text>
+  <text x="616" y="372" font-size="11.5" font-weight="600" fill="#0f172a">D'' = (−2.707, 3.707)</text>
+  <text x="616" y="396" font-size="11" fill="#64748b">Önce orijinde döndü, sonra ötelendi.</text>
+</svg>

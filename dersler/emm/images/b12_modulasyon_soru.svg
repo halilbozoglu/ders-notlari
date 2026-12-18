@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Soru 9.1 — Modülatör (Çarpıcı) Bloğu ve Genlik Tayfı |Y(f)|</text>
+
+  <!-- Üst Blok Diyagramı -->
+  <rect x="24" y="44" width="872" height="102" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="150" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2563eb">x₁(t) = cos(2π · 2k · t)</text>
+  <text x="150" y="110" text-anchor="middle" font-size="11.5" fill="#64748b">Mesaj işareti (f₁ = 2 kHz)</text>
+  <line x1="255" y1="95" x2="380" y2="95" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+
+  <circle cx="420" cy="95" r="28" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="420" y="102" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">×</text>
+
+  <line x1="420" y1="142" x2="420" y2="127" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="470" y="138" font-size="12.5" font-weight="700" fill="#059669">x₂(t) = 4·cos(2π · 10k · t)</text>
+
+  <line x1="448" y1="95" x2="575" y2="95" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="728" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">y(t) = x₁(t) · x₂(t)</text>
+  <text x="728" y="110" text-anchor="middle" font-size="11.5" fill="#64748b">2 cos(2π·12k·t) + 2 cos(2π·8k·t)</text>
+
+  <!-- Alt Sol: |X1(f)| -->
+  <rect x="24" y="160" width="424" height="202" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="236" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(a) Giriş Genlik Tayfı |X₁(f)|</text>
+  <line x1="60" y1="312" x2="412" y2="312" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="236" y1="198" x2="236" y2="328" stroke="#64748b" stroke-width="1.5"/>
+
+  <line x1="176" y1="312" x2="176" y2="238" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-bl)"/>
+  <line x1="296" y1="312" x2="296" y2="238" stroke="#2563eb" stroke-width="3" marker-end="url(#arr-bl)"/>
+  <text x="176" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">0.5</text>
+  <text x="296" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">0.5</text>
+  <text x="176" y="328" text-anchor="middle" font-size="11" fill="#334155">−2 kHz</text>
+  <text x="236" y="328" text-anchor="middle" font-size="11" fill="#334155">0</text>
+  <text x="296" y="328" text-anchor="middle" font-size="11" fill="#334155">+2 kHz</text>
+  <text x="236" y="350" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">X₁(f) = ½ δ(f − 2k) + ½ δ(f + 2k)</text>
+
+  <!-- Alt Sağ: |Y(f)| -->
+  <rect x="472" y="160" width="424" height="202" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="684" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(b) Çıkış Genlik Tayfı |Y(f)|</text>
+  <line x1="504" y1="312" x2="864" y2="312" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="684" y1="198" x2="684" y2="328" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- ±8k (±76px), ±12k (±124px); yükseklik 1.0 -->
+  <line x1="560" y1="312" x2="560" y2="226" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <line x1="608" y1="312" x2="608" y2="226" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <line x1="760" y1="312" x2="760" y2="226" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <line x1="808" y1="312" x2="808" y2="226" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+
+  <text x="560" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">1</text>
+  <text x="608" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">1</text>
+  <text x="760" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">1</text>
+  <text x="808" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">1</text>
+
+  <text x="560" y="328" text-anchor="middle" font-size="10.5" fill="#334155">−12k</text>
+  <text x="608" y="328" text-anchor="middle" font-size="10.5" fill="#334155">−8k</text>
+  <text x="684" y="328" text-anchor="middle" font-size="10.5" fill="#334155">0</text>
+  <text x="760" y="328" text-anchor="middle" font-size="10.5" fill="#334155">+8k</text>
+  <text x="808" y="328" text-anchor="middle" font-size="10.5" fill="#334155">+12k</text>
+  <text x="684" y="350" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Y(f) = δ(f ± 12k) + δ(f ± 8k)  (Taşıyıcı ±10k etrafında)</text>
+</svg>
