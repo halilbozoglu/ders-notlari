@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **📌 Kapsam ve İçerik Notu:**
 > * Bu çalışma notu; karmaşık sayılardan matris dönüşümlerine ve özdeğer analizine, Laplace dönüşümüyle diferansiyel denklem/sistem çözümlerinden sonsuz serilere, Fourier serileri ve Parseval güç teoreminden sürekli/ayrık Fourier dönüşümlerine (FD, AFD, Dairesel Konvolüsyon, HFD) kadar **Elektrik Mühendisliği Matematiği** müfredatının tüm konularını sıfırdan anlaşılır biçimde kapsayan eksiksiz konu anlatımı ve çözümlü örnek rehberidir.
-> * 1. aşama kapsamında içerik yalnızca **teorik konu anlatımlarını**, **kavramsal mantığı**, **özet tabloları** ve **ders içi çözümlü örnekleri (`📌 Çözümlü Örnek`)** içerir; bağımsız çalışma soruları ve uygulama seti 2. aşamada son bölüme eklenecektir.
+> * İçerik; **teorik konu anlatımlarını**, **kavramsal mantığı**, **özet tabloları**, **ders içi çözümlü örnekleri (`📌 Çözümlü Örnek`)** ve son bölümdeki **bağımsız çalışma soruları ile uygulama setini** eksiksiz biçimde kapsar.
 > * **✈️ Telegram Arşivi Ek İçeriği (LMS Dışı)** çerçevesiyle işaretlenen bölüm, konu ve çözümlü örnekler; LMS sistemine yüklenen temel ders dokümanlarında yer almayıp **ek ders arşivinden ve öğrenci defterlerinden** konuyu bütünleştirmek amacıyla derlenmiştir.
 
 ---
@@ -12,7 +12,7 @@
 
 1. [Bölüm 1: Karmaşık Sayılar, Fazör Gösterimi ve AC Devre Uygulamaları](#bölüm-1-karmaşık-sayılar-fazör-gösterimi-ve-ac-devre-uygulamaları)
 2. [Bölüm 2: Matrisler, Determinantlar ve Ters Matris](#bölüm-2-matrisler-determinantlar-ve-ters-matris)
-3. [Bölüm 3: İki Boyutlu Matris Dönüşümleri](#bölüm-3-i̇ki-boyutlu-matris-dönüşümleri)
+3. [Bölüm 3: İki Boyutlu Matris Dönüşümleri](#bölüm-3-iki-boyutlu-matris-dönüşümleri)
 4. [Bölüm 4: Özdeğerler ve Özvektörler](#bölüm-4-özdeğerler-ve-özvektörler)
 5. [Bölüm 5: Laplace Dönüşümü ve Temel Özellikleri](#bölüm-5-laplace-dönüşümü-ve-temel-özellikleri)
 6. [Bölüm 6: Ters Laplace Dönüşümü, Kutup-Sıfır Analizi ve Diferansiyel Denklem Çözümleri](#bölüm-6-ters-laplace-dönüşümü-kutup-sıfır-analizi-ve-diferansiyel-denklem-çözümleri)
@@ -38,7 +38,7 @@ Elektrik ve elektronik mühendisliğinde karmaşık sayılar yalnızca soyut ceb
 
 * **Sistem Teorisi Motivasyonu:** Bir doğrusal sistem giriş ve çıkışı olan bir kutu (blok) olarak düşünülebilir. Kapasitör ($C$), indüktör ($L$) ve direnç ($R$) elemanlarından oluşan bir elektrik devresine $\cos(\omega t)$ gibi tek frekanslı bir sinüzoidal gerilim uygulandığında, kararlı durumda çıkışta yine **aynı frekansta**, ancak **genliği değişmiş** ve **fazı kaymış** bir sinüzoidal işaret elde edilir.
 * **$j$ Operatörünün Fiziksel Anlamı:** Elektrik mühendisliğinde akım sembolü $i$ ile karışmaması için sanal birim $i = \sqrt{-1}$ yerine **$j$** kullanılır. Bir giriş işaretini $+90^\circ$ ($\frac{\pi}{2}\text{ rad}$) ileri faz kaydıran bir sistem bloğunu $[j]$ ile gösterirsek:
-  * $1\angle 0^\circ$ fazlı giriş $\cos(\omega t)$ bu bloktan geçince $1\angle \frac{\pi}{2} = \cos(\omega t + \frac{\pi}{2})$ olur.
+  * $1\angle 0^\circ$ fazlı $\cos(\omega t)$ girişi bu bloktan geçince fazörü $1\angle 90^\circ$ ($1\angle \frac{\pi}{2}\text{ rad}$), zaman işareti ise $\cos(\omega t + \frac{\pi}{2})$ olur.
   * Aynı işareti art arda ikinci bir $[j]$ bloğundan geçirirsek toplam faz kayması $\pi$ ($180^\circ$) olur ve çıkış $-\cos(\omega t)$ hâline gelir.
   * Matematiksel olarak iki kez $j$ ile çarpmak işareti tersine çevirdiğinden karmaşık sayılar teorisinin temel özdeşliği doğar:
 
@@ -70,7 +70,7 @@ $$j \times j = -1 \implies j = \sqrt{-1}$$
 > 4. **Bölme:**
 >    $$\frac{z_1}{z_2} = \frac{3 + j4}{1 - j2} = \frac{(3 + j4)(1 + j2)}{(1 - j2)(1 + j2)} = \frac{3 + j6 + j4 - 8}{1^2 + 2^2} = \frac{-5 + j10}{5} = -1 + j2$$
 
-#### Kutupsal (r∠θ) ve Üstel (re^(jθ)) Gösterim
+#### Kutupsal (r∠θ) ve Üstel (reʲᶿ) Gösterim
 
 * **Kartezyenden Kutupsala Geçiş:** $z = x + jy$ için modül (genlik) $r = |z|$ ve argüman (faz açısı) $\theta$:
   $$r = \sqrt{x^2 + y^2}, \qquad \theta = \tan^{-1}\!\left(\frac{y}{x}\right) \quad (\text{bölge işaretine dikkat edilerek!})$$
@@ -99,8 +99,8 @@ $$Z_R = R, \qquad Z_L = j\omega L = jX_L, \qquad Z_C = \frac{1}{j\omega C} = -j\
 
 ![AC Lineer Devrelerde Admitans ve Gerilim Fazör Diyagramları (Ek Arşiv)](images/b1_ac_devre_fazorler.svg)
 
-* **Seri R–L devresinde:** Akım $I$ referans ($0^\circ$) alındığında $V_R = IR$ aynı fazdadır, $V_L = j\omega L I$ akımdan $+90^\circ$ ileridedir; toplam gerilim $V = V_R + jV_L$ akımdan $+\theta$ kadar ileridedir.
-* **Seri R–C devresinde:** $V_C = -j\frac{I}{\omega C}$ akımdan $-90^\circ$ geridedir; toplam gerilim $V = V_R - jV_C$ akımdan $-\theta$ kadar geridedir.
+* **Seri R–L devresinde:** Akım $I$ referans ($0^\circ$) alındığında $V_R = IR$ aynı fazdadır, $V_L = j\omega L I$ akımdan $+90^\circ$ ileridedir; toplam gerilim fazörü $V = V_R + V_L = IR + j\omega L I$ akımdan $+\theta$ kadar ileridedir.
+* **Seri R–C devresinde:** $V_C = -j\frac{I}{\omega C}$ akımdan $-90^\circ$ geridedir; toplam gerilim fazörü $V = V_R + V_C = IR - j\frac{I}{\omega C}$ akımdan $-\theta$ kadar geridedir.
 
 > **📌 Çözümlü Örnek 1.2: Paralel RLC (Bant Geçiren) Devre Admitansı ve Düğüm Gerilimi**
 >
@@ -113,11 +113,11 @@ $$Z_R = R, \qquad Z_L = j\omega L = jX_L, \qquad Z_C = \frac{1}{j\omega C} = -j\
 >    $$Y = \frac{1}{300} + j(4000\pi \times 10 \times 10^{-6}) - j\left(\frac{1}{4000\pi \times 2 \times 10^{-3}}\right)$$
 >    $$Y \approx 0{,}003333 + j0{,}12566 - j0{,}03979 = 0{,}003333 + j0{,}08587\text{ S}$$
 > 3. Kutupsal dönüşüm:
->    $$|Y| = \sqrt{0{,}003333^2 + 0{,}08587^2} \approx 0{,}086\text{ S}, \qquad \theta_Y = \tan^{-1}\!\left(\frac{0{,}08587}{0{,}003333}\right) \approx 87{,}78^\circ \approx 88^\circ$$
->    $$Y = 0{,}086\angle 88^\circ\text{ S}$$
+>    $$|Y| = \sqrt{0{,}003333^2 + 0{,}08587^2} \approx 0{,}08594\text{ S} \;(\approx 0{,}086\text{ S}), \qquad \theta_Y = \tan^{-1}\!\left(\frac{0{,}08587}{0{,}003333}\right) \approx 87{,}78^\circ$$
+>    $$Y \approx 0{,}08594\angle 87{,}78^\circ\text{ S}$$
 > 4. Düğüm gerilimi ($V = Z \cdot I = I / Y$):
->    $$V = \frac{12\angle 0^\circ}{0{,}086\angle 88^\circ} \approx 139{,}6\angle -88^\circ\text{ V}$$
->    **Sonuç:** Gerilimin genliği **$139{,}6\text{ V}$**, fazı **$-88^\circ$**'dir.
+>    $$V = \frac{12\angle 0^\circ}{0{,}08594\angle 87{,}78^\circ} \approx 139{,}6\angle -87{,}78^\circ\text{ V}$$
+>    **Sonuç:** Gerilimin genliği **$139{,}6\text{ V}$**, fazı **$-87{,}78^\circ$** ($\approx -88^\circ$)'dir.
 
 > **📌 Çözümlü Örnek 1.3: Üç Kollu Paralel AC Devrede Toplam Akım**
 >
@@ -136,7 +136,7 @@ $$Z_R = R, \qquad Z_L = j\omega L = jX_L, \qquad Z_C = \frac{1}{j\omega C} = -j\
 >    $$Y_T = \frac{1}{4 + j3} + \frac{1}{10} + \frac{1}{12 - j5} = \left(\frac{4 - j3}{25}\right) + 0{,}1 + \left(\frac{12 + j5}{169}\right)$$
 >    $$Y_T = (0{,}16 - j0{,}12) + 0{,}10 + (0{,}0710 + j0{,}0296) = 0{,}3310 - j0{,}0904\text{ S}$$
 > 3. Toplam akım ($I_T = E \cdot Y_T$, kaynak $E = 240\angle 0^\circ\text{ V}$):
->    $$Y_T = 0{,}3431\angle -15{,}28^\circ\text{ S} \implies I_T = 240\angle 0^\circ \times 0{,}3431\angle -15{,}28^\circ \approx 82{,}32\angle -15{,}28^\circ\text{ A}$$
+>    $$Y_T \approx 0{,}3431\angle -15{,}28^\circ\text{ S} \implies I_T = 240\angle 0^\circ \times 0{,}3431\angle -15{,}28^\circ \approx 82{,}34\angle -15{,}28^\circ\text{ A} \quad (\text{yuvarlamasız } |Y_T|\text{ ile } 82{,}35\text{ A})$$
 
 ---
 
@@ -169,12 +169,12 @@ $$[r\angle\theta]^n = r^n\angle(n\theta) \qquad \Longleftrightarrow \qquad [r(\c
 >
 > **Çözüm:**
 > 1. Kutupsala çevirme (1. bölge):
->    $$r = \sqrt{5^2 + 12^2} = 13, \qquad \theta = \tan^{-1}\!\left(\frac{12}{5}\right) = 67{,}38^\circ$$
+>    $$r = \sqrt{5^2 + 12^2} = 13, \qquad \theta = \tan^{-1}\!\left(\frac{12}{5}\right) \approx 67{,}38^\circ$$
 >    İki temsil: $13\angle 67{,}38^\circ$ ve $13\angle(67{,}38^\circ + 360^\circ) = 13\angle 427{,}38^\circ$.
 > 2. **1. Karekök ($k = 0$):**
->    $$w_0 = \sqrt{13}\angle\left(\frac{67{,}38^\circ}{2}\right) = 3{,}61\angle 33{,}69^\circ = 3{,}61(\cos 33{,}69^\circ + j\sin 33{,}69^\circ) = 3 + j2$$
+>    $$w_0 = \sqrt{13}\angle\left(\frac{67{,}38^\circ}{2}\right) \approx 3{,}61\angle 33{,}69^\circ \approx 3{,}61(\cos 33{,}69^\circ + j\sin 33{,}69^\circ) \approx 3 + j2 \quad (\text{tam kök: } 3 + j2)$$
 > 3. **2. Karekök ($k = 1$):**
->    $$w_1 = \sqrt{13}\angle\left(\frac{427{,}38^\circ}{2}\right) = 3{,}61\angle 213{,}69^\circ = 3{,}61(\cos 213{,}69^\circ + j\sin 213{,}69^\circ) = -3 - j2$$
+>    $$w_1 = \sqrt{13}\angle\left(\frac{427{,}38^\circ}{2}\right) \approx 3{,}61\angle 213{,}69^\circ \approx 3{,}61(\cos 213{,}69^\circ + j\sin 213{,}69^\circ) \approx -3 - j2 \quad (\text{tam kök: } -3 - j2)$$
 
 <!-- LMS_EXTRA_END: Bölüm 1 — Karmaşık Sayılar, Fazör Gösterimi ve AC Devre Uygulamaları (Ek Arşiv) -->
 
@@ -312,14 +312,14 @@ Bilgisayar grafiklerinde (özellikle GUI — *Grafiksel Kullanıcı Arayüzü* p
 
 | Dönüşüm Türü | İşlem Kuralı ($p = \begin{bmatrix} x \\ y \end{bmatrix}$) | Matris / Vektör İfadesi | Açıklama |
 | :--- | :--- | :--- | :--- |
-| **Orijin Etrafında Döndürme ($\theta$)** | $p' = R_{\text{orijin}}(\theta)\,p$ | $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ | Nesne saat yönünün tersi (pozitif yönde) $\theta$ döner. |
-| **$(Ox, Oy)$ Eksenleri Etrafında Döndürme** | $p' = R_{\text{eksen}}(\theta)\,p$ | $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$ | Koordinat eksenleri $+\theta$ döndüğünde yeni koordinatları verir. |
+| **Orijin Etrafında Döndürme ($\theta$)** | $p' = R_{\text{orijin}}(\theta)\,p$ | $\begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ | Nesne saat yönünün tersinde (pozitif yönde) $\theta$ açısı kadar döner. |
+| **$(Ox, Oy)$ Eksenlerinin Döndürülmesi** | $p' = R_{\text{eksen}}(\theta)\,p$ | $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$ | Koordinat eksenleri $+\theta$ döndüğünde yeni koordinatları verir. |
 | **$x$-Ekseninde Yansıma** | $p' = M_x\,p$ | $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ | $x$ aynı kalır, $y \to -y$ olur. |
 | **$y$-Ekseninde Yansıma** | $p' = M_y\,p$ | $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ | $y$ aynı kalır, $x \to -x$ olur. |
 | **Öteleme ($t = \begin{bmatrix} t_x \\ t_y \end{bmatrix}$)** | $p' = p + t$ | $\begin{bmatrix} x \\ y \end{bmatrix} + \begin{bmatrix} t_x \\ t_y \end{bmatrix}$ | Çarpma değil **vektör toplamı** yapılır; geri almak için $-t$ eklenir. |
 
 > [!WARNING]
-> **Dönüşümlerin Sırası Önemlidir:** Matris çarpımı ile vektör toplama değişmeli olmadığından, **önce döndürüp sonra ötelemek** ($P' = R p + t$) ile **önce öteleyip sonra döndürmek** ($P'' = R(p + t) = Rp + Rt$) tamamen farklı konumlar üretir!
+> **Dönüşümlerin Sırası Önemlidir:** Matris çarpımı ile vektör toplama değişmeli olmadığından, **önce döndürüp sonra ötelemek** ($p' = R p + t$) ile **önce öteleyip sonra döndürmek** ($p'' = R(p + t) = Rp + Rt$) tamamen farklı konumlar üretir!
 
 ---
 
@@ -335,15 +335,15 @@ Bilgisayar grafiklerinde (özellikle GUI — *Grafiksel Kullanıcı Arayüzü* p
 > * **a) Orijin etrafında $30^\circ$ döndürme:** $\cos 30^\circ = 0{,}866$, $\sin 30^\circ = 0{,}5$ için
 >   $$R(30^\circ)\,[A\; B\; C\; D] = \begin{bmatrix} 0{,}866 & -0{,}5 \\ 0{,}5 & 0{,}866 \end{bmatrix}\begin{bmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & 0{,}866 & 0{,}366 & -0{,}5 \\ 0 & 0{,}5 & 1{,}366 & 0{,}866 \end{bmatrix}$$
 >   Sonuç: $A'(0,0)$, $B'(0{,}866;\, 0{,}5)$, $C'(0{,}366;\, 1{,}366)$, $D'(-0{,}5;\, 0{,}866)$.
-> * **b) $(Ox, Oy)$ eksenleri etrafında $30^\circ$ döndürme:** $\begin{bmatrix} 0{,}866 & 0{,}5 \\ -0{,}5 & 0{,}866 \end{bmatrix}$ ile çarpılırsa $A'(0,0)$, $B'(0{,}866;\, -0{,}5)$, $C'(1{,}366;\, 0{,}366)$, $D'(0{,}5;\, 0{,}866)$ elde edilir.
+> * **b) $(Ox, Oy)$ eksenlerinin $30^\circ$ döndürülmesi:** $\begin{bmatrix} 0{,}866 & 0{,}5 \\ -0{,}5 & 0{,}866 \end{bmatrix}$ ile çarpılırsa $A'(0,0)$, $B'(0{,}866;\, -0{,}5)$, $C'(1{,}366;\, 0{,}366)$, $D'(0{,}5;\, 0{,}866)$ elde edilir.
 > * **c) $(3, 4)^T$ vektörü ile öteleme:** Her köşeye $(3, 4)^T$ eklenerek $A'(3,4)$, $B'(4,4)$, $C'(4,5)$, $D'(3,5)$ bulunur. Orijinale döndürmek için $(-3, -4)^T$ ile öteleme yapılır.
 
 > **📌 Çözümlü Örnek 3.2: Bileşik Dönüşümde Sıra Farkı ($50^\circ$ Döndürme ve $(-1, 2)$ Öteleme)**
 >
 > $ABCD$ birim karesi için $R(50^\circ) = \begin{bmatrix} 0{,}643 & -0{,}766 \\ 0{,}766 & 0{,}643 \end{bmatrix}$ ve $t = \begin{bmatrix} -1 \\ 2 \end{bmatrix}$ veriliyor.
-> * **a) Önce $50^\circ$ döndür, sonra $(-1, 2)$ ötele ($P' = R p + t$):**
+> * **a) Önce $50^\circ$ döndür, sonra $(-1, 2)$ ötele ($p' = R p + t$):**
 >   $$A' = (-1;\, 2), \quad B' = (-0{,}357;\, 2{,}766), \quad C' = (-1{,}123;\, 3{,}409), \quad D' = (-1{,}766;\, 2{,}643)$$
-> * **b) Önce $(-1, 2)$ ötele, sonra $50^\circ$ döndür ($P'' = R(p + t)$):**
+> * **b) Önce $(-1, 2)$ ötele, sonra $50^\circ$ döndür ($p'' = R(p + t)$):**
 >   Ötelenmiş köşeler $(-1,2), (0,2), (0,3), (-1,3)$ üzerine $R(50^\circ)$ uygulandığında:
 >   $$A'' = (-2{,}175;\, 0{,}520), \quad B'' = (-1{,}532;\, 1{,}286), \quad C'' = (-2{,}298;\, 1{,}929), \quad D'' = (-2{,}941;\, 1{,}163)$$
 
@@ -386,8 +386,8 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 > 1. **Karakteristik denklem:**
 >    $$\det(A - \lambda I) = \begin{vmatrix} \frac{3}{2}-\lambda & \frac{1}{2} \\ \frac{1}{2} & \frac{3}{2}-\lambda \end{vmatrix} = \left(\frac{3}{2}-\lambda\right)^2 - \frac{1}{4} = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1) = 0$$
 >    Özdeğerler: $\lambda_1 = 2$, $\lambda_2 = 1$.
-> 2. **$\lambda_1 = 2$ için özvektör:** $-\frac{1}{2}x + \frac{1}{2}y = 0 \implies y = x \implies \mathbf{v}_1 = k\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ (örneğin $[1, 1]^T$ veya $[3, 3]^T$).
-> 3. **$\lambda_2 = 1$ için özvektör:** $\frac{1}{2}x + \frac{1}{2}y = 0 \implies y = -x \implies \mathbf{v}_2 = k\begin{bmatrix} -1 \\ 1 \end{bmatrix}$ (örneğin $[-1, 1]^T$ veya $[2, -2]^T$).
+> 2. **$\lambda_1 = 2$ için özvektör:** $-\frac{1}{2}x + \frac{1}{2}y = 0 \implies y = x \implies \mathbf{v}_1 = k\begin{bmatrix} 1 \\ 1 \end{bmatrix}$ ($k \neq 0$, örneğin $[1, 1]^T$ veya $[3, 3]^T$).
+> 3. **$\lambda_2 = 1$ için özvektör:** $\frac{1}{2}x + \frac{1}{2}y = 0 \implies y = -x \implies \mathbf{v}_2 = k\begin{bmatrix} -1 \\ 1 \end{bmatrix}$ ($k \neq 0$, örneğin $[-1, 1]^T$ veya $[2, -2]^T$).
 
 > **📌 Çözümlü Örnek 4.2: $3 \times 3$ Simetrik Matrisin Özdeğer ve Özvektörleri**
 >
@@ -395,7 +395,7 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 >
 > **Çözüm:**
 > 1. **Karakteristik denklem:**
->    $$\det\begin{vmatrix} 2-\lambda & 3 & 3 \\ 3 & -1-\lambda & 0 \\ 3 & 0 & -1-\lambda \end{vmatrix} = (1+\lambda)(-\lambda^2 + \lambda + 20) = -(1+\lambda)(\lambda+4)(\lambda-5) = 0$$
+>    $$\det(A - \lambda I) = \begin{vmatrix} 2-\lambda & 3 & 3 \\ 3 & -1-\lambda & 0 \\ 3 & 0 & -1-\lambda \end{vmatrix} = (1+\lambda)(-\lambda^2 + \lambda + 20) = -(1+\lambda)(\lambda+4)(\lambda-5) = 0$$
 >    Özdeğerler: $\lambda_1 = -4$, $\lambda_2 = -1$, $\lambda_3 = 5$.
 > 2. **Özvektörler:**
 >    * $\lambda_1 = -4$: $6x+3y+3z=0,\; 3x+3y=0,\; 3x+3z=0 \implies y = -x,\; z = -x \implies \mathbf{x}_1 = \begin{bmatrix} -1 \\ 1 \\ 1 \end{bmatrix}$.
@@ -471,9 +471,9 @@ $$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt$$
 | **$n$. Dereceden Türev** | $\dfrac{d^n f(t)}{dt^n}$ | $s^n F(s) - \displaystyle\sum_{i=1}^{n} s^{n-i} f^{(i-1)}(0^-)$ |
 | **İntegral** | $\displaystyle\int_{0}^{t} f(\lambda)\,d\lambda$ | $\dfrac{1}{s}F(s)$ |
 | **Zamanla Çarpma ($s$-Türevi)** | $t\,f(t)$ | $-\dfrac{dF(s)}{ds}$ |
-| **Zaman Gecikmesi** | $f(t-a)\gamma(t-a)$ | $e^{-as}F(s)$ |
+| **Zaman Gecikmesi** | $f(t-a)\gamma(t-a)$ ($a \ge 0$) | $e^{-as}F(s)$ |
 | **Karmaşık Kaydırma ($s$-Öteleme)** | $f(t)\,e^{-at}$ (veya $e^{at}f(t)$) | $F(s+a)$ (veya $F(s-a)$) |
-| **Ölçekleme** | $f(t/a)$ | $a\,F(as)$ |
+| **Ölçekleme** | $f(t/a)$ ($a > 0$) | $a\,F(as)$ |
 | **Konvolüsyon (Evrişim)** | $f_1(t) * f_2(t)$ | $F_1(s)\cdot F_2(s)$ |
 | **Başlangıç Değeri Teoremi** *(pay derecesi < payda derecesi ise)* | $\displaystyle\lim_{t\to 0^+} f(t)$ | $\displaystyle\lim_{s\to\infty} s\,F(s)$ |
 | **Son Değer Teoremi** *(tüm kutuplar sol yarı düzlemdeyse, $s=0$ dahil basit olabilir)* | $\displaystyle\lim_{t\to\infty} f(t)$ | $\displaystyle\lim_{s\to 0} s\,F(s)$ |
@@ -533,7 +533,7 @@ $$\mathcal{L}\{e^{at} f(t)\} = F(s - a) \qquad (a \in \mathbb{R})$$
   *Bu bağıntılar yalnızca diferansiyel denklem çözmekte değil, temel Laplace dönüşümlerini türetmekte de kullanılabilir:*
   * $f(t) = 2t \implies f'(t) = 2,\; f(0)=0 \implies \mathcal{L}\{2\} = s\,\mathcal{L}\{2t\} - 0 \implies \frac{2}{s} = s\,\mathcal{L}\{2t\} \implies \mathcal{L}\{2t\} = \frac{2}{s^2}$.
   * $f(t) = \cos(at) \implies f(0)=1,\; f'(0)=0,\; f''(t)=-a^2\cos(at) \implies -a^2\mathcal{L}\{\cos at\} = s^2\mathcal{L}\{\cos at\} - s \implies \mathcal{L}\{\cos at\} = \frac{s}{s^2+a^2}$.
-* **Başlangıç Değer Teoremi (IVT):** $\displaystyle\lim_{t\to 0} f(t) = \lim_{s\to\infty} \big[s\,F(s)\big]$
+* **Başlangıç Değeri Teoremi (IVT):** $\displaystyle\lim_{t\to 0^+} f(t) = \lim_{s\to\infty} \big[s\,F(s)\big]$
 * **Son Değer Teoremi (FVT):** $\displaystyle\lim_{t\to\infty} f(t) = \lim_{s\to 0} \big[s\,F(s)\big]$
 
 > **📌 Çözümlü Örnek 5.3: Başlangıç ve Son Değer Teoremleri**
@@ -557,7 +557,7 @@ $$\mathcal{L}\{e^{at} f(t)\} = F(s - a) \qquad (a \in \mathbb{R})$$
 
 ### 6.1. Doğrudan Tablo Okuma ve Tam Kareye Tamamlama
 
-$f(t) = \mathcal{L}^{-1}\{F(s)\}$ ters dönüşümü, verilen $F(s)$ kesrini Tablo 5.1'deki standart kalıplara benzeterek elde edilir. İkinci dereceden paydalarda çarpanlara ayrılma yoksa **tam kareye tamamlama** ($s^2 + bs + c = (s + \frac{b}{2})^2 + (c - \frac{b^2}{4})$) ve payı $(s + \frac{b}{2})$ cinsinden düzenleme uygulanır.
+$f(t) = \mathcal{L}^{-1}\{F(s)\}$ ters dönüşümü, verilen $F(s)$ kesri Tablo 5.1'deki standart kalıplara benzetilerek elde edilir. İkinci dereceden paydalarda çarpanlara ayrılma yoksa **tam kareye tamamlama** ($s^2 + bs + c = (s + \frac{b}{2})^2 + (c - \frac{b^2}{4})$) ve payı $(s + \frac{b}{2})$ cinsinden düzenleme uygulanır.
 
 > **📌 Çözümlü Örnek 6.1: Doğrudan ve Tam Kareye Tamamlama ile Ters Laplace (8 Örnek)**
 >
@@ -603,8 +603,8 @@ $F(s) = \frac{\phi(s)}{\theta(s)}$ kesinlikle uygun bir rasyonel kesir ($\deg\ph
 
 Mühendislik problemlerinde sistemin giriş-çıkış ilişkisi $H(s) = \frac{\phi(s)}{\theta(s)}$ ($\deg\phi < \deg\theta$) biçiminde bir **transfer fonksiyonu** ile ifade edilir:
 
-* **Kutuplar (`×`):** Payda polinomu $\theta(s) = 0$'ın kökleridir; $F(s)$'i **sonsuz ($\infty$)** yaparlar ve sistemin zaman yanıtının üstel/salınımlı karakterini (kararlılığını) belirlerler.
-* **Sıfırlar (`○`):** Pay polinomu $\phi(s) = 0$'ın kökleridir; $F(s)$'i **sıfır** yaparlar.
+* **Kutuplar (`×`):** Payda polinomu $\theta(s) = 0$'ın kökleridir; $H(s)$'i **sonsuz ($\infty$)** yaparlar ve sistemin zaman yanıtının üstel/salınımlı karakterini (kararlılığını) belirlerler.
+* **Sıfırlar (`○`):** Pay polinomu $\phi(s) = 0$'ın kökleridir; $H(s)$'i **sıfır** yaparlar.
 * **$s$-Düzlemi (Kutup–Sıfır Haritası):** Reel eksen $\sigma$, sanal eksen $j\omega$ olacak şekilde kutuplar `×`, sıfırlar `○` ile işaretlenir.
 
 ![s-Düzleminde Kutup ve Sıfır Haritaları (Ek Arşiv)](images/b6_kutup_sifir_haritasi.svg)
@@ -637,12 +637,12 @@ flowchart LR
 > * **Örnek A (Gerçel Kökler):** $2y'' + 5y' - 3y = 0$, $\;y(0) = 4,\; y'(0) = 9$.
 >   Laplace dönüşümü alınırsa:
 >   $$2\big[s^2 Y(s) - 4s - 9\big] + 5\big[s Y(s) - 4\big] - 3Y(s) = 0 \implies (2s^2 + 5s - 3)Y(s) = 8s + 38$$
->   $$Y(s) = \frac{8s + 38}{(2s - 1)(s + 3)} = \frac{12}{2s - 1} - \frac{2}{s + 3} = \frac{6}{s - 1/2} - \frac{2}{s + 3} \implies y(x) = 6e^{x/2} - 2e^{-3x}$$
+>   $$Y(s) = \frac{8s + 38}{(2s - 1)(s + 3)} = \frac{12}{2s - 1} - \frac{2}{s + 3} = \frac{6}{s - 1/2} - \frac{2}{s + 3} \implies y(t) = 6e^{t/2} - 2e^{-3t}$$
 > * **Örnek B (Kompleks Eşlenik Kutuplar):** $y'' + 6y' + 13y = 0$, $\;y(0) = 3,\; y'(0) = 7$.
 >   $$\big[s^2 Y - 3s - 7\big] + 6\big[sY - 3\big] + 13Y = 0 \implies Y(s) = \frac{3s + 25}{s^2 + 6s + 13} = \frac{3(s+3) + 16}{(s+3)^2 + 2^2}$$
->   $$y(x) = e^{-3x}\left(3\cos 2x + 8\sin 2x\right)$$
+>   $$y(t) = e^{-3t}\left(3\cos 2t + 8\sin 2t\right)$$
 > * **Örnek C (Sabit Zorlamalı):** $y'' - 3y' = 9$, $\;y(0) = 0,\; y'(0) = 0$.
->   $$(s^2 - 3s)Y(s) = \frac{9}{s} \implies Y(s) = \frac{9}{s^2(s-3)} = -\frac{1}{s} - \frac{3}{s^2} + \frac{1}{s-3} \implies y(x) = e^{3x} - 3x - 1$$
+>   $$(s^2 - 3s)Y(s) = \frac{9}{s} \implies Y(s) = \frac{9}{s^2(s-3)} = -\frac{1}{s} - \frac{3}{s^2} + \frac{1}{s-3} \implies y(t) = e^{3t} - 3t - 1$$
 
 ---
 
@@ -692,7 +692,7 @@ $$s_n = u_1 + u_2 + \cdots + u_n = \sum_{k=1}^{n} u_k$$
 >
 > * **1. Genel terim:** $\dfrac{3}{1\cdot 2} + \dfrac{4}{2\cdot 3} + \dfrac{5}{3\cdot 4} + \cdots \implies u_n = \dfrac{n+2}{n(n+1)}$ ($n \ge 1$).
 > * **2. Genel terim:** $\dfrac{1}{2} + \dfrac{3}{4} + \dfrac{5}{6} + \cdots \implies u_n = \dfrac{2n-1}{2n}$ ($n \ge 1$).
-> * **3. Geometrik Seri:** $1 + \dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^n} + \cdots$ için ortak çarpan $r = \dfrac{1}{2}$'dir.
+> * **3. Geometrik Seri:** $1 + \dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^{n-1}} + \cdots$ için ortak çarpan $r = \dfrac{1}{2}$'dir.
 >   $$s_n = \frac{1 - (1/2)^n}{1 - 1/2} = 2 - \frac{2}{2^n} \implies \lim_{n\to\infty} s_n = 2 \quad (\text{yakınsak, toplam } s = 2)$$
 > * **4. Doğal Sayılar Toplamı:** $1 + 2 + 3 + \cdots + n + \cdots \implies s_n = \dfrac{n(n+1)}{2} \implies \lim_{n\to\infty} s_n = \infty$ (**ıraksak**).
 > * **5. Salınan Seri:** $1 - 1 + 1 - 1 + \cdots \implies n$ çift ise $s_n = 0$, tek ise $s_n = 1$; limit mevcut olmadığından **ıraksaktır**.
@@ -709,7 +709,7 @@ $$\lim_{n\to\infty} \frac{u_{n+1}}{u_n} = R \implies \begin{cases} R < 1 & \text
 >
 > * **1)** $\displaystyle\sum_{n=1}^{\infty} \frac{n}{2^n}$ için:
 >   $$R = \lim_{n\to\infty} \frac{n+1}{2^{n+1}} \cdot \frac{2^n}{n} = \lim_{n\to\infty} \frac{1}{2}\cdot\frac{n+1}{n} = \frac{1}{2} < 1 \implies \textbf{yakınsaktır.}$$
-> * **2)** $1 + \dfrac{1}{10} + \dfrac{1\cdot 2}{10^2} + \dfrac{1\cdot 2\cdot 3}{10^3} + \cdots$ serisinde genel terim $u_n = \dfrac{n!}{10^n}$'dir:
+> * **2)** $1 + \dfrac{1}{10} + \dfrac{1\cdot 2}{10^2} + \dfrac{1\cdot 2\cdot 3}{10^3} + \cdots$ serisinde genel terim $u_n = \dfrac{n!}{10^n}$ ($n \ge 0$)'dir:
 >   $$R = \lim_{n\to\infty} \frac{(n+1)!}{10^{n+1}} \cdot \frac{10^n}{n!} = \lim_{n\to\infty} \frac{n+1}{10} = \infty > 1 \implies \textbf{ıraksaktır.}$$
 
 ---
@@ -718,7 +718,7 @@ $$\lim_{n\to\infty} \frac{u_{n+1}}{u_n} = R \implies \begin{cases} R < 1 & \text
 
 Değişken $x$'in kuvvetlerini içeren serilere **kuvvet serileri** denir:
 $$\sum_{n=0}^{\infty} c_n x^n \qquad \text{veya} \qquad \sum_{n=0}^{\infty} c_n (x - a)^n$$
-Mutlak D'Alembert oran kuralı uygulandığında $\displaystyle\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right| = R|x| < 1 \iff |x| < \frac{1}{R}$ bulunur. $\frac{1}{R}$ sayısına **yakınsaklık yarıçapı**, $\left(-\frac{1}{R}, \frac{1}{R}\right)$ aralığına ise **yakınsaklık aralığı** denir. Uç noktalarda ($x = \pm 1/R$) test $1$ verdiğinden bu noktalar **ayrıca test edilmelidir**.
+$L = \lim_{n\to\infty}\left|\frac{c_{n+1}}{c_n}\right|$ olmak üzere mutlak D'Alembert oran kuralı uygulandığında $\displaystyle\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right| = L|x-a| < 1 \iff |x-a| < \frac{1}{L}$ bulunur. $r = \frac{1}{L}$ sayısına **yakınsaklık yarıçapı**, $(a-r,\; a+r)$ aralığına ise **yakınsaklık aralığı** denir ($a=0$ için $(-1/L,\; 1/L)$). Uç noktalarda ($x = a \pm r$) test $1$ verdiğinden bu noktalar **ayrıca test edilmelidir**.
 
 > **📌 Çözümlü Örnek 7.3 (LMS): Kuvvet Serilerinde Yakınsaklık Aralığı**
 >
@@ -737,16 +737,16 @@ Mutlak D'Alembert oran kuralı uygulandığında $\displaystyle\lim_{n\to\infty}
 Bir $f(x)$ fonksiyonu ve tüm mertebeden türevleri $x = a$ noktasında tanımlı ve sürekli ise, $f(x)$ fonksiyonu $(x-a)$ kuvvetlerine göre **Taylor Serisine** açılabilir ($a = 0$ özel durumu **Maclaurin Serisidir**):
 
 $$\textbf{Taylor Serisi: } f(x) = f(a) + \frac{x-a}{1!}f'(a) + \frac{(x-a)^2}{2!}f''(a) + \cdots + \frac{(x-a)^n}{n!}f^{(n)}(a) + \cdots$$
-$$\textbf{Maclaurin Serisi ($a=0$): } f(x) = f(0) + \frac{x}{1!}f'(0) + \frac{x^2}{2!}f''(0) + \cdots + \frac{x^n}{n!}f^{(n)}(0) + \cdots$$
-$$\textbf{Artım Formu ($x = a+h$): } f(a+h) = f(a) + \frac{h}{1!}f'(a) + \frac{h^2}{2!}f''(a) + \cdots$$
+$$\textbf{Maclaurin Serisi }(a=0)\textbf{: } f(x) = f(0) + \frac{x}{1!}f'(0) + \frac{x^2}{2!}f''(0) + \cdots + \frac{x^n}{n!}f^{(n)}(0) + \cdots$$
+$$\textbf{Artım Formu }(x = a+h)\textbf{: } f(a+h) = f(a) + \frac{h}{1!}f'(a) + \frac{h^2}{2!}f''(a) + \cdots$$
 
 | Fonksiyon | Maclaurin / Taylor Açılımı | Geçerlilik Aralığı |
 | :--- | :--- | :--- |
-| **$e^x$** | $1 + \dfrac{x}{1!} + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots$ ($x=1 \implies e = \sum \frac{1}{n!}$) | Tüm $x \in \mathbb{R}$ |
+| **$e^x$** | $1 + \dfrac{x}{1!} + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots$ ($x=1 \implies e = \sum_{n=0}^{\infty} \frac{1}{n!}$) | Tüm $x \in \mathbb{R}$ |
 | **$\sin x$** | $x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots + \dfrac{(-1)^{n-1}x^{2n-1}}{(2n-1)!} + \cdots$ | Tüm $x \in \mathbb{R}$ |
 | **$\cos x$** | $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots + \dfrac{(-1)^n x^{2n}}{(2n)!} + \cdots$ | Tüm $x \in \mathbb{R}$ |
-| **$\ln x$ ($x-1$ etrafında)** | $(x-1) - \dfrac{(x-1)^2}{2} + \dfrac{(x-1)^3}{3} - \dfrac{(x-1)^4}{4} + \cdots$ | $0 < x \le 2$ |
-| **$e^x$ ($x-2$ etrafında)** | $e^2\left[1 + \dfrac{x-2}{1!} + \dfrac{(x-2)^2}{2!} + \dfrac{(x-2)^3}{3!} + \cdots\right]$ | Tüm $x \in \mathbb{R}$ |
+| **$\ln x$ ($x=1$ etrafında)** | $(x-1) - \dfrac{(x-1)^2}{2} + \dfrac{(x-1)^3}{3} - \dfrac{(x-1)^4}{4} + \cdots$ | $0 < x \le 2$ |
+| **$e^x$ ($x=2$ etrafında)** | $e^2\left[1 + \dfrac{x-2}{1!} + \dfrac{(x-2)^2}{2!} + \dfrac{(x-2)^3}{3!} + \cdots\right]$ | Tüm $x \in \mathbb{R}$ |
 
 > **📌 Çözümlü Örnek 7.4 (LMS): Taylor Serisi ile Yaklaşık Hesap ($\sin 61^\circ$)**
 >
@@ -782,11 +782,11 @@ $$f(x) = a_0 + \sum_{n=1}^{\infty} \big(a_n\cos(nx) + b_n\sin(nx)\big)$$
 $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / ortalama değer}), \qquad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos(nx)\,dx, \qquad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin(nx)\,dx$$
 
 > [!NOTE]
-> **Gösterim Uyarısı ($a_0$ ve $a_0/2$):** Bazı kaynaklarda seri $a_0 + \sum(\dots)$ yerine $\frac{a_0}{2} + \sum(\dots)$ biçiminde yazılır; bu durumda $a_0 = \frac{1}{\pi}\int f(x)\,dx$ tanımlanır ve iki kat büyür, ancak ilk terim olan **DC ortalama değer her iki gösterimde de birebir aynıdır!** Dersimizde birincil olarak $a_0$ doğrudan ortalama değer olacak şekilde kullanılır; Parseval gibi formüllerde $\frac{a_0}{2}$ notasyonu geçerse ortalamanın karesi olarak tutarlı biçimde uygulanır.
+> **Gösterim Uyarısı ($a_0$ ve $a_0/2$):** Bazı kaynaklarda seri $a_0 + \sum(\dots)$ yerine $\frac{a_0}{2} + \sum(\dots)$ biçiminde yazılır; bu durumda $a_0 = \frac{1}{\pi}\int f(x)\,dx$ tanımlanır ve iki kat büyür, ancak ilk terim olan **DC ortalama değer her iki gösterimde de bire bir aynıdır!** Dersimizde birincil olarak $a_0$ doğrudan ortalama değer olacak şekilde kullanılır; Parseval gibi formüllerde $\frac{a_0}{2}$ notasyonu geçerse ortalamanın karesi olarak tutarlı biçimde uygulanır.
 
 * **Genlik–Faz (Harmonik) Gösterimi:** $a_n\cos(nx) + b_n\sin(nx) = C_n\sin(nx + \alpha_n)$ özdeşliğiyle:
-  $$f(x) = a_0 + \sum_{n=1}^{\infty} C_n\sin(nx + \alpha_n), \qquad C_n = \sqrt{a_n^2 + b_n^2}, \qquad \alpha_n = \tan^{-1}\!\left(\frac{a_n}{b_n}\right)$$
-  (Alternatif kosinüs fazında $C_n\cos(nx + \phi_n)$ olarak yazılırsa $\phi_n = -\tan^{-1}(b_n / a_n)$ olur.)
+  $$f(x) = a_0 + \sum_{n=1}^{\infty} C_n\sin(nx + \alpha_n), \qquad C_n = \sqrt{a_n^2 + b_n^2}, \qquad \alpha_n = \operatorname{atan2}(a_n, b_n) \;\Big(\text{yani } \tan^{-1}\!\frac{a_n}{b_n},\; b_n < 0\text{ ise }\pm\pi\text{ bölge düzeltmesiyle}\Big)$$
+  (Alternatif kosinüs fazında $C_n\cos(nx + \phi_n)$ olarak yazılırsa $\phi_n = \operatorname{atan2}(-b_n, a_n)$ olur; $a_n < 0$ iken bölge düzeltmesi uygulanır.)
 * **Dirichlet Yakınsama Özelliği:** Parçalı düzgün bir sinyalin Fourier serisi; süreklilik noktalarında $f(x)$ değerine, **sıçrama (süreksizlik) noktalarında ise sağ ve sol limitlerin aritmetik ortalamasına** yakınsar:
   $$S(x_0) = \frac{f(x_0^-) + f(x_0^+)}{2}$$
   Fonksiyonun tekil süreksizlik noktalarındaki değerini değiştirmek integralleri ve Fourier katsayılarını değiştirmez.
@@ -892,20 +892,21 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 >
 > * **a) $L = 8\text{ ms}$ Periyotlu Kare Dalga Gerilimi:** $V(t) = 0$ ($-4 < t < 0$), $V(t) = 10\text{ V}$ ($0 < t < 4\text{ ms}$).
 >   $a_0 = \frac{1}{8}\int_0^4 10\,dt = 5\text{ V}$, $a_n = 0$, $b_n = \frac{1}{4}\int_0^4 10\sin\left(\frac{n\pi t}{4}\right)dt = \frac{10}{n\pi}[1 - (-1)^n]$:
->   $$V(t) = 5 + \frac{20}{\pi}\left[\sin\left(\frac{\pi t}{4}\right) + \frac{1}{3}\sin\left(\frac{3\pi t}{4}\right) + \frac{1}{5}\sin\left(\frac{5\pi t}{4}\right) + \cdots\right]$$
+>   $$V(t) = 5 + \frac{20}{\pi}\left[\sin\left(\frac{\pi t}{4}\right) + \frac{1}{3}\sin\left(\frac{3\pi t}{4}\right) + \frac{1}{5}\sin\left(\frac{5\pi t}{4}\right) + \cdots\right] \quad (t\text{ ms cinsinden})$$
 > * **b) $L = 3$ Periyotlu Testere Dişi:** $f(t) = t$ ($0 < t < 3$).
 >   $a_0 = \frac{1}{3}\int_0^3 t\,dt = \frac{3}{2}$, $a_n = 0$, $b_n = \frac{2}{3}\int_0^3 t\sin\left(\frac{2\pi n t}{3}\right)dt = -\frac{3}{\pi n}$:
 >   $$f(t) = \frac{3}{2} - \frac{3}{\pi}\left[\sin\left(\frac{2\pi t}{3}\right) + \frac{1}{2}\sin\left(\frac{4\pi t}{3}\right) + \frac{1}{3}\sin\left(\frac{6\pi t}{3}\right) + \cdots\right]$$
 
-* **Üstel (Kompleks) Fourier Serisi:** Euler formülüyle pozitif ve negatif frekanslar birleştirilir ($T_0$ periyotlu $x(t)$):
+* **Üstel (Kompleks) Fourier Serisi:** Euler formülüyle pozitif ve negatif frekanslar birleştirilir (reel değerli, $T_0$ periyotlu $x(t)$ için):
   $$x(t) = \sum_{n=-\infty}^{\infty} X_n\,e^{j 2\pi \frac{n}{T_0} t} = X_0 + 2\sum_{n=1}^{\infty} |X_n|\cos\left(2\pi\frac{n}{T_0}t + \angle X_n\right)$$
-  $$X_n = \frac{1}{T_0}\int_{\alpha}^{\alpha + T_0} x(t)\,e^{-j 2\pi \frac{n}{T_0} t}\,dt = \frac{a_n}{2} - j\frac{b_n}{2}, \qquad |X_n| = \frac{1}{2}\sqrt{a_n^2 + b_n^2}, \qquad \angle X_n = -\arctan\left(\frac{b_n}{a_n}\right)$$
+  $$X_n = \frac{1}{T_0}\int_{\alpha}^{\alpha + T_0} x(t)\,e^{-j 2\pi \frac{n}{T_0} t}\,dt, \qquad X_0 = a_0, \qquad X_n = \frac{a_n - j b_n}{2}\;(n \ge 1), \qquad X_{-n} = X_n^* = \frac{a_n + j b_n}{2}$$
+  $$|X_n| = \frac{1}{2}\sqrt{a_n^2 + b_n^2}, \qquad \angle X_n = \operatorname{atan2}(-b_n, a_n) \qquad (n \ge 1)$$
 
 ---
 
 ### 8.6. Parseval Teoremi ile Sinyal Gücü ve Seri Toplamları
 
-Elektrik mühendisliğinde periyodik bir $x(t)$ sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde de frekans domeninde de (harmoniklerin kareleri toplamı) **birebir aynıdır**:
+Elektrik mühendisliğinde periyodik bir $x(t)$ sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde de frekans domeninde de (harmoniklerin kareleri toplamı) **bire bir aynıdır** ($c_n \equiv X_n$):
 
 $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\left(\frac{a_0^{\text{ikili}}}{2}\right)^2}_{a_0^{\text{ort}\,2}} + \frac{1}{2}\sum_{n=1}^{\infty}\left(a_n^2 + b_n^2\right) = \sum_{n=-\infty}^{\infty} |c_n|^2$$
 
@@ -941,7 +942,7 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 
 ### 9.1. Fourier Dönüşümünün Tanımı ve Temel Dönüşüm Çiftleri
 
-Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller için geçerlidir. Bir sinyal **periyodik değilse** ve tüm $(-\infty, \infty)$ zaman ekseninde tanımlıysa ($T_0 \to \infty$ limiti), ayrık harmonik katsayılar sürekli bir frekans fonksiyonu olan **Fourier Dönüşümüne (FD)** dönüşür. $X(f)$ genellikle karmaşıktır; genliği ve fazı, işaretin her frekanstaki bileşeninin büyüklüğünü ve faz açısını temsil eder. Elektrik mühendisliğinde $X(f)$ güç spektrumundan ayırt etmek için zaman zaman **gerilim spektrumu (tayf)** olarak da adlandırılır.
+Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller için geçerlidir. Bir sinyal **periyodik değilse** ve tüm $(-\infty, \infty)$ zaman ekseninde tanımlıysa ($T_0 \to \infty$ limiti), ayrık harmonik katsayılar sürekli bir frekans fonksiyonu olan **Fourier Dönüşümüne (FD)** dönüşür. $X(f)$ genellikle karmaşıktır; genliği ve fazı, işaretin her frekanstaki bileşeninin büyüklüğünü ve faz açısını temsil eder. Elektrik mühendisliğinde $X(f)$, güç spektrumundan ayırt edilmek için zaman zaman **gerilim spektrumu (tayf)** olarak da adlandırılır.
 
 * **$f$ ($\text{Hz}$) Formu (Birincil Gösterim):**
   $$X(f) = \mathcal{F}\{x(t)\} = \int_{-\infty}^{\infty} x(t)\,e^{-j2\pi f t}\,dt, \qquad x(t) = \mathcal{F}^{-1}\{X(f)\} = \int_{-\infty}^{\infty} X(f)\,e^{j2\pi f t}\,df$$
@@ -960,7 +961,7 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 
 > **📌 Çözümlü Örnek 9.2 (LMS): Birim Dürtü Fonksiyonu $\delta(t) \Longleftrightarrow 1$**
 >
-> $\delta(t)$ dürtü (impals) fonksiyonunun eleme (sifting) özelliği kullanılırsa:
+> $\delta(t)$ dürtü (impuls) fonksiyonunun eleme (sifting) özelliği kullanılırsa:
 > $$\mathcal{F}\{\delta(t)\} = \int_{-\infty}^{\infty} \delta(t)\,e^{-j2\pi f t}\,dt = e^{0} = 1$$
 > Benzer şekilde $\int_{-\infty}^{\infty} \delta(f)\,e^{j2\pi f t}\,df = 1$ sağlanır. **Fiziksel Yorum:** Bir dürtü sinyalinin tayfında **birim genlik** ve **sıfır faz** ile **tüm frekanslar** eşit ağırlıkta mevcuttur.
 
@@ -991,16 +992,16 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 | Özellik | Zaman Alanı | Frekans Alanı ($f$ Domeni) |
 | :--- | :--- | :--- |
 | **1. Doğrusallık** | $a\,x_1(t) + b\,x_2(t)$ | $a\,X_1(f) + b\,X_2(f)$ |
-| **2. Çifteşlik (Duality)** | $X(t)$ | $x(-f)$ $\;\big($ve $X(-t) \leftrightarrow x(f)\big)$ |
+| **2. Çifteşlik (Duality)** | $X(t)$ | $x(-f)$ *(ve $X(-t) \leftrightarrow x(f)$)* |
 | **3. Zamanda Öteleme** | $x(t - t_0)$ | $e^{-j2\pi f t_0}\,X(f)$ *(genliği değiştirmez, doğrusal faz ekler)* |
-| **4. Zamanda Ölçekleme** | $x(at)$ ($a \neq 0$) | $\dfrac{1}{|a|} X\!\left(\dfrac{f}{a}\right)$ |
-| **5. Konvolüsyon (Evrişim)** | $x(t) * y(t) = \int x(\tau)y(t-\tau)d\tau$ | $X(f)\cdot Y(f)$ *(DZD sistem analizi için temel araç)* |
+| **4. Zamanda Ölçekleme** | $x(at)$ ($a \neq 0$) | $\dfrac{1}{\lvert a\rvert} X\!\left(\dfrac{f}{a}\right)$ |
+| **5. Konvolüsyon (Evrişim)** | $x(t) * y(t) = \int_{-\infty}^{\infty} x(\tau)y(t-\tau)\,d\tau$ | $X(f)\cdot Y(f)$ *(DZD sistem analizi için temel araç)* |
 | **6. Modülasyon (Frekans Öteleme)** | $x(t)\,e^{j2\pi f_0 t}$ | $X(f - f_0)$ |
-| **7. Otokorelasyon (Özilişki)** | $R_x(\tau) = \int x(t)x^*(t-\tau)\,dt$ | $|X(f)|^2$ *(enerji tayfı yoğunluğu)* |
+| **7. Otokorelasyon (Özilişki)** | $R_x(\tau) = \int_{-\infty}^{\infty} x(t)x^*(t-\tau)\,dt$ | $\lvert X(f)\rvert^2$ *(enerji tayfı yoğunluğu)* |
 | **8. Zamanda Türev** | $\dfrac{d^n}{dt^n}x(t)$ | $(j2\pi f)^n\,X(f)$ |
 | **9. Frekansta Türev** | $t^n\,x(t)$ | $\left(\dfrac{j}{2\pi}\right)^n \dfrac{d^n}{df^n}X(f)$ |
 | **10. Zamanda İntegral** | $\displaystyle\int_{-\infty}^{t} x(\tau)\,d\tau$ | $\dfrac{X(f)}{j2\pi f} + \dfrac{1}{2}X(0)\,\delta(f)$ |
-| **11. Momentler** | $\displaystyle\int_{-\infty}^{\infty} t^n x(t)\,dt$ | $\left.\left(\dfrac{j}{2\pi}\right)^n \dfrac{d^n}{df^n}X(f)\right|_{f=0}$ |
+| **11. Momentler** | $\displaystyle\int_{-\infty}^{\infty} t^n x(t)\,dt$ | $\left.\left(\dfrac{j}{2\pi}\right)^n \dfrac{d^n}{df^n}X(f)\right\rvert_{f=0}$ |
 
 ![Modülasyon Özelliği ve Tayfın Kayması (Ek Arşiv)](images/b9_modulasyon_tayfi.svg)
 
@@ -1040,7 +1041,7 @@ $$\textbf{Ters AFD (IDFT): } x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{+j\frac
 * **Temel AFD Özellikleri:**
   * **Doğrusallık:** $a\,x_1[n] + b\,x_2[n] \xleftrightarrow{\text{AFD}} a\,X_1[k] + b\,X_2[k]$.
   * **Dairesel Öteleme:** $N$ noktalı dizide bir uçtan dışarı kayan örnekler çembersel olarak diğer uçtan içeri girer.
-  * **Çifteşlik:** $x[n] \xleftrightarrow{\text{AFD}} X[k] \implies X[n] \xleftrightarrow{\text{AFD}} N\,x[-k]_{\bmod N}$.
+  * **Çifteşlik:** $x[n] \xleftrightarrow{\text{AFD}} X[k] \implies X[n] \xleftrightarrow{\text{AFD}} N\,x[(-k)_{\bmod N}]$.
   * **Dairesel Konvolüsyon:** $x_3[n] = \displaystyle\sum_{m=0}^{N-1} x_1[m]\,x_2[(n - m)_{\bmod N}] \xleftrightarrow{\text{AFD}} X_3[k] = X_1[k]\cdot X_2[k]$.
 
 > **📌 Çözümlü Örnek 10.1: 3-Noktalı AFD ve Genlik–Faz Spektrumları**
@@ -1138,7 +1139,7 @@ Periyodiklik ($X_1[k+N/2] = X_1[k]$) ve döndürme faktörü simetrisi ($W_N^{k+
 $$X[k] = X_1[k] + W_N^k\,X_2[k], \qquad X\!\left[k + \frac{N}{2}\right] = X_1[k] - W_N^k\,X_2[k]$$
 
 > [!NOTE]
-> **Ders Notlarındaki İsimlendirme Notu:** Bazı el yazısı ders notlarında $0$-tabanlı çift indisli $(0, 2, 4, 6)$ elemanlar $1$-tabanlı sırada *1., 3., 5., 7. terimler* olduğu için $x_t$ ("tek sıra"), $0$-tabanlı tek indisli $(1, 3, 5, 7)$ elemanlar ise $x_{\text{ç}}$ ("çift sıra") olarak adlandırılmıştır ($x[0]$ daima ilk gruptadır). Matematiksel bölünme ve aşağıdaki **bit-tersleme (bit-reversal)** giriş sırası standart Radix-2 DIT ile birebir aynıdır!
+> **Ders Notlarındaki İsimlendirme Notu:** Bazı el yazısı ders notlarında $0$-tabanlı çift indisli $(0, 2, 4, 6)$ elemanlar $1$-tabanlı sırada *1., 3., 5., 7. terimler* olduğu için $x_t$ ("tek sıra"), $0$-tabanlı tek indisli $(1, 3, 5, 7)$ elemanlar ise $x_{\text{ç}}$ ("çift sıra") olarak adlandırılmıştır ($x[0]$ daima ilk gruptadır). Matematiksel bölünme ve aşağıdaki **bit-tersleme (bit-reversal)** giriş sırası standart Radix-2 DIT ile bire bir aynıdır!
 
 | Doğal İndis $n$ | İkili (3-bit) | Bit-Terslenmiş İkili | Giriş Sırası (Bit-Ters İndis) |
 | :---: | :---: | :---: | :---: |
@@ -1201,11 +1202,11 @@ flowchart TD
 | **2B Matris Dönüşümleri** | Orijin rotasyonu: $\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$; $\;M_x=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$, $\;M_y=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$; öteleme $+t$; **sıra önemlidir**. |
 | **Özdeğer ve Özvektör** | $\mathbf{Ax} = \lambda\mathbf{x}$ ($\mathbf{x}\neq \mathbf{0}$), karakteristik denklem $\det(\mathbf{A}-\lambda\mathbf{I})=0$; $\lambda=0$ varsa $\mathbf{A}$ terslenemez. |
 | **Laplace ve Türevler** | $\mathcal{L}\{e^{at}f(t)\}=F(s-a)$; $\;\mathcal{L}\{f'\}=sF(s)-f(0)$; $\;\mathcal{L}\{f''\}=s^2F(s)-sf(0)-f'(0)$. |
-| **IVT, FVT ve Kutup-Sıfır** | $\lim_{t\to 0^+}f(t)=\lim_{s\to\infty}sF(s)$; $\;\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$; Payda kökleri = Kutup (`×`), Pay kökleri = Sıfır (`○`). |
-| **Seriler ve Taylor/Maclaurin** | D'Alembert: $\lim \left|\frac{u_{n+1}}{u_n}\right| = R < 1 \implies$ yakınsak; $\;f(x)=\sum \frac{f^{(n)}(a)}{n!}(x-a)^n$. |
-| **Fourier Serisi ve Parseval** | $a_0=\frac{1}{L}\int_{-L/2}^{L/2}f(x)dx$, $\;a_n,b_n=\frac{2}{L}\int f(x)\cos/\sin(\frac{2\pi n x}{L})dx$; Dirichlet: sıçramada ortalamaya yakınsar (~%9 Gibbs taşması); $P_{\text{ort}}=a_0^2+\frac{1}{2}\sum(a_n^2+b_n^2)=\sum|c_n|^2$. |
-| **Sürekli FD ($f$ Domeni)** | $X(f)=\int x(t)e^{-j2\pi ft}dt$; $\;\Pi(t)\leftrightarrow\operatorname{sinc}(f)$; $\;\delta(t)\leftrightarrow 1$; $\;\operatorname{sgn}(t)\leftrightarrow\frac{1}{j\pi f}$; $\;x(at)\leftrightarrow\frac{1}{|a|}X(\frac{f}{a})$; $\;x*y\leftrightarrow XY$. |
-| **AFD, Konvolüsyon, HFD** | $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn}$, $\;W_N=e^{-j2\pi/N}$; Konvolüsyon için kısa diziye **sıfır ekle** ($x_1$ iç CW sabit, $x_2$ dış CCW başlar ve CW döner); HFD kelebek: $X_1[k]\pm W_N^k X_2[k]$. |
+| **IVT, FVT ve Kutup-Sıfır** | $\lim_{t\to 0^+}f(t)=\lim_{s\to\infty}sF(s)$; $\;\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$ ($sF(s)$ kutupları $\operatorname{Re}(s)<0$ ise); Payda kökleri = Kutup (`×`), Pay kökleri = Sıfır (`○`). |
+| **Seriler ve Taylor/Maclaurin** | D'Alembert: $\lim_{n\to\infty} \left\lvert\frac{u_{n+1}}{u_n}\right\rvert = L < 1 \implies$ yakınsak; $\;f(x)=\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n$. |
+| **Fourier Serisi ve Parseval** | $a_0=\frac{1}{L}\int_{-L/2}^{L/2}f(x)\,dx$, $\;a_n,b_n=\frac{2}{L}\int_{-L/2}^{L/2} f(x)\cos/\sin\!\left(\frac{2\pi n x}{L}\right)dx$; Dirichlet: sıçramada ortalamaya yakınsar (~%9 Gibbs taşması); $P_{\text{ort}}=a_0^2+\frac{1}{2}\sum_{n=1}^{\infty}(a_n^2+b_n^2)=\sum_{n=-\infty}^{\infty}\lvert c_n\rvert^2$. |
+| **Sürekli FD ($f$ Domeni)** | $X(f)=\int_{-\infty}^{\infty} x(t)e^{-j2\pi ft}\,dt$; $\;\Pi(t)\leftrightarrow\operatorname{sinc}(f)$; $\;\delta(t)\leftrightarrow 1$; $\;\operatorname{sgn}(t)\leftrightarrow\frac{1}{j\pi f}$; $\;x(at)\leftrightarrow\frac{1}{\lvert a\rvert}X\!\left(\frac{f}{a}\right)$; $\;x*y\leftrightarrow XY$. |
+| **AFD, Konvolüsyon, HFD** | $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn}$, $\;W_N=e^{-j2\pi/N}$; Dairesel konvolüsyon için kısa diziye **sıfır ekle** ($x_1$ iç CW sabit, $x_2$ dış CCW başlar ve CW döner); HFD kelebek: $X[k]=X_1[k]+W_N^k X_2[k]$, $X[k+N/2]=X_1[k]-W_N^k X_2[k]$. |
 
 ---
 
@@ -1213,19 +1214,19 @@ flowchart TD
 
 > [!IMPORTANT]
 > **Bu Bölüm Nasıl Hazırlandı?**
-> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 16 kapsamlı problem (12.1–12.10)**, **14 sözel/kavramsal/yorum sorusu (12.11)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (12.12)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
+> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 17 kapsamlı problem (12.1–12.10)**, **14 sözel/kavramsal/yorum sorusu (12.11)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (12.12)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
 >
 > **Sınav Etiketi Rehberi:**
 > * **`✅ Kesin Çıkmış Soru Kalıbı`:** Geçmiş vize, final veya bütünleme sınavlarında doğrudan sorulduğu doğrulanan soru kalıpları.
 > * **`⚠️ Karma (Kesin Çıkmış + Ek Pekiştirme Şıkkı)`:** Ana gövdesi kesin çıkmış olup konuyu bütüncül pekiştirmek için ek alt şık içeren sorular.
-> * **`📘 Ek Pekiştirme / Beklenen Kalıp`:** Sınav kağıtlarında birebir yer almasa da müfredat kapsamında çıkması muhtemel/pekiştirici soru kalıpları.
+> * **`📘 Ek Pekiştirme / Beklenen Kalıp`:** Sınav kâğıtlarında bire bir yer almasa da müfredat kapsamında çıkması muhtemel/pekiştirici soru kalıpları.
 > * **`⭐ Birincil Kaynak`:** Ders notlarında veya alıştırmalarda açıkça ödev olarak bırakılmış ve burada tam çözümü verilen sorular (`12.12`).
 
 ---
 
 ### 12.0. Sınav Stratejisi: Hangi Konudan Ne Tip Sorular Çıkar?
 
-Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yazılı sorudan** oluşur (zaman zaman ilk 3 soru zorunlu, 4. ve 5. sorudan biri seçmeli olacak şekilde düzenlenir; süre 90–100 dakikadır). Hesap makinesinin yasak olduğu sınavlarda $\cos 45^\circ = \sin 45^\circ = 0{,}707$ gibi trigonometrik değerler sınav kağıdında verilir. Aşağıdaki matris her konu kategorisinin sınav ağırlığını ve temel tuzağını özetler:
+Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yazılı sorudan** oluşur (zaman zaman ilk 3 soru zorunlu, 4. ve 5. sorudan biri seçmeli olacak şekilde düzenlenir; süre 90–100 dakikadır). Hesap makinesinin yasak olduğu sınavlarda $\cos 45^\circ = \sin 45^\circ = 0{,}707$ gibi trigonometrik değerler sınav kâğıdında verilir. Aşağıdaki matris her konu kategorisinin sınav ağırlığını ve temel tuzağını özetler:
 
 | Konu Kategorisi | Vize Olasılığı | Final Olasılığı | Beklenen Ana Soru Kalıpları | En Kritik Sınav Tuzağı |
 | :--- | :---: | :---: | :--- | :--- |
@@ -1238,7 +1239,7 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 | **Sonsuz Seriler, Kuvvet & Taylor Serileri** | **Düşük** | **Düşük–Orta** | D'Alembert oran testi, yakınsaklık aralığı ve uç noktalar, Taylor yaklaşımı | Yakınsaklık aralığında uç noktaları test etmeyi unutmak |
 | **Fourier Serileri & Parseval Teoremi** | *Vize Dışı* | **Çok Yüksek** | Grafik/parçalı fonksiyondan $a_0, a_n, b_n$, ilk 3 terim veya $n$. harmonik, süreksizlik toplamı, Parseval güç oranı | "3. harmonik ($n=3$)" ile "3. sıfır dışı terimi ($n=5$)" karıştırmak; $2/T_0$ ölçek hatası |
 | **Sürekli Zamanlı Fourier Dönüşümü (FD)** | *Vize Dışı* | **Orta–Yüksek** | Modülatör çarpıcı bloğu ($x_1\cdot x_2$) genlik tayfı çizimi; ötelenmiş/genleşmiş dikdörtgen darbe FD | Kısa adlandırmada FD (sürekli) ile AFD (ayrık) ayrımını karıştırmak |
-| **AFD, Dairesel Konvolüsyon & 8-Noktalı HFD** | *Vize Dışı* | **Çok Yüksek (Garanti)** | $N=4$ AFD + genlik/faz spektrumu; eş merkezli çemberlerle konvolüsyon; $N=8$ Radix-2 DIT-HFD | Genlikte $j$'yi karesine almak; konvolüsyonda sıfır eklememe / ters döndürme; HFD'de $W_4^1=-j$'yi atlamak |
+| **AFD, Dairesel Konvolüsyon & 8-Noktalı HFD** | *Vize Dışı* | **Çok Yüksek (Garanti)** | $N=4$ AFD + genlik/faz spektrumu; eş merkezli çemberlerle konvolüsyon; $N=8$ Radix-2 DIT-HFD | Genlikte $j$'yi kare içine almak; konvolüsyonda sıfır eklememe / ters döndürme; HFD'de $W_4^1=-j$'yi atlamak |
 
 > [!WARNING]
 > **Sınavlarda En Sık Yapılan 10 Kritik Hata ve Tuzak:**
@@ -1295,7 +1296,7 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
    * Toplam admitans:
      $$Y = 0{,}005 + j(0{,}050265 - 0{,}031831) = 0{,}005 + j0{,}018434\text{ S} = \mathbf{0{,}0191\angle 74{,}82^\circ\text{ S}}$$
    * Düğüm gerilimi ($V = I / Y$):
-     $$V = \frac{10\angle 0^\circ}{0{,}0191\angle 74{,}82^\circ} = \mathbf{523{,}55\angle -74{,}82^\circ\text{ V}} \quad (= 137{,}05 - j505{,}29\text{ V})$$
+     $$V = \frac{10\angle 0^\circ}{0{,}0191005\angle 74{,}82^\circ} \approx \mathbf{523{,}55\angle -74{,}82^\circ\text{ V}} \quad (= 137{,}05 - j505{,}29\text{ V})$$
 
 3. **c) Empedans Fazöründen Seri Eleman Değerleri ($f = 50\text{ Hz}$):**
    * $Z = 10(\cos(-36{,}87^\circ) + j\sin(-36{,}87^\circ)) = 8 - j6\,\Omega$.
@@ -1419,7 +1420,7 @@ Köşeleri $A(0,0)$, $B(1,0)$, $C(1,1)$ ve $D(0,1)$ olan birim kare veriliyor.
    $$M_y P' = \begin{bmatrix} 3{,}535 & 2{,}828 & 3{,}535 & 4{,}242 \\ 0{,}707 & 1{,}414 & 2{,}121 & 1{,}414 \end{bmatrix}$$
 
 > [!WARNING]
-> **Kritik Tuzak:** Sınav soru kağıdında bazen birim karenin $D$ köşesi dizgi hatasıyla yanlış yazılabilse de standart birim kare köşeleri daima $A(0,0), B(1,0), C(1,1), D(0,1)$ düzenindedir; ayrıca `"eksen çevresinde θ döndürünüz"` ifadesi 2B düzlemde standart orijin etrafında rotasyon olarak işlenir.
+> **Kritik Tuzak:** Sınav soru kâğıdında bazen birim karenin $D$ köşesi dizgi hatasıyla yanlış yazılabilse de standart birim kare köşeleri daima $A(0,0), B(1,0), C(1,1), D(0,1)$ düzenindedir; ayrıca `"eksen çevresinde θ döndürünüz"` ifadesi 2B düzlemde standart orijin etrafında rotasyon olarak işlenir.
 
 ---
 
@@ -1727,7 +1728,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
      $$g(x) = \mathbf{3 + \frac{12}{\pi}\left[\cos\!\left(\frac{\pi x}{4}\right) - \frac{1}{3}\cos\!\left(\frac{3\pi x}{4}\right) + \frac{1}{5}\cos\!\left(\frac{5\pi x}{4}\right) - \cdots\right]}$$
 
 > [!WARNING]
-> **Kritik Tuzak:** Çift harmonikleri sıfır olan serilerde **3. harmonik** ($n=3$) ile **3. sıfır dışı terim** ($n=5$) sıkça karıştırılır. Ayrıca bazı sınav kağıtlarında verilen $f(t) = \frac{a_0}{T_0} + \frac{2}{T_0}\sum(\dots)$ formülünde $T_0$ bölmesi zaten **dışarıda** olduğu için integral katsayılarını ikinci kez $T_0$'a bölmeyin!
+> **Kritik Tuzak:** Çift harmonikleri sıfır olan serilerde **3. harmonik** ($n=3$) ile **3. sıfır dışı terim** ($n=5$) sıkça karıştırılır. Ayrıca bazı sınav kâğıtlarında verilen $f(t) = \frac{a_0}{T_0} + \frac{2}{T_0}\sum(\dots)$ formülünde $T_0$ bölmesi zaten **dışarıda** olduğu için integral katsayılarını ikinci kez $T_0$'a bölmeyin!
 
 #### Soru 8.2: Parçalı Rampa Fourier Serisi, Harmonik Fazı, Seri Toplamı ve Parseval Güç Oranı
 
@@ -1774,7 +1775,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
-> * **Modülatör (çarpıcı) blok diyagramı:** $y(t) = \cos(2\pi f_1 t) \cdot A\cos(2\pi f_2 t)$ sistemi verilip $|X_1(f)|$ ve $|Y(f)|$ genlik tayflarının dürtü (impals) yükseklikleri ve $\pm(f_2 \pm f_1)$ frekans konumlarıyla çizilmesi.
+> * **Modülatör (çarpıcı) blok diyagramı:** $y(t) = \cos(2\pi f_1 t) \cdot A\cos(2\pi f_2 t)$ sistemi verilip $|X_1(f)|$ ve $|Y(f)|$ genlik tayflarının dürtü (impuls) yükseklikleri ve $\pm(f_2 \pm f_1)$ frekans konumlarıyla çizilmesi.
 > * **Ötelenmiş/genleşmiş dikdörtgen darbe:** $[t_1, t_2]$ aralığında $A$ değerini alan bir darbenin $A\,\Pi\left(\frac{t - t_0}{T}\right) \leftrightarrow A T\,e^{-j2\pi f t_0}\operatorname{sinc}(f T)$ şeklinde FD'sinin bulunması.
 
 #### Soru 9.1: Modülatör Çarpıcı Bloğu Tayfı ve Ötelenmiş Dikdörtgen Darbe
@@ -1967,8 +1968,8 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
 7. **`📘 Ek Pekiştirme` Son Değer Teoremi (FVT) her Laplace dönüşümüne doğrudan uygulanabilir mi?**
    * **Cevap:** Hayır. $\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s)$ teoreminin geçerli olabilmesi için $sF(s)$'in tüm kutuplarının açık sol yarı düzlemde ($\operatorname{Re}(s) < 0$) yer alması gerekir (örneğin büyüyen $e^{2t}$ veya sönümsüz salınan $\cos(\omega t)$ fonksiyonlarının sonsuzda limiti olmadığından FVT yanlış sonuç verir).
 
-8. **`📘 Ek Pekiştirme` D'Alembert oran testinde $R=1$ çıkarsa ve kuvvet serisinin uç noktalarında ne yapılmalıdır?**
-   * **Cevap:** $R=1$ veya kuvvet serisinin yakınsaklık sınırları ($x = \pm 1/R$) için D'Alembert oranı $1$ verdiğinden test **sonuçsuzdur**; bu noktalar doğrudan seride yerine konarak $p$-serisi, harmonik seri veya alterne (Leibniz) seri testleriyle **ayrıca incelenmelidir**.
+8. **`📘 Ek Pekiştirme` D'Alembert oran testinde oran limiti $1$ çıkarsa veya kuvvet serisinin uç noktalarında ne yapılmalıdır?**
+   * **Cevap:** Oran limiti $L = \lim_{n\to\infty}|u_{n+1}/u_n| = 1$ çıktığında veya kuvvet serisinin yakınsaklık sınırlarında ($x = a \pm r$, burada $r$ yakınsaklık yarıçapıdır) D'Alembert oranı $1$ verdiğinden test **sonuçsuzdur**; bu noktalar doğrudan seride yerine konarak $p$-serisi, harmonik seri veya alterne (Leibniz) seri testleriyle **ayrıca incelenmelidir**.
 
 9. **`✅ Kesin Çıkmış` Fourier serilerinin Taylor/Maclaurin serilerine göre en temel mühendislik avantajı nedir?**
    * **Cevap:** Taylor/Maclaurin serileri yalnızca sürekli ve her mertebeden türevlenebilir fonksiyonlara uygulanabilirken; Fourier serileri elektrik mühendisliğinde sıkça karşılaşılan ani zıplamalı ve **süreksiz** (kare dalga, testere dişi, darbe treni gibi) parçalı düzgün sinyallere de uygulanabilir.
@@ -1980,7 +1981,7 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
     * **Cevap:** $a_0$, sinyalin bir tam periyot boyunca ortalama değerini (**DC bileşenini**) verir; pozitif ve negatif alanlar eşitse $a_0 = 0$ olur. Periyodik olmayan bir fonksiyon belirli bir $2\pi$ (veya $T_0$) aralığında tanımlanır ve bu aralığın dışında aynı şeklin periyodik olarak tekrarlandığı varsayılarak seri kurulur (ancak açılım yalnızca tanımlı aralık içinde $f(x)$'e eşittir).
 
 12. **`✅ Kesin Çıkmış` Parseval teoreminin elektrik mühendisliğindeki fiziksel anlamı nedir?**
-    * **Cevap:** Periyodik bir gerilim/akım sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde $\frac{1}{T}\int |x(t)|^2 dt$ ile frekans domenindeki tüm harmonik bileşenlerin güçleri toplamı $\sum |c_n|^2$'ye birebir eşittir (enerjinin domenler arası korunumu).
+    * **Cevap:** Periyodik bir gerilim/akım sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde $\frac{1}{T}\int |x(t)|^2 dt$ ile frekans domenindeki tüm harmonik bileşenlerin güçleri toplamı $\sum |c_n|^2$'ye bire bir eşittir (enerjinin domenler arası korunumu).
 
 13. **`✅ Kesin Çıkmış` Dürtü fonksiyonunun ($\delta(t)$) Fourier dönüşümünün $1$ çıkmasının spektral yorumu nedir?**
     * **Cevap:** $\mathcal{F}\{\delta(t)\} = 1$ sonucu, zaman ekseninde sonsuz darlıktaki bir birim dürtünün frekans düzleminde **sıfırdan sonsuza tüm frekansları eşit birim genlikle ($1$) ve sıfır fazda** içerdiğini gösterir.
@@ -1993,11 +1994,11 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
 ### 12.12. Birincil Kaynak Ders İçi Ödev Soruları ve Tam Çözümleri
 
 > [!TIP]
-> **⭐ Birincil Kaynak Notu:** Aşağıdaki 4 soru, ders anlatım PDF'lerinde yalnızca soru ve final cevabı olarak verilmiş veya "ödev" olarak öğrencilere bırakılmış soruların sıfırdan eksiksiz çözümleridir.
+> **⭐ Birincil Kaynak Notu:** Aşağıdaki 4 soru, ders notlarında yalnızca soru ve final cevabı olarak verilmiş veya "ödev" olarak öğrencilere bırakılmış soruların sıfırdan eksiksiz çözümleridir.
 
 #### Soru S1: f(θ) = θ² Fonksiyonunun [0, 2π] Fourier Serisi ve π²/12 İspatı
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev *(LMS `FS_OrneklerNotlar` s. 4)*
+> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev
 
 $0 < \theta < 2\pi$ aralığında tanımlı $f(\theta) = \theta^2$ fonksiyonunu Fourier serisine açınız; ardından $\theta = \pi$ koyarak $\displaystyle\frac{\pi^2}{12} = 1 - \frac{1}{2^2} + \frac{1}{3^2} - \frac{1}{4^2} + \cdots$ serisini elde ediniz.
 
@@ -2017,7 +2018,7 @@ $0 < \theta < 2\pi$ aralığında tanımlı $f(\theta) = \theta^2$ fonksiyonunu 
 
 #### Soru S2: İrrasyonel Frekanslı Karma Kesrin Ters Laplace Dönüşümü
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev *(Ek Arşiv `Ders7` s. 8–9)*
+> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev
 
 $F(s) = \dfrac{3 + 6s + 4s^2 - 2s^3}{s^2(s^2 + 3)}$ fonksiyonunun ters Laplace dönüşümünü bulunuz.
 
@@ -2030,7 +2031,7 @@ $$F(s) = \frac{A}{s} + \frac{B}{s^2} + \frac{Cs + D}{s^2 + 3} \implies As(s^2+3)
 
 #### Soru S3: İki Transfer Fonksiyonunun Kutup ve Sıfırlarının Belirlenmesi
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev *(Ek Arşiv `Ders7` s. 12)*
+> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev
 
 $H(s) = \dfrac{s^2 - 5s - 6}{s(s^2 + 4)}$ ve $F(s) = \dfrac{(s-1)(s+2)}{(s+3)(s^2 - 2s + 5)}$ fonksiyonlarının kutup ve sıfırlarını bulunuz.
 
@@ -2041,7 +2042,7 @@ $H(s) = \dfrac{s^2 - 5s - 6}{s(s^2 + 4)}$ ve $F(s) = \dfrac{(s-1)(s+2)}{(s+3)(s^
 
 #### Soru S4: İkinci Türev Özelliği ile Sinüs Fonksiyonunun Laplace Dönüşümünün İspatı
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev *(Ek Arşiv `Ders7` s. 2)*
+> **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev
 
 $\mathcal{L}\{f''(t)\} = s^2\mathcal{L}\{f(t)\} - sf(0) - f'(0)$ bağıntısını kullanarak $\mathcal{L}\{\sin(at)\} = \dfrac{a}{s^2+a^2}$ eşitliğini türetiniz.
 
