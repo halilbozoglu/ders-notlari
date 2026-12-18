@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Tek ve Çift Fonksiyonlarda Simetri Özellikleri</text>
+
+  <!-- 1. Sol Üst: TEK y = x^3 -->
+  <rect x="24" y="42" width="424" height="176" rx="10" fill="#fef2f2" fill-opacity="0.45" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="236" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">TEK · Orijin Simetrisi: y = x³   [f(−x) = −f(x)]</text>
+  <line x1="60" y1="136" x2="412" y2="136" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="236" y1="74" x2="236" y2="206" stroke="#64748b" stroke-width="1.3"/>
+  <!-- y = x^3 scaled: x in [-1.4, 1.4] -> dx 90px/unit; y = -x^3 * 22px -->
+  <path d="M 110 196 Q 170 154 206 138 T 236 136 T 266 134 Q 302 118 362 76" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <!-- P=(1,1) -> (326, 114), P'=(-1,-1) -> (146, 158) -->
+  <line x1="146" y1="158" x2="326" y2="114" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="326" cy="114" r="4" fill="#dc2626"/>
+  <circle cx="146" cy="158" r="4" fill="#dc2626"/>
+  <text x="334" y="114" font-size="11" font-weight="700" fill="#1e293b">P(a, f(a))</text>
+  <text x="138" y="172" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">P'(−a, −f(a))</text>
+
+  <!-- 2. Sağ Üst: TEK y = sin x -->
+  <rect x="472" y="42" width="424" height="176" rx="10" fill="#fef2f2" fill-opacity="0.45" stroke="#fca5a5" stroke-width="1.4"/>
+  <text x="684" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">TEK · Orijin Simetrisi: y = sin(x)   (a₀ = 0, aₙ = 0)</text>
+  <line x1="504" y1="136" x2="864" y2="136" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="684" y1="74" x2="684" y2="206" stroke="#64748b" stroke-width="1.3"/>
+  <!-- sin(x) on [-π, π], π = 140px, A = 45px -->
+  <path d="M 544 136 Q 579 181 614 181 Q 649 181 684 136 Q 719 91 754 91 Q 789 91 824 136" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <line x1="614" y1="181" x2="754" y2="91" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="754" cy="91" r="4" fill="#dc2626"/>
+  <circle cx="614" cy="181" r="4" fill="#dc2626"/>
+  <text x="544" y="128" text-anchor="middle" font-size="10.5" fill="#64748b">−π</text>
+  <text x="824" y="128" text-anchor="middle" font-size="10.5" fill="#64748b">+π</text>
+  <text x="762" y="88" font-size="11" font-weight="700" fill="#1e293b">P(π/2, 1)</text>
+  <text x="606" y="196" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">P'(−π/2, −1)</text>
+
+  <!-- 3. Sol Alt: ÇİFT y = x^2 -->
+  <rect x="24" y="232" width="424" height="172" rx="10" fill="#eff6ff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="236" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">ÇİFT · y-Ekseni Simetrisi: y = x²   [f(−x) = f(x)]</text>
+  <line x1="60" y1="380" x2="412" y2="380" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="236" y1="266" x2="236" y2="394" stroke="#64748b" stroke-width="1.3"/>
+  <!-- Parabol vertex (236, 380) to (136, 280) and (336, 280): control point (236, 480)? No, quadratic bezier control for y=x^2 from (-100, -100) to (100,-100) has control at (236, 480) -> at t=0.5 y = 0.25*280 + 0.5*480 + 0.25*280 = 380! Exact parabola! -->
+  <path d="M 136 280 Q 236 480 336 280" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="166" y1="329" x2="306" y2="329" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="166" cy="329" r="4" fill="#2563eb"/>
+  <circle cx="306" cy="329" r="4" fill="#2563eb"/>
+  <text x="158" y="325" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">P'(−a, f(a))</text>
+  <text x="314" y="325" font-size="11" font-weight="700" fill="#1e293b">P(a, f(a))</text>
+
+  <!-- 4. Sağ Alt: ÇİFT y = cos x -->
+  <rect x="472" y="232" width="424" height="172" rx="10" fill="#eff6ff" fill-opacity="0.5" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="684" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">ÇİFT · y-Ekseni Simetrisi: y = cos(x)   (bₙ = 0)</text>
+  <line x1="504" y1="334" x2="864" y2="334" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="684" y1="266" x2="684" y2="394" stroke="#64748b" stroke-width="1.3"/>
+  <!-- cos(x) on [-π, π]: (-π,-1)->(544,378), (-π/2,0)->(614,334), (0,1)->(684,290), (π/2,0)->(754,334), (π,-1)->(824,378) -->
+  <path d="M 544 378 C 579 378, 594 355, 614 334 C 634 313, 654 290, 684 290 C 714 290, 734 313, 754 334 C 774 355, 789 378, 824 378" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="636" y1="312" x2="732" y2="312" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <circle cx="636" cy="312" r="4" fill="#2563eb"/>
+  <circle cx="732" cy="312" r="4" fill="#2563eb"/>
+  <text x="544" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">−π</text>
+  <text x="824" y="326" text-anchor="middle" font-size="10.5" fill="#64748b">+π</text>
+  <text x="628" y="305" text-anchor="end" font-size="11" font-weight="700" fill="#1e293b">P'(−a, f(a))</text>
+  <text x="740" y="305" font-size="11" font-weight="700" fill="#1e293b">P(a, f(a))</text>
+</svg>

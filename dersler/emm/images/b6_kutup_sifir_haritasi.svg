@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">s-Düzleminde Kutup (×) ve Sıfır (○) Haritaları</text>
+
+  <!-- Sol Panel: R(s) -->
+  <rect x="22" y="48" width="426" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="235" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(a) R(s) = 400(s + 10) / [s(s + 25)(s² + 10s + 125)]</text>
+
+  <!-- Ekseni: orijin (380, 200), σ scale 12px/unit (-25 -> 380 - 300 = 80), jω scale 6.5px/unit (±j10 -> 200 ∓ 65) -->
+  <line x1="48" y1="200" x2="420" y2="200" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="380" y1="90" x2="380" y2="305" stroke="#64748b" stroke-width="1.5"/>
+  <text x="415" y="192" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">σ (Reel)</text>
+  <text x="387" y="102" font-size="11.5" font-weight="600" fill="#475569">jω</text>
+
+  <!-- Kutup s=0 (380,200) -->
+  <g stroke="#dc2626" stroke-width="2.8">
+    <line x1="373" y1="193" x2="387" y2="207"/><line x1="387" y1="193" x2="373" y2="207"/>
+    <!-- Kutup s=-25 (80, 200) -->
+    <line x1="73" y1="193" x2="87" y2="207"/><line x1="87" y1="193" x2="73" y2="207"/>
+    <!-- Kutuplar s=-5 ± j10 (320, 135) & (320, 265) -->
+    <line x1="313" y1="128" x2="327" y2="142"/><line x1="327" y1="128" x2="313" y2="142"/>
+    <line x1="313" y1="258" x2="327" y2="272"/><line x1="327" y1="258" x2="313" y2="272"/>
+  </g>
+  <line x1="320" y1="135" x2="320" y2="265" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="320" y1="135" x2="380" y2="135" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="320" y1="265" x2="380" y2="265" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Sıfır s=-10 (260, 200) -->
+  <circle cx="260" cy="200" r="6.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.6"/>
+
+  <text x="80" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">−25</text>
+  <text x="260" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">−10 (sıfır)</text>
+  <text x="320" y="222" text-anchor="middle" font-size="11" fill="#475569">−5</text>
+  <text x="392" y="222" font-size="11" font-weight="700" fill="#dc2626">0</text>
+  <text x="387" y="139" font-size="11" font-weight="700" fill="#dc2626">+j10</text>
+  <text x="387" y="269" font-size="11" font-weight="700" fill="#dc2626">−j10</text>
+  <text x="306" y="124" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">−5+j10</text>
+  <text x="306" y="282" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">−5−j10</text>
+
+  <text x="235" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Kutuplar: 0, −25, −5 ± j10  |  Sıfır: −10</text>
+
+  <!-- Sağ Panel: F(s) -->
+  <rect x="472" y="48" width="426" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="685" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(b) F(s) = (s + 3)(s − 2) / [(s + 4)(s² + 2s + 2)]</text>
+
+  <!-- Orijin (740, 200), scale 46px/unit: -4 -> 556, -3 -> 602, -1 -> 694, +2 -> 832; ±j -> ±56px -->
+  <line x1="498" y1="200" x2="875" y2="200" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="740" y1="90" x2="740" y2="305" stroke="#64748b" stroke-width="1.5"/>
+  <text x="870" y="192" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">σ (Reel)</text>
+  <text x="747" y="102" font-size="11.5" font-weight="600" fill="#475569">jω</text>
+
+  <!-- Kutuplar: -4 (556,200), -1 ± j (694, 144) & (694, 256) -->
+  <g stroke="#dc2626" stroke-width="2.8">
+    <line x1="549" y1="193" x2="563" y2="207"/><line x1="563" y1="193" x2="549" y2="207"/>
+    <line x1="687" y1="137" x2="701" y2="151"/><line x1="701" y1="137" x2="687" y2="151"/>
+    <line x1="687" y1="249" x2="701" y2="263"/><line x1="701" y1="249" x2="687" y2="263"/>
+  </g>
+  <line x1="694" y1="144" x2="694" y2="256" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="694" y1="144" x2="740" y2="144" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="694" y1="256" x2="740" y2="256" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Sıfırlar: -3 (602, 200) ve +2 (832, 200) -->
+  <circle cx="602" cy="200" r="6.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.6"/>
+  <circle cx="832" cy="200" r="6.5" fill="#ffffff" stroke="#2563eb" stroke-width="2.6"/>
+
+  <text x="556" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">−4</text>
+  <text x="602" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">−3</text>
+  <text x="694" y="222" text-anchor="middle" font-size="11" fill="#475569">−1</text>
+  <text x="832" y="222" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">+2</text>
+  <text x="747" y="148" font-size="11" font-weight="700" fill="#dc2626">+j</text>
+  <text x="747" y="260" font-size="11" font-weight="700" fill="#dc2626">−j</text>
+  <text x="682" y="136" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">−1+j</text>
+  <text x="682" y="274" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">−1−j</text>
+
+  <text x="685" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Kutuplar: −4, −1 ± j  |  Sıfırlar: −3, +2 (sağ yarı düzlemde sıfır)</text>
+</svg>

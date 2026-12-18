@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Parseval Teoremi: 10 V Kare Dalganın Harmonik Güç Dağılımı (1 Ω Yük)</text>
+
+  <!-- Sol Grafik: Harmonik Güç Çubukları -->
+  <rect x="24" y="48" width="520" height="292" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="284" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Harmoniklere Göre Ortalama Güç Pₙ = ½ · bₙ² (W)</text>
+
+  <!-- Eksenler: taban y=300, max 100 W -> y=100 (2px / W) -->
+  <line x1="84" y1="300" x2="514" y2="300" stroke="#475569" stroke-width="1.5"/>
+  <line x1="84" y1="95" x2="84" y2="305" stroke="#475569" stroke-width="1.5"/>
+  <line x1="84" y1="100" x2="514" y2="100" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="78" y="104" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">100 W</text>
+  <text x="506" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">Toplam Zaman Domeni Gücü = 100 W</text>
+
+  <line x1="84" y1="200" x2="514" y2="200" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="78" y="204" text-anchor="end" font-size="11" fill="#64748b">50 W</text>
+  <text x="78" y="304" text-anchor="end" font-size="11" fill="#64748b">0 W</text>
+
+  <!-- n=1: 81.06 W -> h=162.1, y=137.9 -->
+  <rect x="120" y="137.9" width="66" height="162.1" rx="4" fill="#2563eb"/>
+  <text x="153" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">81.06 W</text>
+  <text x="153" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">n = 1</text>
+
+  <!-- n=3: 9.01 W -> h=18.0, y=282.0 -->
+  <rect x="224" y="282" width="66" height="18" rx="3" fill="#059669"/>
+  <text x="257" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">9.01 W</text>
+  <text x="257" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">n = 3</text>
+
+  <!-- n=5: 3.24 W -> h=6.5, y=293.5 -->
+  <rect x="328" y="293.5" width="66" height="6.5" rx="2" fill="#d97706"/>
+  <text x="361" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">3.24 W</text>
+  <text x="361" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">n = 5</text>
+
+  <!-- n>=7 kalan: 6.69 W -> h=13.4, y=286.6 -->
+  <rect x="432" y="286.6" width="66" height="13.4" rx="2" fill="#94a3b8"/>
+  <text x="465" y="278" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">6.69 W</text>
+  <text x="465" y="320" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">n ≥ 7</text>
+
+  <!-- Sağ Özet Kartı -->
+  <rect x="564" y="48" width="332" height="292" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="730" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Parseval Enerji/Güç Dengesi</text>
+  <text x="584" y="108" font-size="12" font-weight="700" fill="#0f172a">Zaman Domeni:</text>
+  <text x="584" y="128" font-size="12" fill="#334155">P_toplam = (1/T) ∫ |v(t)|² dt = 100.00 W</text>
+
+  <text x="584" y="160" font-size="12" font-weight="700" fill="#0f172a">Frekans Domeni (Tek Harmonikler):</text>
+  <text x="584" y="182" font-size="12" fill="#1d4ed8">• P₁ = ½ (40/π)² = 81.06 W  (%81.06)</text>
+  <text x="584" y="202" font-size="12" fill="#047857">• P₃ = ½ (40/3π)² = 9.01 W  (%9.01)</text>
+  <text x="584" y="222" font-size="12" fill="#b45309">• P₅ = ½ (40/5π)² = 3.24 W  (%3.24)</text>
+
+  <rect x="584" y="242" width="292" height="78" rx="8" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="730" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">İlk 3 Harmonik Toplamı = 93.31 W</text>
+  <text x="730" y="288" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">Toplam Gücün %93.31'i</text>
+  <text x="730" y="308" text-anchor="middle" font-size="11" fill="#64748b">Geri kalan tüm yüksek harmonikler (n ≥ 7): %6.69</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Elastik Zar Gerilmesi: Özdeğer ve Özvektörlerle Temel Yönlerin Bulunması</text>
+
+  <rect x="24" y="48" width="460" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Eksenler merkez (254, 208) -->
+  <line x1="70" y1="208" x2="438" y2="208" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="254" y1="68" x2="254" y2="345" stroke="#64748b" stroke-width="1.4"/>
+  <text x="432" y="200" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">x₁</text>
+  <text x="262" y="80" font-size="11.5" font-weight="600" fill="#475569">x₂</text>
+
+  <!-- Uzamış elips (45° eksenli): semi-major ~ 135, semi-minor ~ 40 -->
+  <ellipse cx="254" cy="208" rx="140" ry="42" transform="rotate(-45 254 208)" fill="#d1fae5" fill-opacity="0.45" stroke="#059669" stroke-width="2.5"/>
+
+  <!-- Birim Çember x1^2 + x2^2 = 1 -->
+  <circle cx="254" cy="208" r="28" fill="#fef3c7" fill-opacity="0.6" stroke="#b45309" stroke-width="2.2"/>
+  <text x="285" y="232" font-size="11" font-weight="700" fill="#92400e">x₁² + x₂² = 1</text>
+
+  <!-- Temel yön 1 (45°): Büyük eksen λ1 = 8 -->
+  <line x1="138" y1="324" x2="370" y2="92" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-g)"/>
+  <text x="366" y="84" font-size="12" font-weight="700" fill="#047857">Temel Yön 1 (45°): x₂ = x₁</text>
+
+  <!-- Temel yön 2 (135°): Küçük eksen λ2 = 2 -->
+  <line x1="205" y1="159" x2="303" y2="257" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <line x1="254" y1="208" x2="220" y2="174" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr-r)"/>
+  <text x="196" y="164" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">Temel Yön 2 (135°): x₂ = −x₁</text>
+
+  <!-- Sağ Açıklama Kutusu -->
+  <rect x="504" y="48" width="392" height="312" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="700" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Matematiksel Özdeğer Çözümü</text>
+
+  <text x="524" y="106" font-size="12.5" font-weight="700" fill="#334155">Dönüşüm Matrisi:</text>
+  <text x="524" y="126" font-size="12.5" fill="#1e293b">y = A·x,   A = [[5, 3], [3, 5]]</text>
+
+  <text x="524" y="156" font-size="12.5" font-weight="700" fill="#334155">Karakteristik Denklem:</text>
+  <text x="524" y="176" font-size="12.5" fill="#1e293b">(5 − λ)² − 9 = 0  ⇒  λ² − 10λ + 16 = 0</text>
+  <text x="524" y="196" font-size="12.5" font-weight="700" fill="#2563eb">λ₁ = 8 (en büyük gerilme),   λ₂ = 2</text>
+
+  <rect x="522" y="214" width="356" height="60" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="534" y="236" font-size="12" font-weight="700" fill="#047857">λ₁ = 8 ⇒ −3x₁ + 3x₂ = 0 ⇒ x₂ = x₁</text>
+  <text x="534" y="256" font-size="11.5" fill="#334155">Özvektör v₁ = [1, 1]ᵀ  →  45° (8 kat uzama)</text>
+
+  <rect x="522" y="286" width="356" height="60" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+  <text x="534" y="308" font-size="12" font-weight="700" fill="#b91c1c">λ₂ = 2 ⇒ 3x₁ + 3x₂ = 0 ⇒ x₂ = −x₁</text>
+  <text x="534" y="328" font-size="11.5" fill="#334155">Özvektör v₂ = [−1, 1]ᵀ  →  135° (2 kat uzama)</text>
+</svg>

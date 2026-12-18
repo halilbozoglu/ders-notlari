@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Temel Fourier Dönüşümü Çiftleri: Dikdörtgen Darbe ↔ sinc(f) ve Dürtü δ(t) ↔ 1</text>
+
+  <!-- Üst Satır: rect(t) <-> sinc(f) -->
+  <rect x="24" y="42" width="380" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="214" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Zaman Domeni: Birim Dikdörtgen Darbe Π(t)</text>
+  <line x1="64" y1="162" x2="364" y2="162" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="214" y1="78" x2="214" y2="180" stroke="#64748b" stroke-width="1.4"/>
+  <polyline points="84,162 164,162 164,102 264,102 264,162 344,162" fill="#dbeafe" fill-opacity="0.5" stroke="#2563eb" stroke-width="2.6"/>
+  <text x="164" y="178" text-anchor="middle" font-size="11" fill="#334155">−½</text>
+  <text x="264" y="178" text-anchor="middle" font-size="11" fill="#334155">+½</text>
+  <text x="206" y="96" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb">1</text>
+
+  <line x1="414" y1="120" x2="466" y2="120" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="440" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">ℱ{·}</text>
+
+  <rect x="476" y="42" width="420" height="156" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="686" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Frekans Domeni: X(f) = sinc(f) = sin(πf)/(πf)</text>
+  <line x1="504" y1="154" x2="868" y2="154" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="686" y1="76" x2="686" y2="184" stroke="#64748b" stroke-width="1.4"/>
+  <!-- sinc(f): zeros at ±1 (±44px), ±2 (±88px), ±3 (±132px); peak at 686, 94 (height 60px) -->
+  <path d="M 516 154 Q 532 146 554 154 Q 576 164 598 154 Q 620 138 642 154 C 656 165, 666 94, 686 94 C 706 94, 716 165, 730 154 Q 752 138 774 154 Q 796 164 818 154 Q 840 146 856 154" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+  <text x="678" y="92" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">1</text>
+  <text x="554" y="170" text-anchor="middle" font-size="10" fill="#475569">−3</text>
+  <text x="598" y="170" text-anchor="middle" font-size="10" fill="#475569">−2</text>
+  <text x="642" y="170" text-anchor="middle" font-size="10" fill="#475569">−1</text>
+  <text x="730" y="170" text-anchor="middle" font-size="10" fill="#475569">1</text>
+  <text x="774" y="170" text-anchor="middle" font-size="10" fill="#475569">2</text>
+  <text x="818" y="170" text-anchor="middle" font-size="10" fill="#475569">3</text>
+  <text x="866" y="147" text-anchor="end" font-size="10.5" fill="#475569">f</text>
+
+  <!-- Alt Satır: δ(t) <-> 1 -->
+  <rect x="24" y="212" width="380" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="214" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Zaman Domeni: Birim Dürtü (İmpals) δ(t)</text>
+  <line x1="64" y1="330" x2="364" y2="330" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="214" y1="252" x2="214" y2="344" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="214" y1="330" x2="214" y2="262" stroke="#059669" stroke-width="3.2" marker-end="url(#arr-g)"/>
+  <text x="224" y="274" font-size="12" font-weight="700" fill="#059669">δ(t)  (alan = 1)</text>
+  <text x="214" y="346" text-anchor="middle" font-size="11" fill="#475569">t = 0</text>
+
+  <line x1="414" y1="286" x2="466" y2="286" stroke="#1e293b" stroke-width="2.5" marker-end="url(#arr-b)"/>
+  <text x="440" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">ℱ{·}</text>
+
+  <rect x="476" y="212" width="420" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="686" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Frekans Domeni: X(f) = 1 (Tüm Frekanslarda Sabit)</text>
+  <line x1="504" y1="330" x2="868" y2="330" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="686" y1="252" x2="686" y2="344" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="518" y1="282" x2="854" y2="282" stroke="#059669" stroke-width="3"/>
+  <text x="676" y="274" text-anchor="end" font-size="11.5" font-weight="700" fill="#059669">1</text>
+  <text x="686" y="348" text-anchor="middle" font-size="11" fill="#334155">Birim genlik ve sıfır faz ile bütün frekanslar mevcut</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Modülasyon (Frekans Öteleme): x(t)·cos(2πf₀t) ↔ ½ X(f − f₀) + ½ X(f + f₀)</text>
+
+  <!-- Sol Üst: Temel Bant x(t) -->
+  <rect x="24" y="44" width="400" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="224" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(a) Mesaj İşareti x(t) (Zaman Domeni)</text>
+  <line x1="56" y1="138" x2="392" y2="138" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="224" y1="80" x2="224" y2="180" stroke="#64748b" stroke-width="1.3"/>
+  <!-- Düzgün alçak frekanslı zarf -->
+  <path d="M 64 138 Q 104 166 144 128 Q 184 86 224 88 Q 264 90 304 136 Q 344 168 384 138" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+  <text x="386" y="131" text-anchor="end" font-size="11" fill="#475569">t</text>
+
+  <line x1="432" y1="119" x2="488" y2="119" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="460" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">ℱ</text>
+
+  <!-- Sağ Üst: X(f) -->
+  <rect x="496" y="44" width="400" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="696" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(b) Temel Bant Tayfı X(f)  (Bant genişliği W)</text>
+  <line x1="528" y1="162" x2="864" y2="162" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="696" y1="80" x2="696" y2="178" stroke="#64748b" stroke-width="1.3"/>
+  <polygon points="636,162 696,92 756,162" fill="#bfdbfe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="636" y="177" text-anchor="middle" font-size="10.5" fill="#334155">−W</text>
+  <text x="756" y="177" text-anchor="middle" font-size="10.5" fill="#334155">+W</text>
+  <text x="688" y="96" text-anchor="end" font-size="11" font-weight="700" fill="#1d4ed8">A</text>
+
+  <!-- Sol Alt: Modüleli İşaret -->
+  <rect x="24" y="208" width="400" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="224" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(c) Modüleli İşaret: y(t) = x(t)·cos(2πf₀t)</text>
+  <line x1="56" y1="296" x2="392" y2="296" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="224" y1="242" x2="224" y2="348" stroke="#64748b" stroke-width="1.3"/>
+  <!-- Zarf kesikli -->
+  <path d="M 64 296 Q 144 252 224 252 Q 304 252 384 296" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <path d="M 64 296 Q 144 340 224 340 Q 304 340 384 296" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- Yüksek frekanslı taşıyıcı salınımları -->
+  <polyline points="64,296 76,282 88,310 100,275 112,318 124,268 136,324 148,262 160,330 172,258 184,334 196,254 208,338 220,252 232,338 244,254 256,334 268,258 280,330 292,264 304,324 316,270 328,318 340,276 352,310 364,284 376,304 384,296" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+
+  <line x1="432" y1="285" x2="488" y2="285" stroke="#1e293b" stroke-width="2.4" marker-end="url(#arr-b)"/>
+  <text x="460" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">ℱ</text>
+
+  <!-- Sağ Alt: Y(f) -->
+  <rect x="496" y="208" width="400" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="696" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(d) Kaydırılmış Tayf Y(f): Genlik Yarıya İner (A/2)</text>
+  <line x1="528" y1="326" x2="864" y2="326" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="696" y1="244" x2="696" y2="342" stroke="#64748b" stroke-width="1.3"/>
+  <!-- -f0 spektrumu -->
+  <polygon points="552,326 600,282 648,326" fill="#fecaca" fill-opacity="0.75" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="600" y1="282" x2="600" y2="326" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="600" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">−f₀</text>
+  <text x="548" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">−f₀−W</text>
+  <text x="652" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">−f₀+W</text>
+  <text x="600" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">A/2</text>
+
+  <!-- +f0 spektrumu -->
+  <polygon points="744,326 792,282 840,326" fill="#fecaca" fill-opacity="0.75" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="792" y1="282" x2="792" y2="326" stroke="#dc2626" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="792" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">+f₀</text>
+  <text x="740" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">f₀−W</text>
+  <text x="844" y="341" text-anchor="middle" font-size="9.5" fill="#64748b">f₀+W</text>
+  <text x="792" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">A/2</text>
+</svg>

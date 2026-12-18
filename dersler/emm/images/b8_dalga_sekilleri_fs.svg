@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Fourier Serisi Uygulamalarında Tipik Periyodik Dalga Şekilleri</text>
+
+  <!-- Panel 1: Parçalı Rampa f(x) = x (0<x<π), 0 (π<x<2π) -->
+  <rect x="24" y="44" width="424" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="236" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(a) Parçalı Rampa: f(x) = x (0 &lt; x &lt; π), 0 (π &lt; x &lt; 2π)</text>
+  <line x1="60" y1="180" x2="410" y2="180" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="120" y1="84" x2="120" y2="196" stroke="#64748b" stroke-width="1.4"/>
+  <!-- π = 80px, 2π = 160px, 3π = 240px; y(π)=65px -> 115 -->
+  <line x1="120" y1="180" x2="200" y2="115" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="200" y1="115" x2="200" y2="180" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="200" y1="180" x2="280" y2="180" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="280" y1="180" x2="360" y2="115" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="360" y1="115" x2="360" y2="180" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <circle cx="200" cy="115" r="3.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="200" cy="147.5" r="3.5" fill="#dc2626"/>
+  <text x="120" y="196" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+  <text x="200" y="196" text-anchor="middle" font-size="10.5" fill="#475569">π</text>
+  <text x="280" y="196" text-anchor="middle" font-size="10.5" fill="#475569">2π</text>
+  <text x="360" y="196" text-anchor="middle" font-size="10.5" fill="#475569">3π</text>
+  <text x="112" y="118" text-anchor="end" font-size="10.5" fill="#475569">π</text>
+  <text x="210" y="148" font-size="10.5" font-weight="700" fill="#dc2626">S(π) = π/2</text>
+
+  <!-- Panel 2: Tam Dalga Doğrultulmuş Sinüs i(θ) = 5 sin(θ/2) -->
+  <rect x="472" y="44" width="424" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="684" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(b) Tam Dalga Doğrultulmuş Sinüs: i(θ) = 5 sin(θ/2)</text>
+  <line x1="504" y1="180" x2="864" y2="180" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="590" y1="84" x2="590" y2="196" stroke="#64748b" stroke-width="1.4"/>
+  <!-- 2π = 90px; [-2π,0], [0,2π], [2π,4π] -->
+  <path d="M 510 180 Q 550 86 590 180 Q 630 86 670 180 Q 710 86 750 180 Q 790 86 830 180" fill="none" stroke="#059669" stroke-width="2.6"/>
+  <text x="510" y="196" text-anchor="middle" font-size="10.5" fill="#475569">−2π</text>
+  <text x="590" y="196" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+  <text x="670" y="196" text-anchor="middle" font-size="10.5" fill="#475569">2π</text>
+  <text x="750" y="196" text-anchor="middle" font-size="10.5" fill="#475569">4π</text>
+  <text x="830" y="196" text-anchor="middle" font-size="10.5" fill="#475569">6π</text>
+  <text x="582" y="116" text-anchor="end" font-size="10.5" font-weight="700" fill="#059669">5 A</text>
+
+  <!-- Panel 3: L = 8 ms Kare Dalga Gerilimi (0 / 10 V) -->
+  <rect x="24" y="228" width="424" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="236" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(c) Keyfi Periyotlu Kare Dalga Gerilimi (L = 8 ms, 0/10 V)</text>
+  <line x1="56" y1="362" x2="412" y2="362" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="200" y1="268" x2="200" y2="380" stroke="#64748b" stroke-width="1.4"/>
+  <!-- 4ms = 65px -->
+  <polyline points="70,362 70,296 135,296 135,362 200,362 200,296 265,296 265,362 330,362 330,296 395,296" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="135" y1="276" x2="135" y2="362" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <line x1="265" y1="276" x2="265" y2="362" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <text x="200" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Periyot L = 8 ms</text>
+  <text x="135" y="378" text-anchor="middle" font-size="10.5" fill="#475569">−4</text>
+  <text x="200" y="378" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+  <text x="265" y="378" text-anchor="middle" font-size="10.5" fill="#475569">4</text>
+  <text x="330" y="378" text-anchor="middle" font-size="10.5" fill="#475569">8</text>
+  <text x="395" y="378" text-anchor="middle" font-size="10.5" fill="#475569">12 ms</text>
+  <text x="192" y="300" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">10 V</text>
+
+  <!-- Panel 4: L = 3 Testere Dişi f(t) = t -->
+  <rect x="472" y="228" width="424" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="684" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(d) Keyfi Periyotlu Testere Dişi: f(t) = t (0 &lt; t &lt; 3, L = 3)</text>
+  <line x1="504" y1="362" x2="864" y2="362" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="600" y1="268" x2="600" y2="380" stroke="#64748b" stroke-width="1.4"/>
+  <!-- L=3 -> 75px -->
+  <polyline points="525,362 600,296 600,362 675,296 675,362 750,296 750,362 825,296 825,362" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="525" y="378" text-anchor="middle" font-size="10.5" fill="#475569">−3</text>
+  <text x="600" y="378" text-anchor="middle" font-size="10.5" fill="#475569">0</text>
+  <text x="675" y="378" text-anchor="middle" font-size="10.5" fill="#475569">3</text>
+  <text x="750" y="378" text-anchor="middle" font-size="10.5" fill="#475569">6</text>
+  <text x="825" y="378" text-anchor="middle" font-size="10.5" fill="#475569">9</text>
+  <text x="592" y="300" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c3aed">3</text>
+  <text x="638" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6d28d9">L = 3</text>
+</svg>

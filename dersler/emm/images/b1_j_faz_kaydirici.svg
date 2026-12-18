@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">j Operatörünün Sistem Teorisi Yorumu ve 90° Faz Kaydırma (j² = −1)</text>
+
+  <!-- Üst Blok Diyagramı -->
+  <rect x="30" y="46" width="860" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="65" y="72" font-size="12.5" font-weight="700" fill="#475569">Ardışıl Faz Kaydırıcı Blok Diyagramı:</text>
+
+  <text x="110" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">cos(ωt)</text>
+  <text x="110" y="125" text-anchor="middle" font-size="12" fill="#64748b">1∠0° (Giriş)</text>
+
+  <line x1="162" y1="103" x2="248" y2="103" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+
+  <rect x="255" y="76" width="90" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="300" y="109" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">× j</text>
+
+  <line x1="350" y1="103" x2="438" y2="103" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+  <text x="394" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">1∠90°</text>
+  <text x="394" y="125" text-anchor="middle" font-size="11.5" fill="#64748b">cos(ωt + π/2)</text>
+
+  <line x1="442" y1="103" x2="498" y2="103" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+
+  <rect x="505" y="76" width="90" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="550" y="109" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">× j</text>
+
+  <line x1="600" y1="103" x2="688" y2="103" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arr-b)"/>
+
+  <text x="775" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">−cos(ωt)</text>
+  <text x="775" y="125" text-anchor="middle" font-size="12" fill="#64748b">1∠180° = cos(ωt + π) (Çıkış)</text>
+
+  <!-- Alt 3 Panel Fazör Diyagramları -->
+  <!-- Panel 1 -->
+  <rect x="30" y="158" width="270" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="165" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(a) Giriş İşareti: Faz = 0</text>
+  <line x1="65" y1="278" x2="265" y2="278" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="165" y1="196" x2="165" y2="352" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="260" y="271" font-size="11.5" fill="#64748b">Reel</text>
+  <text x="172" y="206" font-size="11.5" fill="#64748b">İmajiner</text>
+  <line x1="165" y1="278" x2="245" y2="278" stroke="#059669" stroke-width="3.2" marker-end="url(#arr-g)"/>
+  <circle cx="165" cy="278" r="3.5" fill="#0f172a"/>
+  <text x="205" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">1∠0°</text>
+  <text x="165" y="368" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">cos(ωt)</text>
+
+  <!-- Panel 2 -->
+  <rect x="325" y="158" width="270" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(b) Birinci [× j] Çıkışı: Faz = π/2</text>
+  <line x1="360" y1="278" x2="560" y2="278" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="460" y1="196" x2="460" y2="352" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="555" y="271" font-size="11.5" fill="#64748b">Reel</text>
+  <text x="467" y="206" font-size="11.5" fill="#64748b">İmajiner</text>
+  <path d="M 496 278 A 36 36 0 0 0 460 242" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="498" y="250" font-size="11.5" font-weight="700" fill="#2563eb">+90°</text>
+  <line x1="460" y1="278" x2="460" y2="206" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-bl)"/>
+  <circle cx="460" cy="278" r="3.5" fill="#0f172a"/>
+  <text x="444" y="232" text-anchor="end" font-size="12.5" font-weight="700" fill="#2563eb">1∠π/2</text>
+  <text x="460" y="368" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">cos(ωt + π/2) = j</text>
+
+  <!-- Panel 3 -->
+  <rect x="620" y="158" width="270" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="755" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(c) İkinci [× j] Çıkışı: Faz = π</text>
+  <line x1="655" y1="278" x2="855" y2="278" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="755" y1="196" x2="755" y2="352" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="850" y="271" font-size="11.5" fill="#64748b">Reel</text>
+  <text x="762" y="206" font-size="11.5" fill="#64748b">İmajiner</text>
+  <path d="M 792 278 A 37 37 0 0 0 718 278" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <text x="755" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">+180° (π)</text>
+  <line x1="755" y1="278" x2="675" y2="278" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-r)"/>
+  <circle cx="755" cy="278" r="3.5" fill="#0f172a"/>
+  <text x="712" y="266" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">1∠π = −1</text>
+  <text x="755" y="368" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">−cos(ωt) ⇒ j × j = −1</text>
+</svg>

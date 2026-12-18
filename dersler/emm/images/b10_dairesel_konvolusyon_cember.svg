@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="460" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Eş Merkezli Çemberler Yöntemiyle Dairesel Konvolüsyon (x₁ = [1, 0, 2, 1] ⊛ x₂ = [1, 2, 3, 4])</text>
+  <text x="460" y="46" text-anchor="middle" font-size="12" fill="#475569">İç çember (x₁): Saat yönünde (CW) sabit  |  Dış çember (x₂): Başlangıçta ters yönde (CCW) dizilir, her n adımında 1 adım saat yönünde döner</text>
+
+  <!-- Panel n=0: merkez (125, 190) -->
+  <rect x="20" y="60" width="210" height="335" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="125" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">n = 0 (Başlangıç)</text>
+  <circle cx="125" cy="182" r="70" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="125" cy="182" r="40" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <!-- x1 sabit (3, 6, 9, 12 saatleri): 1, 0, 2, 1 -->
+  <text x="152" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="125" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="98" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2</text>
+  <text x="125" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <!-- x2 (n=0): 3h=1, 6h=4, 9h=3, 12h=2 -->
+  <text x="207" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">1</text>
+  <text x="125" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4</text>
+  <text x="43" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">3</text>
+  <text x="125" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2</text>
+  <text x="125" y="302" text-anchor="middle" font-size="11.5" fill="#334155">1·1 + 0·4 + 2·3 + 1·2</text>
+  <rect x="65" y="318" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="125" y="339" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">x₃[0] = 9</text>
+  <text x="125" y="376" text-anchor="middle" font-size="11" fill="#64748b">x₂[0] saat 3'te hizalı</text>
+
+  <!-- Panel n=1: merkez (348, 182) -->
+  <rect x="243" y="60" width="210" height="335" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="348" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">n = 1 (Dış +1 CW)</text>
+  <circle cx="348" cy="182" r="70" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="348" cy="182" r="40" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 412 136 A 78 78 0 0 1 426 172" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r)"/>
+  <text x="375" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="348" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="321" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2</text>
+  <text x="348" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <!-- x2 (n=1): 3h=2, 6h=1, 9h=4, 12h=3 -->
+  <text x="430" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2</text>
+  <text x="348" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">1</text>
+  <text x="266" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4</text>
+  <text x="348" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">3</text>
+  <text x="348" y="302" text-anchor="middle" font-size="11.5" fill="#334155">1·2 + 0·1 + 2·4 + 1·3</text>
+  <rect x="288" y="318" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="348" y="339" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">x₃[1] = 13</text>
+  <text x="348" y="376" text-anchor="middle" font-size="11" fill="#64748b">Dış halka 90° CW döndü</text>
+
+  <!-- Panel n=2: merkez (571, 182) -->
+  <rect x="466" y="60" width="210" height="335" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="571" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">n = 2 (Dış +1 CW)</text>
+  <circle cx="571" cy="182" r="70" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="571" cy="182" r="40" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 635 136 A 78 78 0 0 1 649 172" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r)"/>
+  <text x="598" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="571" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="544" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2</text>
+  <text x="571" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <!-- x2 (n=2): 3h=3, 6h=2, 9h=1, 12h=4 -->
+  <text x="653" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">3</text>
+  <text x="571" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2</text>
+  <text x="489" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">1</text>
+  <text x="571" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4</text>
+  <text x="571" y="302" text-anchor="middle" font-size="11.5" fill="#334155">1·3 + 0·2 + 2·1 + 1·4</text>
+  <rect x="511" y="318" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="571" y="339" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">x₃[2] = 9</text>
+  <text x="571" y="376" text-anchor="middle" font-size="11" fill="#64748b">Dış halka 180° CW döndü</text>
+
+  <!-- Panel n=3: merkez (794, 182) -->
+  <rect x="689" y="60" width="210" height="335" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="794" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">n = 3 (Dış +1 CW)</text>
+  <circle cx="794" cy="182" r="70" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="794" cy="182" r="40" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 858 136 A 78 78 0 0 1 872 172" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr-r)"/>
+  <text x="821" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="794" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">0</text>
+  <text x="767" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2</text>
+  <text x="794" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">1</text>
+  <!-- x2 (n=3): 3h=4, 6h=3, 9h=2, 12h=1 -->
+  <text x="876" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4</text>
+  <text x="794" y="268" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">3</text>
+  <text x="712" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2</text>
+  <text x="794" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">1</text>
+  <text x="794" y="302" text-anchor="middle" font-size="11.5" fill="#334155">1·4 + 0·3 + 2·2 + 1·1</text>
+  <rect x="734" y="318" width="120" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="794" y="339" text-anchor="middle" font-size="13.5" font-weight="700" fill="#047857">x₃[3] = 9</text>
+  <text x="794" y="376" text-anchor="middle" font-size="11" fill="#64748b">Sonuç: x₃ = [9, 13, 9, 9]</text>
+</svg>

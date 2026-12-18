@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">AC Lineer Devrelerde Admitans ve Gerilim Fazör Diyagramları</text>
+
+  <!-- Panel 1: Paralel RLC Admitans -->
+  <rect x="20" y="48" width="280" height="332" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="160" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(a) Paralel RLC Admitans Fazörü</text>
+  <text x="160" y="90" text-anchor="middle" font-size="11.5" fill="#475569">Y = 1/R + j(ωC − 1/ωL)</text>
+
+  <line x1="60" y1="220" x2="270" y2="220" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="115" y1="108" x2="115" y2="322" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="262" y="213" font-size="11" fill="#64748b">Reel</text>
+  <text x="122" y="118" font-size="11" fill="#64748b">+j İmajiner</text>
+
+  <!-- 1/R -->
+  <line x1="115" y1="220" x2="175" y2="220" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-g)"/>
+  <text x="150" y="236" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">1/R</text>
+  <!-- +jωC -->
+  <line x1="115" y1="220" x2="115" y2="132" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arr-bl)"/>
+  <text x="124" y="145" font-size="11.5" font-weight="700" fill="#2563eb">+jωC</text>
+  <!-- -j/ωL -->
+  <line x1="115" y1="220" x2="115" y2="288" stroke="#dc2626" stroke-width="2.8" marker-end="url(#arr-r)"/>
+  <text x="124" y="286" font-size="11.5" font-weight="700" fill="#dc2626">−j/(ωL)</text>
+
+  <!-- Net Bileşke Y -->
+  <line x1="175" y1="220" x2="175" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="115" y1="155" x2="175" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="115" y1="220" x2="173" y2="157" stroke="#0f172a" stroke-width="3" marker-end="url(#arr-b)"/>
+  <text x="192" y="160" font-size="12.5" font-weight="700" fill="#0f172a">Y = 0.086∠88° S</text>
+  <text x="160" y="346" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">V = I / Y = 139.6∠−88° V</text>
+  <text x="160" y="364" text-anchor="middle" font-size="11" fill="#64748b">(Bant geçiren paralel RLC örneği)</text>
+
+  <!-- Panel 2: Seri R-L -->
+  <rect x="320" y="48" width="280" height="332" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(b) Seri R–L Fazör Diyagramı</text>
+  <text x="460" y="90" text-anchor="middle" font-size="11.5" fill="#475569">Gerilim akımdan +θ ileridedir</text>
+
+  <!-- Mini devre R-L -->
+  <line x1="365" y1="125" x2="405" y2="125" stroke="#334155" stroke-width="2"/>
+  <rect x="405" y="116" width="38" height="18" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="424" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">R</text>
+  <line x1="443" y1="125" x2="470" y2="125" stroke="#334155" stroke-width="2"/>
+  <path d="M 470 125 Q 478 111 486 125 Q 494 111 502 125 Q 510 111 518 125" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="494" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">L</text>
+  <line x1="518" y1="125" x2="555" y2="125" stroke="#334155" stroke-width="2"/>
+
+  <!-- Fazör üçgeni R-L -->
+  <line x1="380" y1="295" x2="530" y2="295" stroke="#059669" stroke-width="3" marker-end="url(#arr-g)"/>
+  <text x="455" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">V_R = I·R (Referans I)</text>
+  <line x1="532" y1="295" x2="532" y2="188" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="5,3" marker-end="url(#arr-bl)"/>
+  <text x="542" y="242" font-size="12" font-weight="700" fill="#2563eb">V_L</text>
+  <text x="542" y="256" font-size="10.5" fill="#475569">+90°</text>
+  <line x1="380" y1="295" x2="528" y2="187" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <text x="440" y="226" font-size="12.5" font-weight="700" fill="#dc2626">V = V_R + jV_L</text>
+  <path d="M 424 295 A 44 44 0 0 0 416 268" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="434" y="282" font-size="12" font-weight="700" fill="#1e293b">+θ</text>
+  <text x="460" y="352" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Z = R + jωL = R + jX_L</text>
+
+  <!-- Panel 3: Seri R-C -->
+  <rect x="620" y="48" width="280" height="332" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="760" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(c) Seri R–C Fazör Diyagramı</text>
+  <text x="760" y="90" text-anchor="middle" font-size="11.5" fill="#475569">Gerilim akımdan −θ geridedir</text>
+
+  <!-- Mini devre R-C -->
+  <line x1="665" y1="125" x2="705" y2="125" stroke="#334155" stroke-width="2"/>
+  <rect x="705" y="116" width="38" height="18" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <text x="724" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">R</text>
+  <line x1="743" y1="125" x2="788" y2="125" stroke="#334155" stroke-width="2"/>
+  <line x1="788" y1="112" x2="788" y2="138" stroke="#2563eb" stroke-width="2.6"/>
+  <line x1="798" y1="112" x2="798" y2="138" stroke="#2563eb" stroke-width="2.6"/>
+  <text x="793" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb">C</text>
+  <line x1="798" y1="125" x2="855" y2="125" stroke="#334155" stroke-width="2"/>
+
+  <!-- Fazör üçgeni R-C -->
+  <line x1="680" y1="190" x2="830" y2="190" stroke="#059669" stroke-width="3" marker-end="url(#arr-g)"/>
+  <text x="755" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">V_R = I·R (Referans I)</text>
+  <line x1="832" y1="190" x2="832" y2="296" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="5,3" marker-end="url(#arr-bl)"/>
+  <text x="842" y="246" font-size="12" font-weight="700" fill="#2563eb">V_C</text>
+  <text x="842" y="260" font-size="10.5" fill="#475569">−90°</text>
+  <line x1="680" y1="190" x2="828" y2="298" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-r)"/>
+  <text x="740" y="272" font-size="12.5" font-weight="700" fill="#dc2626">V = V_R − jV_C</text>
+  <path d="M 724 190 A 44 44 0 0 1 716 216" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="734" y="210" font-size="12" font-weight="700" fill="#1e293b">−θ</text>
+  <text x="760" y="352" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Z = R − j/(ωC) = R − jX_C</text>
+</svg>

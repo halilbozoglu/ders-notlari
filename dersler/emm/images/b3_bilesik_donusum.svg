@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Bileşik Dönüşümlerde Sıra Önemi (50° Döndürme ve (−1, 2) Öteleme)</text>
+
+  <rect x="24" y="46" width="560" height="354" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Koordinat sistemi: orijin (335, 325), ölçek 60px/birim -->
+  <!-- Izgara -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="95" y1="75" x2="95" y2="365"/>
+    <line x1="155" y1="75" x2="155" y2="365"/>
+    <line x1="215" y1="75" x2="215" y2="365"/>
+    <line x1="275" y1="75" x2="275" y2="365"/>
+    <line x1="395" y1="75" x2="395" y2="365"/>
+    <line x1="455" y1="75" x2="455" y2="365"/>
+    <line x1="75" y1="265" x2="500" y2="265"/>
+    <line x1="75" y1="205" x2="500" y2="205"/>
+    <line x1="75" y1="145" x2="500" y2="145"/>
+    <line x1="75" y1="85" x2="500" y2="85"/>
+  </g>
+
+  <line x1="75" y1="325" x2="515" y2="325" stroke="#475569" stroke-width="1.6"/>
+  <line x1="335" y1="68" x2="335" y2="375" stroke="#475569" stroke-width="1.6"/>
+  <text x="510" y="317" font-size="11.5" font-weight="600" fill="#334155">x</text>
+  <text x="342" y="80" font-size="11.5" font-weight="600" fill="#334155">y</text>
+
+  <!-- Eksen etiketleri -->
+  <text x="275" y="340" text-anchor="middle" font-size="10.5" fill="#64748b">−1</text>
+  <text x="215" y="340" text-anchor="middle" font-size="10.5" fill="#64748b">−2</text>
+  <text x="155" y="340" text-anchor="middle" font-size="10.5" fill="#64748b">−3</text>
+  <text x="395" y="340" text-anchor="middle" font-size="10.5" fill="#64748b">1</text>
+  <text x="344" y="268" font-size="10.5" fill="#64748b">1</text>
+  <text x="344" y="208" font-size="10.5" fill="#64748b">2</text>
+  <text x="344" y="148" font-size="10.5" fill="#64748b">3</text>
+
+  <!-- Orijinal ABCD: (335,325) -> (395,325) -> (395,265) -> (335,265) -->
+  <rect x="335" y="265" width="60" height="60" fill="#cbd5e1" fill-opacity="0.5" stroke="#0f172a" stroke-width="2"/>
+  <text x="365" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">ABCD</text>
+
+  <!-- (a) Önce 50° döndür, sonra (-1,2) ötele:
+       A'(275,205), B'(313.6, 159.0), C'(267.6, 120.5), D'(229.0, 166.4) -->
+  <polygon points="275,205 313.6,159.0 267.6,120.5 229.0,166.4" fill="#fecaca" fill-opacity="0.5" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="275" y="218" font-size="10.5" font-weight="700" fill="#dc2626">A'</text>
+  <text x="318" y="159" font-size="10.5" font-weight="700" fill="#dc2626">B'</text>
+  <text x="268" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">C'</text>
+  <text x="218" y="166" font-size="10.5" font-weight="700" fill="#dc2626">D'</text>
+
+  <!-- (b) Önce (-1,2) ötele, sonra 50° döndür:
+       A''(-2.175, 0.52) -> (204.5, 293.8)
+       B''(-1.532, 1.286) -> (243.1, 247.8)
+       C''(-2.298, 1.929) -> (197.1, 209.3)
+       D''(-2.941, 1.163) -> (158.5, 255.2) -->
+  <polygon points="204.5,293.8 243.1,247.8 197.1,209.3 158.5,255.2" fill="#bfdbfe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="206" y="307" font-size="10.5" font-weight="700" fill="#1d4ed8">A''</text>
+  <text x="247" y="249" font-size="10.5" font-weight="700" fill="#1d4ed8">B''</text>
+  <text x="195" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">C''</text>
+  <text x="148" y="256" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">D''</text>
+
+  <!-- Sağ Bilgi Kartları -->
+  <rect x="602" y="46" width="296" height="168" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="750" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b91c1c">Durum (a): P' = R·p + t</text>
+  <text x="618" y="96" font-size="12" fill="#334155">1. Önce orijin etrafında 50° döndür</text>
+  <text x="618" y="114" font-size="12" fill="#334155">2. Sonra t = (−1, 2)ᵀ vektörü ile ötele</text>
+  <text x="618" y="140" font-size="11.5" font-weight="600" fill="#0f172a">A' = (−1.000, 2.000)</text>
+  <text x="618" y="158" font-size="11.5" font-weight="600" fill="#0f172a">B' = (−0.357, 2.766)</text>
+  <text x="618" y="176" font-size="11.5" font-weight="600" fill="#0f172a">C' = (−1.123, 3.409)</text>
+  <text x="618" y="194" font-size="11.5" font-weight="600" fill="#0f172a">D' = (−1.766, 2.643)</text>
+
+  <rect x="602" y="232" width="296" height="168" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="750" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d4ed8">Durum (b): P'' = R·(p + t)</text>
+  <text x="618" y="282" font-size="12" fill="#334155">1. Önce t = (−1, 2)ᵀ vektörü ile ötele</text>
+  <text x="618" y="300" font-size="12" fill="#334155">2. Sonra orijin etrafında 50° döndür</text>
+  <text x="618" y="326" font-size="11.5" font-weight="600" fill="#0f172a">A'' = (−2.175, 0.520)</text>
+  <text x="618" y="344" font-size="11.5" font-weight="600" fill="#0f172a">B'' = (−1.532, 1.286)</text>
+  <text x="618" y="362" font-size="11.5" font-weight="600" fill="#0f172a">C'' = (−2.298, 1.929)</text>
+  <text x="618" y="380" font-size="11.5" font-weight="600" fill="#0f172a">D'' = (−2.941, 1.163)</text>
+</svg>
