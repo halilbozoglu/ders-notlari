@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **📌 Kapsam ve İçerik Notu:**
-> * Bu çalışma notu; karmaşık sayılardan matris dönüşümlerine ve özdeğer analizine, Laplace dönüşümüyle diferansiyel denklem/sistem çözümlerinden sonsuz serilere, Fourier serileri ve Parseval güç teoreminden sürekli/ayrık Fourier dönüşümlerine (FD, AFD, Dairesel Konvolüsyon, HFD) kadar **Elektrik Mühendisliği Matematiği** müfredatının tüm konularını sıfırdan anlaşılır biçimde kapsayan eksiksiz konu anlatımı ve çözümlü örnek rehberidir.
+> * Bu çalışma notu; karmaşık sayılardan matris dönüşümlerine ve özdeğer analizine, Laplace dönüşümüyle diferansiyel denklem/sistem çözümlerinden Fourier serileri ve Parseval güç teoremine, sürekli/ayrık Fourier dönüşümlerine (FD, AFD, Dairesel Konvolüsyon, HFD) kadar **Elektrik Mühendisliği Matematiği** müfredatının tüm konularını sıfırdan anlaşılır biçimde kapsayan eksiksiz konu anlatımı ve çözümlü örnek rehberidir.
 > * İçerik; **teorik konu anlatımlarını**, **kavramsal mantığı**, **özet tabloları**, **ders içi çözümlü örnekleri (`📌 Çözümlü Örnek`)** ve son bölümdeki **bağımsız çalışma soruları ile uygulama setini** eksiksiz biçimde kapsar.
 > * **✈️ Telegram Arşivi Ek İçeriği (LMS Dışı)** çerçevesiyle işaretlenen bölüm, konu ve çözümlü örnekler; LMS sistemine yüklenen temel ders dokümanlarında yer almayıp **ek ders arşivinden ve öğrenci defterlerinden** konuyu bütünleştirmek amacıyla derlenmiştir.
 
@@ -16,12 +16,11 @@
 4. [Bölüm 4: Özdeğerler ve Özvektörler](#bölüm-4-özdeğerler-ve-özvektörler)
 5. [Bölüm 5: Laplace Dönüşümü ve Temel Özellikleri](#bölüm-5-laplace-dönüşümü-ve-temel-özellikleri)
 6. [Bölüm 6: Ters Laplace Dönüşümü, Kutup-Sıfır Analizi ve Diferansiyel Denklem Çözümleri](#bölüm-6-ters-laplace-dönüşümü-kutup-sıfır-analizi-ve-diferansiyel-denklem-çözümleri)
-7. [Bölüm 7: Sonsuz Seriler, Kuvvet Serileri, Maclaurin ve Taylor Açılımları](#bölüm-7-sonsuz-seriler-kuvvet-serileri-maclaurin-ve-taylor-açılımları)
-8. [Bölüm 8: Fourier Serileri, Simetri Özellikleri ve Parseval Teoremi](#bölüm-8-fourier-serileri-simetri-özellikleri-ve-parseval-teoremi)
-9. [Bölüm 9: Sürekli Zamanlı Fourier Dönüşümü (FD)](#bölüm-9-sürekli-zamanlı-fourier-dönüşümü-fd)
-10. [Bölüm 10: Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)](#bölüm-10-ayrık-fourier-dönüşümü-afd-dairesel-konvolüsyon-ve-hızlı-fourier-dönüşümü-hfd)
-11. [Bölüm 11: Hızlı Başvuru Formül ve Kavram Özeti](#bölüm-11-hızlı-başvuru-formül-ve-kavram-özeti)
-12. [Bölüm 12: Çalışma Soruları ve Uygulama Seti](#bölüm-12-çalışma-soruları-ve-uygulama-seti)
+7. [Bölüm 7: Fourier Serileri, Simetri Özellikleri ve Parseval Teoremi](#bölüm-7-fourier-serileri-simetri-özellikleri-ve-parseval-teoremi)
+8. [Bölüm 8: Sürekli Zamanlı Fourier Dönüşümü (FD)](#bölüm-8-sürekli-zamanlı-fourier-dönüşümü-fd)
+9. [Bölüm 9: Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)](#bölüm-9-ayrık-fourier-dönüşümü-afd-dairesel-konvolüsyon-ve-hızlı-fourier-dönüşümü-hfd)
+10. [Bölüm 10: Hızlı Başvuru Formül ve Kavram Özeti](#bölüm-10-hızlı-başvuru-formül-ve-kavram-özeti)
+11. [Bölüm 11: Çalışma Soruları ve Uygulama Seti](#bölüm-11-çalışma-soruları-ve-uygulama-seti)
 
 ---
 
@@ -677,91 +676,9 @@ Kuplajlı endüktörler ($L_1 i_1' + M i_2' + R_1 i_1 = E$, $\;L_2 i_2' + M i_1'
 
 ---
 
-## Bölüm 7: Sonsuz Seriler, Kuvvet Serileri, Maclaurin ve Taylor Açılımları
+## Bölüm 7: Fourier Serileri, Simetri Özellikleri ve Parseval Teoremi
 
-### 7.1. Seri Kavramı, Genel Terim ve Kısmi Toplamlar
-
-Bir kurala bağlı sayı dizisinin terimlerinin toplamına **seri** denir. Terim sayısı sonlu ise **sonlu seri**, sonsuz ise **sonsuz seri** adını alır:
-$$u_1 + u_2 + \cdots + u_n + \cdots = \sum_{n=1}^{\infty} u_n$$
-Burada $u_n$ serinin **genel terimi**dir. Serinin ilk $n$ teriminin toplamına **$n$'inci kısmi toplam ($s_n$)** denir:
-$$s_n = u_1 + u_2 + \cdots + u_n = \sum_{k=1}^{n} u_k$$
-
-* **Yakınsaklık Kriteri:** $\displaystyle\lim_{n\to\infty} s_n = s$ sonlu bir gerçel sayı olarak mevcutsa seri **yakınsaktır** ve $s$ değerine serinin toplamı denir. Limit sonsuza gidiyor veya salınıyorsa seri **ıraksaktır**.
-
-> **📌 Çözümlü Örnek 7.1 (LMS): Genel Terim Bulma ve Kısmi Toplamlarla Yakınsaklık**
->
-> * **1. Genel terim:** $\dfrac{3}{1\cdot 2} + \dfrac{4}{2\cdot 3} + \dfrac{5}{3\cdot 4} + \cdots \implies u_n = \dfrac{n+2}{n(n+1)}$ ($n \ge 1$).
-> * **2. Genel terim:** $\dfrac{1}{2} + \dfrac{3}{4} + \dfrac{5}{6} + \cdots \implies u_n = \dfrac{2n-1}{2n}$ ($n \ge 1$).
-> * **3. Geometrik Seri:** $1 + \dfrac{1}{2} + \dfrac{1}{4} + \cdots + \dfrac{1}{2^{n-1}} + \cdots$ için ortak çarpan $r = \dfrac{1}{2}$'dir.
->   $$s_n = \frac{1 - (1/2)^n}{1 - 1/2} = 2 - \frac{2}{2^n} \implies \lim_{n\to\infty} s_n = 2 \quad (\text{yakınsak, toplam } s = 2)$$
-> * **4. Doğal Sayılar Toplamı:** $1 + 2 + 3 + \cdots + n + \cdots \implies s_n = \dfrac{n(n+1)}{2} \implies \lim_{n\to\infty} s_n = \infty$ (**ıraksak**).
-> * **5. Salınan Seri:** $1 - 1 + 1 - 1 + \cdots \implies n$ çift ise $s_n = 0$, tek ise $s_n = 1$; limit mevcut olmadığından **ıraksaktır**.
-
----
-
-### 7.2. Pozitif Terimli Seriler ve D'Alembert Oran Kuralı
-
-Her seri için $s_n$ kısmi toplamını kapalı formda bulmak mümkün değildir. Pozitif terimli $\sum u_n$ serileri için **D'Alembert Oran Kuralı** pratik bir test sunar:
-
-$$\lim_{n\to\infty} \frac{u_{n+1}}{u_n} = R \implies \begin{cases} R < 1 & \text{seri yakınsaktır} \\ R > 1 & \text{seri ıraksaktır} \\ R = 1 & \text{karar verilemez (test sonuçsuzdur)} \end{cases}$$
-
-> **📌 Çözümlü Örnek 7.2 (LMS): D'Alembert Oran Kuralı Uygulamaları**
->
-> * **1)** $\displaystyle\sum_{n=1}^{\infty} \frac{n}{2^n}$ için:
->   $$R = \lim_{n\to\infty} \frac{n+1}{2^{n+1}} \cdot \frac{2^n}{n} = \lim_{n\to\infty} \frac{1}{2}\cdot\frac{n+1}{n} = \frac{1}{2} < 1 \implies \textbf{yakınsaktır.}$$
-> * **2)** $1 + \dfrac{1}{10} + \dfrac{1\cdot 2}{10^2} + \dfrac{1\cdot 2\cdot 3}{10^3} + \cdots$ serisinde genel terim $u_n = \dfrac{n!}{10^n}$ ($n \ge 0$)'dir:
->   $$R = \lim_{n\to\infty} \frac{(n+1)!}{10^{n+1}} \cdot \frac{10^n}{n!} = \lim_{n\to\infty} \frac{n+1}{10} = \infty > 1 \implies \textbf{ıraksaktır.}$$
-
----
-
-### 7.3. Kuvvet Serileri, Yakınsaklık Yarıçapı ve Aralığı
-
-Değişken $x$'in kuvvetlerini içeren serilere **kuvvet serileri** denir:
-$$\sum_{n=0}^{\infty} c_n x^n \qquad \text{veya} \qquad \sum_{n=0}^{\infty} c_n (x - a)^n$$
-$L = \lim_{n\to\infty}\left|\frac{c_{n+1}}{c_n}\right|$ olmak üzere mutlak D'Alembert oran kuralı uygulandığında $\displaystyle\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right| = L|x-a| < 1 \iff |x-a| < \frac{1}{L}$ bulunur. $r = \frac{1}{L}$ sayısına **yakınsaklık yarıçapı**, $(a-r,\; a+r)$ aralığına ise **yakınsaklık aralığı** denir ($a=0$ için $(-1/L,\; 1/L)$). Uç noktalarda ($x = a \pm r$) test $1$ verdiğinden bu noktalar **ayrıca test edilmelidir**.
-
-> **📌 Çözümlü Örnek 7.3 (LMS): Kuvvet Serilerinde Yakınsaklık Aralığı**
->
-> * **1)** $\displaystyle\sum_{n=1}^{\infty} \frac{x^n}{n}$ serisinin yakınsaklık aralığı:
->   $$\lim_{n\to\infty}\left|\frac{x^{n+1}}{n+1}\cdot\frac{n}{x^n}\right| = |x| < 1 \implies -1 < x < 1$$
->   Uç noktalar: $x = 1$ için $1 + \frac{1}{2} + \frac{1}{3} + \cdots$ (harmonik seri, **ıraksak**); $x = -1$ için $-1 + \frac{1}{2} - \frac{1}{3} + \frac{1}{4} - \cdots$ (alterne harmonik seri; Leibniz testine göre **yakınsak**). Dolayısıyla kesin yakınsaklık aralığı $-1 \le x < 1$'dir (açık aralıkta $-1 < x < 1$ garantidir).
-> * **2)** $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n (x+1)^n}{2^n \cdot n^2}$ serisinin yakınsaklık aralığı:
->   $$\lim_{n\to\infty}\left|\frac{(x+1)^{n+1}}{2^{n+1}(n+1)^2}\cdot\frac{2^n n^2}{(x+1)^n}\right| = \frac{1}{2}|x+1| < 1 \implies -2 < x+1 < 2$$
->   Uç noktalar: $x+1 = -2$ için $\sum \frac{1}{n^2}$ ($p=2 > 1$, **yakınsak**); $x+1 = 2$ için $\sum \frac{(-1)^n}{n^2}$ (mutlak **yakınsak**).
->   Sonuç: $-2 \le x+1 \le 2 \implies \mathbf{-3 \le x \le 1}$.
-
----
-
-### 7.4. Maclaurin ve Taylor Serileri
-
-Bir $f(x)$ fonksiyonu ve tüm mertebeden türevleri $x = a$ noktasında tanımlı ve sürekli ise, $f(x)$ fonksiyonu $(x-a)$ kuvvetlerine göre **Taylor Serisine** açılabilir ($a = 0$ özel durumu **Maclaurin Serisidir**):
-
-$$\textbf{Taylor Serisi: } f(x) = f(a) + \frac{x-a}{1!}f'(a) + \frac{(x-a)^2}{2!}f''(a) + \cdots + \frac{(x-a)^n}{n!}f^{(n)}(a) + \cdots$$
-$$\textbf{Maclaurin Serisi }(a=0)\textbf{: } f(x) = f(0) + \frac{x}{1!}f'(0) + \frac{x^2}{2!}f''(0) + \cdots + \frac{x^n}{n!}f^{(n)}(0) + \cdots$$
-$$\textbf{Artım Formu }(x = a+h)\textbf{: } f(a+h) = f(a) + \frac{h}{1!}f'(a) + \frac{h^2}{2!}f''(a) + \cdots$$
-
-| Fonksiyon | Maclaurin / Taylor Açılımı | Geçerlilik Aralığı |
-| :--- | :--- | :--- |
-| **$e^x$** | $1 + \dfrac{x}{1!} + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots$ ($x=1 \implies e = \sum_{n=0}^{\infty} \frac{1}{n!}$) | Tüm $x \in \mathbb{R}$ |
-| **$\sin x$** | $x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots + \dfrac{(-1)^{n-1}x^{2n-1}}{(2n-1)!} + \cdots$ | Tüm $x \in \mathbb{R}$ |
-| **$\cos x$** | $1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots + \dfrac{(-1)^n x^{2n}}{(2n)!} + \cdots$ | Tüm $x \in \mathbb{R}$ |
-| **$\ln x$ ($x=1$ etrafında)** | $(x-1) - \dfrac{(x-1)^2}{2} + \dfrac{(x-1)^3}{3} - \dfrac{(x-1)^4}{4} + \cdots$ | $0 < x \le 2$ |
-| **$e^x$ ($x=2$ etrafında)** | $e^2\left[1 + \dfrac{x-2}{1!} + \dfrac{(x-2)^2}{2!} + \dfrac{(x-2)^3}{3!} + \cdots\right]$ | Tüm $x \in \mathbb{R}$ |
-
-> **📌 Çözümlü Örnek 7.4 (LMS): Taylor Serisi ile Yaklaşık Hesap ($\sin 61^\circ$)**
->
-> $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$ bilgisiyle $\sin 61^\circ$ değerini Taylor serisi yardımıyla yaklaşık olarak hesaplayınız.
->
-> **Çözüm:** $a = 60^\circ = \frac{\pi}{3}\text{ rad}$ ve $h = 1^\circ = \frac{\pi}{180}\text{ rad}$ alınır ($f(x) = \sin x$):
-> * $f(a) = \sin 60^\circ = \frac{\sqrt{3}}{2}$, $\;f'(a) = \cos 60^\circ = \frac{1}{2}$, $\;f''(a) = -\frac{\sqrt{3}}{2}$, $\;f'''(a) = -\frac{1}{2}$.
-> $$\sin 61^\circ \approx \frac{\sqrt{3}}{2} + \frac{\pi}{180}\cdot\frac{1}{2} - \frac{1}{2!}\left(\frac{\pi}{180}\right)^2\frac{\sqrt{3}}{2} - \frac{1}{3!}\left(\frac{\pi}{180}\right)^3\frac{1}{2}$$
-> $$\approx 0{,}8660 + 0{,}00873 - 0{,}00013 - \cdots \approx \mathbf{0{,}8746}$$
-
----
-
-## Bölüm 8: Fourier Serileri, Simetri Özellikleri ve Parseval Teoremi
-
-### 8.1. Harmonik Yaklaşım, Periyodik İşaretler ve Tek/Çift Simetri
+### 7.1. Harmonik Yaklaşım, Periyodik İşaretler ve Tek/Çift Simetri
 
 Taylor ve Maclaurin serileri sürekli ve her mertebeden türevlenebilir fonksiyonlar gerektirirken, **Fourier Serilerinin en büyük mühendislik avantajı** hem **sürekli** hem de ani zıplamalar/kesmeler içeren **süreksiz (parçalı düzgün)** periyodik sinyallere (kare dalga, testere dişi, doğrultulmuş akım/gerilim, akustik dalga) uygulanabilmesidir. Bir karmaşık dalga biçimini temel frekans ve onun tam katlarındaki sinüzoidal bileşenlerin toplamı olarak görmek (tıpkı bir müzik akorundaki tekil notaları ve ses şiddetlerini ayırmak gibi), bir devrenin her harmoniğe nasıl tepki vereceğini öngörmeyi sağlar.
 
@@ -773,7 +690,7 @@ Taylor ve Maclaurin serileri sürekli ve her mertebeden türevlenebilir fonksiyo
 
 ---
 
-### 8.2. Fourier Katsayıları, Genlik-Faz Formu, Dirichlet Yakınsaması ve Gibbs Olayı
+### 7.2. Fourier Katsayıları, Genlik-Faz Formu, Dirichlet Yakınsaması ve Gibbs Olayı
 
 Periyodu $2\pi$ olan (veya $2\pi$ genişliğindeki bir aralıkta tanımlanıp dışarıda periyodik tekrarlanan) $f(x)$ fonksiyonunun trigonometrik Fourier serisi:
 
@@ -796,11 +713,11 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 ---
 
-### 8.3. Temel 2π Periyotlu Çözümlü Örnekler ve Önemli Trigonometrik İpuçları
+### 7.3. Temel 2π Periyotlu Çözümlü Örnekler ve Önemli Trigonometrik İpuçları
 
 İntegrallerde sık kullanılan tam sayı $n$ değerleri: $\sin(n\pi) = 0$, $\;\cos(n\pi) = (-1)^n$, $\;\cos(2n\pi) = 1$.
 
-> **📌 Çözümlü Örnek 8.1 (LMS): İki Seviyeli Kare Dalga ve Nokta Nokta Toplam**
+> **📌 Çözümlü Örnek 7.1 (LMS): İki Seviyeli Kare Dalga ve Nokta Nokta Toplam**
 >
 > $f(x) = \begin{cases} -k, & -\pi < x < 0 \\ +k, & 0 < x < \pi \end{cases}$ ($2\pi$ periyotlu) fonksiyonunu Fourier serisine açınız ($k = 1$ ve $k = \pi$ durumlarını inceleyiniz).
 >
@@ -814,7 +731,7 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 ![Fourier Serisi Uygulamalarında Tipik Periyodik Dalga Şekilleri](images/b8_dalga_sekilleri_fs.svg)
 
-> **📌 Çözümlü Örnek 8.2 (LMS): Parçalı Rampa Fonksiyonu, Harmonik Fazı ve Sayısal Seri Toplamı**
+> **📌 Çözümlü Örnek 7.2 (LMS): Parçalı Rampa Fonksiyonu, Harmonik Fazı ve Sayısal Seri Toplamı**
 >
 > $2\pi$ periyotlu $f(x) = \begin{cases} x, & 0 < x < \pi \\ 0, & \pi < x < 2\pi \end{cases}$ fonksiyonu için:
 > (a) Fourier serisini bulunuz, (b) $x = \pi$ noktasındaki seri toplamını belirleyiniz, (c) 3. harmoniğin genlik ve faz açısını bulunuz, (d) $x = 0$ yazarak $\frac{\pi^2}{8}$ toplamını elde ediniz.
@@ -835,12 +752,12 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 >   $$\theta^2 = \frac{4\pi^2}{3} + 4\left(\cos\theta + \frac{\cos 2\theta}{2^2} + \frac{\cos 3\theta}{3^2} + \cdots\right) - 4\pi\left(\sin\theta + \frac{\sin 2\theta}{2} + \frac{\sin 3\theta}{3} + \cdots\right)$$
 >   $\theta = \pi$ yazılırsa $\dfrac{\pi^2}{12} = 1 - \dfrac{1}{2^2} + \dfrac{1}{3^2} - \dfrac{1}{4^2} + \cdots$ elde edilir.
 
-<!-- LMS_EXTRA_START: Bölüm 8.3b — Doğrultulmuş Sinüs Dalgası ve Testere Dişi Örnekleri (Ek Arşiv) -->
+<!-- LMS_EXTRA_START: Bölüm 7.3b — Doğrultulmuş Sinüs Dalgası ve Testere Dişi Örnekleri (Ek Arşiv) -->
 
 > [!EXTRA]
 > **Kaynak Notu:** Tam dalga doğrultulmuş sinüs ve $f(x)=2x$ testere dişi örnekleri **ek ders arşivinden** derlenmiştir.
 
-> **📌 Çözümlü Örnek 8.3: Tam Dalga Doğrultulmuş Sinüs Dalgası ($i(\theta) = 5\sin(\theta/2)$)**
+> **📌 Çözümlü Örnek 7.3: Tam Dalga Doğrultulmuş Sinüs Dalgası ($i(\theta) = 5\sin(\theta/2)$)**
 >
 > $0 < \theta < 2\pi$ aralığında $i(\theta) = 5\sin(\theta/2)$ olan $2\pi$ periyotlu doğrultulmuş akımın Fourier serisini bulunuz.
 >
@@ -852,23 +769,23 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 > 3. $\sin A \sin B = -\frac{1}{2}[\cos(A+B)-\cos(A-B)]$ özdeşliğinden tüm $n$'ler için $b_n = 0$ çıkar (grafik $y$-eksenine göre çifttir).
 >    $$i(\theta) = \frac{20}{\pi}\left(\frac{1}{2} - \frac{1}{1\cdot 3}\cos\theta - \frac{1}{3\cdot 5}\cos 2\theta - \frac{1}{5\cdot 7}\cos 3\theta - \cdots\right)$$
 
-> **📌 Çözümlü Örnek 8.4: Periyodik Olmayan $f(x) = 2x$ Fonksiyonunun $(-\pi, \pi)$ Açılımı**
+> **📌 Çözümlü Örnek 7.4: Periyodik Olmayan $f(x) = 2x$ Fonksiyonunun $(-\pi, \pi)$ Açılımı**
 >
 > Tek fonksiyon olduğundan $a_0 = a_n = 0$'dır. Kısmi integrasyonla:
 > $$b_n = \frac{2}{\pi}\int_0^\pi 2x\sin(nx)\,dx = -\frac{4}{n}\cos(n\pi) \implies f(x) = 4\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \frac{\sin 4x}{4} + \cdots\right) \quad (-\pi < x < \pi)$$
 
-<!-- LMS_EXTRA_END: Bölüm 8.3b — Doğrultulmuş Sinüs Dalgası ve Testere Dişi Örnekleri (Ek Arşiv) -->
+<!-- LMS_EXTRA_END: Bölüm 7.3b — Doğrultulmuş Sinüs Dalgası ve Testere Dişi Örnekleri (Ek Arşiv) -->
 
 ---
 
-### 8.4. Simetri Kısayolları ve Yarım Aralık Açılımları
+### 7.4. Simetri Kısayolları ve Yarım Aralık Açılımları
 
 | Simetri / Uzatma Türü | Sıfırlanan Katsayılar | İntegral Kısayolları ($T = 2L$; $2\pi$ periyot için $L = \pi$) |
 | :--- | :--- | :--- |
 | **Çift Fonksiyon / Fourier Kosinüs Serisi** | $b_n = 0$ | $a_0^{\text{ort}} = \dfrac{1}{L}\displaystyle\int_0^L f(x)\,dx$, $\quad a_n = \dfrac{2}{L}\displaystyle\int_0^L f(x)\cos\left(\dfrac{n\pi x}{L}\right)dx$ |
 | **Tek Fonksiyon / Fourier Sinüs Serisi** | $a_0 = 0,\; a_n = 0$ | $b_n = \dfrac{2}{L}\displaystyle\int_0^L f(x)\sin\left(\dfrac{n\pi x}{L}\right)dx$ |
 
-> **📌 Çözümlü Örnek 8.5 (LMS): Çift/Tek Simetri ve Yarım Aralık Açılımları (4 Örnek)**
+> **📌 Çözümlü Örnek 7.5 (LMS): Çift/Tek Simetri ve Yarım Aralık Açılımları (4 Örnek)**
 >
 > * **a) Çift Kare Dalga:** $f(x) = 2$ ($|x| < \pi/2$), $f(x) = -2$ ($\pi/2 < |x| < \pi$). Çift olduğundan $b_n = 0$; $a_0 = 0$, $a_n = \frac{8}{\pi n}\sin\left(\frac{n\pi}{2}\right)$:
 >   $$f(x) = \frac{8}{\pi}\left(\cos x - \frac{\cos 3x}{3} + \frac{\cos 5x}{5} - \frac{\cos 7x}{7} + \cdots\right)$$
@@ -882,13 +799,13 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 ---
 
-### 8.5. Keyfi Periyot (L veya T₀) ve Üstel (Kompleks) Fourier Serisi
+### 7.5. Keyfi Periyot (L veya T₀) ve Üstel (Kompleks) Fourier Serisi
 
 * **Keyfi Periyot ($L$):** Periyodu $2\pi$ yerine $L$ olan bir fonksiyon için açısal frekans $\frac{2\pi}{L}$ olur:
   $$f(x) = a_0 + \sum_{n=1}^{\infty}\left[a_n\cos\left(\frac{2\pi n x}{L}\right) + b_n\sin\left(\frac{2\pi n x}{L}\right)\right]$$
   $$a_0 = \frac{1}{L}\int_{-L/2}^{L/2} f(x)\,dx, \qquad a_n = \frac{2}{L}\int_{-L/2}^{L/2} f(x)\cos\left(\frac{2\pi n x}{L}\right)dx, \qquad b_n = \frac{2}{L}\int_{-L/2}^{L/2} f(x)\sin\left(\frac{2\pi n x}{L}\right)dx$$
 
-> **📌 Çözümlü Örnek 8.6 (LMS): Keyfi Periyotlu Gerilim ve Testere Dişi Sinyalleri**
+> **📌 Çözümlü Örnek 7.6 (LMS): Keyfi Periyotlu Gerilim ve Testere Dişi Sinyalleri**
 >
 > * **a) $L = 8\text{ ms}$ Periyotlu Kare Dalga Gerilimi:** $V(t) = 0$ ($-4 < t < 0$), $V(t) = 10\text{ V}$ ($0 < t < 4\text{ ms}$).
 >   $a_0 = \frac{1}{8}\int_0^4 10\,dt = 5\text{ V}$, $a_n = 0$, $b_n = \frac{1}{4}\int_0^4 10\sin\left(\frac{n\pi t}{4}\right)dt = \frac{10}{n\pi}[1 - (-1)^n]$:
@@ -904,7 +821,7 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 ---
 
-### 8.6. Parseval Teoremi ile Sinyal Gücü ve Seri Toplamları
+### 7.6. Parseval Teoremi ile Sinyal Gücü ve Seri Toplamları
 
 Elektrik mühendisliğinde periyodik bir $x(t)$ sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde de frekans domeninde de (harmoniklerin kareleri toplamı) **bire bir aynıdır** ($c_n \equiv X_n$):
 
@@ -912,7 +829,7 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 
 ![Parseval Teoremi: 10 V Kare Dalganın Harmonik Güç Dağılımı](images/b8_parseval_harmonik_guc.svg)
 
-> **📌 Çözümlü Örnek 8.7 (LMS): Parseval Teoremi ile Harmonik Güç Oranı**
+> **📌 Çözümlü Örnek 7.7 (LMS): Parseval Teoremi ile Harmonik Güç Oranı**
 >
 > Genliği $V_0 = 10\text{ V}$ olan simetrik kare dalga ($+10\text{ V}$ ve $-10\text{ V}$) $1\,\Omega$ yüke uygulanıyor. İlk üç tek harmoniğin ($n=1, 3, 5$) taşıdığı gücün toplam güce oranını (%) bulunuz.
 >
@@ -924,7 +841,7 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 >   * $P_5 = \frac{1}{2}(40/(5\pi))^2 \approx 3{,}24\text{ W}$
 > * **Oran:** $P_{\{1,3,5\}} = 81{,}06 + 9{,}01 + 3{,}24 = 93{,}31\text{ W} \implies \text{Oran} = \dfrac{93{,}31}{100} \times 100 = \mathbf{\%93{,}31}$.
 
-> **📌 Çözümlü Örnek 8.8 (LMS): Testere Dişi Sinyalinde Parseval ile $\sum_{n=1}^{\infty} \frac{1}{n^2}$ İspatı**
+> **📌 Çözümlü Örnek 7.8 (LMS): Testere Dişi Sinyalinde Parseval ile $\sum_{n=1}^{\infty} \frac{1}{n^2}$ İspatı**
 >
 > $2\pi$ periyotlu ve $(-\pi, \pi)$ aralığında $i(t) = t\text{ A}$ testere dişi akım sinyali veriliyor.
 >
@@ -938,9 +855,9 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 
 ---
 
-## Bölüm 9: Sürekli Zamanlı Fourier Dönüşümü (FD)
+## Bölüm 8: Sürekli Zamanlı Fourier Dönüşümü (FD)
 
-### 9.1. Fourier Dönüşümünün Tanımı ve Temel Dönüşüm Çiftleri
+### 8.1. Fourier Dönüşümünün Tanımı ve Temel Dönüşüm Çiftleri
 
 Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller için geçerlidir. Bir sinyal **periyodik değilse** ve tüm $(-\infty, \infty)$ zaman ekseninde tanımlıysa ($T_0 \to \infty$ limiti), ayrık harmonik katsayılar sürekli bir frekans fonksiyonu olan **Fourier Dönüşümüne (FD)** dönüşür. $X(f)$ genellikle karmaşıktır; genliği ve fazı, işaretin her frekanstaki bileşeninin büyüklüğünü ve faz açısını temsil eder. Elektrik mühendisliğinde $X(f)$, güç spektrumundan ayırt edilmek için zaman zaman **gerilim spektrumu (tayf)** olarak da adlandırılır.
 
@@ -952,20 +869,20 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 
 ![Temel Fourier Dönüşümü Çiftleri: Dikdörtgen Darbe ve Dürtü](images/b9_rect_sinc_delta.svg)
 
-> **📌 Çözümlü Örnek 9.1 (LMS): Dikdörtgen Darbe $\Pi(t) \Longleftrightarrow \operatorname{sinc}(f)$**
+> **📌 Çözümlü Örnek 8.1 (LMS): Dikdörtgen Darbe $\Pi(t) \Longleftrightarrow \operatorname{sinc}(f)$**
 >
 > $t \in \left[-\frac{1}{2}, \frac{1}{2}\right]$ aralığında $x(t) = 1$, dışında $0$ olan birim dikdörtgen darbe işaretinin Fourier dönüşümünü bulunuz.
 >
 > **Çözüm:**
 > $$\mathcal{F}\{x(t)\} = \int_{-1/2}^{1/2} 1 \cdot e^{-j2\pi f t}\,dt = \left[\frac{e^{-j2\pi f t}}{-j2\pi f}\right]_{-1/2}^{1/2} = \frac{e^{-j\pi f} - e^{j\pi f}}{-j2\pi f} = \frac{e^{j\pi f} - e^{-j\pi f}}{j2\pi f} = \frac{\sin(\pi f)}{\pi f} = \operatorname{sinc}(f)$$
 
-> **📌 Çözümlü Örnek 9.2 (LMS): Birim Dürtü Fonksiyonu $\delta(t) \Longleftrightarrow 1$**
+> **📌 Çözümlü Örnek 8.2 (LMS): Birim Dürtü Fonksiyonu $\delta(t) \Longleftrightarrow 1$**
 >
 > $\delta(t)$ dürtü (impuls) fonksiyonunun eleme (sifting) özelliği kullanılırsa:
 > $$\mathcal{F}\{\delta(t)\} = \int_{-\infty}^{\infty} \delta(t)\,e^{-j2\pi f t}\,dt = e^{0} = 1$$
 > Benzer şekilde $\int_{-\infty}^{\infty} \delta(f)\,e^{j2\pi f t}\,df = 1$ sağlanır. **Fiziksel Yorum:** Bir dürtü sinyalinin tayfında **birim genlik** ve **sıfır faz** ile **tüm frekanslar** eşit ağırlıkta mevcuttur.
 
-> **📌 Çözümlü Örnek 9.3 (LMS): Signum (İşaret) Fonksiyonu $\operatorname{sgn}(t) \Longleftrightarrow \frac{1}{j\pi f}$**
+> **📌 Çözümlü Örnek 8.3 (LMS): Signum (İşaret) Fonksiyonu $\operatorname{sgn}(t) \Longleftrightarrow \frac{1}{j\pi f}$**
 >
 > $t > 0$ için $+1$, $t < 0$ için $-1$ olan $\operatorname{sgn}(t)$ işaretinin Fourier dönüşümünü limit yaklaşımıyla bulunuz.
 >
@@ -979,12 +896,12 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 9.2 — Hermitik Simetri, Bant Genişliği ve Fourier Dönüşümünün 11 Temel Özelliği (Ek Arşiv) -->
+<!-- LMS_EXTRA_START: Bölüm 8.2 — Hermitik Simetri, Bant Genişliği ve Fourier Dönüşümünün 11 Temel Özelliği (Ek Arşiv) -->
 
 > [!EXTRA]
 > **Kaynak Notu:** Sürekli zamanlı Fourier dönüşümünün Hermitik simetrisi, bant genişliği tanımı, 11 temel özelliği ve 8 çözümlü örneği **ek ders arşivinden** derlenmiştir.
 
-### 9.2. Hermitik Simetri, Bant Genişliği ve FD'nin 11 Temel Özelliği
+### 8.2. Hermitik Simetri, Bant Genişliği ve FD'nin 11 Temel Özelliği
 
 * **Hermitik Simetri (Gerçel Sinyaller İçin):** $x(t) \in \mathbb{R}$ ise $X(-f) = X^*(f)$ sağlanır; yani $\operatorname{Re}[X(f)]$ ve $|X(f)|$ **çift**, $\operatorname{Im}[X(f)]$ ve $\angle X(f)$ **tek** fonksiyonlardır.
 * **İşaret Bant Genişliği ($BW$):** Pozitif frekans ekseninde sinyalin içerdiği en yüksek ve en düşük frekans arasındaki farktır: $BW = W_{\max} - W_{\min}$.
@@ -1005,7 +922,7 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 
 ![Modülasyon Özelliği ve Tayfın Kayması (Ek Arşiv)](images/b9_modulasyon_tayfi.svg)
 
-> **📌 Çözümlü Örnek 9.4: FD Özellikleri ile 8 Örnek Uygulaması**
+> **📌 Çözümlü Örnek 8.4: FD Özellikleri ile 8 Örnek Uygulaması**
 >
 > 1. **Birim Basamak ($u(t)$):** $u(t) = \frac{1}{2} + \frac{1}{2}\operatorname{sgn}(t)$ olduğundan doğrusallıkla:
 >    $$\mathcal{F}\{u(t)\} = \frac{1}{2}\delta(f) + \frac{1}{j2\pi f}$$
@@ -1020,18 +937,18 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 > 8. **Kesilmiş Kosinüs Darbesi:** $|t| \le \frac{1}{2}$ için $x(t) = \cos(\pi t)$, dışında $0$ ise $x(t) = \Pi(t)\cos(2\pi \cdot \frac{1}{2} t)$ olur ($f_0 = \frac{1}{2}$):
 >    $$\mathcal{F}\{\Pi(t)\cos(\pi t)\} = \frac{1}{2}\operatorname{sinc}\!\left(f - \frac{1}{2}\right) + \frac{1}{2}\operatorname{sinc}\!\left(f + \frac{1}{2}\right)$$
 
-<!-- LMS_EXTRA_END: Bölüm 9.2 — Hermitik Simetri, Bant Genişliği ve Fourier Dönüşümünün 11 Temel Özelliği (Ek Arşiv) -->
+<!-- LMS_EXTRA_END: Bölüm 8.2 — Hermitik Simetri, Bant Genişliği ve Fourier Dönüşümünün 11 Temel Özelliği (Ek Arşiv) -->
 
 ---
 
-## Bölüm 10: Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)
+## Bölüm 9: Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)
 
-<!-- LMS_EXTRA_START: Bölüm 10.1 — Ayrık Fourier Dönüşümü (AFD / DFT) ve Temel Özellikleri (Ek Arşiv) -->
+<!-- LMS_EXTRA_START: Bölüm 9.1 — Ayrık Fourier Dönüşümü (AFD / DFT) ve Temel Özellikleri (Ek Arşiv) -->
 
 > [!EXTRA]
-> **Kaynak Notu:** AFD (DFT) ve Ters AFD tanımları, 3-noktalı AFD örneği ve AFD özellikleri **ek ders arşivinden** derlenmiştir. (Dairesel konvolüsyon LMS örnekleri 10.2 alt bölümünde LMS ana metni olarak yer almaktadır.)
+> **Kaynak Notu:** AFD (DFT) ve Ters AFD tanımları, 3-noktalı AFD örneği ve AFD özellikleri **ek ders arşivinden** derlenmiştir. (Dairesel konvolüsyon LMS örnekleri 9.2 alt bölümünde LMS ana metni olarak yer almaktadır.)
 
-### 10.1. Ayrık Fourier Dönüşümü (AFD / DFT) ve Özellikleri
+### 9.1. Ayrık Fourier Dönüşümü (AFD / DFT) ve Özellikleri
 
 Dijital sinyal işlemede sonlu uzunlukta ($N$ örnekli) bir ayrık zamanlı $x[n]$ dizisinin frekans bileşenlerini ($N$ adet eşit aralıklı ayrık frekans noktasında) hesaplamak için **Ayrık Fourier Dönüşümü (AFD / DFT)** kullanılır:
 
@@ -1044,7 +961,7 @@ $$\textbf{Ters AFD (IDFT): } x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{+j\frac
   * **Çifteşlik:** $x[n] \xleftrightarrow{\text{AFD}} X[k] \implies X[n] \xleftrightarrow{\text{AFD}} N\,x[(-k)_{\bmod N}]$.
   * **Dairesel Konvolüsyon:** $x_3[n] = \displaystyle\sum_{m=0}^{N-1} x_1[m]\,x_2[(n - m)_{\bmod N}] \xleftrightarrow{\text{AFD}} X_3[k] = X_1[k]\cdot X_2[k]$.
 
-> **📌 Çözümlü Örnek 10.1: 3-Noktalı AFD ve Genlik–Faz Spektrumları**
+> **📌 Çözümlü Örnek 9.1: 3-Noktalı AFD ve Genlik–Faz Spektrumları**
 >
 > $x[n] = [2,\; 3,\; 1]$ ($N = 3$) dizisinin AFD'sini ($X[k]$) hesaplayarak genlik ($|X[k]|$) ve faz ($\angle X[k]$) spektrumlarını belirleyiniz.
 >
@@ -1057,11 +974,11 @@ $$\textbf{Ters AFD (IDFT): } x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{+j\frac
 
 ![3-Noktalı AFD ve Genlik/Faz Spektrumları (Ek Arşiv)](images/b10_afd_3nokta_spektrum.svg)
 
-<!-- LMS_EXTRA_END: Bölüm 10.1 — Ayrık Fourier Dönüşümü (AFD / DFT) ve Temel Özellikleri (Ek Arşiv) -->
+<!-- LMS_EXTRA_END: Bölüm 9.1 — Ayrık Fourier Dönüşümü (AFD / DFT) ve Temel Özellikleri (Ek Arşiv) -->
 
 ---
 
-### 10.2. Dairesel Konvolüsyon: Eş Merkezli Çemberler Yöntemi ve Frekans Doğrulaması
+### 9.2. Dairesel Konvolüsyon: Eş Merkezli Çemberler Yöntemi ve Frekans Doğrulaması
 
 Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona sokulmadan önce, kısa olan dizinin sonuna **sıfır eklenerek (zero-padding)** her iki dizinin uzunluğu $N = \max(N_1, N_2)$'ye eşitlenir. Zaman alanında $x_3[n] = x_1[n] \circledast_N x_2[n]$ sonucunu hatasız bulmak için **Eş Merkezli Çemberler Yöntemi** uygulanır:
 
@@ -1072,7 +989,7 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 
 ![Eş Merkezli Çemberler Yöntemiyle Dairesel Konvolüsyon](images/b10_dairesel_konvolusyon_cember.svg)
 
-> **📌 Çözümlü Örnek 10.2 (LMS): 4-Noktalı Dairesel Konvolüsyon ve $X_1[k]\cdot X_2[k]$ Doğrulaması**
+> **📌 Çözümlü Örnek 9.2 (LMS): 4-Noktalı Dairesel Konvolüsyon ve $X_1[k]\cdot X_2[k]$ Doğrulaması**
 >
 > $x_1[n] = [1,\; 0,\; 2,\; 1]$ ve $x_2[n] = [1,\; 2,\; 3,\; 4]$ ($N = 4$) için $x_3[n] = x_1[n] \circledast_4 x_2[n]$ dizisini ve AFD'si $X_3[k]$'yı iki ayrı yöntemle bulunuz.
 >
@@ -1096,7 +1013,7 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 > * Noktasal çarpım:
 >   $$X_3[k] = [4\cdot 10,\; (-1+j)(-2+j2),\; 2(-2),\; (-1-j)(-2-j2)] = [40,\; -j4,\; -4,\; j4] \;\checkmark$$
 
-> **📌 Çözümlü Örnek 10.3 (LMS): Sıfır Eklemeli Dairesel Konvolüsyon**
+> **📌 Çözümlü Örnek 9.3 (LMS): Sıfır Eklemeli Dairesel Konvolüsyon**
 >
 > $x_1[n] = [1,\; 0,\; 2,\; -1]$ ($N_1=4$) ve $x_2[n] = [0,\; 2,\; 3]$ ($N_2=3$) için $x_3$'ün AFD'sini bulunuz.
 >
@@ -1113,12 +1030,12 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 >    * Kontrol: $X_1[k] = [2,\; -1-j,\; 4,\; -1+j]$ ve $X_2[k] = [5,\; -3-j2,\; 1,\; -3+j2]$ noktasal çarpıldığında:
 >      $(-1-j)(-3-j2) = 1+j5$ ve $(-1+j)(-3+j2) = 1-j5 \implies X_3[k] = [10,\; 1+j5,\; 4,\; 1-j5] \;\checkmark$.
 
-<!-- LMS_EXTRA_START: Bölüm 10.2b ve 10.3 — Ek Konvolüsyon Örneği ve Hızlı Fourier Dönüşümü (HFD / FFT) (Ek Arşiv) -->
+<!-- LMS_EXTRA_START: Bölüm 9.2b ve 9.3 — Ek Konvolüsyon Örneği ve Hızlı Fourier Dönüşümü (HFD / FFT) (Ek Arşiv) -->
 
 > [!EXTRA]
 > **Kaynak Notu:** Aşağıdaki üçüncü dairesel konvolüsyon örneği ile **Hızlı Fourier Dönüşümü (HFD / Radix-2 DIT-FFT)** konu anlatımı ve 8-noktalı çözümlü örneği **ek ders arşivinden** derlenmiştir.
 
-> **📌 Çözümlü Örnek 10.4: Ek Dairesel Konvolüsyon Örneği ($[1,2,3,4] \circledast [1,1]$)**
+> **📌 Çözümlü Örnek 9.4: Ek Dairesel Konvolüsyon Örneği ($[1,2,3,4] \circledast [1,1]$)**
 >
 > $x_1[n] = [1,\; 2,\; 3,\; 4]$ ve $x_2[n] = [1,\; 1] \xrightarrow{\text{zero-pad}} [1,\; 1,\; 0,\; 0]$ ($N=4$) için:
 > * Çemberlerle: $x_3[0] = 5$, $x_3[1] = 3$, $x_3[2] = 5$, $x_3[3] = 7 \implies x_3[n] = [5,\; 3,\; 5,\; 7]$.
@@ -1126,7 +1043,7 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 
 ---
 
-### 10.3. Hızlı Fourier Dönüşümü (HFD / Radix-2 DIT-FFT)
+### 9.3. Hızlı Fourier Dönüşümü (HFD / Radix-2 DIT-FFT)
 
 Doğrudan $N$-noktalı AFD hesabı $N^2$ karmaşık çarpma gerektirir ($N=1024$ için bir milyonun üzerinde işlem!). **Hızlı Fourier Dönüşümü (HFD / FFT)**, **döndürme / faz faktörü (twiddle factor)** $W_N = e^{-j\frac{2\pi}{N}}$ kullanarak *"böl ve yönet"* stratejisiyle bu maliyeti $\frac{N}{2}\log_2 N$ kelebek işlemine düşürür. İki ana HFD ailesi vardır: **Zamanda Örnek Seyreltme (DIT)** ve **Frekansta Örnek Seyreltme (DIF)**; dersimizde Radix-2 DIT yöntemi kullanılır.
 
@@ -1154,7 +1071,7 @@ $$X[k] = X_1[k] + W_N^k\,X_2[k], \qquad X\!\left[k + \frac{N}{2}\right] = X_1[k]
 
 ![8-Noktalı Radix-2 DIT-HFD Bölünme ve Kelebek Birleştirme Ağacı (Ek Arşiv)](images/b10_hfd_8nokta_agaci.svg)
 
-> **📌 Çözümlü Örnek 10.5: 8-Noktalı Radix-2 DIT-HFD Uygulaması**
+> **📌 Çözümlü Örnek 9.5: 8-Noktalı Radix-2 DIT-HFD Uygulaması**
 >
 > $x[n] = [1,\; 3,\; 0,\; 2,\; 4,\; 1,\; 0,\; 2]$ ($N = 8$) dizisinin HFD'sini zamanda örnek seyreltme (DIT) yöntemiyle hesaplayınız.
 >
@@ -1173,13 +1090,13 @@ $$X[k] = X_1[k] + W_N^k\,X_2[k], \qquad X\!\left[k + \frac{N}{2}\right] = X_1[k]
 >    * $X[2] = 5 + 0(-j) = 5$, $\qquad X[6] = 5 - 0(-j) = 5$
 >    * $X[3] = -3 + 2e^{-j3\pi/4} = -3 + 2(-0{,}7071 - j0{,}7071) = -4{,}414 - j1{,}414$, $\qquad X[7] = -3 - 2e^{-j3\pi/4} = -1{,}586 + j1{,}414$
 
-<!-- LMS_EXTRA_END: Bölüm 10.2b ve 10.3 — Ek Konvolüsyon Örneği ve Hızlı Fourier Dönüşümü (HFD / FFT) (Ek Arşiv) -->
+<!-- LMS_EXTRA_END: Bölüm 9.2b ve 9.3 — Ek Konvolüsyon Örneği ve Hızlı Fourier Dönüşümü (HFD / FFT) (Ek Arşiv) -->
 
 ---
 
-## Bölüm 11: Hızlı Başvuru Formül ve Kavram Özeti
+## Bölüm 10: Hızlı Başvuru Formül ve Kavram Özeti
 
-### 11.1. Fourier Ailesi ve Dönüşüm Seçim Haritası
+### 10.1. Fourier Ailesi ve Dönüşüm Seçim Haritası
 
 ```mermaid
 flowchart TD
@@ -1193,7 +1110,7 @@ flowchart TD
     FS -->|"Sinyal Gücü / Seri Toplamı"| PAR["Parseval Teoremi: Ort. Güç = ∑|cₙ|²"]
 ```
 
-### 11.2. Tüm Bölümler İçin Temel Formül Özeti
+### 10.2. Tüm Bölümler İçin Temel Formül Özeti
 
 | Konu Alanı | Kritik Bağıntılar ve Kurallar |
 | :--- | :--- |
@@ -1203,28 +1120,27 @@ flowchart TD
 | **Özdeğer ve Özvektör** | $\mathbf{Ax} = \lambda\mathbf{x}$ ($\mathbf{x}\neq \mathbf{0}$), karakteristik denklem $\det(\mathbf{A}-\lambda\mathbf{I})=0$; $\lambda=0$ varsa $\mathbf{A}$ terslenemez. |
 | **Laplace ve Türevler** | $\mathcal{L}\{e^{at}f(t)\}=F(s-a)$; $\;\mathcal{L}\{f'\}=sF(s)-f(0)$; $\;\mathcal{L}\{f''\}=s^2F(s)-sf(0)-f'(0)$. |
 | **IVT, FVT ve Kutup-Sıfır** | $\lim_{t\to 0^+}f(t)=\lim_{s\to\infty}sF(s)$; $\;\lim_{t\to\infty}f(t)=\lim_{s\to 0}sF(s)$ ($sF(s)$ kutupları $\operatorname{Re}(s)<0$ ise); Payda kökleri = Kutup (`×`), Pay kökleri = Sıfır (`○`). |
-| **Seriler ve Taylor/Maclaurin** | D'Alembert: $\lim_{n\to\infty} \left\lvert\frac{u_{n+1}}{u_n}\right\rvert = L < 1 \implies$ yakınsak; $\;f(x)=\sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n$. |
 | **Fourier Serisi ve Parseval** | $a_0=\frac{1}{L}\int_{-L/2}^{L/2}f(x)\,dx$, $\;a_n,b_n=\frac{2}{L}\int_{-L/2}^{L/2} f(x)\cos/\sin\!\left(\frac{2\pi n x}{L}\right)dx$; Dirichlet: sıçramada ortalamaya yakınsar (~%9 Gibbs taşması); $P_{\text{ort}}=a_0^2+\frac{1}{2}\sum_{n=1}^{\infty}(a_n^2+b_n^2)=\sum_{n=-\infty}^{\infty}\lvert c_n\rvert^2$. |
 | **Sürekli FD ($f$ Domeni)** | $X(f)=\int_{-\infty}^{\infty} x(t)e^{-j2\pi ft}\,dt$; $\;\Pi(t)\leftrightarrow\operatorname{sinc}(f)$; $\;\delta(t)\leftrightarrow 1$; $\;\operatorname{sgn}(t)\leftrightarrow\frac{1}{j\pi f}$; $\;x(at)\leftrightarrow\frac{1}{\lvert a\rvert}X\!\left(\frac{f}{a}\right)$; $\;x*y\leftrightarrow XY$. |
 | **AFD, Konvolüsyon, HFD** | $X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn}$, $\;W_N=e^{-j2\pi/N}$; Dairesel konvolüsyon için kısa diziye **sıfır ekle** ($x_1$ iç CW sabit, $x_2$ dış CCW başlar ve CW döner); HFD kelebek: $X[k]=X_1[k]+W_N^k X_2[k]$, $X[k+N/2]=X_1[k]-W_N^k X_2[k]$. |
 
 ---
 
-## Bölüm 12: Çalışma Soruları ve Uygulama Seti
+## Bölüm 11: Çalışma Soruları ve Uygulama Seti
 
 > [!IMPORTANT]
 > **Bu Bölüm Nasıl Hazırlandı?**
-> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 17 kapsamlı problem (12.1–12.10)**, **14 sözel/kavramsal/yorum sorusu (12.11)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (12.12)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
+> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 16 kapsamlı problem (11.1–11.9)**, **13 sözel/kavramsal/yorum sorusu (11.10)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (11.11)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
 >
 > **Sınav Etiketi Rehberi:**
 > * **`✅ Kesin Çıkmış Soru Kalıbı`:** Geçmiş vize, final veya bütünleme sınavlarında doğrudan sorulduğu doğrulanan soru kalıpları.
 > * **`⚠️ Karma (Kesin Çıkmış + Ek Pekiştirme Şıkkı)`:** Ana gövdesi kesin çıkmış olup konuyu bütüncül pekiştirmek için ek alt şık içeren sorular.
 > * **`📘 Ek Pekiştirme / Beklenen Kalıp`:** Sınav kâğıtlarında bire bir yer almasa da müfredat kapsamında çıkması muhtemel/pekiştirici soru kalıpları.
-> * **`⭐ Birincil Kaynak`:** Ders notlarında veya alıştırmalarda açıkça ödev olarak bırakılmış ve burada tam çözümü verilen sorular (`12.12`).
+> * **`⭐ Birincil Kaynak`:** Ders notlarında veya alıştırmalarda açıkça ödev olarak bırakılmış ve burada tam çözümü verilen sorular (`11.11`).
 
 ---
 
-### 12.0. Sınav Stratejisi: Hangi Konudan Ne Tip Sorular Çıkar?
+### 11.0. Sınav Stratejisi: Hangi Konudan Ne Tip Sorular Çıkar?
 
 Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yazılı sorudan** oluşur (zaman zaman ilk 3 soru zorunlu, 4. ve 5. sorudan biri seçmeli olacak şekilde düzenlenir; süre 90–100 dakikadır). Hesap makinesinin yasak olduğu sınavlarda $\cos 45^\circ = \sin 45^\circ = 0{,}707$ gibi trigonometrik değerler sınav kâğıdında verilir. Aşağıdaki matris her konu kategorisinin sınav ağırlığını ve temel tuzağını özetler:
 
@@ -1236,7 +1152,6 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 | **Özdeğerler, Özvektörler ve Elastik Zar** | **Yüksek** | **Yüksek** | $3\times 3$ karakteristik denklem ($\lambda_1$ rasyonel + gerçel/kompleks kökler) ve seçilen özdeğer için özvektör; elastik zar temel yönleri | Bir bileşen sıfır çıkınca tüm vektörü $\mathbf{0}$ yazmak; $(a-\lambda)(b-\lambda)$ işaret hatası |
 | **İleri & Ters Laplace, Kutup-Sıfır, IVT/FVT** | **Çok Yüksek (Garanti)** | **Yüksek** | Kayma teoremi ($e^{at}\cos/\sinh$), tam kareye tamamlama, katlı/basit kök parçalı kesirler, FVT ile son değer | Katlı kökte $1/(n-1)!$ faktörünü unutmak; $\frac{k}{as-b}$'de payda katsayısını $1$ yapmamak |
 | **Laplace ile 2. Derece ODE & Eşzamanlı Sistemler** | *Genellikle Vize Dışı* | **Çok Yüksek (Garanti)** | 2. derece sabit katsayılı ODE; 1. veya 2. derece kuplajlı $(x,y)$ sistemi çözümü | $\mathcal{L}\{y''\}$ içinde başlangıç koşullarını $Y(s)$ parantezine yanlış sokmak |
-| **Sonsuz Seriler, Kuvvet & Taylor Serileri** | **Düşük** | **Düşük–Orta** | D'Alembert oran testi, yakınsaklık aralığı ve uç noktalar, Taylor yaklaşımı | Yakınsaklık aralığında uç noktaları test etmeyi unutmak |
 | **Fourier Serileri & Parseval Teoremi** | *Vize Dışı* | **Çok Yüksek** | Grafik/parçalı fonksiyondan $a_0, a_n, b_n$, ilk 3 terim veya $n$. harmonik, süreksizlik toplamı, Parseval güç oranı | "3. harmonik ($n=3$)" ile "3. sıfır dışı terimi ($n=5$)" karıştırmak; $2/T_0$ ölçek hatası |
 | **Sürekli Zamanlı Fourier Dönüşümü (FD)** | *Vize Dışı* | **Orta–Yüksek** | Modülatör çarpıcı bloğu ($x_1\cdot x_2$) genlik tayfı çizimi; ötelenmiş/genleşmiş dikdörtgen darbe FD | Kısa adlandırmada FD (sürekli) ile AFD (ayrık) ayrımını karıştırmak |
 | **AFD, Dairesel Konvolüsyon & 8-Noktalı HFD** | *Vize Dışı* | **Çok Yüksek (Garanti)** | $N=4$ AFD + genlik/faz spektrumu; eş merkezli çemberlerle konvolüsyon; $N=8$ Radix-2 DIT-HFD | Genlikte $j$'yi kare içine almak; konvolüsyonda sıfır eklememe / ters döndürme; HFD'de $W_4^1=-j$'yi atlamak |
@@ -1256,7 +1171,7 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 
 ---
 
-### 12.1. Karmaşık Sayılar, Doğal Logaritma ve AC Fazör Devreleri
+### 11.1. Karmaşık Sayılar, Doğal Logaritma ve AC Fazör Devreleri
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1308,7 +1223,7 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 
 ---
 
-### 12.2. Matrisler, Determinantlar, Ters Matris ve Lineer Sistemler
+### 11.2. Matrisler, Determinantlar, Ters Matris ve Lineer Sistemler
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1382,7 +1297,7 @@ matrisi veriliyor.
 
 ---
 
-### 12.3. İki Boyutlu Matris Dönüşümleri
+### 11.3. İki Boyutlu Matris Dönüşümleri
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1424,7 +1339,7 @@ Köşeleri $A(0,0)$, $B(1,0)$, $C(1,1)$ ve $D(0,1)$ olan birim kare veriliyor.
 
 ---
 
-### 12.4. Özdeğerler, Özvektörler ve Elastik Zar Gerilmesi
+### 11.4. Özdeğerler, Özvektörler ve Elastik Zar Gerilmesi
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1494,7 +1409,7 @@ matrisinin tüm özdeğerlerini ($\lambda_1, \lambda_2, \lambda_3$) ve her birin
 
 ---
 
-### 12.5. İleri ve Ters Laplace Dönüşümleri, Kutup-Sıfır ve Son Değer Teoremi
+### 11.5. İleri ve Ters Laplace Dönüşümleri, Kutup-Sıfır ve Son Değer Teoremi
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1569,7 +1484,7 @@ Aşağıdaki kesirlerin ters Laplace dönüşümlerini **parçalı kesirlere ay�
 
 ---
 
-### 12.6. Laplace Dönüşümü ile Adi ve Eşzamanlı Diferansiyel Denklem Sistemleri
+### 11.6. Laplace Dönüşümü ile Adi ve Eşzamanlı Diferansiyel Denklem Sistemleri
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1648,48 +1563,7 @@ Aşağıdaki başlangıç değer problemlerini **Laplace ve Ters Laplace dönü�
 
 ---
 
-### 12.7. Sonsuz Seriler, Kuvvet Serileri ve Taylor/Maclaurin Yaklaşımı
-
-> [!TIP]
-> **🎯 Sınavda Neler Sorulabilir?**
-> * Pozitif terimli serilerde **D'Alembert Oran Kuralı** ile yakınsaklık/ıraksaklık testi ($R < 1$, $R > 1$, $R = 1$).
-> * Kuvvet serisinin yakınsaklık yarıçapı ve **uç noktalar dahil** kesin yakınsaklık aralığının bulunması.
-> * Verilen özel bir noktadaki trigonometrik değerden ($\cos 60^\circ = 0{,}5$) faydalanarak Taylor serisiyle yaklaşık değer ($\cos 59^\circ$) hesaplanması.
-
-#### Soru 7.1: D'Alembert Testi, Kuvvet Serisi Aralığı ve Taylor Yaklaşımı
-
-> **Sınav Etiketi:** 📘 Ek Pekiştirme / Beklenen Kalıp
-
-* **a)** $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{3^n}$ ve $\displaystyle\sum_{n=1}^{\infty}\frac{(2n)!}{5^n}$ serilerinin karakterini D'Alembert Oran Kuralı ile belirleyiniz.
-* **b)** $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n (x-2)^n}{3^n \cdot n^2}$ kuvvet serisinin yakınsaklık yarıçapını ve uç noktalar dahil **kesin yakınsaklık aralığını** bulunuz.
-* **c)** $\cos 60^\circ = \dfrac{1}{2}$ ve $\sin 60^\circ = \dfrac{\sqrt{3}}{2}$ değerlerinden yararlanarak Taylor serisinin ilk 4 terimi ile $\cos 59^\circ$ değerini yaklaşık olarak hesaplayınız.
-
-##### Konu Anlatımlı Çözüm
-
-1. **a) D'Alembert Oran Kuralı:**
-   * İlk seri: $\lim_{n\to\infty}\dfrac{(n+1)^2 / 3^{n+1}}{n^2 / 3^n} = \lim_{n\to\infty}\dfrac{1}{3}\left(\dfrac{n+1}{n}\right)^2 = \dfrac{1}{3} < 1 \implies \textbf{Yakınsak}$.
-   * İkinci seri: $\lim_{n\to\infty}\dfrac{(2n+2)! / 5^{n+1}}{(2n)! / 5^n} = \lim_{n\to\infty}\dfrac{(2n+2)(2n+1)}{5} = \infty > 1 \implies \textbf{Iraksak}$.
-
-2. **b) Kuvvet Serisi Yakınsaklık Aralığı:**
-   $$\lim_{n\to\infty}\left|\frac{u_{n+1}}{u_n}\right| = \lim_{n\to\infty}\left|\frac{(x-2)^{n+1}}{3^{n+1}(n+1)^2}\cdot\frac{3^n n^2}{(x-2)^n}\right| = \frac{|x-2|}{3} < 1 \implies |x-2| < 3$$
-   * Yakınsaklık yarıçapı $3$'tür; açık aralık $-1 < x < 5$.
-   * **Uç noktalar:**
-     * $x = -1 \implies x-2 = -3$: $\sum \frac{(-1)^n(-3)^n}{3^n n^2} = \sum \frac{1}{n^2}$ ($p = 2 > 1$ olduğundan **yakınsak**).
-     * $x = 5 \implies x-2 = 3$: $\sum \frac{(-1)^n}{n^2}$ (mutlak **yakınsak**).
-   * Kesin yakınsaklık aralığı: **$-1 \le x \le 5$**.
-
-3. **c) Taylor Serisiyle $\cos 59^\circ$ Hesabı:**
-   * $f(x) = \cos x$, $\;a = 60^\circ = \frac{\pi}{3}\text{ rad}$, artım $h = -1^\circ = -\frac{\pi}{180}\text{ rad}$!
-   * Türevler: $f(a)=\frac{1}{2}$, $\;f'(a)=-\sin 60^\circ = -\frac{\sqrt{3}}{2}$, $\;f''(a)=-\frac{1}{2}$, $\;f'''(a)=+\frac{\sqrt{3}}{2}$.
-   $$\cos 59^\circ \approx \frac{1}{2} + \left(-\frac{\pi}{180}\right)\left(-\frac{\sqrt{3}}{2}\right) + \frac{1}{2}\left(-\frac{\pi}{180}\right)^2\left(-\frac{1}{2}\right) + \frac{1}{6}\left(-\frac{\pi}{180}\right)^3\left(+\frac{\sqrt{3}}{2}\right)$$
-   $$\approx 0{,}500000 + 0{,}015115 - 0{,}000076 - 0{,}000001 = \mathbf{0{,}515038}$$
-
-> [!WARNING]
-> **Kritik Tuzak:** Taylor formülünde $h$ artımının **mutlaka radyan** cinsinden alınması ($\pm\pi/180$) gerekir; derece olarak $-1$ yazmak tamamen hatalı bir değer verir. Ayrıca $\cos 59^\circ$'de $h$ **negatiftir**!
-
----
-
-### 12.8. Fourier Serileri, Harmonik Sentezi ve Parseval Güç Analizi
+### 11.7. Fourier Serileri, Harmonik Sentezi ve Parseval Güç Analizi
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1697,7 +1571,7 @@ Aşağıdaki başlangıç değer problemlerini **Laplace ve Ters Laplace dönü�
 > * **Parçalı rampa + 3 özel alt soru:** $(0, \pi)$ aralığında rampa, $(\pi, 2\pi)$'de sıfır olan fonksiyon için $a_0, a_n, b_n$ katsayıları; süreksizlik noktası $x=\pi$ toplamı; 3. harmonik genlik/fazı; $x=0$ yazarak $\pi^2/8$ seri ispatı.
 > * **Harmonik sentezi ve Parseval gücü:** Belirli harmoniklerin toplamının birkaç $x$ noktasında hesaplanıp çizilmesi; Parseval teoremiyle toplam güce oranının bulunması.
 
-#### Soru 8.1: Grafikle Verilen Keyfi Periyotlu Tek Kare Dalga ve Çift Darbe Treni
+#### Soru 7.1: Grafikle Verilen Keyfi Periyotlu Tek Kare Dalga ve Çift Darbe Treni
 
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
@@ -1705,7 +1579,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 * **a)** Periyodu $T = 6$ olan tek simetrili $f(x)$ kare dalgasının ($-3 < x < 0$ için $-4$; $0 < x < 3$ için $+4$) Fourier serisini açarak **sıfırdan farklı ilk üç terimini** ve özellikle **3. harmoniğini ($f_{3h}$)** ayrı bir ifade olarak yazınız.
 * **b)** Periyodu $T = 8$ olan çift simetrili $g(x)$ dikdörtgen darbe treninin ($|x| \le 2$ için $+6$; $2 < |x| \le 4$ için $0$) Fourier serisini **ilk dört sıfırdan farklı terime kadar** açınız.
 
-![Soru 8.1 — Keyfi Periyotlu Tek Kare Dalga ve Çift Dikdörtgen Darbe Dalgaları](images/b12_fourier_dalgalar.svg)
+![Soru 7.1 — Keyfi Periyotlu Tek Kare Dalga ve Çift Dikdörtgen Darbe Dalgaları](images/b12_fourier_dalgalar.svg)
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1730,7 +1604,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 > [!WARNING]
 > **Kritik Tuzak:** Çift harmonikleri sıfır olan serilerde **3. harmonik** ($n=3$) ile **3. sıfır dışı terim** ($n=5$) sıkça karıştırılır. Ayrıca bazı sınav kâğıtlarında verilen $f(t) = \frac{a_0}{T_0} + \frac{2}{T_0}\sum(\dots)$ formülünde $T_0$ bölmesi zaten **dışarıda** olduğu için integral katsayılarını ikinci kez $T_0$'a bölmeyin!
 
-#### Soru 8.2: Parçalı Rampa Fourier Serisi, Harmonik Fazı, Seri Toplamı ve Parseval Güç Oranı
+#### Soru 7.2: Parçalı Rampa Fourier Serisi, Harmonik Fazı, Seri Toplamı ve Parseval Güç Oranı
 
 > **Sınav Etiketi:** ⚠️ Karma — (a) şıkkı **✅ Kesin Çıkmış Soru Kalıbı**; (b) şıkkı **📘 Ek Pekiştirme**
 
@@ -1771,21 +1645,21 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 
 ---
 
-### 12.9. Sürekli Zamanlı Fourier Dönüşümü (FD) ve Modülasyon Tayfı
+### 11.8. Sürekli Zamanlı Fourier Dönüşümü (FD) ve Modülasyon Tayfı
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
 > * **Modülatör (çarpıcı) blok diyagramı:** $y(t) = \cos(2\pi f_1 t) \cdot A\cos(2\pi f_2 t)$ sistemi verilip $|X_1(f)|$ ve $|Y(f)|$ genlik tayflarının dürtü (impuls) yükseklikleri ve $\pm(f_2 \pm f_1)$ frekans konumlarıyla çizilmesi.
 > * **Ötelenmiş/genleşmiş dikdörtgen darbe:** $[t_1, t_2]$ aralığında $A$ değerini alan bir darbenin $A\,\Pi\left(\frac{t - t_0}{T}\right) \leftrightarrow A T\,e^{-j2\pi f t_0}\operatorname{sinc}(f T)$ şeklinde FD'sinin bulunması.
 
-#### Soru 9.1: Modülatör Çarpıcı Bloğu Tayfı ve Ötelenmiş Dikdörtgen Darbe
+#### Soru 8.1: Modülatör Çarpıcı Bloğu Tayfı ve Ötelenmiş Dikdörtgen Darbe
 
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
 * **a)** Bir çarpıcı (modülatör) bloğunun girişine $x_1(t) = \cos(2\pi \cdot 2000\,t)$ mesaj işareti ile $x_2(t) = 4\cos(2\pi \cdot 10000\,t)$ taşıyıcı işareti uygulanıyor ($y(t) = x_1(t)\cdot x_2(t)$). $X_1(f)$ ve $Y(f)$ Fourier dönüşümlerini bularak $|X_1(f)|$ ve $|Y(f)|$ genlik spektrumlarını frekans ekseninde çiziniz.
 * **b)** $0 \le t \le 6$ aralığında $x(t) = 2$, diğer tüm $t$ değerleri için $x(t) = 0$ olan darbe işaretinin Fourier dönüşümünü ($X(f)$) özellikler yardımıyla belirleyiniz.
 
-![Soru 9.1 — Modülatör Bloğu ve Genlik Tayfı](images/b12_modulasyon_soru.svg)
+![Soru 8.1 — Modülatör Bloğu ve Genlik Tayfı](images/b12_modulasyon_soru.svg)
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1811,7 +1685,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 
 ---
 
-### 12.10. Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)
+### 11.9. Ayrık Fourier Dönüşümü (AFD), Dairesel Konvolüsyon ve Hızlı Fourier Dönüşümü (HFD)
 
 > [!TIP]
 > **🎯 Sınavda Neler Sorulabilir?**
@@ -1820,7 +1694,7 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 >   2. **Dairesel Konvolüsyon + AFD:** Eşit uzunluklu **ondalıklı** $N=3$ diziler veya farklı uzunluklu **sıfır eklemeli** $N=4$ diziler için eş merkezli çemberlerle $x_3[n]$ hesaplanır, ardından $X_3[k]$ bulunur ve $X_1[k]\cdot X_2[k]$ çarpımıyla doğrulanır.
 >   3. **8-Noktalı Radix-2 DIT-HFD:** $x[n]$ dizisinin $x_t, x_{\text{ç}} \to x_{tt}, x_{t\text{ç}}, x_{\text{ç}t}, x_{\text{ç}\text{ç}}$ şeklinde ayrıştırılıp 2, 4 ve 8 noktalı kelebek aşamalarından $X[k]$'nın çıkarılması.
 
-#### Soru 10.1: 4-Noktalı AFD, Genlik/Faz Spektrumları ve İletim Hattı Hata Tespiti
+#### Soru 9.1: 4-Noktalı AFD, Genlik/Faz Spektrumları ve İletim Hattı Hata Tespiti
 
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
@@ -1829,7 +1703,7 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 * **b)** $|X[k]|$ genlik ve $\angle X[k]$ faz spektrumlarını ayrık çubuk grafiklerinde çiziniz.
 * **c)** Bu 4 örnekli veri bir haberleşme kanalından gönderildiğinde, alıcı tarafta $k = 2$ bileşeninin fazı $\angle X_{\text{alıcı}}[2] = 0$ olarak ölçülürse bu bileşenin gönderilen değerine göre nasıl bir bozulmaya uğradığını yorumlayınız.
 
-![Soru 10.1 — 4-Noktalı AFD, Genlik ve Faz Spektrumları](images/b12_afd_spektrum_soru.svg)
+![Soru 9.1 — 4-Noktalı AFD, Genlik ve Faz Spektrumları](images/b12_afd_spektrum_soru.svg)
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1855,7 +1729,7 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 > [!WARNING]
 > **Kritik Tuzak (En Tehlikeli 3 AFD Hatası):** (1) $|X[1]|$ hesabında $\sqrt{(-2)^2 + (-j2)^2} = \sqrt{4 - 4} = 0$ yazmak (**$j$ asla kare içine alınmaz!**); (2) $e^{-j\theta} = \cos\theta + j\sin\theta$ yazarak fazların işaretini ters çevirmek; (3) $X[2] = -2$ sayısının fazını $0$ sanmak (negatif reel sayıların fazı $\pm\pi$'dir!).
 
-#### Soru 10.2: Ondalıklı ve Sıfır Eklemeli Dairesel Konvolüsyon + AFD Doğrulaması
+#### Soru 9.2: Ondalıklı ve Sıfır Eklemeli Dairesel Konvolüsyon + AFD Doğrulaması
 
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
@@ -1895,7 +1769,7 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 > [!WARNING]
 > **Kritik Tuzak:** Sınavlarda konvolüsyon sorusunda öğrencilerin en çok puan kaybettiği üç hata: (1) kısa diziye sıfır eklemeyi unutmak, (2) dış çembere $x_2$'yi tersten dizdikten sonra adım atarken **saat yönü tersine** döndürmek, (3) ondalıklı çarpma-toplama hataları yapmak (örneğin $0{,}8 \times (-0{,}2) = -0{,}16$).
 
-#### Soru 10.3: 8-Noktalı Radix-2 Zamanda Örnek Seyreltme ile HFD (DIT-FFT)
+#### Soru 9.3: 8-Noktalı Radix-2 Zamanda Örnek Seyreltme ile HFD (DIT-FFT)
 
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
@@ -1942,7 +1816,7 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
 
 ---
 
-### 12.11. Sözel, Kavramsal ve Yorum/Grafik Soruları Bankası (14 Tam Cevaplı Soru)
+### 11.10. Sözel, Kavramsal ve Yorum/Grafik Soruları Bankası (13 Tam Cevaplı Soru)
 
 > [!TIP]
 > **🎯 Bu Alt Bölümün Amacı:** Sayısal soruların alt şıklarında veya bağımsız kavramsal değerlendirmelerde gelebilecek teorik, yöntem-neden ve grafik yorumu sorularının tamamını eksiksiz gerekçeleriyle derler.
@@ -1968,30 +1842,27 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
 7. **`📘 Ek Pekiştirme` Son Değer Teoremi (FVT) her Laplace dönüşümüne doğrudan uygulanabilir mi?**
    * **Cevap:** Hayır. $\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s)$ teoreminin geçerli olabilmesi için $sF(s)$'in tüm kutuplarının açık sol yarı düzlemde ($\operatorname{Re}(s) < 0$) yer alması gerekir (örneğin büyüyen $e^{2t}$ veya sönümsüz salınan $\cos(\omega t)$ fonksiyonlarının sonsuzda limiti olmadığından FVT yanlış sonuç verir).
 
-8. **`📘 Ek Pekiştirme` D'Alembert oran testinde oran limiti $1$ çıkarsa veya kuvvet serisinin uç noktalarında ne yapılmalıdır?**
-   * **Cevap:** Oran limiti $L = \lim_{n\to\infty}|u_{n+1}/u_n| = 1$ çıktığında veya kuvvet serisinin yakınsaklık sınırlarında ($x = a \pm r$, burada $r$ yakınsaklık yarıçapıdır) D'Alembert oranı $1$ verdiğinden test **sonuçsuzdur**; bu noktalar doğrudan seride yerine konarak $p$-serisi, harmonik seri veya alterne (Leibniz) seri testleriyle **ayrıca incelenmelidir**.
-
-9. **`✅ Kesin Çıkmış` Fourier serilerinin Taylor/Maclaurin serilerine göre en temel mühendislik avantajı nedir?**
+8. **`✅ Kesin Çıkmış` Fourier serilerinin Taylor/Maclaurin serilerine göre en temel mühendislik avantajı nedir?**
    * **Cevap:** Taylor/Maclaurin serileri yalnızca sürekli ve her mertebeden türevlenebilir fonksiyonlara uygulanabilirken; Fourier serileri elektrik mühendisliğinde sıkça karşılaşılan ani zıplamalı ve **süreksiz** (kare dalga, testere dişi, darbe treni gibi) parçalı düzgün sinyallere de uygulanabilir.
 
-10. **`✅ Kesin Çıkmış` Parçalı düzgün bir sinyalin Fourier serisi süreksizlik noktalarında nereye yakınsar ve Gibbs olayı nedir?**
-    * **Cevap:** **Dirichlet koşulu** gereği seri, süreksizlik (sıçrama) noktasında sağ ve sol limitlerin aritmetik ortalamasına ($\frac{f(x_0^-)+f(x_0^+)}{2}$) yakınsar ve tek bir noktadaki değerin değişmesi katsayıları etkilemez. **Gibbs olayı** ise sıçrama noktalarının hemen yanında kısmi toplam eğrisinde oluşan taşmadır; terim sayısı sonsuza giderken bile taşma kaybolmaz ve tek tarafta sıçrama yüksekliğinin **yaklaşık %9'u** kadar kalır.
+9. **`✅ Kesin Çıkmış` Parçalı düzgün bir sinyalin Fourier serisi süreksizlik noktalarında nereye yakınsar ve Gibbs olayı nedir?**
+   * **Cevap:** **Dirichlet koşulu** gereği seri, süreksizlik (sıçrama) noktasında sağ ve sol limitlerin aritmetik ortalamasına ($\frac{f(x_0^-)+f(x_0^+)}{2}$) yakınsar ve tek bir noktadaki değerin değişmesi katsayıları etkilemez. **Gibbs olayı** ise sıçrama noktalarının hemen yanında kısmi toplam eğrisinde oluşan taşmadır; terim sayısı sonsuza giderken bile taşma kaybolmaz ve tek tarafta sıçrama yüksekliğinin **yaklaşık %9'u** kadar kalır.
 
-11. **`📘 Ek Pekiştirme` $a_0$ katsayısının fiziksel anlamı nedir; $2\pi$ boyunca periyodik olmayan bir fonksiyon Fourier serisine nasıl açılır?**
+10. **`📘 Ek Pekiştirme` $a_0$ katsayısının fiziksel anlamı nedir; $2\pi$ boyunca periyodik olmayan bir fonksiyon Fourier serisine nasıl açılır?**
     * **Cevap:** $a_0$, sinyalin bir tam periyot boyunca ortalama değerini (**DC bileşenini**) verir; pozitif ve negatif alanlar eşitse $a_0 = 0$ olur. Periyodik olmayan bir fonksiyon belirli bir $2\pi$ (veya $T_0$) aralığında tanımlanır ve bu aralığın dışında aynı şeklin periyodik olarak tekrarlandığı varsayılarak seri kurulur (ancak açılım yalnızca tanımlı aralık içinde $f(x)$'e eşittir).
 
-12. **`✅ Kesin Çıkmış` Parseval teoreminin elektrik mühendisliğindeki fiziksel anlamı nedir?**
+11. **`✅ Kesin Çıkmış` Parseval teoreminin elektrik mühendisliğindeki fiziksel anlamı nedir?**
     * **Cevap:** Periyodik bir gerilim/akım sinyalinin $1\,\Omega$ direnç üzerinde harcadığı ortalama güç zaman domeninde $\frac{1}{T}\int |x(t)|^2 dt$ ile frekans domenindeki tüm harmonik bileşenlerin güçleri toplamı $\sum |c_n|^2$'ye bire bir eşittir (enerjinin domenler arası korunumu).
 
-13. **`✅ Kesin Çıkmış` Dürtü fonksiyonunun ($\delta(t)$) Fourier dönüşümünün $1$ çıkmasının spektral yorumu nedir?**
+12. **`✅ Kesin Çıkmış` Dürtü fonksiyonunun ($\delta(t)$) Fourier dönüşümünün $1$ çıkmasının spektral yorumu nedir?**
     * **Cevap:** $\mathcal{F}\{\delta(t)\} = 1$ sonucu, zaman ekseninde sonsuz darlıktaki bir birim dürtünün frekans düzleminde **sıfırdan sonsuza tüm frekansları eşit birim genlikle ($1$) ve sıfır fazda** içerdiğini gösterir.
 
-14. **`✅ Kesin Çıkmış` Neden dairesel konvolüsyonda kısa diziye sıfır eklenir (zero-padding) ve HFD neden doğrudan AFD'den çok daha hızlıdır?**
+13. **`✅ Kesin Çıkmış` Neden dairesel konvolüsyonda kısa diziye sıfır eklenir (zero-padding) ve HFD neden doğrudan AFD'den çok daha hızlıdır?**
     * **Cevap:** Dairesel konvolüsyon iki dizinin aynı $N$-elemanlı çembersel uzayda hizalanmasını gerektirir; uzunluklar eşit değilse kısa dizinin sonuna sıfırlar eklenerek $N = \max(N_1, N_2)$ yapılır. Doğrudan AFD $N^2$ karmaşık çarpma/toplama gerektirirken, HFD ("böl ve yönet" + $W_N^{k+N/2} = -W_N^k$ kelebek simetrisi) maliyeti $\frac{N}{2}\log_2 N$ kelebeğe düşürür.
 
 ---
 
-### 12.12. Birincil Kaynak Ders İçi Ödev Soruları ve Tam Çözümleri
+### 11.11. Birincil Kaynak Ders İçi Ödev Soruları ve Tam Çözümleri
 
 > [!TIP]
 > **⭐ Birincil Kaynak Notu:** Aşağıdaki 4 soru, ders notlarında yalnızca soru ve final cevabı olarak verilmiş veya "ödev" olarak öğrencilere bırakılmış soruların sıfırdan eksiksiz çözümleridir.
