@@ -144,6 +144,20 @@
     wrap.insertAdjacentElement('afterend', hint);
   });
 
+  // 6.6 Keep any wide inline KaTeX formula scrollable so it never widens mobile viewport
+  function constrainWideInlineMath() {
+    const maxW = Math.max(container.clientWidth - 24, 240);
+    container.querySelectorAll('.katex').forEach((el) => {
+      if (el.closest('.katex-block') || el.closest('table')) return;
+      el.classList.remove('katex-inline-scroll');
+      if (window.innerWidth <= 768 && el.scrollWidth > maxW) {
+        el.classList.add('katex-inline-scroll');
+      }
+    });
+  }
+  constrainWideInlineMath();
+  window.addEventListener('resize', constrainWideInlineMath);
+
   // 6.8 Wrap LMS_EXTRA_START .. LMS_EXTRA_END regions with clear start/end frames
   function extractLmsMarker(node) {
     if (!node) return null;
