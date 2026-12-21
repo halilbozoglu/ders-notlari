@@ -69,7 +69,7 @@
 8. [Bölüm 8: DA Motorlar ve Generatörler](#bölüm-8-da-motorlar-ve-generatörler)
 9. [Bölüm 9: Şönt DA Motorlarının Hız Kontrolü, Kalıcı Mıknatıslı DA Motorlar ve Seri DA Motorlar](#bölüm-9-şönt-da-motorlarının-hız-kontrolü-kalıcı-mıknatıslı-da-motorlar-ve-seri-da-motorlar)
 10. [Bölüm 10: Kompunt DA Motorlar ve DA Motor Verim Hesaplamaları](#bölüm-10-kompunt-da-motorlar-ve-da-motor-verim-hesaplamaları)
-11. [Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı • Telegram Arşivi)](#bölüm-11-doğru-akım-da-generatörleri-lms-dışı-telegram-arşivi)
+11. [Bölüm 11: Doğru Akım (DA) Generatörleri](#bölüm-11-doğru-akım-da-generatörleri)
 12. [Bölüm 12: Tüm Dönem Hızlı Başvuru Formül ve Kavram Özeti](#bölüm-12-tüm-dönem-hızlı-başvuru-formül-ve-kavram-özeti)
 13. [Bölüm 13: Çalışma Soruları ve Uygulama Seti](#bölüm-13-çalışma-soruları-ve-uygulama-seti)
 
@@ -4173,16 +4173,16 @@ $$\eta = \frac{36820\text{ W}}{43750\text{ W}} \times 100\% = 84.2\%$$
 
 ---
 
-<!-- LMS_EXTRA_START: Bölüm 11 Tamamı (11.1–11.6) — Doğru Akım (DA) Generatörleri -->
+## Bölüm 11: Doğru Akım (DA) Generatörleri
 
-## Bölüm 11: Doğru Akım (DA) Generatörleri (LMS Dışı • Telegram Arşivi)
-
-> [!EXTRA]
-> **LMS Dışı Bölüm (Telegram Arşivi):** Bu bölümün tamamı (teori, eşdeğer devreler, $V_T - I_L$ karakteristikleri ve 172 kW'lık tam çözümlü örnek) LMS'de yer almamaktadır; Telegram ders arşivindeki ek ders notlarından müfredatı bütünleştirmek amacıyla derlenmiştir.
+> [!NOTE]
+> **Kapsam Notu:** Bu bölümün **11.1 (DA Generatörlere Giriş)** ve **11.2 (Serbest Uyartımlı DA Generatör + 172 kW Uygulama Örneği)** kısımları resmi LMS ders kapsamındadır. **11.3–11.6** alt bölümleri (Şönt, Seri ve Kompunt DA Generatörler) ise aşağıda ayrıca işaretlenen Telegram arşivi ek içeriğidir.
 
 ### 11.1. DA Generatörlere Giriş, Temel Denklemler, Güç Akışı ve Gerilim Regülasyonu
 
-Doğru akım (DA) generatörleri, dış bir tahrik makinasından (türbin, dizel motor vb.) aldıkları **mekanik enerjiyi doğru akım elektrik enerjisine** dönüştüren makinalardır. Uyarma sargısının besleme ve bağlantı biçimine göre **5 temel DA generatör tipi** vardır:
+Doğru akım (DA) generatörleri, dış bir tahrik makinasından (*birincil hareketlendirici*: buhar türbini, dizel motor veya elektrik motoru) aldıkları **mekanik enerjiyi doğru akım elektrik enerjisine** dönüştüren makinalardır. Aksi belirtilmedikçe tahrik makinasının generatörü **sabit hızda** döndürdüğü kabul edilir. Modern güç sistemlerinde doğrudan DA generatör kullanımı oldukça nadirdir; otomobiller gibi DA gerektiren çağdaş sistemlerde dahi DA generatör yerine **alternatör (AA generatör) + doğrultucu** düzeneği tercih edilir.
+
+Uyarma sargısının besleme ve bağlantı biçimine göre **5 temel DA generatör tipi** vardır:
 
 1. **Serbest Uyartımlı DA Generatör** *(uyarma devresi harici ayrı bir DA kaynağı ile beslenir)*
 2. **Şönt (Paralel) Uyartımlı DA Generatör** *(uyarma sargısı endüviye paraleldir)*
@@ -4190,45 +4190,46 @@ Doğru akım (DA) generatörleri, dış bir tahrik makinasından (türbin, dizel
 4. **Eklemeli Kompunt DA Generatör** *(hem şönt hem seri uyarmalı; seri akı şönt akıyı destekler: Aşırı / Düz / Alt kompunt)*
 5. **Diferansiyel Kompunt DA Generatör** *(hem şönt hem seri uyarmalı; seri akı şönt akıya zıt yöndedir)*
 
-#### Ortak Temel Denklemler
+#### Ortak Temel Denklemler ve Eşdeğer Devre Notları
 - **İndüklenen İç Gerilim (EMK):** $E_A = K \phi \omega_m \implies$ sabit akıda hız ölçeklemesi $\dfrac{E_A}{E_{A0}} = \dfrac{n}{n_0}$
 - **İndüklenen (Karşı Koyucu) Moment:** $\tau_{\text{ind}} = K \phi I_A$ *(generatörde dönüş yönüne ters yönde etkiyerek mekanik tahrik makinasına yük oluşturur)*
 - **Endüvi Çıkış KVL Bağıntısı:**
   - Seri sargısız makinalar (Serbest / Şönt): $V_T = E_A - I_A R_A$
   - Seri sargılı makinalar (Seri / Kompunt): $V_T = E_A - I_A (R_A + R_S)$
+- **Fırça Gerilim Düşümü ($V_{\text{fırça}}$) Polaritesi ve Basitleştirilmiş Devre:** Generatörde endüvi akımı $I_A$ endüviden **dışarı** doğru aktığı için fırça gerilim düşümü ($V_{\text{fırça}}$) kutuplaması DA motora göre **terstir** ve indüklenen $E_A$ gerilimine karşı koyar ($V_T = E_A - I_A R_A - V_{\text{fırça}}$). Basitleştirilmiş uyartım devresinde ayarlı direnç ile sargı direnci tek bir eşdeğer alan direnci olarak birleştirilebilir ($R_{F,\text{top}} = R_F + R_{\text{adj}}$).
 
 #### Güç Akışı ve Gerilim Regülasyonu (VR)
 Generatörde güç akışı motorun tam tersi yönde (**Mekanik Giriş $\to$ Elektromekanik Dönüşüm $\to$ Elektriksel Çıkış**) ilerler:
 $$P_{in} = \tau_{\text{uyg}}\omega_m, \qquad P_{\text{conv}} = \tau_{\text{ind}}\omega_m = E_A I_A, \qquad P_{out} = V_T I_L, \qquad \eta = \frac{P_{out}}{P_{in}} \times 100\%$$
 
-![Doğru Akım (DA) Generatörü Güç Akış Diyagramı (LMS Dışı • Telegram)](images/da_gen_guc_akis_diyagrami.svg)
+![Doğru Akım (DA) Generatörü Güç Akış Diyagramı](images/da_gen_guc_akis_diyagrami.svg)
 
 Bir DA generatörün yük altındaki uç gerilimi kararlılığı **Gerilim Regülasyonu ($VR$)** ile ölçülür:
 $$VR = \frac{V_{\text{nl}} - V_{\text{fl}}}{V_{\text{fl}}} \times 100\%$$
-*(Burada $V_{\text{nl}}$ boşta, $V_{\text{fl}}$ tam yükteki uç gerilimidir. Yükle gerilim düşerse $VR > 0$, sabit kalırsa $VR = 0\%$, yükselirse $VR < 0$ olur.)*
+*(Burada $V_{\text{nl}}$ boşta, $V_{\text{fl}}$ tam yükteki uç gerilimidir. Yükle gerilim düşerse $VR > 0$ — düşen karakteristik; sabit kalırsa $VR = 0\%$; yükselirse $VR < 0$ — yükselen karakteristik olur.)*
 
 ---
 
 ### 11.2. Serbest Uyartımlı DA Generatör
 
-**Serbest uyartımlı DA generatörde** uyarma devresi, endüviden tamamen bağımsız ayrı bir doğru gerilim kaynağından ($V_F$) beslenir. Endüvi akımı doğrudan yük akımına eşittir:
+**Serbest uyartımlı DA generatörde** uyarma devresi, endüviden tamamen bağımsız ayrı bir doğru gerilim kaynağından ($V_F$) beslenir. Endüvi akımı doğrudan yük akımına eşittir (boşta çalışmada $I_A = 0 \implies V_T = E_A$):
 $$I_L = I_A, \qquad I_F = \frac{V_F}{R_F + R_{\text{adj}}}, \qquad V_T = E_A - I_A R_A$$
 
-![Serbest Uyartımlı DA Generatör Eşdeğer Devresi ve Uç Karakteristiği (LMS Dışı • Telegram)](images/da_gen_serbest_esdeger_ve_karakteristik.svg)
+![Serbest Uyartımlı DA Generatör Eşdeğer Devresi ve Uç Karakteristiği](images/da_gen_serbest_esdeger_ve_karakteristik.svg)
 
 * **Uç Karakteristiği ($V_T - I_L$):**
-  * **Kompanzasyon sargılı makinada** endüvi reaksiyonu yoktur ($\phi$ sabittir); yük akımı $I_L$ arttıkça $V_T$, yalnızca doğrusal $I_A R_A$ omik gerilim düşümü kadar azalır.
-  * **Kompanzasyon sargısız makinada** ise yük akımı arttıkça artan endüvi reaksiyonu ($\mathcal{F}_{AR}$) makine akısını $\phi$ zayıflatır ($I_F^* = I_F - \frac{\mathcal{F}_{AR}}{N_F}$); bu nedenle $E_A$ de düşer ve uç gerilimi $V_T$ daha hızlı azalır.
-* **Uç Geriliminin ($V_T$) Kontrol Yöntemleri:**
+  * **Kompanzasyon sargılı makinada** endüvi reaksiyonu yoktur ($\phi$ sabittir); yük akımı $I_L$ arttıkça $V_T$, yalnızca doğrusal $I_A R_A$ omik gerilim düşümü kadar azalır. *(Aksi açıkça belirtilmedikçe generatörde kompanzasyon sargısı bulunduğu varsayılır.)*
+  * **Kompanzasyon sargısız makinada** ise yük akımı arttıkça artan endüvi reaksiyonu ($\mathcal{F}_{AR}$) net MMK'yı ve akıyı zayıflatır ($\mathcal{F}_{\text{net}} = N_F I_F - \mathcal{F}_{AR} \implies I_F^* = I_F - \frac{\mathcal{F}_{AR}}{N_F}$); bu nedenle $E_A$ de düşer ve uç gerilimi $V_T$ daha hızlı azalır.
+* **Uç Geriliminin ($V_T$) Kontrol Yöntemleri ve Dirençsel Yük Doğrusu Analizi:**
   1. **Tahrik hızı ($\omega_m$) değişimi:** Hız artırılırsa $E_A = K\phi\omega_m$ ve dolayısıyla $V_T$ artar *(genellikle sabit hız tercih edildiğinden daha az kullanılır)*.
   2. **Uyarma direnci ($R_{\text{adj}}$) kontrolü:** $R_{\text{adj}}$ azaltılırsa $I_F$ artar $\implies \phi$ artar $\implies E_A$ ve $V_T$ artar *(pratikte en yaygın yöntemdir)*.
+  3. **Dirençsel Yük ($R_L = V_T / I_L$) Altında Çalışma Noktası:** Generatör uçlarına sabit bir $R_L$ direnci bağlandığında sistemin çalışma noktası $P_1(I_L, V_T)$, orijinden geçen $V_T = I_L R_L$ **yük doğrusu** ile generatörün $V_T - I_L$ **uç karakteristiğinin** kesişim noktasıdır. Alan direnci azaltıldığında ($R_F \downarrow \implies I_F \uparrow \implies \phi \uparrow \implies E_A \uparrow$) generatör uç karakteristiği kendisine paralel biçimde yukarı kayar ve çalışma noktası yük doğrusu üzerinde yukarı tırmanarak daha yüksek bir $(I_L', V_T')$ noktasına taşınır.
+
+![Serbest Uyartımlı DA Generatörde Dirençsel Yük Doğrusu ve Alan Direnci ile Uç Gerilimi Kontrolü](images/da_gen_serbest_yuk_kontrol.svg)
 
 ---
 
-#### 📌 Uygulama Örneği 1: 172 kW Serbest Uyartımlı DA Generatör Analizi (LMS Dışı • Telegram)
-
-> [!EXTRA]
-> Bu 5 şıklı tam çözümlü örnek LMS sunumlarında yer almamaktadır; Telegram ders arşivindeki ders notlarından eklenmiştir.
+#### 📌 Uygulama Örneği 1: 172 kW Serbest Uyartımlı DA Generatör Analizi
 
 **Soru:** Serbest uyartımlı bir DA generatörü $172\text{ kW}$, $430\text{ V}$, $400\text{ A}$ ve $1800\text{ d/d}$ anma değerlerine sahiptir. Generatörün $n_0 = 1800\text{ d/d}$ hızı için mıknatıslanma eğrisi aşağıda verilmiştir. Makine parametreleri:
 $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}300\ \Omega, \quad V_F = 430\text{ V}, \quad N_F = 1000\ \text{sarım/kutup}$$
@@ -4239,7 +4240,7 @@ $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}
 * **d)** Uç gerilimini (a) şıkkındaki boştaki değere geri getirmek için nasıl bir ayarlama yapılmalıdır? Açıklayınız.
 * **e)** Uç gerilimini boştaki değerine getirmek için ne kadarlık uyarma akımı gerekir ve $R_{\text{adj}}$ direnci kaça ayarlanmalıdır? *(Kompanzasyon sargısının var olduğunu kabul ediniz.)*
 
-![172 kW Serbest Uyartımlı DA Generatör Mıknatıslanma Eğrisi (1800 d/d) (LMS Dışı • Telegram)](images/da_gen_miknatislanma_172kw.png)
+![172 kW Serbest Uyartımlı DA Generatör Mıknatıslanma Eğrisi (1800 d/d)](images/da_gen_miknatislanma_172kw.png)
 
 **Çözüm:**
 
@@ -4272,6 +4273,11 @@ $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}
   $$R_F + R_{\text{adj}} = \frac{V_F}{I_F} = \frac{430}{6.15} = 69.92\ \Omega \;\Longrightarrow\; R_{\text{adj}} = 69.92 - 20 = \mathbf{49.92\ \Omega \approx 50\ \Omega}$$
 
 ---
+
+<!-- LMS_EXTRA_START: Bölüm 11 (11.3–11.6) — Şönt, Seri ve Kompunt DA Generatörler -->
+
+> [!EXTRA]
+> **LMS Dışı Ek Alt Bölümler (11.3–11.6 • Telegram Arşivi):** Resmi LMS ders kapsamı **11.2 (Serbest Uyartımlı DA Generatör)** ile sona ermektedir. Aşağıdaki Şönt, Seri ve Kompunt DA Generatör alt bölümleri Telegram ders arşivindeki ek notlardan müfredatı bütünleştirmek amacıyla derlenmiştir.
 
 ### 11.3. Şönt DA Generatör
 
@@ -4343,7 +4349,7 @@ Seri sargı MMK'sı şönt sargı MMK'sına zıttır. Yük akımı $I_L$ arttık
 | **Eklemeli Kompunt** | $I_F^* = I_F + \frac{N_{SE}}{N_F}I_A - \frac{\mathcal{F}_{AR}}{N_F}$ | Alt ($VR>0$), Düz ($VR\approx 0$), Aşırı ($VR<0$) | Düz/aşırı sabit gerilimli dağıtım sistemleri ve uzun hat beslemeleri |
 | **Diferansiyel Kompunt** | $I_F^* = I_F - \frac{N_{SE}}{N_F}I_A - \frac{\mathcal{F}_{AR}}{N_F}$ | Çok dik düşen, kendi kendini sınırlayan | Doğru akım elektrik ark kaynağı makinaları |
 
-<!-- LMS_EXTRA_END: Bölüm 11 Tamamı Bitti → Bölüm 12 (Hızlı Başvuru Formül Özeti) başlar -->
+<!-- LMS_EXTRA_END: Bölüm 11 (11.3–11.6) Bitti → Bölüm 12 (Hızlı Başvuru Formül Özeti) başlar -->
 
 ---
 
@@ -4396,7 +4402,7 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 | **Seri DA Motor** | $I_A = I_S = I_L, \quad V_T = E_A + I_A(R_A + R_S), \quad \tau_{\text{ind}} = Kc I_A^2$ | Amper başına en yüksek moment; **kesinlikle boşta çalıştırılmaz!** |
 | **Kompunt DA Motor** | $V_T = E_A + I_A(R_A + R_S), \quad I_F^* = I_F \pm \dfrac{N_{SE}}{N_F}I_A - \dfrac{\mathcal{F}_{AR}}{N_F}$ | Eklemeli ($+$): güvenli, hız yükle düşer; Diferansiyel ($-$): kararsız, kaçmaya meyilli |
 | **Kayıplar ve Verim** | $P_{\text{in}} = V_T I_L, \quad P_{\text{conv}} = E_A I_A = \tau_{\text{ind}}\omega_m, \quad \eta = \dfrac{P_{\text{out}}}{P_{\text{in}}} \times 100\%$ | 5 kayıp: Bakır ($I^2R$), Fırça ($V_{BD}I_A$), Demir ($B^2 n^{1.5}$), Mekanik ($n^3$), Dağılma ($\approx \%1$) |
-| **DA Generatörler *(LMS Dışı • Telegram)*** | $V_T = E_A - I_A R_A$ *(seri: $-I_A(R_A+R_S)$)*, $VR = \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100\%$ | Şönt build-up şartı $R_F < R_{\text{kritik}}$; düz kompunt $VR \approx 0\%$; diferansiyel kaynakta |
+| **DA Generatörler *(11.1–11.2 Resmi LMS • 11.3–11.6 LMS Dışı)*** | $V_T = E_A - I_A R_A$ *(seri: $-I_A(R_A+R_S)$)*, $VR = \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100\%$ | Şönt build-up şartı $R_F < R_{\text{kritik}}$; düz kompunt $VR \approx 0\%$; diferansiyel kaynakta |
 
 ---
 
@@ -4404,11 +4410,11 @@ Bu özet bölümü, tüm ünitelerde geçen temel formülleri, devre bağıntıl
 
 > [!IMPORTANT]
 > **Bu Bölüm Nasıl Hazırlandı?**
-> Bu bölümde Elektrik Makinaları I dersinin tüm sınav soru kalıpları konu bazında sınıflandırılmış, aynı mantıktaki soru tipleri birleştirilerek **tamamen özgün sayısal verilere sahip 16 kapsamlı problem**, **16 sözel/kavramsal/grafik sorusu** ve **13.10 altında ders içinde çözülmüş 6 birincil kaynak çıkmış sorusu** oluşturulmuştur. Her konunun başında sınavda hangi soru kalıplarının gelebileceği özetlenmiş, her çözüm **strateji + formül seçimi + adım adım hesaplama + kritik tuzak uyarısı** düzeninde konu anlatımlı olarak verilmiştir.
+> Bu bölümde Elektrik Makinaları I dersinin tüm sınav soru kalıpları konu bazında sınıflandırılmış, aynı mantıktaki soru tipleri birleştirilerek **tamamen özgün sayısal verilere sahip 16 kapsamlı problem**, **16 sözel/kavramsal/grafik sorusu** ve **13.10 altında resmi LMS çalışma sorularından 6 tam çözümlü soru** oluşturulmuştur. Her konunun başında sınavda hangi soru kalıplarının gelebileceği özetlenmiş, her çözüm **strateji + formül seçimi + adım adım hesaplama + kritik tuzak uyarısı** düzeninde konu anlatımlı olarak verilmiştir.
 >
 > **Sınav Etiketi Rehberi:**
 > * **`✅ Kesin Çıkmış Soru Kalıbı`:** Geçmiş vize, final veya bütünleme sınavlarında doğrudan sorulduğu doğrulanan soru kalıpları.
-> * **`⭐ Birincil Kaynak (Ders İçi Çözümlü Çıkmış)`:** Ders anlatımı sırasında doğrudan çözülen özgün çıkmış sınav soruları (`13.10`).
+> * **`⭐ Resmi LMS — ✅ Kesin Çıkmış`:** Resmi LMS çalışma soruları dokümanında yer alan ve ders içinde çözülen özgün çıkmış sınav soruları (`13.10`).
 > * **`⚠️ Karma (Kesin Çıkmış + Ek Pekiştirme Şıkkı)`:** Ana gövdesi kesin çıkmış olup konuyu bütüncül pekiştirmek için ek alt şık içeren sorular (her şık ayrıca işaretlenmiştir).
 > * **`📘 Ek Pekiştirme / Beklenen Kalıp`:** Sınav kağıtlarında birebir yer almasa da ders kapsamı doğrultusunda çıkması muhtemel/pekiştirici soru kalıpları.
 
@@ -4432,18 +4438,27 @@ Elektrik Makinaları I sınavlarında (Vize ve Final) soru dağılımı belirli 
 | **DA Generatörler** | *Vize Dışı* | **Çok Yüksek (Garanti)** | Serbest uyartımlıda eğri + farklı hızda boşta aralık + $F_{AR}$ altında geriye doğru $R_{\text{adj}}$ bulma; şönt/kompunt teorik ve eğri yorumu | Eğri referans hızı $n_0$'a ölçeklememek; $E_A = V_T + I_A R_A$ (+) işaretini motorla karıştırmak; geriye doğru $I_F = I_F^* + F_{AR}/N_F$ adımını atlamak |
 | **Sözel, Kavramsal & Grafik** | **Yüksek** | **Yüksek** | Fazör diyagramı, kayıp–verim eğrisi, güç akışı, girdap/histerezis, $F_{AR}$, şönt build-up ve karakteristik eğriler | Yalnızca formül yazıp fiziksel neden–sonuç zincirini ($\text{sebep} \to \text{ara etki} \to \text{sonuç}$) açıklamamak |
 
+> [!IMPORTANT]
+> **Sınav Kapsamı, Düzeni ve Puanlama Kuralları:**
+> * **Kümülatif Final Düzeni:** Final ve bütünleme sınavları kümülatiftir; tipik olarak **~3 final konusu + ~1 vize konusu** (çoğunlukla tek fazlı trafo indirgeme, $\%VR$/verim veya açık/kısa devre deneyi) birlikte sorulur.
+> * **Resmi Kapsam Sınırları:** DA makinalarında resmi ders kapsamı **Serbest Uyartımlı DA Generatör** ile sona erer; ototransformatör sorularında ise LMS sunumlarındaki **ideal ototransformatör** kalıbı esas alınır.
+> * **Zorunlu Ara Adım / Puanlama Kuralı:** Sınav kâğıtlarında yalnızca nihai sayısal sonuca ulaşmak yeterli görülmez; derste öğretilen çözüm adımları açıkça gösterilmelidir. Özellikle **şönt DA motorda $I_A = I_L - I_F$ çıkarma** ve **şönt DA generatörde $I_A = I_L + I_F$ toplama** düğüm denklemi mutlaka açık adım olarak yazılmalıdır.
+> * **Varsayılan %1 Ekstra (Kaçak) Kayıp Kuralı:** DA motor verim sorularında ekstra/kaçak kayıp soruda ayrıca belirtilmese bile varsayılan olarak giriş gücünün **%1'i** ($P_{\text{ekstra}} = 0.01\,P_{\text{in}}$) hesaba katılır.
+
 > [!WARNING]
-> **Sınavlarda En Sık Yapılan 10 Kritik Hata ve Tuzak:**
+> **Sınavlarda En Sık Yapılan 12 Kritik Hata ve Tuzak:**
 > 1. **Gizli deney tarafı:** Açık devre deneyi genellikle AG tarafında ($V_{oc} \approx V_L$), kısa devre deneyi YG tarafında ($I_{sc} \approx S_n/V_H$) yapılır; tabloda yazmasa bile önce anma akım/gerilimlerinden tarafı doğrulayın.
 > 2. **Yükseltici trafo ($V_1 < V_2$) tuzağı:** $a = V_1/V_2 < 1$ olsa bile empedans dönüştürmede **büyük gerilim tarafındaki empedans her zaman daha büyüktür**: $Z_H = (V_H/V_L)^2 Z_L$.
 > 3. **Birim tuzakları:** Sekonder $R_2, X_2$ değerleri sıkça $\text{m}\Omega$, alan kesitleri $\text{cm}^2$, hava aralıkları $\text{mm}$, motor güçleri $\text{HP}$ ($1\text{ HP} = 745.7\text{ W}$) verilir.
 > 4. **Güç faktörü açısı:** Geri (endüktif) yükte $\vec{I}_p = I_p \angle -\theta$, ileri (kapasitif) yükte $\vec{I}_p = I_p \angle +\theta$ yazılır; $+\theta$ ileri yükte $\%VR$ negatif çıkabilir.
-> 5. **3 fazlı trafolarda 3'e bölme unutulması:** Etiket gücü $S_{3\phi}$ verilince her bir tek fazlı trafonun gücü $S_{1\phi} = S_{3\phi}/3$'tür; üçgenden yıldıza empedans dönüşümünde de $\hat{Z}_Y = \hat{Z}_\Delta / 3$ uygulanır.
+> 5. **3 fazlı trafolarda etiket gerilimi ve 3'e bölme:** Aksi belirtilmedikçe üç fazlı trafo etiket gerilimleri **hat gerilimidir** (yalnızca *"3 adet tek fazlı ... V trafo"* ifadesinde faz gerilimidir). Toplam etiket gücü $S_{3\phi}$ verilince her bir tek fazlı trafonun gücü $S_{1\phi} = S_{3\phi}/3$ alınır; üçgenden yıldıza empedans dönüşümünde de $\hat{Z}_Y = \hat{Z}_\Delta / 3$ uygulanır.
 > 6. **Ototransformatör yüklenme oranı:** Yükün çektiği aktif güç $P_{\text{yük}}$ değil, görünür güç $S_{\text{yük}} = V_{2a} I_{\text{yük}}$ anma görünür gücü $S_{oa}$'ya bölünür.
 > 7. **Sabit moment ile sabit akımı karıştırmak:** Şönt motorda "sabit yük momenti" denirse $\tau_{\text{ind}} = K\Phi I_A = \text{sbt}$ gereği akı $\Phi$ azaldığında $I_A$ ters orantılı artar; seri motorda ise $\tau = KcI_A^2$ olduğu için sabit momentte hem $I_A$ hem $\Phi$ sabit kalır.
 > 8. **Seri motorda akı oranı:** Akım $I_{A1}$'den $I_{A2}$'ye değiştiğinde lineer bölgede $\frac{n_2}{n_1} = \frac{E_{A2}}{E_{A1}} \cdot \frac{I_{A1}}{I_{A2}}$ olmalıdır ($\Phi_1/\Phi_2$ çarpanını atlamak en yaygın vize/final hatasıdır).
-> 9. **Orantı yönünü ters kurmak:** Daima $\frac{E_A}{E_{A0}} = \frac{n}{n_0}$ yazın; mıknatıslanma eğrisinden okunan $E_{A0}$ yalnızca grafiğin üzerindeki $n_0$ hızı içindir.
-> 10. **DA generatörde geriye doğru $I_F$ hesabı:** Sabit $V_T$ için yeni $R_{\text{adj}}$ istendiğinde eski $I_F$ kullanılmaz; önce $E_A = V_T + I_A R_A$ ve $E_{A0}$ ile eğriden **etkin akım $I_F^*$** okunur, sonra $I_F = I_F^* + \frac{\mathcal{F}_{AR}}{N_F}$ ile reosta bulunur.
+> 9. **Mıknatıslanma eğrisi varken $I_F$'leri doğrudan oranlamak:** Soruda akının alan akımıyla doğrusal orantılı olduğu ($\Phi \propto I_F$) açıkça belirtilmedikçe $I_{F1}/I_{F2}$ oranı kullanılamaz; mutlaka eğriden $E_{A0}$ değerleri okunarak $\Phi_1 / \Phi_2 = E_{A0,1} / E_{A0,2}$ kurulmalıdır.
+> 10. **Orantı yönünü ters kurmak:** Daima $\frac{E_A}{E_{A0}} = \frac{n}{n_0}$ yazın; mıknatıslanma eğrisinden okunan $E_{A0}$ yalnızca grafiğin üzerindeki $n_0$ hızı içindir.
+> 11. **DA generatörde geriye doğru $I_F$ hesabı:** Sabit $V_T$ için yeni $R_{\text{adj}}$ istendiğinde eski $I_F$ kullanılmaz; önce $E_A = V_T + I_A R_A$ ve $E_{A0}$ ile eğriden **etkin akım $I_F^*$** okunur, sonra $I_F = I_F^* + \frac{\mathcal{F}_{AR}}{N_F}$ ile reosta bulunur.
+> 12. **DA motorda düğüm akımı ve %1 ekstra kayıp adımı:** Şönt motorda $I_A = I_L - I_F$ (generatörde $I_A = I_L + I_F$) adımını atlamayın ve verim hesabında soruda yazmasa bile varsayılan %1 ekstra kaybı kontrol edin.
 
 ---
 
@@ -5292,14 +5307,14 @@ Sınavların yaklaşık %25–35'ini oluşturan tüm sözel, kavramsal, karşıl
 
 ---
 
-### 13.10. Ders İçi Birincil Kaynak Çalışma Soruları (6 Tam Çözümlü Soru)
+### 13.10. Resmi LMS Çalışma Soruları (6 Tam Çözümlü Soru)
 
 > [!TIP]
-> **⭐ Birincil Kaynak Özeti:** Bu alt bölümdeki 6 soru doğrudan ders içinde çözülmüş birincil çıkmış sorulardır. Aralarında önceki bölümlerde yer almayan şu 3 önemli sınav kalıbı özellikle öne çıkmaktadır: (1) **Soru S1** (duran seri motorda kalkış akımı ve lineer moment oranı), (2) **Soru S2** (grafik yerine **tablo hâlinde** verilen mıknatıslanma karakteristiği) ve (3) **Soru S4** (eşdeğer devreden **tersine giderek** boşta çalışma ve kısa devre deney ölçü aleti değerlerini bulma).
+> **⭐ Resmi LMS Çalışma Soruları Özeti:** Bu alt bölümdeki 6 soru resmi LMS çalışma soruları dokümanında yer alan (ve ders içinde çözülmüş) birincil çıkmış sorulardır. Aralarında önceki bölümlerde yer almayan şu 3 önemli sınav kalıbı özellikle öne çıkmaktadır: (1) **Soru S1** (duran seri motorda kalkış akımı ve lineer moment oranı), (2) **Soru S2** (grafik yerine **tablo hâlinde** verilen mıknatıslanma karakteristiği) ve (3) **Soru S4** (eşdeğer devreden **tersine giderek** boşta çalışma ve kısa devre deney ölçü aleti değerlerini bulma).
 
 #### Soru S1: Seri DA Motorda Kalkış Akımı ve Lineer Moment Oranı
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 Bir seri DC motorun endüvi ve uyartım dirençlerinin toplam değeri $R_A + R_S = 1.2\,\Omega$'dır. $V_T = 48\text{ V}$'luk kaynağa bağlandığında motor **duruyorken** ürettiği moment $1500\text{ N}\cdot\text{m}$'dir. *(Not: Motorun manyetik doyuma ulaşmadığı ve manyetik akının endüvi akımıyla doğrusal olarak değiştiği kabul edilecektir.)*
 
@@ -5322,7 +5337,7 @@ Bir seri DC motorun endüvi ve uyartım dirençlerinin toplam değeri $R_A + R_S
 
 #### Soru S2: Tablo Karakteristikli Serbest Uyartımlı DA Motorda Hız Ölçekleme ve Moment
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 Serbest uyartımlı bir DC motor $1000\text{ d/d}$ hızda dönmektedir. Bu hızda boşta çalışma durumunda endüvi uç geriliminin uyartım akımına göre değişimi aşağıdaki tabloda verilmiştir:
 
@@ -5359,7 +5374,7 @@ Uyartım sargısının besleme gerilimi $V_F = 24\text{ V}$'tur ve uyartım devr
 
 #### Soru S3: Kompanzasyonlu Şönt Motorda Belirli Hız İçin Giriş Akımı ve Moment
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 $50\text{ hp}$, $250\text{ V}$, $1200\text{ d/d}$ anma değerlerine sahip, kompanzasyon sargılı bir şönt motorun endüvi direnci $0.06\,\Omega$'dur. Motorun uyartım devresi, motor yüksüz durumda $1200\text{ d/d}$ hızda dönecek şekilde $R_{\text{adj}} + R_F = 50\,\Omega$'lık toplam dirence sahiptir. Motorun uyartım direnci değiştirilmeden, hızının $1173\text{ d/d}$ olmasını sağlayacak $I_L$ giriş akımını ve bu çalışma durumunda motorun üreteceği elektromanyetik momenti hesaplayınız.
 
@@ -5383,7 +5398,7 @@ $50\text{ hp}$, $250\text{ V}$, $1200\text{ d/d}$ anma değerlerine sahip, kompa
 
 #### Soru S4: Eşdeğer Devreden Tersine Boşta Çalışma ve Kısa Devre Ölçü Aleti Değerleri
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 $48\text{ kVA}$, $480/240\text{ V}$, $60\text{ Hz}$'lik iki sargılı tek fazlı bir transformatörün eşdeğer devre parametreleri $R_1 = 0.24\,\Omega$, $X_1 = 0.30\,\Omega$, $R_2 = 0.041\,\Omega$, $X_2 = 0.13\,\Omega$, $R_{cH} = 2.2\text{ k}\Omega$ ve $X_{mH} = 650\,\Omega$ olarak verilmiştir. Bu transformatöre primer taraftan kısa devre ve boşta çalışma deneyleri yapılırsa aşağıdaki tabloda verilen ölçü aletlerinin hangi değerleri göstermesi gerekir? Hesaplayınız. *(Hesaplamalarda yaklaşık eşdeğer devreyi kullanınız.)*
 
@@ -5421,7 +5436,7 @@ $48\text{ kVA}$, $480/240\text{ V}$, $60\text{ Hz}$'lik iki sargılı tek fazlı
 
 #### Soru S5: Şönt DA Generatör Tam Yük Akımları ve Üretilen Toplam Güç
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 $30\text{ kW}$, $300\text{ V}$ DC şönt generatörün endüvi direnci $R_A = 0.05\,\Omega$, uyartım direnci $R_F = 100\,\Omega$'dır. Generatörün tam yükte bir yükü beslemesi durumu için: (a) yük akımını ($I_L$), (b) uyartım akımını ($I_F$), (c) endüvi akımını ($I_A$), (d) endüvide üretilen gerilimi ($E_A$) ve (e) endüvide üretilen toplam gücü ($P_{\text{ü}}$) bulunuz.
 
@@ -5437,7 +5452,7 @@ $30\text{ kW}$, $300\text{ V}$ DC şönt generatörün endüvi direnci $R_A = 0.
 
 #### Soru S6: Üç Adet Tek Fazlı Transformatör ile Delta–Yıldız Bağlantı Analizi
 
-> **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
+> **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 $60\text{ VA}$, $120/208\text{ V}$ tek fazlı üç adet transformatör kullanılarak $\Delta$–Y bağlı üç fazlı bir transformatör oluşturulmuştur. Üç fazlı transformatörün **sargı bağlantılarını çizerek** primer ve sekonder taraftaki: (a) faz gerilimlerini, (b) hat gerilimlerini, (c) faz akımlarını, (d) hat akımlarını ve (e) güç kapasitelerini bulunuz.
 
