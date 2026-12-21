@@ -469,6 +469,104 @@ h4 {
   box-shadow: var(--shadow-sm);
 }
 
+/* Major Topic Dividers & Chapter Transition Banners */
+.chapter-hr-hidden { display: none; }
+
+.topic-divider {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 3.2em 0 1.15em 0;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--topic-accent, #38bdf8);
+  border-left: 6px solid var(--topic-accent, #38bdf8);
+  border-top: 3px solid var(--topic-accent, #38bdf8);
+  background: linear-gradient(135deg, var(--topic-bg, rgba(56, 189, 248, 0.16)), var(--bg-secondary) 72%);
+  box-shadow: var(--shadow-sm);
+}
+.topic-divider-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--topic-text, #7dd3fc);
+  background: var(--topic-pill, rgba(56, 189, 248, 0.18));
+  border: 1px solid var(--topic-accent, #38bdf8);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.topic-divider-icon { font-size: 13.5px; line-height: 1; }
+.topic-divider-title {
+  font-size: 1.55em;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0.3px;
+  color: var(--text-heading);
+  margin: 0 0 6px 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+.topic-divider-sub {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.topic-divider-1 { --topic-accent: #38bdf8; --topic-bg: rgba(56, 189, 248, 0.16); --topic-pill: rgba(56, 189, 248, 0.18); --topic-text: #7dd3fc; }
+.topic-divider-2 { --topic-accent: #a78bfa; --topic-bg: rgba(167, 139, 250, 0.17); --topic-pill: rgba(167, 139, 250, 0.20); --topic-text: #c4b5fd; }
+.topic-divider-3 { --topic-accent: #f59e0b; --topic-bg: rgba(245, 158, 11, 0.18); --topic-pill: rgba(245, 158, 11, 0.20); --topic-text: #fcd34d; }
+.topic-divider-4 { --topic-accent: #10b981; --topic-bg: rgba(16, 185, 129, 0.17); --topic-pill: rgba(16, 185, 129, 0.20); --topic-text: #6ee7b7; }
+.topic-divider-5 { --topic-accent: #f43f5e; --topic-bg: rgba(244, 63, 94, 0.16); --topic-pill: rgba(244, 63, 94, 0.19); --topic-text: #fda4af; }
+
+[data-theme="light"] .topic-divider-1 { --topic-accent: #0284c7; --topic-bg: #e0f2fe; --topic-pill: #bae6fd; --topic-text: #0369a1; }
+[data-theme="light"] .topic-divider-2 { --topic-accent: #7c3aed; --topic-bg: #ede9fe; --topic-pill: #ddd6fe; --topic-text: #5b21b6; }
+[data-theme="light"] .topic-divider-3 { --topic-accent: #d97706; --topic-bg: #fef3c7; --topic-pill: #fde68a; --topic-text: #92400e; }
+[data-theme="light"] .topic-divider-4 { --topic-accent: #059669; --topic-bg: #d1fae5; --topic-pill: #a7f3d0; --topic-text: #065f46; }
+[data-theme="light"] .topic-divider-5 { --topic-accent: #e11d48; --topic-bg: #ffe4e6; --topic-pill: #fecdd3; --topic-text: #9f1239; }
+
+h2.chapter-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 2.2em 0 1em 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--link-color);
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg-secondary));
+  box-shadow: var(--shadow-sm);
+}
+.topic-divider + h2.chapter-banner { margin-top: 0.9em; }
+.chapter-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--accent-color);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.chapter-heading-text {
+  font-size: 1.04em;
+  line-height: 1.3;
+  color: var(--text-heading);
+}
+
 p { margin-top: 0; margin-bottom: 0.9em; }
 a { color: var(--link-color); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -929,6 +1027,13 @@ blockquote {
   .lms-extra-region { width: 100%; max-width: 100%; margin: 1.2em 0; overflow: hidden; }
   .lms-extra-content { padding: 4px 10px 8px 10px; overflow-x: hidden; }
   .lms-extra-boundary { padding: 7px 10px; font-size: 11.8px; }
+  .topic-divider { margin: 2.2em 0 0.9em 0; padding: 14px 14px; border-radius: 10px; border-left-width: 5px; }
+  .topic-divider-kicker { font-size: 10.5px; padding: 3px 9px; margin-bottom: 8px; letter-spacing: 0.7px; }
+  .topic-divider-title { font-size: 1.15em; }
+  .topic-divider-sub { font-size: 12.2px; }
+  h2.chapter-banner { margin: 1.8em 0 0.85em 0; padding: 11px 12px; gap: 5px; }
+  .chapter-kicker { font-size: 10px; padding: 2px 8px; }
+  .chapter-heading-text { font-size: 0.98em; }
   .back-to-top {
     right: 12px;
     bottom: 14px;

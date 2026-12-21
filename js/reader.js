@@ -158,6 +158,49 @@
   constrainWideInlineMath();
   window.addEventListener('resize', constrainWideInlineMath);
 
+  // 6.7 Render major topic divider banners from <!-- TOPIC_DIVIDER: num | icon | title | subtitle -->
+  function extractTopicDivider(node) {
+    if (!node) return null;
+    const raw = node.nodeType === 8
+      ? node.nodeValue
+      : (node.nodeType === 1 && node.tagName === 'P' && node.childNodes.length === 1 && node.firstChild.nodeType === 8 ? node.firstChild.nodeValue : null);
+    if (!raw) return null;
+    const m = raw.match(/^\s*TOPIC_DIVIDER:\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*(.+?)\s*$/);
+    return m ? { num: m[1], icon: m[2], title: m[3], subtitle: m[4] } : null;
+  }
+
+  Array.from(container.childNodes).forEach((node) => {
+    const info = extractTopicDivider(node);
+    if (!info) return;
+    const div = document.createElement('div');
+    div.className = `topic-divider topic-divider-${info.num}`;
+    div.setAttribute('role', 'separator');
+    div.setAttribute('aria-label', `Ana Konu ${info.num}: ${info.title}`);
+
+    const kicker = document.createElement('div');
+    kicker.className = 'topic-divider-kicker';
+    const iconSpan = document.createElement('span');
+    iconSpan.className = 'topic-divider-icon';
+    iconSpan.textContent = info.icon;
+    const kickerText = document.createElement('span');
+    kickerText.textContent = `ANA KONU ${info.num} • YENİ ÜNİTE GEÇİŞİ`;
+    kicker.appendChild(iconSpan);
+    kicker.appendChild(kickerText);
+
+    const titleEl = document.createElement('div');
+    titleEl.className = 'topic-divider-title';
+    titleEl.textContent = info.title;
+
+    const subEl = document.createElement('div');
+    subEl.className = 'topic-divider-sub';
+    subEl.textContent = info.subtitle;
+
+    div.appendChild(kicker);
+    div.appendChild(titleEl);
+    div.appendChild(subEl);
+    node.replaceWith(div);
+  });
+
   // 6.8 Wrap LMS_EXTRA_START .. LMS_EXTRA_END regions with clear start/end frames
   function extractLmsMarker(node) {
     if (!node) return null;
@@ -264,6 +307,24 @@
       a.textContent = cleanText;
       li.appendChild(a);
       tocList.appendChild(li);
+    }
+    if (h.tagName === 'H2') {
+      const chMatch = cleanText.match(/^(Bölüm\s+\d+)\s*:\s*(.+)$/i);
+      if (chMatch) {
+        h.classList.add('chapter-banner');
+        h.textContent = '';
+        const kicker = document.createElement('span');
+        kicker.className = 'chapter-kicker';
+        kicker.textContent = chMatch[1].toUpperCase();
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'chapter-heading-text';
+        titleSpan.textContent = chMatch[2];
+        h.appendChild(kicker);
+        h.appendChild(titleSpan);
+        if (h.previousElementSibling && h.previousElementSibling.tagName === 'HR') {
+          h.previousElementSibling.classList.add('chapter-hr-hidden');
+        }
+      }
     }
   });
 
