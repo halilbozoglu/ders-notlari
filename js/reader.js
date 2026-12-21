@@ -131,10 +131,17 @@
   // 6.5 Wrap tables in scrollable container for mobile
   container.querySelectorAll('table').forEach((tbl) => {
     if (tbl.parentElement && tbl.parentElement.classList.contains('table-wrap')) return;
+    const firstRow = tbl.querySelector('tr');
+    const colCount = firstRow ? firstRow.querySelectorAll('th, td').length : 0;
+    if (colCount > 0) tbl.dataset.cols = String(colCount);
     const wrap = document.createElement('div');
     wrap.className = 'table-wrap';
     tbl.parentNode.insertBefore(wrap, tbl);
     wrap.appendChild(tbl);
+    const hint = document.createElement('div');
+    hint.className = 'scroll-hint';
+    hint.textContent = '↔ Tabloyu yatay kaydırabilirsiniz';
+    wrap.insertAdjacentElement('afterend', hint);
   });
 
   // 6.8 Wrap LMS_EXTRA_START .. LMS_EXTRA_END regions with clear start/end frames
@@ -259,8 +266,58 @@
     mPre.dataset.source = src;
     wrapper.appendChild(mPre);
     pre.replaceWith(wrapper);
+    const hint = document.createElement('div');
+    hint.className = 'scroll-hint';
+    hint.textContent = '↔ Diyagramı yatay kaydırabilirsiniz';
+    wrapper.insertAdjacentElement('afterend', hint);
     mermaidBlocks.push(mPre);
   });
+
+  function syncScrollHints() {
+    container.querySelectorAll('.table-wrap').forEach((wrap) => {
+      const hint = wrap.nextElementSibling;
+      if (hint && hint.classList.contains('scroll-hint')) {
+        hint.classList.toggle('visible', wrap.scrollWidth > wrap.clientWidth + 4);
+      }
+    });
+  }
+
+  function syncMermaidSizing() {
+    const isNarrow = window.innerWidth <= 768;
+    mermaidBlocks.forEach((el) => {
+      const wrapper = el.closest('.mermaid-wrapper');
+      const svg = el.querySelector('svg');
+      if (!wrapper || !svg) return;
+      const vbW = Number(svg.dataset.vbWidth) || 0;
+      const hint = wrapper.nextElementSibling;
+      const hasHint = hint && hint.classList.contains('scroll-hint');
+      if (isNarrow && vbW > 0) {
+        const targetW = Math.min(vbW, Math.max(Math.round(vbW * 0.82), Math.min(vbW, 680)));
+        if (targetW > wrapper.clientWidth - 16) {
+          svg.style.width = `${targetW}px`;
+          svg.style.minWidth = `${targetW}px`;
+          svg.style.maxWidth = 'none';
+          svg.style.height = 'auto';
+          wrapper.classList.add('is-scrollable');
+          if (hasHint) hint.classList.add('visible');
+        } else {
+          svg.style.width = '100%';
+          svg.style.minWidth = '';
+          svg.style.maxWidth = '100%';
+          svg.style.height = 'auto';
+          wrapper.classList.remove('is-scrollable');
+          if (hasHint) hint.classList.remove('visible');
+        }
+      } else {
+        svg.style.width = '100%';
+        svg.style.minWidth = '';
+        svg.style.maxWidth = vbW > 0 ? `${Math.max(vbW, 320)}px` : '100%';
+        svg.style.height = 'auto';
+        wrapper.classList.remove('is-scrollable');
+        if (hasHint) hint.classList.remove('visible');
+      }
+    });
+  }
 
   async function renderMermaid(theme) {
     if (!window.mermaid || mermaidBlocks.length === 0) return;
@@ -324,12 +381,15 @@
       mermaidBlocks.forEach((el) => {
         const svg = el.querySelector('svg');
         if (svg) {
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          const vbW = (vb && vb.width > 0) ? vb.width : (svg.getBoundingClientRect().width || 600);
+          svg.dataset.vbWidth = String(Math.round(vbW));
           svg.removeAttribute('width');
-          svg.style.width = '100%';
-          svg.style.maxWidth = '100%';
-          svg.style.height = 'auto';
+          svg.removeAttribute('height');
         }
       });
+      syncMermaidSizing();
+      syncScrollHints();
     } catch (err) {
       console.warn('Mermaid render warning:', err);
     }
@@ -380,7 +440,10 @@
   }
   window.addEventListener('resize', () => {
     if (!isMobile() && tocBackdrop) tocBackdrop.classList.remove('visible');
+    syncMermaidSizing();
+    syncScrollHints();
   });
+  requestAnimationFrame(syncScrollHints);
 
   // Image Lightbox
   const lightbox = document.getElementById('img-lightbox');
