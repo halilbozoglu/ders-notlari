@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Soru 1.1 — Dört Tabakalı Seri Düzlemsel Sistem ve Kısmi Delinme Gerilim Aralığı</text>
+
+  <!-- Sol Panel: 4 Tabakalı Kesit -->
+  <rect x="24" y="48" width="468" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="258" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Elektrot Kesiti (U = 420 kV, S = 500 cm²)</text>
+
+  <!-- Üst Elektrot -->
+  <rect x="68" y="90" width="380" height="18" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+  <text x="258" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">V = 420 kV (Yüksek Gerilim Elektrotu)</text>
+
+  <!-- T1 Hava -->
+  <rect x="68" y="108" width="380" height="30" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="258" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">T1 (Hava): a₁ = 0,15 cm | εᵣ₁ = 1 | E_d1 = 30 kV/cm</text>
+
+  <!-- T2 Yağ -->
+  <rect x="68" y="138" width="380" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="258" y="164" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e">T2 (Yağ): a₂ = 0,6 cm | εᵣ₂ = 2,4 | E_d2 = 200 kV/cm</text>
+
+  <!-- T3 Kağıt -->
+  <rect x="68" y="182" width="380" height="58" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="258" y="215" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1e40af">T3 (Kağıt): a₃ = 1,2 cm | εᵣ₃ = 4 | E_d3 = 150 kV/cm</text>
+
+  <!-- T4 Porselen -->
+  <rect x="68" y="240" width="380" height="72" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="258" y="280" text-anchor="middle" font-size="11.2" font-weight="700" fill="#3730a3">T4 (Porselen): a₄ = 1,8 cm | εᵣ₄ = 6 | E_d4 = 120 kV/cm</text>
+
+  <!-- Alt Elektrot -->
+  <rect x="68" y="312" width="380" height="18" rx="3" fill="#059669" stroke="#065f46" stroke-width="1.5"/>
+  <text x="258" y="325" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">V = 0 (Topraklı Elektrot)</text>
+  <text x="258" y="352" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Toplam kalınlık: a = 3,75 cm   |   A = ∑(aᵢ/εᵣᵢ) = 1,00 cm   |   C_eş = 44,27 pF</text>
+
+  <!-- Sağ Panel: Gerilim Aralıkları Çubuğu -->
+  <rect x="510" y="48" width="386" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="703" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Gerilim Seviyesine Göre Delinme Bölgeleri</text>
+
+  <!-- Yatay Skala -->
+  <rect x="536" y="114" width="60" height="44" rx="4" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+  <text x="566" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Sağlam</text>
+  <text x="566" y="148" text-anchor="middle" font-size="9.2" fill="#065f46">0–30 kV</text>
+
+  <rect x="596" y="114" width="184" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="688" y="133" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e">Yalnızca T1 Delinir (Kısmi)</text>
+  <text x="688" y="148" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45309">30 kV &lt; U &lt; 408 kV</text>
+
+  <rect x="780" y="114" width="90" height="44" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="825" y="133" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">Zincirleme</text>
+  <text x="825" y="148" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b91c1c">U ≥ 408 kV</text>
+
+  <!-- Eşik Okları -->
+  <line x1="596" y1="158" x2="596" y2="178" stroke="#059669" stroke-width="2"/>
+  <text x="596" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">30 kV</text>
+  <line x1="780" y1="158" x2="780" y2="178" stroke="#dc2626" stroke-width="2"/>
+  <text x="780" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">408 kV</text>
+  <circle cx="808" cy="136" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="808" y="102" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">U = 420 kV</text>
+  <line x1="808" y1="106" x2="808" y2="131" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="2,2"/>
+
+  <!-- Özet Kutusu -->
+  <rect x="530" y="212" width="346" height="136" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="546" y="234" font-size="11.5" font-weight="700" fill="#0f172a">420 kV'ta Adım Adım Zincirleme Delinme:</text>
+  <text x="546" y="256" font-size="10.8" fill="#334155">• Adım 1 (A = 1,00): E₁ = 420 &gt; 30 → <tspan font-weight="700" fill="#dc2626">T1 delinir</tspan></text>
+  <text x="546" y="276" font-size="10.8" fill="#334155">• Adım 2 (A' = 0,85): E₂' = 205,9 &gt; 200 → <tspan font-weight="700" fill="#dc2626">T2 delinir</tspan></text>
+  <text x="546" y="296" font-size="10.8" fill="#334155">• Adım 3 (A'' = 0,60): E₃'' = 175 &gt; 150 → <tspan font-weight="700" fill="#dc2626">T3 delinir</tspan></text>
+  <text x="546" y="316" font-size="10.8" fill="#334155">• Adım 4 (yalnız T4): E₄''' = 233,3 &gt; 120 → <tspan font-weight="700" fill="#991b1b">TAM DELİNME</tspan></text>
+  <text x="546" y="336" font-size="10.2" font-weight="600" fill="#047857">Tuzak: Üst sınır 408 kV, T1 çıkarıldıktan sonraki A'=0,85 ile bulunur!</text>
+</svg>

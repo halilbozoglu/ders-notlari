@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="qx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Soru 2.2 — Küresel Delinme Parabolü U_d(r₁/r₂) (r₂ = 36 cm, E_d = 30 kV/cm)</text>
+
+  <!-- Grafik Paneli -->
+  <rect x="28" y="48" width="560" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Eksenler: x from 92 (0) to 532 (1.0) -> 440px; y from 310 (0 kV) to 94 (300 kV) -> 216px (0.72 px/kV) -->
+  <line x1="92" y1="310" x2="554" y2="310" stroke="#334155" stroke-width="2" marker-end="url(#qx)"/>
+  <line x1="92" y1="310" x2="92" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#qx)"/>
+  <text x="556" y="314" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="84" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">U_d (kV)</text>
+
+  <!-- Yatay Referans Çizgileri -->
+  <!-- 270 kV -> y = 310 - 270*0.72 = 115.6 -->
+  <line x1="92" y1="116" x2="532" y2="116" stroke="#059669" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="84" y="120" text-anchor="end" font-size="10.8" font-weight="700" fill="#065f46">270</text>
+  <!-- 202.5 kV -> y = 310 - 145.8 = 164.2 -->
+  <line x1="92" y1="164" x2="532" y2="164" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="84" y="168" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d28d9">202,5</text>
+  <!-- 180 kV -> y = 310 - 129.6 = 180.4 -->
+  <line x1="92" y1="180" x2="532" y2="180" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="84" y="184" text-anchor="end" font-size="10.8" font-weight="700" fill="#dc2626">180</text>
+  <text x="84" y="314" text-anchor="end" font-size="10.5" fill="#475569">0</text>
+
+  <!-- Parabol: Ud(x) = 1080*x*(1-x), peak at (312, 115.6) -->
+  <path d="M 92 310 Q 312 -79, 532 310" fill="#dbeafe" fill-opacity="0.38" stroke="#2563eb" stroke-width="3.2"/>
+
+  <!-- Nokta 1 (0.25 -> x=202, y=164), Nokta 2 (0.5 -> x=312, y=116), Nokta 3 (0.75 -> x=422, y=164) -->
+  <circle cx="202" cy="164" r="5" fill="#7c3aed"/>
+  <circle cx="312" cy="116" r="5.5" fill="#059669"/>
+  <circle cx="422" cy="164" r="5" fill="#7c3aed"/>
+  <text x="202" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Nokta 1 (202,5)</text>
+  <text x="312" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Nokta 2 (U_max = 270 kV)</text>
+  <text x="422" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">Nokta 3 (202,5)</text>
+
+  <!-- rA (7.61/36 = 0.211 -> x=185, y=180) & rB (28.39/36 = 0.789 -> x=439, y=180) -->
+  <line x1="185" y1="180" x2="185" y2="310" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="439" y1="180" x2="439" y2="310" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="185" cy="180" r="4.8" fill="#dc2626"/>
+  <circle cx="439" cy="180" r="4.8" fill="#dc2626"/>
+
+  <!-- X Etiketleri -->
+  <text x="92" y="328" text-anchor="middle" font-size="10.5" fill="#334155">0</text>
+  <text x="185" y="342" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">r_A/r₂=0,211</text>
+  <text x="202" y="328" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">0,25</text>
+  <text x="312" y="328" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">0,50</text>
+  <text x="422" y="328" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">0,75</text>
+  <text x="439" y="342" text-anchor="middle" font-size="9.8" font-weight="700" fill="#dc2626">r_B/r₂=0,789</text>
+  <text x="532" y="328" text-anchor="middle" font-size="10.5" fill="#334155">1,0</text>
+
+  <text x="312" y="256" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Sağlıklı Çalışma Bölgesi (U &lt; U_d)</text>
+
+  <!-- Sağ Panel: Hesap Özeti -->
+  <rect x="606" y="48" width="290" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="751" y="74" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0f172a">Soru 2.2 Sonuç Özeti</text>
+
+  <rect x="622" y="92" width="258" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="636" y="114" font-size="11" font-weight="700" fill="#1e40af">a) Parabol Noktaları:</text>
+  <text x="636" y="133" font-size="10.8" fill="#334155">• U_d(x) = E_d·r₂·x·(1−x) = 1080x(1−x)</text>
+  <text x="636" y="151" font-size="10.8" fill="#334155">• U₁ = U₃ = 202,5 kV | U₂ = 270 kV</text>
+
+  <rect x="622" y="174" width="258" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="636" y="196" font-size="11" font-weight="700" fill="#991b1b">b) U = 180 kV Güvenli Sınırlar:</text>
+  <text x="636" y="216" font-size="11.2" font-weight="700" fill="#dc2626">7,61 cm &lt; r₁ &lt; 28,39 cm</text>
+
+  <rect x="622" y="242" width="258" height="52" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="636" y="264" font-size="11" font-weight="700" fill="#1d4ed8">c) C = 80 pF (εᵣ = 1):</text>
+  <text x="636" y="283" font-size="11.2" font-weight="700" fill="#1e40af">r₁ = 23,99 cm  (≈ 0,240 m)</text>
+
+  <rect x="622" y="304" width="258" height="48" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="636" y="324" font-size="10.8" font-weight="700" fill="#065f46">d) r₁=12 cm: p=2 vs p=1,8</text>
+  <text x="636" y="341" font-size="10.5" fill="#047857">Hacim −%30,97 | U_d −%11,11</text>
+</svg>

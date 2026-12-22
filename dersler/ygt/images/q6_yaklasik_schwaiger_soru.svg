@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Soru 5.1 &amp; 5.2 — Yaklaşık Elektrot Sistemleri ve Bileşik Gaz Kondansatörü</text>
+
+  <!-- Panel 1: Silindir - Düzlem (5.1A) -->
+  <rect x="24" y="48" width="282" height="288" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="165" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">5.1(a) Silindir – Düzlem</text>
+
+  <circle cx="106" cy="156" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="106" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">r</text>
+  <line x1="128" y1="156" x2="220" y2="156" stroke="#dc2626" stroke-width="2"/>
+  <text x="174" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">a = 18 cm</text>
+  <rect x="220" y="106" width="12" height="100" fill="#475569"/>
+
+  <rect x="40" y="228" width="250" height="90" rx="7" fill="#ffffff" stroke="#dbeafe" stroke-width="1.2"/>
+  <text x="165" y="250" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">Çap: 28 mm → r = 1,4 cm</text>
+  <text x="165" y="270" text-anchor="middle" font-size="10.5" fill="#334155">E_d = 30 kV/cm,  k = 0,90</text>
+  <text x="165" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">U_d = 122,68 kV</text>
+
+  <!-- Panel 2: Silindir - Silindir (5.1B) -->
+  <rect x="319" y="48" width="282" height="288" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="460" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">5.1(b) Silindir – Silindir</text>
+
+  <circle cx="386" cy="156" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2.4"/>
+  <text x="386" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">r</text>
+  <line x1="460" y1="108" x2="460" y2="204" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <circle cx="534" cy="156" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="534" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">r</text>
+  <text x="460" y="148" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">a = 5,5 m</text>
+
+  <rect x="335" y="228" width="250" height="90" rx="7" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <text x="460" y="250" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">r₁ = r₂ = 36 mm = 3,6 cm</text>
+  <text x="460" y="270" text-anchor="middle" font-size="10.5" fill="#334155">U = 345 kV,  k = 0,90</text>
+  <text x="460" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">E_max = 9,92 kV/cm</text>
+
+  <!-- Panel 3: Bileşik Küre + Silindir (5.2B) -->
+  <rect x="614" y="48" width="282" height="288" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="755" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">5.2(b) Bileşik Gaz Kondansatörü</text>
+
+  <!-- Dış Kabuk -->
+  <rect x="706" y="138" width="98" height="72" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+  <circle cx="755" cy="138" r="49" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+  <!-- İç Elektrot -->
+  <rect x="735" y="138" width="40" height="72" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <circle cx="755" cy="138" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="755" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">r_k1=6</text>
+  <text x="755" y="182" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">r_s1=3</text>
+
+  <rect x="630" y="228" width="250" height="90" rx="7" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="755" y="248" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">U=240 kV, E_d=80 kV/cm, l=1,8 m</text>
+  <text x="755" y="268" text-anchor="middle" font-size="10.2" fill="#334155">C_küre = 13,35 pF | C_sil = 100,14 pF</text>
+  <text x="755" y="294" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">C_toplam = 113,49 pF</text>
+</svg>

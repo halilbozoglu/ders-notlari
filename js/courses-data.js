@@ -30,8 +30,8 @@ window.COURSES_DATA = [
     icon: '🌩️',
     status: 'active',
     chapters: 11,
-    figures: 22,
-    summary: 'Yüksek gerilim temelleri ve ekipmanları, koordinat sistemleri, temel alan denklemleri, düzlemsel / küresel / silindirsel elektrot sistemleri, çok tabakalı yapılar ve delinme zinciri, düzgün zorlanmalı kablolar, kondansatörlü geçit izolatörleri, Schwaiger yararlanma faktörü, yaklaşık alan hesabı, Townsend, Paschen, Streamer, SF₆ ve vakum, korona deşarjı ve demet iletkenler.',
+    figures: 29,
+    summary: 'Yüksek gerilim temelleri ve ekipmanları, koordinat sistemleri, temel alan denklemleri, düzlemsel / küresel / silindirsel elektrot sistemleri, çok tabakalı yapılar ve delinme zinciri, düzgün zorlanmalı kablolar, kondansatörlü geçit izolatörleri, Schwaiger yararlanma faktörü, yaklaşık alan hesabı, Townsend, Paschen, Streamer, SF₆ ve vakum, korona deşarjı, demet iletkenler ve çalışma soruları.',
     tags: ['Elektrot Sistemleri', 'Kablolar & Buşing', 'Townsend & Paschen', 'Korona & Demet', 'YG Ekipmanları'],
     url: 'dersler/ygt/index.html'
   }
