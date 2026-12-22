@@ -32,7 +32,7 @@
   <text x="123" y="168" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e40af">dz</text>
   <text x="215" y="191" font-size="11.5" font-weight="700" fill="#1e40af">dx</text>
   <line x1="135" y1="190" x2="215" y2="127" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#vec-r)"/>
-  <text x="180" y="162" font-size="10.5" font-weight="700" fill="#dc2626">dl</text>
+  <text x="180" y="168" font-size="10.5" font-weight="700" fill="#dc2626">dl</text>
 
   <!-- Formüller -->
   <rect x="38" y="274" width="254" height="110" rx="8" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>

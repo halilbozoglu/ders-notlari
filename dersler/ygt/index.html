@@ -50,7 +50,7 @@
 > [!IMPORTANT]
 > **📌 Kapsam ve İçerik Notu:**
 > * Bu çalışma notu; yüksek gerilim temellerinden ve güç sistemi ekipmanlarından başlayarak koordinat sistemleri, temel elektrostatik denklemler, düzlemsel / küresel / silindirsel elektrot sistemleri, çok tabakalı yapılar, düzgün zorlanmalı kablolar, kondansatörlü geçit izolatörleri, maksimum elektrik alanın yaklaşık hesabı ve Schwaiger yararlanma faktörü, elektriksel deşarj olayları (Townsend, Paschen, kanal/streamer teorisi, SF₆ ve vakum) ile korona deşarjına kadar **Yüksek Gerilim Tekniği (YGT)** müfredatının tüm konularını sıfırdan anlaşılır biçimde kapsayan eksiksiz konu anlatımı ve çözümlü örnek rehberidir.
-> * İçerik yalnızca **teorik konu anlatımlarını**, **fiziksel yorumları**, **matematiksel türetimleri**, **karşılaştırma tablolarını**, **ders içi çözümlü uygulama örneklerini (`📌 Uygulama Örneği`)** ve **Hızlı Başvuru Formül ve Kavram Özeti** bölümünü içerir. Çıkmış sınav ve çalışma soruları son bölümde yer tutucu olarak ayrılmıştır.
+> * İçerik; **teorik konu anlatımlarını**, **fiziksel yorumları**, **matematiksel türetimleri**, **karşılaştırma tablolarını**, **ders içi çözümlü uygulama örneklerini (`📌 Uygulama Örneği`)**, **Hızlı Başvuru Formül ve Kavram Özeti** bölümünü ve **Bölüm 11'de** sınav stratejisi, 22 tam çözümlü problem (`17` özgün + `5` birincil kaynak) ile 17 sözel/kavramsal sorudan oluşan eksiksiz **Çalışma Soruları ve Uygulama Seti**'ni kapsar.
 > * **📚 Ek Arşiv Bütünleme (LMS Dışı)** çerçevesiyle işaretlenen bölüm, konu ve açıklamalar; ana ders slayt setinde doğrudan yer almayıp **ek ders defterleri ve başvuru kaynaklarından** konuyu bütünleştirmek amacıyla derlenmiştir. **Önemli:** Bu çerçeve, ilgili içeriğin *"sınav dışı"* olduğu anlamına **gelmez**; özellikle transformatör koruma donanımları (Buchholz rölesi, basınç kontrol valfi, transformatör yağı), yaklaşma mesafeleri, içi boş kablo, kanal (streamer) boşalması, polarite etkisi ve ek bütünleme üniteleri sınavlarda ve uygulamada sık karşılaşılan kritik kavramsal ayrıntıları kapsar.
 
 ---
@@ -149,7 +149,7 @@ Bir **Trafo Merkezi (TM)**; gerilim dönüştürme (ör. $154\text{ kV} \to 34{,
 | :--- | :--- | :--- |
 | **Senkron Generatör** | Mekanik enerjiyi elektrik enerjisine çevirir | Turbo (yüksek devirli) ve çıkık kutuplu (düşük devirli) tipler; tipik çıkış $6{,}3\text{–}6{,}9\text{ kV}$. |
 | **Güç & Dağıtım Trafosu** | Gerilim seviyesini değiştirir | Güç: $380/154\text{ kV}$ ($150\text{–}250\text{ MVA}$), $154/34{,}5\text{ kV}$ ($25\text{–}100\text{ MVA}$, 25 kademeli yük altında kademe değiştirici); Dağıtım: $6\text{–}36\text{ kV} / 0{,}4\text{ kV}$ ($50\text{ kVA–}10\text{ MVA}$). |
-| **Soğutma Sınıfları** | Transformatör kayıp ısısını uzaklaştırır | `ONAN` (doğal yağ–doğal hava), `ONAF` (doğal yağ–cebî hava/fan), `OFAF` (pompalı yağ–fan), `OFWF` (pompalı yağ–su). |
+| **Soğutma Sınıfları** | Transformatör kayıp ısısını uzaklaştırır | `ONAN` (doğal yağ–doğal hava), `ONAF` (doğal yağ–cebrî hava/fan), `OFAF` (pompalı yağ–fan), `OFWF` (pompalı yağ–su). |
 | **MMMH Hücreler** | Kapalı şalt (Metal Mahfazalı Modüler Hücre) | Hava veya $\text{SF}_6$ yalıtımlı; Anahtarlama, Mekanizma, Bara ve AG bölmeleri. Hava yalıtımda pratik yalıtım açıklığı kuralı: **her $1\text{ kV}$ için $\approx 1\text{ cm}$** (ör. $36\text{ kV} \to 36\text{ cm}$). |
 | **Kesiciler** | Yük ve kısa devre akımlarını keser | Yağlı, basınçlı havalı, manyetik üflemeli, $\text{SF}_6$ gazlı ve vakumlu kesiciler. |
 | **Ayırıcılar (Seksiyoner)** | **Yüksüz** devrede gözle görülür izolasyon sağlar | Asla yük altında açılmaz! Hat, bara, toprak, by-pass ve transfer ayırıcıları; $35\text{–}800\text{ kV}$ döner izolatörlü/bıçaklı tipler. |
@@ -207,12 +207,14 @@ Yüksek gerilim mühendisliğinde elektrot geometrisine uygun koordinat sistemin
 * **Nabla Operatörü** (Kartezyen): $\nabla = \dfrac{\partial}{\partial x}\vec{a}_x + \dfrac{\partial}{\partial y}\vec{a}_y + \dfrac{\partial}{\partial z}\vec{a}_z$.
   * **Gradyant** (skaler → vektör): $\nabla f = \dfrac{\partial f}{\partial x}\vec{a}_x + \dfrac{\partial f}{\partial y}\vec{a}_y + \dfrac{\partial f}{\partial z}\vec{a}_z$ (en hızlı artış yönü ve büyüklüğü).
   * **Diverjans** (vektör → skaler): $\nabla\cdot\vec{A} = \dfrac{\partial A_x}{\partial x} + \dfrac{\partial A_y}{\partial y} + \dfrac{\partial A_z}{\partial z}$ (birim hacimden çıkan net akı / kaynak yoğunluğu).
-  * **Rotasyonel** (vektör → vektör): $\nabla\times\vec{A} = \left(\dfrac{\partial A_z}{\partial y}-\dfrac{\partial A_y}{\partial z}\right)\vec{a}_x + \left(\dfrac{\partial A_x}{\partial z}-\dfrac{\partial A_z}{\partial x}\right)\vec{a}_y + \left(\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}\right)\vec{a}_z$.
+  * **Rotasyonel** (vektör → vektör):
+    $$\nabla\times\vec{A} = \left(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\partial z}\right)\vec{a}_x + \left(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\right)\vec{a}_y + \left(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\right)\vec{a}_z$$
   * **Laplasyen:** $\nabla^2 V = \nabla\cdot(\nabla V)$.
 
 #### 📌 Uygulama Örneği 1.2: Vektör Alanının Diverjansının Hesaplanması
 
-$\vec{A} = (x^3 y^2 \sin x)\vec{a}_x - (e^y \sin x)\vec{a}_y + (x\ln z)\vec{a}_z$ vektör alanı için $\operatorname{div}(\vec{A}) = \nabla\cdot\vec{A}$ ifadesini bulunuz.
+Aşağıdaki vektör alanı için $\operatorname{div}(\vec{A}) = \nabla\cdot\vec{A}$ ifadesini bulunuz:
+$$\vec{A} = (x^3 y^2 \sin x)\vec{a}_x - (e^y \sin x)\vec{a}_y + (x\ln z)\vec{a}_z$$
 
 **Çözüm:**
 
@@ -367,7 +369,7 @@ Elektrik alan çizgileri trafo yağından ($\varepsilon_{r1} = 2{,}7$) prespana 
 **Çözüm:**
 
 $$\tan\alpha_2 = \frac{\varepsilon_{r2}}{\varepsilon_{r1}}\tan\alpha_1 = \frac{3{,}7}{2{,}7}\tan 30^\circ = 0{,}7912 \implies \alpha_2 = \mathbf{38{,}4^\circ}$$
-$$E_2 = 250\sqrt{\sin^2 30^\circ + \left(\frac{2{,}7}{3{,}7}\right)^2\cos^2 30^\circ} = 250\sqrt{0{,}25 + 0{,}3994} = \mathbf{201{,}4\text{ kV/cm}}$$
+$$E_2 = 250\sqrt{\sin^2 30^\circ + \left(\frac{2{,}7}{3{,}7}\right)^2\cos^2 30^\circ} = 250\sqrt{0{,}25 + 0{,}3994} = \mathbf{201{,}5\text{ kV/cm}}$$
 
 <!-- LMS_EXTRA_END: Bölüm 2.2 Bitti -->
 
@@ -420,13 +422,13 @@ Toplam açıklık $a = 5\text{ cm}$, uygulanan gerilim $U = 100\text{ kV}$. Hava
 **(a) $a_1 = 3\text{ cm},\; a_2 = 2\text{ cm}$:**
 $$A = \frac{3}{1} + \frac{2}{4} = 3{,}5$$
 $$U_1 = \frac{3}{1}\cdot\frac{100}{3{,}5} = 85{,}71\text{ kV}, \qquad U_2 = 100 - 85{,}71 = 14{,}29\text{ kV}$$
-$$E_1 = \frac{85{,}71}{3} = \mathbf{28{,}57\text{ kV/cm}} < 30, \qquad E_2 = \frac{14{,}29}{2} = \mathbf{7{,}15\text{ kV/cm}} < 100$$
+$$E_1 = \frac{85{,}71}{3} = \mathbf{28{,}57\text{ kV/cm}} < 30, \qquad E_2 = \frac{14{,}29}{2} = \mathbf{7{,}14\text{ kV/cm}} < 100$$
 Her iki tabaka sağlıklıdır; sistemde boşalma olmaz.
 
 **(b) İnce hava tabakası $a_1 = 0{,}1\text{ cm},\; a_2 = 4{,}9\text{ cm}$:**
 $$A = \frac{0{,}1}{1} + \frac{4{,}9}{4} = 1{,}325$$
 $$U_1 = \frac{0{,}1}{1}\cdot\frac{100}{1{,}325} = 7{,}55\text{ kV}, \qquad U_2 = 92{,}45\text{ kV}$$
-$$E_1 = \frac{7{,}55}{0{,}1} = \mathbf{75{,}5\text{ kV/cm}} > E_{d1}\ (\text{bu kalınlıkta } \approx 45\text{ kV/cm}), \qquad E_2 = \frac{92{,}45}{4{,}9} = \mathbf{18{,}87\text{ kV/cm}} < 100$$
+$$\begin{aligned} E_1 &= \frac{7{,}55}{0{,}1} = \mathbf{75{,}5\text{ kV/cm}} > E_{d1}\ (\text{bu kalınlıkta } \approx 45\text{ kV/cm}) \\ E_2 &= \frac{92{,}45}{4{,}9} = \mathbf{18{,}87\text{ kV/cm}} < 100 \end{aligned}$$
 Hava tabakası **delinerek iletkenleşir**. Gerilimin tamamı pertinaksa biner:
 $$E_2' = \frac{100}{4{,}9} = \mathbf{20{,}4\text{ kV/cm}} < 100\text{ kV/cm}$$
 Başlangıçta **kısmi deşarj** oluşur (hemen tam delinme olmaz); ancak $\text{O}_3/\text{HNO}_3$ oluşumu uzun vadede pertinaksı yıpratarak delinmeye götürür.
@@ -441,10 +443,10 @@ $\varepsilon_1 = 2,\; \varepsilon_2 = 1,\; \varepsilon_3 = 3,\; \varepsilon_4 = 
    * $E_1 = \dfrac{200}{2\times 3{,}833} = 26{,}1\text{ kV/cm}$ ($U_1 = 26{,}1\text{ kV}$) $< 100$ (sağlam)
    * $E_2 = \dfrac{200}{1\times 3{,}833} = \mathbf{52{,}18\text{ kV/cm}}$ ($U_2 = 104{,}36\text{ kV}$) $> 30 \implies$ **2. tabaka delinir!**
    * $E_3 = \dfrac{200}{3\times 3{,}833} = 17{,}4\text{ kV/cm}$ ($U_3 = 17{,}4\text{ kV}$) $< 80$ (sağlam)
-   * $E_4 = \dfrac{200}{4\times 3{,}833} = 13{,}05\text{ kV/cm}$ ($U_4 = 52{,}2\text{ kV}$) $< 60$ (sağlam)
+   * $E_4 = \dfrac{200}{4\times 3{,}833} = 13{,}04\text{ kV/cm}$ ($U_4 = 52{,}17\text{ kV}$) $< 60$ (sağlam)
 
 2. **Adım 2 (kalan 3 tabaka — 2. tabaka kısa devre):** $A' = \dfrac{1}{2} + \dfrac{1}{3} + \dfrac{4}{4} = 1{,}833$.
-   * $E_1' = \dfrac{200}{2\times 1{,}833} = 54{,}55 < 100$, $\;E_3' = \dfrac{200}{3\times 1{,}833} = 36{,}37 < 80$, $\;E_4' = \dfrac{200}{4\times 1{,}833} = 27{,}28 < 60$.
+   * $E_1' = \dfrac{200}{2\times 1{,}833} = 54{,}55\text{ kV/cm} < 100$, $E_3' = \dfrac{200}{3\times 1{,}833} = 36{,}37\text{ kV/cm} < 80$, $E_4' = \dfrac{200}{4\times 1{,}833} = 27{,}28\text{ kV/cm} < 60$.
    * **Sonuç:** Tam delinme gerçekleşmez; ancak 2. tabaka delindiği için sistem **kısmi deşarjla** (sağlıksız) çalışır.
 
 #### 📌 Uygulama Örneği 2.6: 110 kV Güç Transformatörü 13 Tabakalı Ana Yalıtımı
@@ -464,16 +466,16 @@ Yağ kazanı ile YG sargısı arasında ($U = 110\text{ kV}$): (1) Porselen ($\v
 
 **Çözüm:**
 
-**(a)** $A = \dfrac{1{,}5}{5} + \dfrac{2}{2{,}2} + \dfrac{1}{3{,}1} = 1{,}5317 \approx 1{,}533$:
-$$E_1 = \mathbf{14{,}35\text{ kV/cm}}, \qquad E_2 = \mathbf{32{,}61\text{ kV/cm}}, \qquad E_3 = \mathbf{23{,}14\text{ kV/cm}}$$
+**(a)** $A = \dfrac{1{,}5}{5} + \dfrac{2}{2{,}2} + \dfrac{1}{3{,}1} = 1{,}5317 \approx 1{,}532$:
+$$E_1 = \mathbf{14{,}36\text{ kV/cm}}, \qquad E_2 = \mathbf{32{,}64\text{ kV/cm}}, \qquad E_3 = \mathbf{23{,}17\text{ kV/cm}}$$
 
 **(b)** En zayıf tabaka $E_{dk}\varepsilon_k$ çarpımı en küçük olandır:
 $$E_{d1}\varepsilon_1 = 1250, \qquad E_{d2}\varepsilon_2 = \mathbf{330}\ (\text{en küçük!}), \qquad E_{d3}\varepsilon_3 = 620$$
 $$U_{\max} = U_{d2} = 330 \times 1{,}5317 \approx \mathbf{505{,}5\text{ kV}} \quad (\text{yani } U < 505\text{ kV})$$
 
-**(c)** $a_2 = 3 - x$, $a_3 = x$ yazılırsa ($0 \le x \le 3$):
+**(c)** $a_2 = 3 - x$, $a_3 = x$ yazılırsa (soğutma/yalıtım için yağ tabakasının bulunması koşuluyla $0 \le x < 3\text{ cm}$, $a_2 > 0$):
 $$A(x) = \frac{1{,}5}{5} + \frac{3 - x}{2{,}2} + \frac{x}{3{,}1} = 1{,}6636 - 0{,}1320\,x$$
-Sınırlayıcı tabaka hâlen yağ olduğundan $U_{\max}(x) = 330\,A(x)$ doğrusal **azalan** fonksiyondur; dolayısıyla maksimum **$x = 0\text{ cm}$** (yalnızca trafo yağı) seçildiğinde elde edilir: $U_{\max}(0) = 330 \times 1{,}66 \approx \mathbf{548\text{ kV}}$.
+Sınırlayıcı tabaka hâlen yağ olduğundan $U_{\max}(x) = 330\,A(x)$ doğrusal **azalan** fonksiyondur; dolayısıyla bu aralıkta maksimum **$x = 0\text{ cm}$** (yalnızca trafo yağı) seçildiğinde elde edilir: $U_{\max}(0) = 330 \times 1{,}6636 = \mathbf{549\text{ kV}}$. *(Not: Eğer yağ tamamen kaldırılırsa $x = 3\text{ cm}$, $a_2 = 0$ olur ve sınırlayıcı tabaka yağlı kağıda ($620$) geçerek $U_{\max}(3) = 620 \times 1{,}2677 = \mathbf{786\text{ kV}}$'a sıçrar.)*
 
 #### 📌 Uygulama Örneği 2.8: Üç Tabakalı Zincirleme Tam Delinme
 
@@ -482,11 +484,12 @@ $U = 250\text{ kV}$ altında; Tabaka 1 ($\varepsilon_1 = 8,\; a_1 = 0{,}5\text{ 
 **Çözüm:**
 
 * **Adım 1:** $A = \dfrac{0{,}5}{8} + \dfrac{0{,}8}{3} + \dfrac{0{,}2}{1} = 0{,}5292$.
-  $E_1 = 59{,}07 < 90$, $E_2 = 157{,}5 < 260$, **$E_3 = 472{,}5 > 30$ → Tabaka 3 delinir!**
+  $E_1 = 59{,}06\text{ kV/cm} < 90$, $E_2 = 157{,}48\text{ kV/cm} < 260$, **$E_3 = 472{,}44\text{ kV/cm} > 30$ → Tabaka 3 delinir!**
 * **Adım 2:** $A' = \dfrac{0{,}5}{8} + \dfrac{0{,}8}{3} = 0{,}3292$.
-  **$E_1' = \dfrac{250}{8\times 0{,}3292} = 94{,}98 > 90$ → Tabaka 1 delinir!**, $E_2' = \dfrac{250}{3\times 0{,}3292} = 253{,}29 < 260$.
-* **Adım 3:** Kalan tek tabaka (Tabaka 2): **$E_2'' = \dfrac{250}{0{,}8} = 312{,}5 > 260$ → Tabaka 2 delinir ⇒ TAM DELİNME!**
-* **Güvenli sınır:** En küçük $E_{dk}\varepsilon_k = E_{d3}\varepsilon_3 = 30\times 1 = 30 \implies U_{\max} = 30 \times 0{,}5292 = \mathbf{15{,}87\text{ kV}}$ ($U < 15{,}87\text{ kV}$).
+  **$E_1' = \dfrac{250}{8\times 0{,}3292} = 94{,}94\text{ kV/cm} > 90$ → Tabaka 1 delinir!**, $E_2' = \dfrac{250}{3\times 0{,}3292} = 253{,}16\text{ kV/cm} < 260$.
+* **Adım 3:** Kalan tek tabaka (Tabaka 2): **$E_2'' = \dfrac{250}{0{,}8} = 312{,}5\text{ kV/cm} > 260$ → Tabaka 2 delinir ⇒ TAM DELİNME!**
+* **Güvenli sınır:** En küçük $E_{dk}\varepsilon_k = E_{d3}\varepsilon_3 = 30\times 1 = 30$ olduğundan ($U < 15{,}88\text{ kV}$):
+  $$U_{\max} = 30 \times 0{,}5292 = \mathbf{15{,}88\text{ kV}}$$
 
 ---
 
@@ -506,7 +509,7 @@ $U = 250\text{ kV}$ altında; Tabaka 1 ($\varepsilon_1 = 8,\; a_1 = 0{,}5\text{ 
 * **Sistemin Kapasitesi ($S = 4\pi r^2$):**
   $$C = \frac{Q}{U} = \frac{\varepsilon E(r)\cdot 4\pi r^2}{U} = 4\pi\varepsilon\,\frac{r_1 r_2}{r_2 - r_1}\ \text{[F]}$$
 * **Temel Geometrik Karakteristikler:**
-  $$a = r_2 - r_1, \qquad \alpha = \frac{U}{E_{\max}} = (r_2 - r_1)\frac{r_1}{r_2}, \qquad p = \frac{r_1 + a}{r_1} = \frac{r_2}{r_1} = q, \qquad \eta = \frac{\alpha}{a} = \frac{r_1}{r_2} = \frac{1}{p}$$
+  $$\begin{aligned} a &= r_2 - r_1, & \alpha &= \frac{U}{E_{\max}} = (r_2 - r_1)\frac{r_1}{r_2} \\ p &= \frac{r_1 + a}{r_1} = \frac{r_2}{r_1} = q, & \eta &= \frac{\alpha}{a} = \frac{r_1}{r_2} = \frac{1}{p} \end{aligned}$$
 
 ![Eş Merkezli Küresel Elektrot Sistemi: Kesit, V(r) ve E(r) Dağılımı](images/b3_kuresel_alan_potansiyel.svg)
 
@@ -526,7 +529,7 @@ $$a = 2\text{ cm}, \qquad \alpha = 2\cdot\frac{3}{5} = \mathbf{1{,}2\text{ cm}},
 
 Dış yarıçap $r_2$ ve gerilim $U$ sabit tutulup iç yarıçap $r_1$ değiştirilirse, $E_{\max}(r_1) = \dfrac{U r_2}{r_1(r_2 - r_1)}$ fonksiyonu hem $r_1 \to 0$'da (sivri nokta) hem de $r_1 \to r_2$'de (sıfır açıklık) sonsuza gider. Arada **minimum** yaptığı değer **elektriksel olarak en elverişli düzendir**:
 
-$$\frac{dE_{\max}}{dr_1} = U r_2\cdot\frac{2r_1 - r_2}{r_1^2(r_2 - r_1)^2} = 0 \implies \mathbf{r_1 = \frac{r_2}{2}} \iff \mathbf{p = q = 2, \quad \eta = 0{,}5}$$
+$$\frac{dE_{\max}}{dr_1} = U r_2\cdot\frac{2r_1 - r_2}{r_1^2(r_2 - r_1)^2} = 0 \implies \mathbf{r_1 = \frac{r_2}{2}} \iff \mathbf{p = q = 2}, \quad \boldsymbol{\eta}\mathbf{ = 0{,}5}$$
 
 Bu optimum geometride en küçük maksimum alan ve en büyük boşalmasız gerilim:
 
@@ -591,10 +594,10 @@ Elektriksel olarak en elverişli eş merkezli küresel sistemde $r_2 = 50\text{ 
 * **(a)** $r_1 = r_2/2 = \mathbf{25\text{ cm}}$.
 * **(b)** $U_{d,\max} = 30 \times (50 - 25) \times \dfrac{25}{50} = \mathbf{375\text{ kV}}$.
 * **(c)** $30 = \dfrac{300}{50 - r_1}\cdot\dfrac{50}{r_1} \implies r_1^2 - 50r_1 + 500 = 0$:
-  $$r_A = \frac{50 - \sqrt{500}}{2} = \mathbf{13{,}82\text{ cm}}\ \left(\frac{r_A}{r_2} = \mathbf{0{,}276}\right), \qquad r_B = \frac{50 + \sqrt{500}}{2} = \mathbf{36{,}18\text{ cm}}\ \left(\frac{r_B}{r_2} = \mathbf{0{,}724}\right)$$
+  $$\begin{aligned} r_A &= \frac{50 - \sqrt{500}}{2} = \mathbf{13{,}82\text{ cm}}\ \left(\frac{r_A}{r_2} = \mathbf{0{,}276}\right) \\ r_B &= \frac{50 + \sqrt{500}}{2} = \mathbf{36{,}18\text{ cm}}\ \left(\frac{r_B}{r_2} = \mathbf{0{,}724}\right) \end{aligned}$$
   $300\text{ kV}$'ta yalnızca $0{,}276 < r_1/r_2 < 0{,}724$ aralığında sağlıklı çalışma mümkündür.
 
-#### 📌 Uygulama Örneği 3.4: U_d(r₁/r₂) Eğrisi Üzerinde Çok Aşamalı Yorum
+#### 📌 Uygulama Örneği 3.4: Delinme Gerilimi Eğrisi (r₁/r₂) Üzerinde Çok Aşamalı Yorum
 
 Bir $U_d$–$(r_1/r_2)$ parabolü $U_1$ gerilimini $r_1/r_2 = 0{,}2$ (nokta II) ve $r_1/r_2 = 0{,}8$ (nokta III) noktalarında kesmektedir. (a) $E_d = 30\text{ kV/cm}$ ve $r_2 = 10\text{ cm}$ için $U_1$'i bulunuz. (b) Aynı yalıtkanda $r_1 = 0{,}3\text{ cm}$, $r_2 = 3\text{ cm}$ ve $U = 10\text{ kV}$ uygulanırsa ne olur?
 
@@ -613,9 +616,9 @@ $E_d = 100\text{ kV/cm}$ ve $r_1 = 10\text{ cm}$ için elektriksel ve ekonomik o
 
 **Çözüm:**
 
-* **Elektriksel optimum ($p = 2$):** $r_2 = 20\text{ cm}$, $U_d = 100(20-10)\dfrac{10}{20} = \mathbf{500\text{ kV}}$, $V_{\text{el}} = \dfrac{4}{3}\pi(20^3 - 10^3) = \mathbf{29\,321\text{ cm}^3}$.
+* **Elektriksel optimum ($p = 2$):** $r_2 = 20\text{ cm}$, $U_d = 100(20-10)\dfrac{10}{20} = \mathbf{500\text{ kV}}$, $V_{\text{el}} = \dfrac{4}{3}\pi(20^3 - 10^3) = \mathbf{29\,322\text{ cm}^3}$.
 * **Ekonomik optimum ($p = 1{,}8$):** $r_2 = 18\text{ cm}$, $U_d = 100(18-10)\dfrac{10}{18} = \mathbf{444{,}4\text{ kV}}$, $V_{\text{ek}} = \dfrac{4}{3}\pi(18^3 - 10^3) = \mathbf{20\,240\text{ cm}^3}$.
-* **Karşılaştırma:** Yalıtkan hacmi/maliyeti **$\approx \%31$ azalırken** ($\frac{29321-20240}{29321}$), delinme gerilimi yalnızca **$\approx \%11{,}1$** düşmüştür.
+* **Karşılaştırma (sabit $r_1 = 10\text{ cm}$ için):** Yalıtkan hacmi/maliyeti **$\approx \%31$ azalırken** ($\frac{29322-20240}{29322}$), delinme gerilimi **$\approx \%11{,}1$** düşer. *(Not: Aynı $U_d$ sabit tutulduğunda $p = 2$'den $p \approx 1{,}839$'a geçmek hacmi yalnızca $\approx \%1{,}85$ azaltır.)*
 
 ---
 
@@ -636,7 +639,7 @@ $E_d = 100\text{ kV/cm}$ ve $r_1 = 10\text{ cm}$ için elektriksel ve ekonomik o
 * **Kapasite ($S = 2\pi r l$):** *(Not: $\ln(r_2/r_1)$ boyutsuzdur; $l$ mutlaka **metre** olmalıdır!)*
   $$C = \frac{\varepsilon E(r)\cdot 2\pi r l}{U} = \frac{2\pi\varepsilon\, l}{\ln(r_2/r_1)}\ \text{[F]}$$
 * **Temel Parametreler ve Boşalma Başlangıç Gerilimi:**
-  $$a = r_2 - r_1, \quad \alpha = r_1\ln\frac{r_2}{r_1}, \quad p = q = \frac{r_2}{r_1}, \quad \eta = \frac{\alpha}{a} = \frac{\ln p}{p - 1}, \quad U_d = E_d\cdot r_1\ln\frac{r_2}{r_1} = E_d\,\eta\,a$$
+  $$\begin{aligned} a &= r_2 - r_1, & \alpha &= r_1\ln\frac{r_2}{r_1}, & p &= q = \frac{r_2}{r_1} \\ \eta &= \frac{\alpha}{a} = \frac{\ln p}{p - 1}, & U_d &= E_d\cdot r_1\ln\frac{r_2}{r_1} = E_d\,\eta\,a \end{aligned}$$
 
 ---
 
@@ -669,7 +672,7 @@ Yüksek gerilim kablolarında akım taşıma kesiti örneğin $S_{\text{akım}} 
 
 **Çözüm:**
 
-* **(a)** $\pi r_1^2 = 240\text{ mm}^2 \implies r_1 = 8{,}74\text{ mm} = \mathbf{0{,}874\text{ cm}}$; $r_2 = e\cdot r_1 = \mathbf{2{,}375\text{ cm}}$.
+* **(a)** $\pi r_1^2 = 240\text{ mm}^2 \implies r_1 = 8{,}74\text{ mm} = \mathbf{0{,}874\text{ cm}}$; $r_2 = e\cdot r_1 = \mathbf{2{,}376\text{ cm}}$.
   $$U_d = 200 \times 0{,}874 \times \ln e = \mathbf{174{,}8\text{ kV}}, \qquad \frac{C}{l} = \frac{2\pi\times 8{,}854\times 10^{-12}\times 6}{\ln e} = \mathbf{334\text{ pF/m}}$$
 * **(b)** $p = 3 > e$ yani $r_1/r_2 = 0{,}333 < 1/e = 0{,}368$ olduğundan nokta **I. Bölgededir**; $U_d$ aşılırsa **kısmi deşarj** oluşur.
 
@@ -714,19 +717,19 @@ $r_1 = 2\text{ cm}$, $r_2 = 6\text{ cm}$ ($a = 4\text{ cm}$), $R = 8\text{ cm}$ 
 
 **Çözüm:**
 
-1. **Adım 1 (2 tabaka):** $A = \dfrac{1}{2{,}2}\ln\dfrac{6}{2} + \dfrac{1}{3{,}1}\ln\dfrac{8}{6} = 0{,}592$.
-   * $U_1 = \dfrac{\ln 3}{2{,}2}\cdot\dfrac{154}{0{,}592} = 129{,}90\text{ kV}$, $\;U_2 = 24{,}14\text{ kV}$.
-   * $E_{1\max} = \dfrac{129{,}90}{2\ln 3} = \mathbf{59{,}12\text{ kV/cm}} > 50 \implies$ **Tabaka 1'de deşarj başlar!**
-   * $E_{2\max} = \dfrac{24{,}14}{6\ln(8/6)} = \mathbf{13{,}98\text{ kV/cm}} < 80$ (sağlam).
+1. **Adım 1 (2 tabaka):** $A = \dfrac{1}{2{,}2}\ln\dfrac{6}{2} + \dfrac{1}{3{,}1}\ln\dfrac{8}{6} = 0{,}5922$.
+   * $U_1 = \dfrac{\ln 3}{2{,}2}\cdot\dfrac{154}{0{,}5922} = 129{,}87\text{ kV}$, $\;U_2 = 24{,}13\text{ kV}$ *(toplam: $154{,}00\text{ kV}$)*.
+   * $E_{1\max} = \dfrac{129{,}87}{2\ln 3} = \mathbf{59{,}10\text{ kV/cm}} > 50 \implies$ **Tabaka 1'de deşarj başlar!**
+   * $E_{2\max} = \dfrac{24{,}13}{6\ln(8/6)} = \mathbf{13{,}98\text{ kV/cm}} < 80$ (sağlam).
 
 2. **Adım 2 (Tabaka 1 kısmi mi, tam mı?):**
    $$r_{1,\text{opt}} = \frac{6}{e}\left(\frac{8}{6}\right)^{2{,}2/3{,}1} = \mathbf{2{,}7072\text{ cm}}$$
    Tam $U = 154\text{ kV}$ denklemiyle bu noktadaki minimum alan (toplam $A_{\text{opt}}$ ile):
-   $$A_{\text{opt}} = \frac{1}{2{,}2}\ln\frac{6}{2{,}7072} + \frac{1}{3{,}1}\ln\frac{8}{6} = 0{,}4549 \implies (E_{1\max})_{\min} = \frac{154}{2{,}2\times 2{,}7072\times 0{,}4549} = \mathbf{56{,}89\text{ kV/cm}} > 50$$
-   *(Not: Sabit $U_1 = 129{,}9\text{ kV}$ ile hesaplandığında $60{,}29\text{ kV/cm}$ çıkar; her iki durumda da $E_{d1} = 50$'den büyüktür.)* Minimum değer $E_{d1}$'i aştığı için **Tabaka 1 tam delinerek kısa devre olur**.
+   $$\begin{aligned} A_{\text{opt}} &= \frac{1}{2{,}2}\ln\frac{6}{2{,}7072} + \frac{1}{3{,}1}\ln\frac{8}{6} = \frac{1}{\varepsilon_1} = 0{,}4545 \\ (E_{1\max})_{\min} &= \frac{154}{2{,}2\times 2{,}7072\times 0{,}4545} = \mathbf{56{,}89\text{ kV/cm}} > 50 \end{aligned}$$
+   *(Fiziksel açıklama: İç yarıçap $2 \to 2{,}7072\text{ cm}$ büyüdüğünde $U_1$ gerilimi $129{,}87\text{ kV}$'tan $122{,}56\text{ kV}$'a düşer; bu da $E_{1\max}$'ı $59{,}10$'dan en fazla $56{,}89\text{ kV/cm}$'e indirebilir.)* Minimum değer hâlâ $E_{d1} = 50$'yi aştığı için **Tabaka 1 tam delinerek kısa devre olur**.
 
 3. **Adım 3 (yalnızca Tabaka 2: $r_1' = 6\text{ cm},\; r_2' = 8\text{ cm}$):**
-   $$E_{2\max}' = \frac{154}{6\ln(8/6)} = \mathbf{89{,}2\text{ kV/cm}} > 80, \qquad (E_{2\max}')_{\min} = \frac{154}{(8/e)\ln e} = 52{,}32 < 80$$
+   $$E_{2\max}' = \frac{154}{6\ln(8/6)} = \mathbf{89{,}2\text{ kV/cm}} > 80, \qquad (E_{2\max}')_{\min} = \frac{154}{(8/e)\ln e} = 52{,}33\text{ kV/cm} < 80$$
    $r_1'/r_2' = 6/8 = 0{,}75 > 1/e = 0{,}368$ olduğundan **III. Bölgededir** ⇒ **TAM DELİNME!**
 
 #### 📌 Uygulama Örneği 4.4: Yağ – Sert Kağıt – Yağ Paravanalı Sistem
@@ -735,7 +738,8 @@ $U = 22\text{ kV}$, $r_1 = 2\text{ cm}$, $r_2 = 2{,}4\text{ cm}$, $r_3 = 2{,}6\t
 
 **Çözüm:**
 
-* **Paravanalı:** $A = \dfrac{1}{2{,}2}\ln\dfrac{2{,}4}{2} + \dfrac{1}{4}\ln\dfrac{2{,}6}{2{,}4} + \dfrac{1}{2{,}2}\ln\dfrac{3{,}2}{2{,}6} = 0{,}1973$.
+* **Paravanalı:**
+  $$A = \frac{1}{2{,}2}\ln\frac{2{,}4}{2} + \frac{1}{4}\ln\frac{2{,}6}{2{,}4} + \frac{1}{2{,}2}\ln\frac{3{,}2}{2{,}6} = 0{,}1973$$
   $$E_{1\max} = \frac{22}{2{,}2\times 2\times 0{,}1973} = \mathbf{25{,}34\text{ kV/cm}}, \quad E_{2\max} = \mathbf{11{,}61\text{ kV/cm}}, \quad E_{3\max} = \mathbf{19{,}50\text{ kV/cm}}$$
 * **Paravanasız (yalnızca yağ):** $E_{\max} = \dfrac{22}{2\ln(3{,}2/2)} = \mathbf{23{,}4\text{ kV/cm}}$.
 * **Oran:** $25{,}34 / 23{,}4 = \mathbf{1{,}083}$ (yağdaki alan $\%8{,}3$ artmıştır; köprüleşmeyi önlemek için kabul edilebilir bir bedeldir).
@@ -746,12 +750,12 @@ $S = 350\text{ mm}^2$, $U = 220\text{ kV}$, $p = 2{,}5$, $\varepsilon_{\text{ya�
 
 **Çözüm:**
 
-* **(a)** $r_1 = \sqrt{350/\pi} = 1{,}055\text{ cm}$, $R = 2{,}5 r_1 = 2{,}637\text{ cm}$:
-  $$E_{\max} = \frac{220}{1{,}055\ln 2{,}5} = \mathbf{227{,}58\text{ kV/cm}}$$
-* **(b)** $r_2 = 1{,}055 + 0{,}5 = 1{,}555\text{ cm}$:
-  $$A = \frac{1}{5}\ln\frac{1{,}555}{1{,}055} + \frac{1}{2{,}2}\ln\frac{2{,}637}{1{,}555} = 0{,}3176$$
-  $$U_2 = 166{,}3\text{ kV}, \quad E_{2\max} = \frac{166{,}3}{1{,}555\ln(2{,}637/1{,}555)} = \mathbf{202{,}48\text{ kV/cm}}\ (\text{düştü!})$$
-  $$U_1 = 53{,}7\text{ kV} \implies E_{d1} \ge \frac{53{,}7}{1{,}055\ln(1{,}555/1{,}055)} = \mathbf{131{,}21\text{ kV/cm}}$$
+* **(a)** $r_1 = \sqrt{350/\pi}\text{ mm} = 10{,}555\text{ mm} \approx 1{,}056\text{ cm}$, $R = 2{,}5\,r_1 = 2{,}639\text{ cm}$:
+  $$E_{\max} = \frac{220}{1{,}0555\ln 2{,}5} = \mathbf{227{,}47\text{ kV/cm}}$$
+* **(b)** $r_2 = 1{,}0555 + 0{,}5 = 1{,}5555\text{ cm}$:
+  $$A = \frac{1}{5}\ln\frac{1{,}5555}{1{,}0555} + \frac{1}{2{,}2}\ln\frac{2{,}6388}{1{,}5555} = 0{,}3178$$
+  $$U_2 = 166{,}31\text{ kV}, \quad E_{2\max} = \frac{166{,}31}{1{,}5555\ln(2{,}6388/1{,}5555)} = \mathbf{202{,}30\text{ kV/cm}}\ (\text{düştü!})$$
+  $$U_1 = 53{,}69\text{ kV} \implies E_{d1} \ge \frac{53{,}69}{1{,}0555\ln(1{,}5555/1{,}0555)} = \mathbf{131{,}18\text{ kV/cm}}$$
 
 ---
 
@@ -776,10 +780,10 @@ $l_1 = l_2 = \dots = l_n$ olduğundan tasarım koşulu:
 
 $$\mathbf{\varepsilon_1 r_1 = \varepsilon_2 r_2 = \dots = \varepsilon_n r_n}$$
 
-İçten dışa doğru $r_i$ büyüdüğü için geçirgenlik **kademeli olarak azaltılmalıdır** ($\varepsilon_1 > \varepsilon_2 > \dots > \varepsilon_n$). Eşit $a = (R - r_1)/n$ kalınlıklı ve eşit gerilimli ($U_i = U/n$) $n$ tabakalı bir kablonun tek tabakalı optimum ($R/r_1 = e$) kabloyla karşılaştırması ($a \ll r_1$ iken $\ln(1 + a/r_1) \approx a/r_1$):
+İçten dışa doğru $r_i$ büyüdüğü için geçirgenlik **kademeli olarak azaltılmalıdır** ($\varepsilon_1 > \varepsilon_2 > \dots > \varepsilon_n$). Eşit $a = (R - r_1)/n$ kalınlıklı $n$ tabakalı bir kablonun ideal limitinde ($n \to \infty$, $a \ll r_1$ iken $\ln(1 + a/r_1) \approx a/r_1$ ve $U_i \approx U/n$; sonlu $n$'de $U_1 < U_2 < \dots < U_n$), tek tabakalı optimum ($R/r_1 = e$) kabloyla karşılaştırması:
 
 $$\frac{E_{2\max}}{E_{\max}} \approx \frac{\ln(R/r_1)}{(R - r_1)/r_1} = \frac{1}{e - 1} = \mathbf{0{,}582}\quad (\mathbf{\%41{,}8\text{ alan azalması}})$$
-$$\frac{U_{d2}}{U_d} = e - 1 = \mathbf{1{,}718}\quad (\text{aynı } E_d\text{'de delinme gerilimi }\mathbf{1{,}718\text{ kat}})$$
+$$\frac{U_{d2}}{U_d} \approx e - 1 = \mathbf{1{,}718}\quad (\text{aynı } E_d\text{'de delinme gerilimi }\mathbf{1{,}718\text{ kat}})$$
 
 ![Tek Tabakalı Optimum Kablo vs Düzgün Zorlanmalı Kablo](images/b5_duzgun_zorlanmali_kablo.svg)
 
@@ -788,7 +792,7 @@ $$\frac{U_{d2}}{U_d} = e - 1 = \mathbf{1{,}718}\quad (\text{aynı } E_d\text{'de
 > [!EXTRA]
 > **Kaynak Notu:** Eşit delinme gerilimi altındaki hacim oranı karşılaştırması **ek ders defterlerinden** eklenmiştir.
 
-Aynı delinme gerilimi $U_d$ ve aynı $E_d$ hedeflendiğinde, tek tabakalı optimum kablonun ($p_1 = e$) yalıtkan hacminin ($V_1$) düzgün zorlanmalı kablonun hacmine ($V_1'$) oranı:
+Aynı delinme gerilimi $U_d$, aynı $E_d$ ve aynı iç iletken yarıçapı $r_1$ için ($p_1 = R/r_1$), tek tabakalı optimum kablonun ($p_1 = e$) yalıtkan hacminin ($V_1$) düzgün zorlanmalı kablonun hacmine ($V_1'$) oranı:
 
 $$\frac{V_1}{V_1'} = \frac{p_1^2 - 1}{(1 + \ln p_1)^2 - 1} = \frac{e^2 - 1}{2^2 - 1} = \mathbf{2{,}13} \implies V_1' = \mathbf{0{,}47\,V_1}\quad (\mathbf{\%53\text{ hacim tasarrufu!}})$$
 
@@ -827,9 +831,9 @@ $\varepsilon_{r1} = \varepsilon_{r2} = \varepsilon_{r3} = 4$, $r_1 = 2{,}5\text{
 * **(a) Boylar:** $l_3 r_3 = 20 \times 4 = 80\text{ cm}^2$:
   $$l_1 = \frac{80}{2{,}5} = \mathbf{32\text{ cm}}, \qquad l_2 = \frac{80}{3{,}25} = \mathbf{24{,}615\text{ cm}}, \qquad l_3 = \mathbf{20\text{ cm}}$$
 * **(b) Kapasiteler** ($C_i = \dfrac{2\pi\varepsilon_0\varepsilon_r l_i}{\ln(r_{i+1}/r_i)}$, $l_i$ metre olarak):
-  $$C_1 = \mathbf{271{,}4\text{ pF}}, \qquad C_2 = \mathbf{263{,}8\text{ pF}}, \qquad C_3 = \mathbf{258{,}8\text{ pF}}, \qquad C = \left(\frac{1}{C_1}+\frac{1}{C_2}+\frac{1}{C_3}\right)^{-1} = \mathbf{88{,}2\text{ pF}}$$
+  $$\begin{aligned} C_1 &= \mathbf{271{,}4\text{ pF}}, \quad C_2 = \mathbf{263{,}8\text{ pF}}, \quad C_3 = \mathbf{259{,}0\text{ pF}} \\ C &= \left(\frac{1}{C_1}+\frac{1}{C_2}+\frac{1}{C_3}\right)^{-1} = \mathbf{88{,}2\text{ pF}} \end{aligned}$$
 * **(c) Gerilim paylaşımı** ($U_i = U\cdot C/C_i$):
-  $$U_1 = \mathbf{65{,}0\text{ kV}}, \qquad U_2 = \mathbf{66{,}9\text{ kV}}, \qquad U_3 = \mathbf{68{,}1\text{ kV}}\qquad (\text{Toplam} = 200\text{ kV})$$
+  $$\begin{aligned} U_1 &= \mathbf{65{,}0\text{ kV}}, \quad U_2 = \mathbf{66{,}9\text{ kV}}, \quad U_3 = \mathbf{68{,}1\text{ kV}} \\ &\quad (\text{Toplam} = 200\text{ kV}) \end{aligned}$$
 * **(d) Maksimum elektrik alan:**
   $$E_{1\max} = E_{2\max} = E_{3\max} = \frac{65{,}0}{2{,}5\ln(3{,}25/2{,}5)} = \mathbf{99{,}1\text{ kV/cm}}$$
 
@@ -864,7 +868,8 @@ $$\alpha = \frac{U}{E_{\max}}, \qquad \eta = \frac{\alpha}{a} = \frac{E_{\text{o
 
 * **$\eta = 1$:** Tam düzgün alan (düzlemsel sistem — yalıtkan hacminin tamamı aynı anda zorlanır).
 * **$0 < \eta < 1$:** Düzgün olmayan alan ($p = r_2/r_1$ büyüdükçe $\eta$ hızla düşer ve yerel korona başlar).
-* **Aynı $p$ oranında verim sırası:** $\eta_{\text{düzlemsel}} (=1) > \eta_{\text{silindirsel}} \left(=\frac{\ln p}{p-1}\right) > \eta_{\text{küresel}} \left(=\frac{1}{p}\right)$.
+* **Aynı $p$ oranında verim sırası:**
+  $$\eta_{\text{düzlemsel}}\ (=1) > \eta_{\text{silindirsel}}\ \left(=\frac{\ln p}{p-1}\right) > \eta_{\text{küresel}}\ \left(=\frac{1}{p}\right)$$
 
 ![Schwaiger Yararlanma Faktörü: Temel Elektrot Kıyaslaması](images/b6_schwaiger_yararlanma.svg)
 
@@ -900,8 +905,8 @@ Formül: $E_d = 0{,}9\cdot\dfrac{U_d}{a\text{ [cm]}}\cdot\dfrac{1 + a\text{ [cm]
 | Numune | Açıklık $a$ (mm) | Delinme Gerilimi $U_d$ (kV) | Hesaplanan $E_d$ (kV/cm) |
 | :---: | :---: | :---: | :---: |
 | $1$ | $4{,}5$ | $75$ | $0{,}9\cdot\frac{75}{0{,}45}\cdot 1{,}45 = \mathbf{217{,}5}$ |
-| $2$ | $5{,}1$ | $86$ | $\mathbf{229{,}1}$ |
-| $3$ | $4{,}8$ | $82$ | $\mathbf{227{,}5}$ |
+| $2$ | $5{,}1$ | $86$ | $\mathbf{229{,}2}$ |
+| $3$ | $4{,}8$ | $82$ | $\mathbf{227{,}6}$ |
 | $4$ | $5{,}5$ | $85$ | $\mathbf{215{,}6}$ |
 | $5$ | $5{,}0$ | $81$ | $\mathbf{218{,}7}$ |
 | $6$ | $4{,}7$ | $75$ | $\mathbf{211{,}1}$ |
@@ -911,7 +916,7 @@ Formül: $E_d = 0{,}9\cdot\dfrac{U_d}{a\text{ [cm]}}\cdot\dfrac{1 + a\text{ [cm]
 
 #### 📌 Uygulama Örneği 6.2: 400 kV İletim Hattında Silindir – Silindir Alan Hesabı
 
-Yarıçapları $r_1 = r_2 = 32\text{ mm} = 3{,}2\text{ cm}$, eksenler arası açıklık $a = 6\text{ m} = 600\text{ cm}$, hat gerilimi $U = 400\text{ kV}$ ve $k = 0{,}9$ için $E_{\max}$ değerini hesaplayınız.
+Yarıçapları $r_1 = r_2 = 32\text{ mm} = 3{,}2\text{ cm}$, iletken yüzeyleri arası açıklık $a = 6\text{ m} = 600\text{ cm}$, hat gerilimi $U = 400\text{ kV}$ ve $k = 0{,}9$ için $E_{\max}$ değerini hesaplayınız.
 
 **Çözüm:**
 
@@ -927,7 +932,7 @@ $U = 300\text{ kV}$ için elektriksel olarak optimum ($p_{\text{küre}} = 2$, $p
   * Küresel bölüm ($r_{k2} = 2r_{k1}$): $75 = \dfrac{300}{2r_{k1}-r_{k1}}\cdot 2 \implies r_{k1} = \mathbf{8\text{ cm}}$, $r_{k2} = \mathbf{16\text{ cm}}$.
   * Silindirsel bölüm ($r_{s2} = e\cdot r_{s1}$): $75 = \dfrac{300}{r_{s1}\ln e} \implies r_{s1} = \mathbf{4\text{ cm}}$, $r_{s2} = 4e = \mathbf{10{,}87\text{ cm}}$.
   * Paralel kapasiteler:
-    $$C_{\text{küre}} = \frac{4\pi\cdot 8{,}854\times 10^{-12}\cdot 0{,}08\cdot 0{,}16}{0{,}08} = \mathbf{17{,}80\text{ pF}}, \qquad C_{\text{sil}} = \frac{2\pi\cdot 8{,}854\times 10^{-12}\cdot 2}{\ln e} = \mathbf{111{,}26\text{ pF}}$$
+    $$\begin{aligned} C_{\text{küre}} &= \frac{4\pi\cdot 8{,}854\times 10^{-12}\cdot 0{,}08\cdot 0{,}16}{0{,}08} = \mathbf{17{,}80\text{ pF}} \\ C_{\text{sil}} &= \frac{2\pi\cdot 8{,}854\times 10^{-12}\cdot 2}{\ln e} = \mathbf{111{,}26\text{ pF}} \end{aligned}$$
     $$C_{\text{toplam}} = 17{,}80 + 111{,}26 = \mathbf{129{,}06\text{ pF}}$$
 * **(b) $U_d = 100\text{ kV}$ için yeni dış yarıçaplar ($r_{k1}=8\text{ cm},\; r_{s1}=4\text{ cm}$ sabit):**
   * Küresel: $75 = \dfrac{100}{r_{k2} - 8}\cdot\dfrac{r_{k2}}{8} \implies r_{k2} = \mathbf{9{,}6\text{ cm}}$.
@@ -939,7 +944,8 @@ $U = 300\text{ kV}$ için elektriksel olarak optimum ($p_{\text{küre}} = 2$, $p
 
 **Çözüm:**
 
-* **(a)** $30 = \dfrac{190}{1{,}6\ln((1{,}6 + a/2)/1{,}6)} \implies \ln\!\left(\dfrac{1{,}6+a/2}{1{,}6}\right) = 3{,}958 \implies a_{\min} = \mathbf{164{,}4\text{ cm}}$.
+* **(a)**
+  $$30 = \frac{190}{1{,}6\ln((1{,}6 + a/2)/1{,}6)} \implies \ln\!\left(\frac{1{,}6+a/2}{1{,}6}\right) = 3{,}958 \implies a_{\min} = \mathbf{164{,}4\text{ cm}}$$
 * **(b)** $a = 200\text{ cm}$: $30 = \dfrac{U/2}{1{,}6\ln(101{,}6/1{,}6)} \implies U = \mathbf{398{,}5\text{ kV}}$.
 * **(c)** $a = 400\text{ cm}$: $E_{\max} = \dfrac{190}{1{,}6\ln(201{,}6/1{,}6)} = \mathbf{24{,}55\text{ kV/cm}} < 30\text{ kV/cm}$.
 
@@ -956,10 +962,10 @@ Bir yalıtkan ortamda elektrik alan şiddetinin kritik değeri aşmasıyla yük 
 | Gaz Boşalma Biçimi | Basınç | Kaynak Gücü | Akım & Karakteristik |
 | :--- | :--- | :--- | :--- |
 | **Işıltılı Deşarj (Glow)** | Düşük ($< 1\text{ atm}$) | Düşük | $\sim\text{mA}$ düzeyinde, yumuşak parıltı (ör. neon/floresan tüpler). |
-| **Kıvılcım Deşarjı (Spark)** | Yüksek ($> 1\text{ atm}$) | Düşük | Çok kısa süreli, ince ışıklı kanal; kaynak gerilimi hemen çöker. |
-| **Ark Deşarjı (Arc)** | Yüksek ($> 1\text{ atm}$) | Yüksek | Sürekli, birkaç amperden çok yükseğe, aşırı ısınma ve kısa devre karakteristiği. |
+| **Kıvılcım Deşarjı (Spark)** | Yüksek ($\ge 1\text{ atm}$) | Düşük | Çok kısa süreli, ince ışıklı kanal; kaynak gerilimi hemen çöker. |
+| **Ark Deşarjı (Arc)** | Yüksek ($\ge 1\text{ atm}$) | Yüksek | Sürekli, birkaç amperden çok yükseğe, aşırı ısınma ve kısa devre karakteristiği. |
 
-* **Temel Parçacık Sabitleri:** Proton ($+1{,}602\times 10^{-19}\text{ C}$, $1{,}67\times 10^{-27}\text{ kg}$), nötron ($0\text{ C}$, $1{,}68\times 10^{-27}\text{ kg}$), elektron ($-1{,}602\times 10^{-19}\text{ C}$, $9{,}11\times 10^{-31}\text{ kg}$).
+* **Temel Parçacık Sabitleri:** Proton ($+1{,}602\times 10^{-19}\text{ C}$, $1{,}67\times 10^{-27}\text{ kg}$), nötron ($0\text{ C}$, $1{,}675\times 10^{-27}\text{ kg}$), elektron ($-1{,}602\times 10^{-19}\text{ C}$, $9{,}11\times 10^{-31}\text{ kg}$).
 * **Ortalama Serbest Yol ($\bar{\lambda}_e$):** Bir elektronun ardışık iki çarpışma arasında katettiği ortalama mesafedir. Sıcaklıkla doğru, basınçla ters orantılıdır:
   $$\bar{\lambda}_e = \frac{k T}{\pi r^2 p} = \frac{1}{A \cdot p} \qquad \left(A = \frac{\pi r^2}{k T}\right)$$
 * **Dört Temel İyonizasyon Mekanizması:**
@@ -980,9 +986,9 @@ $$\alpha = \frac{1}{\bar{\lambda}_e}e^{-\lambda_{ei}/\bar{\lambda}_e} = \mathbf{
 
 *Bu aşamada dış kaynak ($n_0, i_0$) kesilirse akım durur; kendi kendini besleyen delinme için ikincil mekanizma şarttır.*
 
-Çığ sırasında oluşan $e^{\alpha a} - 1$ adet pozitif iyon katoda geri çarpıp her bir çarpışmada **ikincil Townsend katsayısı $\gamma$** kadar yeni elektron koparırsa, bir elektronun kendisini yeniden üretmesi şartı **Townsend kendi kendini besleme (delinme) kriteri**ni verir:
+Çığ sırasında oluşan $e^{\alpha a} - 1$ adet pozitif iyon katoda geri çarpıp her bir çarpışmada **ikincil Townsend katsayısı $\gamma$** kadar yeni elektron koparırsa, kararlı durum toplam akım denklemi ve paydanın sıfır olduğu **Townsend kendi kendini besleme (delinme) kriteri** elde edilir:
 
-$$\mathbf{\gamma\left(e^{\alpha a} - 1\right) = 1} \implies \alpha a = \ln\!\left(1 + \frac{1}{\gamma}\right)$$
+$$i = \frac{i_0 e^{\alpha a}}{1 - \gamma(e^{\alpha a} - 1)}, \qquad \boldsymbol{\gamma}\mathbf{\left(e^{\alpha a} - 1\right) = 1} \implies \alpha a = \ln\!\left(1 + \frac{1}{\gamma}\right)$$
 
 ![Townsend Elektron Çığı Mekanizması](images/b7_townsend_elektron_cigi.svg)
 
@@ -990,7 +996,7 @@ Düzgün alanda $E = U_d / a$ yazılıp $\alpha = A p e^{-Bp/E}$ yukarıdaki kri
 
 $$\mathbf{U_d = \frac{B \cdot p \cdot a}{\ln\!\left(\dfrac{A \cdot p \cdot a}{\ln(1 + 1/\gamma)}\right)}}, \qquad \frac{E_d}{p} = \frac{B}{\ln\!\left(\dfrac{A \cdot p \cdot a}{\ln(1 + 1/\gamma)}\right)}$$
 
-**Hava için sabitler ($20^\circ\text{C}$):** $A = 14{,}6\text{ (cm}\cdot\text{mmHg)}^{-1}$, $B = 365\text{ V/(cm}\cdot\text{mmHg)}$, $\gamma \approx 1/500$ (genel aralık $1/50\text{–}1/5000$).
+**Hava için sabitler ($20^\circ\text{C}$):** $A = 14{,}6\text{ (cm}\cdot\text{mmHg)}^{-1}$, $B = 365\text{ V/(cm}\cdot\text{mmHg)}$, $\gamma \approx 1/500$ (genel aralık $1/50\text{–}1/5000$). *(Not: Bu doğrusal-bölge sabitleri teorik minimumu $U_{d,\min}\approx 422{,}5\text{ V}$ verirken, elektrot malzemesine bağlı deneysel hava Paschen minimumu yaklaşık $327\text{–}350\text{ V}$ düzeyindedir.)*
 
 ![Paschen Eğrisi: Minimum Delinme Gerilimi ve Fiziksel Bölgeler](images/b7_paschen_egrisi.svg)
 
@@ -1004,8 +1010,8 @@ $$\mathbf{U_d = \frac{B \cdot p \cdot a}{\ln\!\left(\dfrac{A \cdot p \cdot a}{\l
 
 Atmosferik şartlardaki ($20^\circ\text{C}$, $p = 760\text{ mmHg}$) hava için ampirik delinme gerilimi ve sıcaklık–basınç düzeltmesi (**bağıl hava yoğunluğu $\delta$**):
 
-$$U_d = 6{,}72\sqrt{p \cdot a} + 24{,}36\cdot p \cdot a \quad \left(a = 1\text{ cm},\; p = 1\text{ atm} \Rightarrow U_d \approx 30\text{ kV/cm}\right)$$
-$$\mathbf{\delta = \frac{p}{760\text{ mmHg}}\cdot\frac{273 + 20}{273 + T[^\circ\text{C}]} = 0{,}386\cdot\frac{p\text{ [mmHg]}}{273 + T[^\circ\text{C}]}}, \qquad U_d(\delta) = \delta \cdot U_d$$
+$$\begin{aligned} U_d &= 6{,}72\sqrt{p \cdot a} + 24{,}36\cdot p \cdot a \quad (p\text{ [atm]},\; a\text{ [cm]},\; U_d\text{ [kV, tepe]}) \\ &(a = 1\text{ cm},\; p = 1\text{ atm} \Rightarrow U_d = \mathbf{31{,}08\text{ kV}},\; E_d = U_d/a \approx \mathbf{31{,}1\text{ kV/cm}}) \end{aligned}$$
+$$\begin{aligned} \boldsymbol{\delta} &= \frac{p}{760\text{ mmHg}}\cdot\frac{273 + 20}{273 + T[^\circ\text{C}]} = 0{,}386\cdot\frac{p\text{ [mmHg]}}{273 + T[^\circ\text{C}]} \\ U_d(\delta) &= \delta \cdot U_d \end{aligned}$$
 
 #### Yalıtkan Gazlarda Aranan Başlıca Özellikler
 
@@ -1013,13 +1019,13 @@ Yüksek dielektrik dayanım, yüksek ısı iletkenliği, yanıcı/patlayıcı ve
 
 #### SF₆ Gazı ve Vakum Karşılaştırması
 
-* **$\text{SF}_6$ (Kükürt Hekzaflorür):** Güçlü **elektronegatif** bir gazdır; serbest elektronları yakalayarak ağır negatif iyonlar oluşturur ve çığ gelişimini baskılar. Dielektrik dayanımı **havanın yaklaşık $3$ katıdır**. GIS (gaz yalıtımlı şalt) sistemlerinde $2\text{–}5\text{ bar}$ basınçta kullanılır. *(Not: Basınç arttıkça sıvılaşma sıcaklığı yükselir; $1\text{ bar}$'da $\approx -70^\circ\text{C}$ iken $3{,}5\text{ bar}$'da $\approx -40^\circ\text{C}$ olur — bu nedenle çok soğuk iklimlerde ısıtma/karışım gaz önlemi gerekebilir.)*
+* **$\text{SF}_6$ (Kükürt Hekzaflorür):** Güçlü **elektronegatif** bir gazdır; serbest elektronları yakalayarak ağır negatif iyonlar oluşturur ve çığ gelişimini baskılar. Dielektrik dayanımı **havanın yaklaşık $3$ katıdır**. GIS (gaz yalıtımlı şalt) sistemlerinde $2\text{–}5\text{ bar}$ basınçta kullanılır. *(Not: Basınç arttıkça faz değişim sıcaklığı yükselir; $1\text{ bar}$'da $\approx -63{,}8^\circ\text{C}$'de süblimleşirken $3{,}5\text{ bar}$'da $\approx -40^\circ\text{C}$'de sıvılaşır — bu nedenle çok soğuk iklimlerde ısıtma/karışım gaz önlemi gerekebilir.)*
 * **Vakum ($10^{-5}\text{–}10^{-3}\text{ Pa}$):** Çarpışma yapacak gaz molekülü neredeyse yoktur; ark sonrası metal buharının hızla yayılması sayesinde olağanüstü hızlı toparlanma sağlar. Delinme gerilimi kontak açıklığıyla doğrusal artmaz (doyuma gider) ve **$52\text{ kV}$ üzerinde** tank/bakım maliyeti nedeniyle $\text{SF}_6$ tercih edilir.
 
 | Özellik | Vakumlu Kesici | SF₆ Kesici |
 | :--- | :--- | :--- |
 | **Tipik Gerilim Sınıfı** | OG ($\le 52\text{ kV}$ yaygın) | YG / ÇYG ($72{,}5\text{ kV}$ – $800\text{ kV}+$) |
-| **U_d – Kontak Aralığı** | Doğrusal olmayan (doyumlu eğri) | Doğrusal artış (basınçla orantılı) |
+| **$U_d$ – Kontak Aralığı** | Doğrusal olmayan (doyumlu eğri) | Doğrusal artış (basınçla orantılı) |
 | **Mekanik Ömür & Tahrik** | Çok yüksek ($\sim 100\,000$ işlem), düşük enerji | Orta–yüksek, daha yüksek tahrik enerjisi |
 | **Öne Çıkan Avantaj** | Hızlı $di/dt$, $dv/dt$ kesme; gaz sızıntısı yok | En yüksek kısa devre akımı ve iyi ısı transferi |
 | **Sınırlama** | Çok yüksek gerilimde maliyet ve yalıtım | Sera gazı etkisi; ark/koronada zehirli ayrışma ürünleri |
@@ -1040,7 +1046,7 @@ Yüksek dielektrik dayanım, yüksek ısı iletkenliği, yanıcı/patlayıcı ve
   * **Pozitif sivri ($+$) / Negatif düzlem ($-$):** Sivri uç yakınında kalan ağır pozitif uzay yükü, sivri ucu düzleme doğru *"uzatmış"* gibi davranarak karşı bölgedeki elektrik alanı **artırır** → **daha düşük** gerilimde delinme!
   * **Negatif sivri ($-$) / Pozitif düzlem ($+$):** Pozitif iyon bulutu sivri ucu hemen çevreleyip **perdeleyerek/yuvarlatarak** alan yoğunluğunu düşürür → **daha yüksek** gerilimde delinme!
   * **Delinme gerilimi sıralaması:**
-    $$\text{DC: } U_d(\text{çubuk}^-\text{–düzlem}^+) > U_d(\text{çubuk}^+\text{–çubuk}^-) > U_d(\text{çubuk}^+\text{–düzlem}^-), \qquad \text{AC: } U_d(\text{çubuk–çubuk}) > U_d(\text{çubuk–düzlem})$$
+    $$\begin{aligned} \text{DC: } & U_d(\text{çubuk}^-\text{–düzlem}^+) > U_d(\text{çubuk}^+\text{–çubuk}^-) > U_d(\text{çubuk}^+\text{–düzlem}^-) \\ \text{AC: } & U_d(\text{çubuk–çubuk}) > U_d(\text{çubuk–düzlem}) \end{aligned}$$
 
 ![Streamer (Kanal) Deşarjı ve Polarite Etkisi](images/b7_streamer_polarite_etkisi.svg)
 
@@ -1093,13 +1099,15 @@ $$\mathbf{E_k = 21{,}2 \cdot m \cdot \delta \cdot \left(1 + \frac{0{,}301}{\sqrt
 | Örgülü eski iletken | $0{,}88\text{ – }0{,}87$ |
 | Örgülü yeni iletken | $0{,}87\text{ – }0{,}81$ |
 
-* **Örgülü İletken Yarıçap Kuralı:** Çok telli örgülü bir iletkenin dış çapı (boşluklar dahil) verilmişse bazı problemlerde etkin yarıçap **$0{,}81 \times r$** ile düzeltilir; ancak *"ortalama yarıçap"* zaten verilmişse veya tek/som iletkense $0{,}81$ **kullanılmaz**.
+* **Örgülü İletken ve Hava Koşulu Kuralı:** Çok telli örgülü bir iletkenin dış çapı (boşluklar dahil) verilmişse bazı problemlerde etkin yarıçap **$0{,}81 \times r$** ile düzeltilir; ancak *"ortalama yarıçap"* zaten verilmişse veya tek/som iletkense $0{,}81$ **kullanılmaz**. Yağışlı/sisli havada toplam faktör $m = m_1 m_2$ alınabilir (yüzey $m_1$; hava durumu iyi hava $m_2 = 1{,}0$, yağışlı/sisli $m_2 \approx 0{,}8$).
 * **Tek Fazlı ve Üç Fazlı Hatlar İçin $U_k$ ve $U_0$ Denklemleri (Temel Ders Tanımı):**
-  * **1-fazlı hat:** $U_k = 2\cdot 21{,}2\cdot m\cdot r\cdot\delta\left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)\ln\dfrac{a}{r}$, $\quad U_0 = 2\cdot 21{,}2\cdot m\cdot r\ln\dfrac{a}{r}$
-  * **3-fazlı hat (faz-faz $\text{kV}_{\text{eff}}$):** $U_k = \sqrt{3}\cdot 21{,}2\cdot m\cdot r\cdot\delta\left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)\ln\dfrac{a}{r}$, $\quad U_0 = \sqrt{3}\cdot 21{,}2\cdot m\cdot r\ln\dfrac{a}{r}$
+  * **1-fazlı hat:**
+    $$U_k = 2\cdot 21{,}2\,m r\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\ln\frac{a}{r}, \qquad U_0 = 2\cdot 21{,}2\,m r\ln\frac{a}{r}$$
+  * **3-fazlı hat (faz-faz $\text{kV}_{\text{eff}}$):**
+    $$U_k = \sqrt{3}\cdot 21{,}2\,m r\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\ln\frac{a}{r}, \qquad U_0 = \sqrt{3}\cdot 21{,}2\,m r\ln\frac{a}{r}$$
 
 > [!NOTE]
-> **Tanım Notu:** Ana ders slaytlarında ve çözümlü örneklerinde $U_0$ tanımı $\delta$ çarpanını dışarıda tutar; bu nedenle iki gerilim arasında doğrudan $\mathbf{U_k = U_0 \cdot \delta \cdot \left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)}$ bağıntısı kullanılır. (Peterson kayıp formülünde ise $\delta^{2/3}$ ve iletken yüzey sıcaklığı ayrıca devreye girer.)
+> **Tanım Notu:** Ana ders slaytlarında ve çözümlü örneklerinde $U_0$ tanımı $\delta$ çarpanını dışarıda tutar; bu nedenle iki gerilim arasında doğrudan $\mathbf{U_k = U_0 \cdot \delta \cdot \left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)}$ bağıntısı kullanılır. *(Klasik Peek teorisinde ise $\delta$ doğrudan $U_0$'ın içine alınır; böylece çok düşük $\delta$ / yüksek rakım koşullarında dahi fiziksel olarak $U_k > U_0$ korunur.)*
 
 ---
 
@@ -1117,13 +1125,15 @@ Korona gerilimini yükseltmek için iletken yüzeyindeki $E_{\max}$ düşürülm
 > **Yaygın Yazım Hatası Uyarısı:** Bazı el yazısı notlarda 3'lü demet için yanlışlıkla $(d\cdot r^2)^{1/3}$ yazılabilmektedir! Eşkenar üçgen geometride her iletkenin diğer iki iletkene uzaklığı $d$, kendi yarıçapı $r$ olduğundan doğru ifade **$\text{GMR} = \sqrt[3]{r \cdot d^2}$** biçimindedir.
 
 * **Demet İletkenli Hatlarda Görünür Korona Gerilimi ($\text{kV}_{\text{eff}}$):**
-  * **1-fazlı demet:** $U_k = \dfrac{2 n r d}{d + A\cdot 2r}\cdot E_0\cdot m\cdot\delta\left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)\ln\dfrac{2h}{\text{GMR}}$
-  * **3-fazlı demet:** $U_k = \dfrac{\sqrt{3}\, n r d}{d + A\cdot 2r}\cdot E_0\cdot m\cdot\delta\left(1 + \dfrac{0{,}301}{\sqrt{r\delta}}\right)\ln\dfrac{a}{\text{GMR}}$
+  * **1-fazlı demet (fazlar arası $a$):**
+    $$U_k = \frac{2 n r d}{d + A\cdot 2r}\,E_0 m\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\ln\frac{a}{\text{GMR}}$$
+  * **3-fazlı demet (fazlar arası $a$):**
+    $$U_k = \frac{\sqrt{3}\, n r d}{d + A\cdot 2r}\,E_0 m\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\ln\frac{a}{\text{GMR}}$$
 
 ![Korona I-U Karakteristiği, Peek ve Demet İletken GMR Bağıntıları](images/b8_korona_peek_demet.svg)
 
 ```mermaid
-flowchart LR
+flowchart TD
     K1["Adım 1 — p ve T_hava ile δ hesapla"] --> K2["Adım 2 — Tek / Demet için U_k ve U_0 bul"]
     K2 --> K3{"U_işletme &gt; U_0 mı?"}
     K3 -- "Hayır" --> K4["Korona Kaybı Yok: P_k = 0"]
@@ -1140,9 +1150,10 @@ flowchart LR
     $$P_{fk} = \frac{241}{\delta}(f + 25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U_f - U_{f0})^2\ \left[\frac{\text{kW}}{\text{km}\cdot\text{faz}}\right]$$
   * **3-fazlı toplam (faz-faz $U, U_0$):** *(3 ile çarpımda $3(U_f - U_{f0})^2 = (U - U_0)^2$ olduğundan)*
     $$P_k = \frac{241}{\delta}(f + 25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U - U_0)^2\ \left[\frac{\text{kW}}{\text{km}}\right], \qquad P_T = P_k \cdot l\ \text{[kW]}$$
-  * **Eşdeğer korona direnci:** $P_k = \dfrac{(U - U_0)^2}{R_k} \implies R_k = \dfrac{\delta}{241(f + 25)}\sqrt{\dfrac{a}{r}}\cdot 10^5\ [\text{k}\Omega/\text{km}]$.
-* **Peterson Kayıp Formülü (3-fazlı, özellikle yağışlı havalarda başarılı):**
-  $$P_k = F\cdot\frac{2{,}1\times 10^{-5}\,f\,U^2}{\left(\ln\frac{a}{r}\right)^2}\ \left[\frac{\text{kW}}{\text{km}}\right], \qquad U_0 = \sqrt{3}\,E_0\,m\,\delta^{2/3}\,r\ln\frac{a}{r}$$
+  * **Eşdeğer korona direnci:**
+    $$P_k = \frac{(U - U_0)^2}{R_k} \implies R_k = \frac{\delta}{241(f + 25)}\sqrt{\frac{a}{r}}\cdot 10^5\ [\text{k}\Omega\cdot\text{km}]$$
+* **Peterson Kayıp Formülü (3-fazlı, özellikle iyi havada ve korona eşiğine yakın düşük kayıp bölgesinde $U/U_0 < 1{,}8$):**
+  $$P_k = F\cdot\frac{2{,}1\times 10^{-5}\,f\,U^2}{\left(\log_{10}\frac{a}{r}\right)^2}\ \left[\frac{\text{kW}}{\text{km}}\right], \qquad U_0 = \sqrt{3}\,E_0\,m\,\delta^{2/3}\,r\ln\frac{a}{r}$$
   Burada $\delta$ hesabında **iletken yüzey sıcaklığı** kullanılır ve $F$ katsayısı $U/U_0$ oranına bağlı grafikten okunur.
 
 ---
@@ -1164,14 +1175,14 @@ flowchart LR
 
 #### 📌 Uygulama Örneği 8.2: 400 kV Hattın 4'lü Demet İletkene Dönüştürülmesi
 
-3-fazlı, $U = 400\text{ kV}$, $l = 300\text{ km}$, $r = 1{,}4\text{ cm}$ ($28\text{ mm}$ çap), $p = 750\text{ mmHg}$, $T_{\text{hava}} = 20^\circ\text{C}$, $a = 1200\text{ cm}$, $m = 0{,}98$, $f = 50\text{ Hz}$. Tek iletkende $U_0 = 284\text{ kV}$, $U_k = 360\text{ kV}$ ve $P_T = 22{,}7\text{ MW}$ kayıp varken, hat aynı çaplı **$n = 4$**, $d = 24{,}5\text{ cm}$ ($A = 2{,}12$) demet iletkene çevriliyor. Yeni $U_k, U_0$ ve kayıp azalmasını bulunuz.
+3-fazlı, $U = 400\text{ kV}$, $l = 300\text{ km}$, $r = 1{,}4\text{ cm}$ ($28\text{ mm}$ dış çap), $p = 750\text{ mmHg}$, $T_{\text{hava}} = 20^\circ\text{C}$, $a = 1200\text{ cm}$, $m = 0{,}98$, $f = 50\text{ Hz}$. Örgülü tek iletkenin etkin yarıçapıyla ($r_{\text{eff}} = 0{,}81\times 1{,}4 = 1{,}134\text{ cm}$) baz değerler $U_0 = 284\text{ kV}$, $U_k = 360\text{ kV}$ ve $P_T = 22{,}7\text{ MW}$'tır. Hat **$n = 4$**, $d = 24{,}5\text{ cm}$ ($A = 2{,}12$) demet iletkene çevriliyor. Yeni $U_k, U_0$ ve kayıp azalmasını bulunuz.
 
 **Çözüm:**
 
 $$\delta = 0{,}386\cdot\frac{750}{273 + 20} = \mathbf{0{,}988}, \qquad \text{GMR} = 1{,}09\,\sqrt[4]{1{,}4\times 24{,}5^3} = \mathbf{13{,}057\text{ cm}}$$
-$$U_k = \frac{\sqrt{3}\times 4\times 1{,}4\times 24{,}5}{24{,}5 + 2{,}12\times 2\times 1{,}4}\times 21{,}2\times 0{,}98\times 0{,}988\left(1 + \frac{0{,}301}{\sqrt{1{,}4\times 0{,}988}}\right)\ln\frac{1200}{13{,}057} = \mathbf{909{,}87\text{ kV}_{\text{eff}}}$$
-$$U_0 = \frac{909{,}87}{0{,}988\left(1 + \frac{0{,}301}{\sqrt{1{,}4\times 0{,}988}}\right)} = \mathbf{733{,}17\text{ kV}_{\text{eff}}}$$
-$U_0 = 733{,}17\text{ kV} > U_{\text{işletme}} = 400\text{ kV}$ olduğundan **$P_k = 0$** (**$\%100$ kayıp azalması!**). *(Normal tasarımda demet alt iletken yarıçapı tek iletkene göre küçültülerek optimum maliyet yakalanır.)*
+$$U_k = \frac{\sqrt{3}\times 4\times 1{,}4\times 24{,}5}{24{,}5 + 2{,}12\times 2\times 1{,}4}\times 21{,}2\times 0{,}98\times 0{,}988\left(1 + \frac{0{,}301}{\sqrt{1{,}4\times 0{,}988}}\right)\ln\frac{1200}{13{,}057} = \mathbf{910{,}0\text{ kV}_{\text{eff}}}$$
+$$U_0 = \frac{910{,}0}{0{,}988\left(1 + \frac{0{,}301}{\sqrt{1{,}4\times 0{,}988}}\right)} = \mathbf{733{,}3\text{ kV}_{\text{eff}}}$$
+$U_0 = 733{,}3\text{ kV} > U_{\text{işletme}} = 400\text{ kV}$ olduğundan **$P_k = 0$** (**$\%100$ kayıp azalması!**). *(Not: Demet hesabında da ihtiyatlı şekilde $r_{\text{eff}} = 1{,}134\text{ cm}$ kullanılırsa $\text{GMR} = 12{,}387\text{ cm}$, $U_k = 791{,}9\text{ kV}$, $U_0 = 624{,}1\text{ kV} \gg 400\text{ kV}$ bulunur ve yine $P_k = 0$ elde edilir.)*
 
 ---
 
@@ -1188,13 +1199,13 @@ $U_0 = 733{,}17\text{ kV} > U_{\text{işletme}} = 400\text{ kV}$ olduğundan **$
 
 * **Malzeme kıyaslaması:** **Porselen** (sırlı, $E_d \approx 55\text{–}70\text{ kV/cm}$), **Cam** (saydam olduğu için çatlak kolay görülür, $E_d \approx 140\text{–}150\text{ kV/cm}$, termik genleşme düşük ancak nem yoğunlaşması/kirlilik hassas), **Epoksi reçine / Silikon** (hafif ve kirlenmeye dayanıklı).
 * **Kullanım yerine göre:** Dahili tip, harici tip ve **ağır şartlar / sis tipi** (kirli, tozlu, deniz/sanayi yakınındaki bölgelerde uzun kaçak yollu etek yapısı).
-* **Zincir izolatörde gerilim dağılımı:** Her elemanın öz kapasitesi ($C$) yanında toprak/direğe olan kaçak kapasitesi ($C_e$) bulunduğu için gerilim elemanlara **eşit dağılmaz**; en büyük zorlanma **iletkene en yakın** elemandadır. Zincir verimi $\eta_{\text{zincir}} = \dfrac{U}{n\cdot U_n}$ olarak tanımlanır ve **ark koruma çemberi (grading ring)** eklenerek iletken–eleman kapasiteleri ($C_x$) ile dağılım homojenleştirilir.
+* **Zincir izolatörde gerilim dağılımı:** Her elemanın öz kapasitesi ($C$) yanında toprak/direğe olan kaçak kapasitesi ($C_e$) bulunduğu için gerilim elemanlara **eşit dağılmaz**; en büyük zorlanma **iletkene en yakın** elemandadır. Zincir verimi $\eta_{\text{zincir}} = \dfrac{U}{n\cdot U_n}$ ($U$: toplam gerilim, $n$: eleman sayısı, $U_n$: iletkene en yakın $n$. eleman gerilimi) olarak tanımlanır ve **ark koruma çemberi (grading ring)** eklenerek iletken–eleman kapasiteleri ($C_x$) ile dağılım homojenleştirilir.
 
 ### 9.2. Dielektrik Kayıpları (tan δ) ve Schering Köprüsü
 
-İdeal olmayan bir yalıtkanın paralel/seri $R$–$C$ eşdeğer devresinde akım, ideal kapasitif akımdan bir **kayıp açısı $\delta$** kadar sapar:
+İdeal olmayan bir yalıtkanın paralel $R_x$–$C_x$ eşdeğer devresinde akım, ideal kapasitif akımdan bir **kayıp açısı $\delta$** kadar sapar:
 
-$$\tan\delta = \frac{I_R}{I_C} = \frac{1}{\omega C_x R_x}, \qquad P = \omega C U^2 \tan\delta = 2\pi f C U^2 \tan\delta, \qquad \varepsilon^* = \varepsilon' - j\varepsilon'' \;\;(\varepsilon'' = \varepsilon'\tan\delta)$$
+$$\begin{aligned} \tan\delta &= \frac{I_R}{I_C} = \frac{1}{\omega C_x R_x}, \qquad P = \omega C U^2 \tan\delta = 2\pi f C U^2 \tan\delta \\ \varepsilon^* &= \varepsilon' - j\varepsilon'' \quad (\varepsilon'' = \varepsilon'\tan\delta) \end{aligned}$$
 
 Yüksek gerilim yalıtkanlarının kapasite ve $\tan\delta$ değerleri **Schering Köprüsü** ile (etalon kondansatör $C_2$, ayarlı $R_3$, paralel $R_4$–$C_4$ ve sıfır aleti) ölçülür. Denge durumunda:
 
@@ -1203,14 +1214,14 @@ $$\tan\delta_x = \omega R_4 C_4, \qquad C_x = \frac{R_4 C_2}{R_3(1 + \omega^2 R_
 ### 9.3. Aşırı Gerilimler, Yıldırım Koruması, Parafudrlar ve Darbe Üretimi
 
 * **Aşırı gerilim kaynakları:** Hat arızaları, anahtarlama (açma-kapama) ve atmosferik olaylar (**yıldırım**).
-* **Dalga empedansı ve doğal güç (SIL):** $Z_c = \sqrt{L'/C'}$, yayılma hızı $v = 1/\sqrt{L'C'} \approx 3\times 10^8\text{ m/s}$, doğal güç $P_{\text{SIL}} = U^2 / Z_c$.
-* **Koruma teli:** Havai hatlarda tipik koruma açısı **$\alpha \le 30^\circ$**. Faz iletkenine düşen yıldırımda yaklaşık $V = \frac{1}{2} I Z_0$ aşırı gerilimi doğar; direk tepesine düşmede topraklama direnci $R_d$ düşük tutulmazsa **geri atlama (back-flashover)** olur.
-* **Parafudrlar:** Boynuzlu, valf tipi (SiC) veya metal oksit (ZnO) non-lineer dirençli yapılar; korunan teçhizatın **en yakınına** bağlanır ve açma gerilimi teçhizatın delinme geriliminden küçük seçilir.
+* **Dalga empedansı ve doğal güç (SIL):** $Z_c = \sqrt{L'/C'}$, yayılma hızı $v = 1/\sqrt{L'C'} \approx 3\times 10^8\text{ m/s}$ (havai hatlarda), doğal güç $P_{\text{SIL}} = U^2 / Z_c$.
+* **Koruma teli:** Havai hatlarda tipik koruma açısı **$\alpha \le 30^\circ$**. Faz iletkenine düşen yıldırımda yaklaşık $V = \frac{1}{2} I Z_c$ aşırı gerilimi doğar; direk tepesine düşmede topraklama direnci $R_d$ düşük tutulmazsa **geri atlama (back-flashover)** olur.
+* **Parafudrlar:** Boynuzlu, valf tipi (SiC) veya metal oksit (ZnO) non-lineer dirençli yapılar; korunan teçhizatın **en yakınına** bağlanır ve atlama/koruma gerilimi teçhizatın darbe dayanım seviyesinden (BIL) küçük seçilir.
 * **Darbe gerilimi üretimi (Marx üreteci):** Kondansatörler paralel şarj edilip atlama aralıklarıyla aynı anda seri boşaltılarak $n \cdot U_m$ düzeyinde yüksek yıldırım/anahtarlama darbe gerilimi üretilir.
 
 ### 9.4. Küresel Ölçü Elektrotları ile YG Tepe Değeri Ölçümü
 
-Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü küreleriyle ölçülür. Kaba boyut kuralı $D\text{ [mm]} \approx U_{\max}\text{ [kV]}$ (ör. $25\text{ cm}$ küre $\approx 250\text{ kV}$). Devreye seri **ön direnç** (atlama akımını ve küre aşınmasını sınırlar, rezonansı önler) konur. **$U \le 50\text{ kV}$ ve $D \le 12{,}5\text{ cm}$** için istatistiksel dağılımı azaltmak adına mor ötesi (UV) aydınlatma uygulanır; standart $20^\circ\text{C},\; 760\text{ mmHg}$ tablolarından okunan değer $U = U_0 \cdot \delta$ ile düzeltilir.
+Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü küreleriyle ölçülür. Kaba boyut kuralı $D\text{ [mm]} \approx U_{\max}\text{ [kV]}$ (ör. $25\text{ cm}$ küre $\approx 250\text{ kV}$). Devreye seri **ön direnç** (atlama akımını ve küre aşınmasını sınırlar, rezonansı önler) konur. **$U \le 50\text{ kV}$ veya $D \le 12{,}5\text{ cm}$** için istatistiksel dağılımı azaltmak adına mor ötesi (UV) aydınlatma uygulanır; standart $20^\circ\text{C},\; 760\text{ mmHg}$ tablolarından okunan değer bağıl hava yoğunluğu $\delta$ kullanılarak $U = U_0 \cdot \delta$ ile düzeltilir.
 
 <!-- LMS_EXTRA_END: Bölüm 9 Bitti -->
 
@@ -1236,9 +1247,9 @@ Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü
 
 | Sistem / Kural | Ana Formül |
 | :--- | :--- |
-| **Seri düzlemsel ($S$ sabit)** | $A = \sum \frac{a_k}{\varepsilon_k},\quad C = \frac{S}{A},\quad U_k = \frac{a_k}{\varepsilon_k}\frac{U}{A},\quad E_k = \frac{1}{\varepsilon_k}\frac{U}{A},\quad U_{\max} = \min_k(E_{dk}\varepsilon_k)A$ |
-| **Paralel düzlemsel** | $C = \frac{\varepsilon_1 S_1 + \varepsilon_2 S_2}{a},\quad E_1 = E_2 = \frac{U}{a}$ (arayüzde yüzeysel deşarj $10\text{–}15\text{ kV/cm}$) |
-| **Seri silindirsel** | $A = \sum \frac{1}{\varepsilon_i}\ln\frac{r_{i+1}}{r_i},\quad C = \frac{2\pi l}{A},\quad E_{i,\max} = \frac{U}{\varepsilon_i r_i A},\quad U_{\max} = \min_i(E_{di}\varepsilon_i r_i)A$ |
+| **Seri düzlemsel ($S$ sabit)** | $A = \sum \frac{a_k}{\varepsilon_k}$ · $C = \frac{S}{A}$ · $U_k = \frac{a_k}{\varepsilon_k}\frac{U}{A}$ · $E_k = \frac{1}{\varepsilon_k}\frac{U}{A}$ · $U_{\max} = \min_k(E_{dk}\varepsilon_k)A$ |
+| **Paralel düzlemsel** | $C = \frac{\varepsilon_1 S_1 + \varepsilon_2 S_2}{a}$ · $E_1 = E_2 = \frac{U}{a}$ (arayüzde yüzeysel deşarj $10\text{–}15\text{ kV/cm}$) |
+| **Seri silindirsel** | $A = \sum \frac{1}{\varepsilon_i}\ln\frac{r_{i+1}}{r_i}$ · $C = \frac{2\pi l}{A}$ · $E_{i,\max} = \frac{U}{\varepsilon_i r_i A}$ · $U_{\max} = \min_i(E_{di}\varepsilon_i r_i)A$ |
 | **2 tabakalı silindirsel opt. $r_1$** | $r_{1,\text{opt}} = \frac{r_2}{e}\left(\frac{R}{r_2}\right)^{\varepsilon_1/\varepsilon_2}$ |
 | **Düzgün zorlanma (genel)** | $\varepsilon_1 l_1 r_1 = \varepsilon_2 l_2 r_2 = \dots = \varepsilon_n l_n r_n$ (Kablo: $\varepsilon_i r_i = \text{sabit}$; Buşing: $l_i r_i = \text{sabit}$) |
 | **Yaklaşık $E_{\max}$** | Küre–düzlem: $k\frac{U}{a}\frac{r+a}{r}$ · Küre–küre: $k\frac{U}{a}\frac{r+a/2}{r}$ · Sil–düzlem: $k\frac{U}{r\ln((r+a)/r)}$ · Sil–sil: $k\frac{U/2}{r\ln((r+a/2)/r)}$ |
@@ -1247,18 +1258,18 @@ Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü
 
 | Konu | Ana Bağıntı / Sabit |
 | :--- | :--- |
-| **Townsend & Paschen** | $\alpha = A p e^{-Bp/E}$, $\;\gamma(e^{\alpha a}-1)=1$, $\;U_d = \frac{Bpa}{\ln[Apa/\ln(1+1/\gamma)]}$ ($A=14{,}6$, $B=365$, $\gamma\approx 1/500$) |
-| **Hava ampirik & $\delta$** | $U_d = 6{,}72\sqrt{pa} + 24{,}36\,pa$, $\;\delta = 0{,}386\frac{p\text{ [mmHg]}}{273 + T[^\circ\text{C}]}$, $\;U_d(\delta)=\delta U_d$ |
+| **Townsend & Paschen** | $\alpha = A p e^{-Bp/E}$ · $\gamma(e^{\alpha a}-1)=1$ · $U_d = \frac{Bpa}{\ln[Apa/\ln(1+1/\gamma)]}$ ($A=14{,}6$, $B=365$, $\gamma\approx 1/500$; $p\text{ [mmHg]}, a\text{ [cm]}, U_d\text{ [V]}$) |
+| **Hava ampirik & $\delta$** | $U_d = 6{,}72\sqrt{pa} + 24{,}36\,pa$ ($p\text{ [atm]}, a\text{ [cm]}, U_d\text{ [kV]}$) · $\delta = 0{,}386\frac{p\text{ [mmHg]}}{273 + T[^\circ\text{C}]}$ · $U_d(\delta)=\delta U_d$ |
 | **Peek korona alanı** | $E_k = 21{,}2\,m\,\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\text{ kV}_{\text{eff}}/\text{cm}$ ($r$ [cm]) |
-| **Korona gerilimleri** | 1~: katsayı $2$; 3~: katsayı $\sqrt{3}$; $U_k = U_0\delta(1 + 0{,}301/\sqrt{r\delta})$ |
+| **Korona gerilimleri** | $U_0 = \{2;\,\sqrt{3}\}E_0 m r\ln(a/r)$ (1-faz: $2$, 3-faz: $\sqrt{3}$) · $U_k = U_0\delta(1 + 0{,}301/\sqrt{r\delta})$ |
 | **Demet GMR** | $n=2:\sqrt{rd}$ · $n=3:\sqrt[3]{r d^2}$ · $n=4:1{,}09\sqrt[4]{r d^3}$ ($A$: $1,\; 1{,}73,\; 2{,}12$) |
-| **Peek 3~ kaybı** | $P_k = \frac{241}{\delta}(f+25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U - U_0)^2\ \text{kW/km}$ |
+| **Peek 3-faz kaybı** | $P_k = \frac{241}{\delta}(f+25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U - U_0)^2\ \text{kW/km}$ |
 
 ### 10.4. Temel Sabitler ve Kritik Kontrol Listesi
 
-* $\varepsilon_0 = 8{,}854\times 10^{-12}\text{ F/m}$ (kapasite $C$ hesabında $l$, $a$, $S$, $r$ **metre** cinsinden girilir; $E$ hesabında $U$ [kV] ve uzunluk [cm] kullanılırsa doğrudan `kV/cm` çıkar).
+* $\varepsilon_0 = 8{,}854\times 10^{-12}\text{ F/m}$, $E_{d,\text{hava}} \approx 30\text{ kV/cm}$ (tepe) / $21{,}2\text{ kV}_{\text{eff}}/\text{cm}$ (etkin). Kapasite $C$ hesabında $l, a, r$ **metre**, $S$ **metrekare ($\text{m}^2$)** cinsinden girilir; $E$ hesabında $U$ [kV] ve uzunluk [cm] kullanılırsa doğrudan `kV/cm` çıkar.
 * **Ezber yerine türetim:** Açık hesap sorularında temel formülü doğrudan yazmak yerine 1B Laplace denkleminden ($\nabla^2 V = 0$) sınır koşullarıyla türetmek tam puan için esastır.
-* **Sık yapılan tuzaklar:** (1) Tabakalı düzlemsel sistemde $S_1 \neq S_2$ verilirse $A$ kısayolunu değil $C_i$'leri kullan! (2) Düzlemsel ve küresel $V(r), E(r)$ grafik şekillerini net çiz! (3) Örgülü iletkende dış çap verilirse $0{,}81r$ kuralını kontrol et! (4) 3'lü demet GMR ifadesi $(d\cdot r^2)^{1/3}$ **değil**, **$\sqrt[3]{r\cdot d^2}$**! (5) $\text{SF}_6$ vs vakumlu kesici farklarını ve Buchholz rölesi / basınç kontrol valfi / trafo yağı görevlerini eksiksiz özetle!
+* **Sık yapılan tuzaklar:** (1) Tabakalı düzlemsel sistemde $S_1 \neq S_2$ verilirse $A$ kısayolunu değil $C_i$'leri kullan! (2) Düzlemsel $V(x), E(x)$ ve küresel $V(r), E(r)$ grafik şekillerini net çiz! (3) Örgülü iletkende dış çap verilirse $0{,}81r$ kuralını kontrol et! (4) 3'lü demet GMR ifadesi $(d\cdot r^2)^{1/3}$ **değil**, **$\sqrt[3]{r\cdot d^2}$**! (5) $\text{SF}_6$ vs vakumlu kesici farklarını ve Buchholz rölesi / basınç kontrol valfi / trafo yağı görevlerini eksiksiz özetle!
 
 ---
 
@@ -1285,7 +1296,7 @@ Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü
 | **Tek & Çok Tabakalı Silindirsel Sistemler** | **Orta–Yüksek** *(kapsama göre)* | **Çok Yüksek (Garanti)** | Laplace türetimi, optimum $p = e$, ekonomik $p = 2{,}21$, oyuk iletken, 3 tabakalı kablo zincirleme delinme ve $C$ | $\ln$ yerine $\log_{10}$ kullanmak; $C$'de $l$'yi cm yazmak; 3-fazda $U_{\text{faz}} = U_{\text{hat}}/\sqrt{3}$ unutmak |
 | **Düzgün Zorlanmalı Kablo & Geçit İzolatörü** | **Düşük–Orta** | **Çok Yüksek (Garanti)** | Tek vs 2 tabakalı kablo ($E_{\max}, \eta, U_d$, hacim oranı); 2 tabakalı buşingde min. hava kalınlığı; kondansatörlü buşing $l_i, C_i, U_i, E_{\max}$ | 36 / 34,5 kV 3-fazlı buşingde **hat gerilimini $\sqrt{3}$'e bölmemek**; çap–yarıçap karışıklığı |
 | **Yaklaşık $E_{\max}$ & Schwaiger $\eta$** | *Düşük* | **Çok Yüksek** | Silindir–düzlem / silindir–silindir çıkarım + sayısal $U_d$ veya $E_{\max}$; bileşik küre+silindir kondansatör | $k$ düzeltme katsayısını paydaya yazmak; çap (mm) verilip açıklığı (cm) vererek şaşırtmak |
-| **Gazlarda Deşarj, Townsend, Paschen, SF₆ / Vakum** | *Düşük* | **Yüksek** | Townsend $\alpha,\gamma$ ve kendiliğinden deşarj, Paschen $U_d = f(p\cdot a)$ yorumu, $\delta$ düzeltmesi, $\text{SF}_6$ vs vakumlu kesici | Paschen minimumunun solunda/sağında zıt davranışı karıştırmak; $\delta$'da $^\circ\text{C}$ yerine K yazmayı unutmak |
+| **Gazlarda Deşarj, Townsend, Paschen, SF₆ / Vakum** | *Düşük* | **Yüksek** | Townsend $\alpha,\gamma$ ve kendiliğinden deşarj, Paschen $U_d = f(p\cdot a)$ yorumu, $\delta$ düzeltmesi, $\text{SF}_6$ vs vakumlu kesici | Paschen minimumunun solunda/sağında zıt davranışı karıştırmak; $\delta$'da °C yerine K yazmayı unutmak |
 | **Korona Deşarjı, Peek & Demet İletken** | *Vize Dışı* | **Çok Yüksek (Garanti)** | 3-fazlı hatta Peek $U_k, U_0, R_k, P_k, P_T$; 3'lü/4'lü demet iletkene dönüşüm ve GMR hesabı | Örgülü iletkende $0{,}81r$; 3'lü demette $\sqrt[3]{r d^2}$ (asla $\sqrt[3]{d r^2}$ değil!); 3~ Peek kaybını ikinci kez 3 ile çarpmak |
 | **Sözel, Kavramsal & Grafik Çizimi** | **Çok Yüksek** | **Çok Yüksek** | Tek katmanlı düzlemsel/küresel $V$ ve $E$ grafiği; Buchholz/basınç valfi/trafo yağı; $\text{SF}_6$; yalıtkan yorumlama; mesnet izolatörü | İstenen açıklamaları eksik bırakmak; formülü çıkarmadan doğrudan ezbere yerine koymak |
 
@@ -1468,7 +1479,7 @@ Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 70\text{ kV/cm}$) eş merkezli k�
    $$r_1 = \frac{2\times 140}{42} = \mathbf{6{,}667\text{ cm}}, \qquad r_2 = 2r_1 = \mathbf{13{,}333\text{ cm}}$$
 2. **(b)** $E_{\min} = \dfrac{140}{13{,}333 - 6{,}667}\cdot\dfrac{1}{2} = \mathbf{10{,}5\text{ kV/cm}}$, $\;\alpha = \dfrac{140}{42} = \mathbf{3{,}333\text{ cm}}$, $\;\eta = \dfrac{3{,}333}{6{,}667} = \mathbf{0{,}50}$.
 3. **(c)** Kapasite ve hacim (optimumda $r_2 = 2r_1$ olduğundan $r_2 - r_1 = r_1$ sadeleşir):
-   $$C = 4\pi(8{,}854\times 10^{-12})\frac{0{,}06667\times 0{,}13333}{0{,}06667} = 4\pi\varepsilon_0(0{,}13333) = \mathbf{14{,}83\text{ pF}}$$
+   $$C = 4\pi(8{,}854\times 10^{-12})\frac{0{,}06667\times 0{,}13333}{0{,}06667} = 4\pi\varepsilon_0\left(\frac{4}{30}\right) = \mathbf{14{,}84\text{ pF}}$$
    $$V = \frac{4}{3}\pi(13{,}333^3 - 6{,}667^3) = \mathbf{8\,687{,}9\text{ cm}^3}$$
 4. **(d)** Güvenli $r_1$ sınırları ($70 = \dfrac{140\times 13{,}333}{r_1(13{,}333 - r_1)}$):
    $$r_1^2 - 13{,}333\,r_1 + 26{,}667 = 0 \implies \Delta = 177{,}78 - 106{,}67 = 71{,}11$$
@@ -1542,12 +1553,13 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 
 ##### Konu Anlatımlı Çözüm
 
-1. **(a)** $A_0 = \dfrac{\ln(1{,}5/1{,}0)}{2{,}5} + \dfrac{\ln(2{,}0/1{,}5)}{4} + \dfrac{\ln(2{,}5/2{,}0)}{5} = \mathbf{0{,}27874}$.
+1. **(a)**
+   $$A_0 = \frac{\ln(1{,}5/1{,}0)}{2{,}5} + \frac{\ln(2{,}0/1{,}5)}{4} + \frac{\ln(2{,}5/2{,}0)}{5} = \mathbf{0{,}27874}$$
    * T1: $U_1 = \mathbf{93{,}10\text{ kV}}$, $E_{1\max} = \mathbf{229{,}61\text{ kV/cm}}$ ($> 95$)
    * T2: $U_2 = \mathbf{41{,}28\text{ kV}}$, $E_{2\max} = \mathbf{95{,}67\text{ kV/cm}}$ ($> 60$)
    * T3: $U_3 = \mathbf{25{,}62\text{ kV}}$, $E_{3\max} = \mathbf{57{,}40\text{ kV/cm}}$ ($< 70$)
 2. **(b) Delinme zinciri:** Başlangıçta **T1 ve T2 delinir**. Gerilimin tamamı T3'e biner:
-   $$E_{3\max}'' = \frac{160}{2{,}0\ln(2{,}5/2{,}0)} = \mathbf{358{,}51\text{ kV/cm}} > 70 \implies \mathbf{\text{TAM DELİNME!}}$$
+   $$E_{3\max}'' = \frac{160}{2{,}0\ln(2{,}5/2{,}0)} = \mathbf{358{,}51\text{ kV/cm}} > 70 \implies \textbf{TAM DELİNME!}$$
 3. **(c) Güvenli maksimum gerilim:** $E_{di}\varepsilon_{ri}r_i$ çarpımları: T1 = **$237{,}5$** (en küçük), T2 = $360$, T3 = $700$:
    $$U_{\max} = \min_i(E_{di}\varepsilon_{ri}r_i)\cdot A_0 = 237{,}5 \times 0{,}27874 = \mathbf{66{,}20\text{ kV}}$$
 4. **(d) Kapasite ($l = 80\text{ m}$):** $C = \dfrac{2\pi\varepsilon_0 l}{A_0} = \dfrac{2\pi(8{,}854\times 10^{-12})(80)}{0{,}27874} = \mathbf{15{,}967\text{ nF}}$.
@@ -1564,14 +1576,16 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 
 ##### Konu Anlatımlı Çözüm
 
-1. **Bölüm A:** $A = \dfrac{\ln(3{,}0/2{,}5)}{2{,}2} + \dfrac{\ln(3{,}3/3{,}0)}{4{,}2} + \dfrac{\ln(4{,}0/3{,}3)}{2{,}2} = \mathbf{0{,}19301}$.
+1. **Bölüm A:**
+   $$A = \frac{\ln(3{,}0/2{,}5)}{2{,}2} + \frac{\ln(3{,}3/3{,}0)}{4{,}2} + \frac{\ln(4{,}0/3{,}3)}{2{,}2} = \mathbf{0{,}19301}$$
    $$E_{1\max} = \frac{35}{2{,}2\times 2{,}5\times 0{,}19301} = \mathbf{32{,}97\text{ kV/cm}}, \quad E_{\text{paravanasız}} = \frac{35}{2{,}5\ln(4{,}0/2{,}5)} = \mathbf{29{,}79\text{ kV/cm}}$$
    Artış oranı: $(32{,}97 / 29{,}79 - 1)\times 100 = \mathbf{+\%10{,}69}$.
 2. **Bölüm B:** $A = \dfrac{\ln(4{,}5/1{,}5)}{2{,}4} + \dfrac{\ln(6{,}5/4{,}5)}{3{,}6} = \mathbf{0{,}5599}$.
    $$E_{1\max} = \frac{130}{2{,}4\times 1{,}5\times 0{,}5599} = \mathbf{64{,}50} > 55\ (\text{T1'de deşarj!}), \qquad E_{2\max} = \mathbf{14{,}33} < 90$$
    $$r_{1,\text{opt}} = \frac{4{,}5}{e}\left(\frac{6{,}5}{4{,}5}\right)^{2{,}4/3{,}6} = \mathbf{2{,}115\text{ cm}} \implies A_{\text{opt}} = 0{,}41667 \implies (E_{1\max})_{\min} = \mathbf{61{,}46} > 55$$
    Minimum alan $E_{d1}$'den büyük olduğu için **T1 tam delinir**! T2 tek başına kaldığında:
-   $$E_{2\max}' = \frac{130}{4{,}5\ln(6{,}5/4{,}5)} = \mathbf{78{,}56\text{ kV/cm}} < 90 \implies \mathbf{\text{Kısmi deşarjda kalır (tam delinme yok).}}$$
+   $$E_{2\max}' = \frac{130}{4{,}5\ln(6{,}5/4{,}5)} = \mathbf{78{,}56\text{ kV/cm}} < 90$$
+   **Sonuç:** **Kısmi deşarjda kalır (tam delinme yok).**
 
 
 ---
@@ -1605,8 +1619,9 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
    *(Kapasiteler: $C_A = 62{,}00\text{ nF}$, $C_B = 80{,}82\text{ nF}$.)*
 3. **(c) Delinme gerilimleri:**
    $$U_{dA} = 220\times 0{,}5419\times 2{,}023 = \mathbf{241{,}14\text{ kV}}, \qquad U_{dB} = 220\times 0{,}7482\times 2{,}023 = \mathbf{332{,}96\text{ kV}}\ (+\%38{,}1!)$$
-4. **(d) Eşit $U_d$'de yalıtkan hacim oranı:** $a_{B,\text{eş}} = a_{\text{top}}\dfrac{\eta_A}{\eta_B} = 1{,}465\text{ cm} \implies R_{B,\text{eş}} = 2{,}442\text{ cm}$:
+4. **(d) Eşit $U_d$'de yalıtkan hacim oranı (sabit $\eta_B$ doğrusal yaklaşımı):** $a_{B,\text{eş}} = a_{\text{top}}\dfrac{\eta_A}{\eta_B} = 1{,}465\text{ cm} \implies R_{B,\text{eş}} = 2{,}442\text{ cm}$:
    $$\frac{V_A}{V_B} = \frac{3{,}0^2 - 0{,}977^2}{2{,}442^2 - 0{,}977^2} = \mathbf{1{,}606}\quad (\text{Kablo B \%37,7 daha az hacim!})$$
+   *(Not: $R_B$'nin küçülmesiyle $\eta_B$'nin de artmasını içeren tam logaritmik çözümde $R_{B,\text{kesin}} = 2{,}366\text{ cm}$ ve $V_A/V_B = 1{,}732$, yani $\%42{,}3$ hacim azalması elde edilir.)*
 
 ---
 
@@ -1624,10 +1639,11 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 1. **Bölüm A — Minimum Hava Tabakası ve Radyal Boy:**
    * **Yarıçaplar:** $r_1 = 24/2 = 12\text{ mm} = \mathbf{1{,}2\text{ cm}}$, $R = 180/2 = 90\text{ mm} = \mathbf{9{,}0\text{ cm}}$.
    * **Faz gerilimi:** $U_{\text{faz,rms}} = \dfrac{34{,}5}{\sqrt{3}} = \mathbf{19{,}919\text{ kV}}$ *(tepe değer: $U_{\text{tepe}} = \sqrt{2}\times 19{,}919 = \mathbf{28{,}169\text{ kV}}$)*.
-   * $E_{1\max} = \dfrac{U}{\varepsilon_{r1}r_1 A_0} \le E_{d1} \implies A_0 \ge \dfrac{U}{1\times 1{,}2\times 30}$ ve $A_0 = \ln\dfrac{r_2}{1{,}2} + \dfrac{1}{5}\ln\dfrac{9{,}0}{r_2} = 0{,}8\ln r_2 - \ln 1{,}2 + 0{,}2\ln 9$:
+   * $E_{1\max} = \dfrac{U}{\varepsilon_{r1}r_1 A_0} \le E_{d1} \implies A_0 \ge \dfrac{U}{1\times 1{,}2\times 30}$ ve *(eşit tabaka boyu $l_1 = l_2$ varsayımıyla)*:
+     $$A_0 = \ln\frac{r_2}{1{,}2} + \frac{1}{5}\ln\frac{9{,}0}{r_2} = 0{,}8\ln r_2 - \ln 1{,}2 + 0{,}2\ln 9$$
      * **$U_{\text{faz,rms}} = 19{,}919\text{ kV}$ için:** $A_{\text{ger}} = 0{,}5533 \implies r_2 \ge \mathbf{1{,}448\text{ cm}} \implies a_{1,\min} = r_2 - r_1 = \mathbf{2{,}48\text{ mm}}$.
      * **$U_{\text{faz,tepe}} = 28{,}169\text{ kV}$ için:** $A_{\text{ger}} = 0{,}7825 \implies r_2 \ge \mathbf{1{,}928\text{ cm}} \implies a_{1,\min} = \mathbf{7{,}28\text{ mm}}$.
-   * **Radyal düzgün zorlanma boyu** ($\varepsilon_{r1}r_1 l_1 = \varepsilon_{r2} R l_2$):
+   * **Bağımsız model — Radyal düzgün zorlanma boyu** (iletken yüzeyi $r_1$ ile flanş yüzeyi $R$ alanlarını eşitleyen sürekli profil: $\varepsilon_{r1}r_1 l_1 = \varepsilon_{r2} R l_2$):
      $$l_1 = \frac{5\times 9{,}0\times 5}{1\times 1{,}2} = \mathbf{187{,}5\text{ cm}}$$
 
 2. **Bölüm B — Kondansatörlü Geçit İzolatörü:**
@@ -1793,9 +1809,11 @@ $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta ile
    * Faz gerilimi: $U_f = \dfrac{34{,}5}{\sqrt{3}} = \mathbf{19{,}919\text{ kV}}$.
    * Direk tepesinden iletkene doğru düğüm denklemleri ($k = C_e/C_0 = 0{,}1$):
      $$V_2 = (1 + k)V_1 = 1{,}1\,V_1, \quad V_3 = (1 + 3k + k^2)V_1 = 1{,}31\,V_1, \quad V_4 = (1 + 6k + 5k^2 + k^3)V_1 = 1{,}651\,V_1$$
-   * Toplam: $(1 + 1{,}1 + 1{,}31 + 1{,}651)V_1 = 5{,}061\,V_1 = 19{,}919 \implies V_1 = \mathbf{3{,}936\text{ kV}}$.
+   * Toplam:
+     $$(1 + 1{,}1 + 1{,}31 + 1{,}651)V_1 = 5{,}061\,V_1 = 19{,}919 \implies V_1 = \mathbf{3{,}936\text{ kV}}$$
    * Diğer elemanlar: $V_2 = \mathbf{4{,}329\text{ kV}}$, $V_3 = \mathbf{5{,}156\text{ kV}}$, **$V_4 = \mathbf{6{,}498\text{ kV}}$** *(iletkene en yakın ünite en çok zorlanır!)*.
-   * Zincir verimi: $\eta_{\text{zincir}} = \dfrac{U_f}{4 V_4}\times 100 = \dfrac{19{,}919}{4\times 6{,}498}\times 100 = \mathbf{\%76{,}64}$.
+   * Zincir verimi:
+     $$\eta_{\text{zincir}} = \frac{U_f}{4 V_4}\times 100 = \frac{19{,}919}{4\times 6{,}498}\times 100 = \mathbf{\%76{,}64}$$
 2. **Bölüm B — Schering Köprüsü ($\omega = 2\pi\times 50 = 314{,}16\text{ rad/s}$):**
    $$\tan\delta_x = \omega R_4 C_4 = 314{,}16\times 3183\times 0{,}02\times 10^{-6} = \mathbf{0{,}0200}$$
    $$C_x = \frac{R_4 C_2}{R_3(1 + \tan^2\delta_x)} = \frac{3183\times 100}{500\times 1{,}0004} = \mathbf{636{,}35\text{ pF}}$$
@@ -1830,7 +1848,8 @@ $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta ile
    * **Cevap:** Aynı $r_1, R$ ve $R/r_1 = e$ için düzgün zorlanmalı kabloda ($\varepsilon_i r_i = \text{sbt}$) maksimum elektrik alan **$\%41{,}8$ düşer** ($E_{2\max}/E_{\max} = 0{,}582$), aynı $E_d$'de delinme gerilimi **$1{,}718$ kat artar**; aynı $U_d$ hedeflenirse yalıtkan hacmi **$\%53$ küçülür** ($V_1'/V_1 = 0{,}47$).
 
 8. **`✅ Kesin Çıkmış` Düzgün olmayan alanlarda elektrot türüne göre boşalma olaylarını ve DC/AC delinme gerilimlerini karşılaştırınız.**
-   * **Cevap:** Küçük eğrilik yarıçaplı elektrotlarda $E_{\max} \ge E_d$ olunca önce **ön boşalma (korona)** oluşur; gerilim artarsa kanal (streamer) tam delinmeye gider. Sivri–düzlemde polarite etkisi nedeniyle **DC'de** $U_d(\text{çubuk}^-\text{–düzlem}^+) > U_d(\text{çubuk}^+\text{–çubuk}^-) > U_d(\text{çubuk}^+\text{–düzlem}^-)$; **AC'de** ise $U_d(\text{çubuk–çubuk}) > U_d(\text{çubuk–düzlem})$ sıralaması geçerlidir.
+   * **Cevap:** Küçük eğrilik yarıçaplı elektrotlarda $E_{\max} \ge E_d$ olunca önce **ön boşalma (korona)** oluşur; gerilim artarsa kanal (streamer) tam delinmeye gider. Sivri–düzlemde polarite etkisi nedeniyle:
+     $$\begin{aligned} \text{DC: } & U_d(\text{çubuk}^-\text{–düzlem}^+) > U_d(\text{çubuk}^+\text{–çubuk}^-) > U_d(\text{çubuk}^+\text{–düzlem}^-) \\ \text{AC: } & U_d(\text{çubuk–çubuk}) > U_d(\text{çubuk–düzlem}) \end{aligned}$$
 
 9. **`✅ Kesin Çıkmış` Standart izolatör kodları (VHD-15, VHD-35, K1, K2, K3) neyi ifade eder?**
    * **Cevap:** **VHD-15** ve **VHD-35**, sırasıyla $15\text{ kV}$ ve $35\text{ kV}$ sınıflarındaki harici tip mesnet/hava hattı izolatör serileridir. **K1, K2, K3** ise askı/gergi **zincir izolatör** mekanik kopma yükü sınıflarını belirtir: **K1** ($\approx 40\text{ kN}$), **K2** ($\approx 60\text{ kN}$), **K3** ($\approx 100\text{ kN}$).
@@ -1885,9 +1904,11 @@ Tek tabakalı eş eksenli silindirsel sistemde $V(r)$, $E(r)$ ve $r_2/r_1 = e$ s
 
 ##### Konu Anlatımlı Çözüm
 
-1. $\dfrac{d^2V}{dr^2} + \dfrac{1}{r}\dfrac{dV}{dr} = 0 \implies \dfrac{dE}{dr} + \dfrac{E}{r} = 0 \implies E = \dfrac{A}{r} \implies V = -A\ln r + K$.
+1.
+   $$\frac{d^2V}{dr^2} + \frac{1}{r}\frac{dV}{dr} = 0 \implies \frac{dE}{dr} + \frac{E}{r} = 0 \implies E = \frac{A}{r} \implies V = -A\ln r + K$$
 2. $V(r_1) = U,\; V(r_2) = 0$ koşullarından $A = \dfrac{U}{\ln(r_2/r_1)} \implies E(r) = \dfrac{U}{r\ln(r_2/r_1)}$ ve $E_{\max} = \dfrac{U}{r_1\ln(r_2/r_1)}$.
-3. $\dfrac{dE_{\max}}{dr_1} = 0 \implies \ln(r_2/r_1) - 1 = 0 \implies \mathbf{r_2/r_1 = e \approx 2{,}718}$.
+3. Optimum şartı:
+   $$\frac{dE_{\max}}{dr_1} = 0 \implies \ln\frac{r_2}{r_1} - 1 = 0 \implies \mathbf{\frac{r_2}{r_1} = e \approx 2{,}718}$$
 4. Çok tabakalı sistemde $U_i = U(C/C_i)$ ve $C_i = \dfrac{2\pi\varepsilon_i l}{\ln(r_{i+1}/r_i)}$ ifadesi $E_{i,\max} = \dfrac{U_i}{r_i\ln(r_{i+1}/r_i)}$ içine yazılırsa $\ln(r_{i+1}/r_i)$ sadeleşir:
    $$E_{i,\max} = \frac{U C}{2\pi l\,\varepsilon_i r_i} = \text{sabit} \implies \mathbf{\varepsilon_1 r_1 = \varepsilon_2 r_2 = \dots = \varepsilon_n r_n}$$
 
@@ -1899,11 +1920,11 @@ Tek tabakalı eş eksenli silindirsel sistemde $V(r)$, $E(r)$ ve $r_2/r_1 = e$ s
 
 ##### Konu Anlatımlı Çözüm
 
-$E_{di}\varepsilon_{ri}$ çarpımları: T1 = $1250$, **T2 = $308$** (sınırlayıcı!), T3 = $608$. Dolayısıyla $U_{\max}(x) = 308\,A(x)$:
+$E_{di}\varepsilon_{ri}$ çarpımları: T1 = $1250$, **T2 = $308$** (sınırlayıcı!), T3 = $608$. Yağ tabakasının bulunması koşuluyla ($0 \le x < 2{,}8\text{ cm}$, $a_2 > 0$) $U_{\max}(x) = 308\,A(x)$:
 $$A(x) = \frac{1{,}2}{5} + \frac{2{,}8 - x}{2{,}2} + \frac{x}{3{,}2} = 1{,}5127 - 0{,}1420\,x$$
-$A(x)$ doğrusal **azalan** olduğu için maksimum değer **$x = 0\text{ cm}$** (kalan alanın tamamı yağ) seçildiğinde alınır:
+$A(x)$ doğrusal **azalan** olduğu için bu aralıkta maksimum değer **$x = 0\text{ cm}$** (kalan alanın tamamı yağ) seçildiğinde alınır:
 * $x = 0$: $A = 1{,}5127 \implies U_{\max} = 308\times 1{,}5127 = \mathbf{465{,}92\text{ kV}}$.
-* *(Kıyas: $x = 2{,}8\text{ cm}$ seçilseydi $A = 1{,}115 \implies U_{\max} = 343{,}42\text{ kV}$ olurdu.)*
+* *(Kıyas: İnce yağ filmi kaldığı limit durumda $x \to 2{,}8^-\text{ cm}$, $A \to 1{,}115$ iken $U_{\max} \to 343{,}42\text{ kV}$'a düşer; yağ tabakası tamamen kaldırılırsa $x = 2{,}8\text{ cm},\; a_2 = 0$ olur, sınırlayıcı tabaka yağlı kağıda ($608$) geçer ve $U_{\max} = 608\times 1{,}115 = \mathbf{677{,}92\text{ kV}}$'a sıçrar.)*
 
 #### Soru S4: Küre–Düzlem Elektrot ile 6 Numuneli İstatistiksel Delinme Deneyi
 
@@ -1944,8 +1965,7 @@ $$E_{\text{iç}} = \frac{3\varepsilon_{r1}}{2\varepsilon_{r1} + \varepsilon_{r2}
 * **(b) Su damlacığı ($\varepsilon_{r2} = 80$):**
   $$E_{1,\max} = \frac{3\times 80}{4{,}4 + 80}\times 40 = \mathbf{113{,}74\text{ kV/cm}}$$
   Su damlacığının kutuplarında yağdaki elektrik alan **neredeyse $3$ katına ($2{,}84\times$)** fırlar; bu yüzden çok az nem bile transformatör yağının delinme gerilimini dramatik biçimde düşürür.
-
-  </script>
+</script>
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>

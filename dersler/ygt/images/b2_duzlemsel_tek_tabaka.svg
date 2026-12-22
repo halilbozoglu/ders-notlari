@@ -63,7 +63,7 @@
   <line x1="366" y1="274" x2="530" y2="126" stroke="#2563eb" stroke-width="3.2"/>
   <circle cx="366" cy="274" r="4" fill="#2563eb"/>
   <circle cx="530" cy="126" r="4" fill="#2563eb"/>
-  <text x="458" y="182" font-size="12" font-weight="700" fill="#1d4ed8" transform="rotate(-42 458 182)">Eğim = U / a</text>
+  <text x="472" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8" transform="rotate(-42 472 192)">Eğim = U / a</text>
 
   <rect x="342" y="308" width="236" height="44" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="460" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">V(x) = (U / a) · x</text>

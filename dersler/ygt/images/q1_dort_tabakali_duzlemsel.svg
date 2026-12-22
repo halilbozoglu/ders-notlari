@@ -53,9 +53,9 @@
   <text x="596" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">30 kV</text>
   <line x1="780" y1="158" x2="780" y2="178" stroke="#dc2626" stroke-width="2"/>
   <text x="780" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">408 kV</text>
-  <circle cx="808" cy="136" r="5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-  <text x="808" y="102" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">U = 420 kV</text>
-  <line x1="808" y1="106" x2="808" y2="131" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <circle cx="825" cy="112" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="825" y="96" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">U = 420 kV</text>
+  <line x1="825" y1="100" x2="825" y2="112" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="2,2"/>
 
   <!-- Özet Kutusu -->
   <rect x="530" y="212" width="346" height="136" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -64,5 +64,5 @@
   <text x="546" y="276" font-size="10.8" fill="#334155">• Adım 2 (A' = 0,85): E₂' = 205,9 &gt; 200 → <tspan font-weight="700" fill="#dc2626">T2 delinir</tspan></text>
   <text x="546" y="296" font-size="10.8" fill="#334155">• Adım 3 (A'' = 0,60): E₃'' = 175 &gt; 150 → <tspan font-weight="700" fill="#dc2626">T3 delinir</tspan></text>
   <text x="546" y="316" font-size="10.8" fill="#334155">• Adım 4 (yalnız T4): E₄''' = 233,3 &gt; 120 → <tspan font-weight="700" fill="#991b1b">TAM DELİNME</tspan></text>
-  <text x="546" y="336" font-size="10.2" font-weight="600" fill="#047857">Tuzak: Üst sınır 408 kV, T1 çıkarıldıktan sonraki A'=0,85 ile bulunur!</text>
+  <text x="544" y="336" font-size="9.2" font-weight="600" fill="#047857">Tuzak: Üst sınır 408 kV, T1 delindikten sonraki A'=0,85 ile bulunur!</text>
 </svg>

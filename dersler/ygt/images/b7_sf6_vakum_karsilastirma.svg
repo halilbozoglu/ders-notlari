@@ -18,7 +18,7 @@
 
   <line x1="88" y1="320" x2="540" y2="320" stroke="#334155" stroke-width="2" marker-end="url(#ax11)"/>
   <line x1="88" y1="320" x2="88" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#ax11)"/>
-  <text x="536" y="346" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">Elektrot Açıklığı a (mm)</text>
+  <text x="536" y="352" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">Elektrot Açıklığı a (mm)</text>
   <text x="80" y="88" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">U_d (kV)</text>
 
   <!-- Y Etiketleri -->
@@ -40,7 +40,7 @@
 
   <!-- Vakum (düşük açıklıkta çok yüksek, sonra eğrilen/doyan) -->
   <path d="M 88 320 Q 150 175, 290 144 Q 400 124, 520 112" fill="none" stroke="#059669" stroke-width="3.2"/>
-  <text x="456" y="106" font-size="11" font-weight="700" fill="#047857">Vakum (doğrusal değil)</text>
+  <text x="554" y="106" text-anchor="end" font-size="10.8" font-weight="700" fill="#047857">Vakum (doğrusal değil)</text>
 
   <!-- Trafo Yağı -->
   <line x1="88" y1="320" x2="495" y2="146" stroke="#d97706" stroke-width="2.6" stroke-dasharray="6,3"/>

@@ -61,7 +61,7 @@
   <text x="614" y="236" font-size="11.8" font-weight="700" fill="#5b21b6">4'lü Demet (A = 2,12)</text>
   <text x="614" y="258" font-size="10.8" fill="#0f172a">GMR₄ = 1,09·⁴√(1,215×30³) = <tspan font-weight="700">14,669 cm</tspan></text>
   <text x="614" y="279" font-size="10.8" fill="#6d28d9">U_k4 = 720,22 kV | U_04 = 578,72 kV</text>
-  <text x="614" y="299" font-size="10.2" font-weight="700" fill="#5b21b6">578,72 &gt; 380 kV ⇒ +%19,7 güvenlik payı</text>
+  <text x="614" y="299" font-size="9.8" font-weight="700" fill="#5b21b6">578,72 &gt; 380 kV ⇒ P_k = 0 (3'lüye göre +%19,7)</text>
 
   <text x="687" y="346" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">Örgülü iletken düzeltmesi: r' = 0,81 × 1,5 = 1,215 cm | δ = 0,9749</text>
 </svg>

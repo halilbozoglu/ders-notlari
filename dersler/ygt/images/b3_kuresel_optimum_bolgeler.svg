@@ -20,7 +20,7 @@
   <!-- Eksenler -->
   <line x1="76" y1="318" x2="424" y2="318" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
   <line x1="76" y1="318" x2="76" y2="88" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
-  <text x="424" y="338" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="424" y="350" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">r₁ / r₂</text>
   <text x="66" y="98" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">E_max</text>
 
   <!-- U-Eğrisi (r1/r2 = 0.5 minimum) -->
@@ -51,21 +51,21 @@
   <text x="404" y="335" text-anchor="middle" font-size="11" fill="#334155">1</text>
 
   <!-- Bölge İsimleri -->
-  <text x="118" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">I. Bölge</text>
-  <text x="118" y="138" text-anchor="middle" font-size="10" fill="#92400e">Kısmi Deşarj</text>
-  <text x="118" y="152" text-anchor="middle" font-size="9.5" fill="#78350f">(r₁ → r_A)</text>
+  <text x="128" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">I. Bölge</text>
+  <text x="128" y="136" text-anchor="middle" font-size="9.5" fill="#92400e">Kısmi</text>
+  <text x="128" y="149" text-anchor="middle" font-size="9" fill="#78350f">(r₁→r_A)</text>
 
   <text x="240" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">II. Bölge</text>
   <text x="240" y="138" text-anchor="middle" font-size="10" fill="#065f46">Sağlıklı</text>
   <text x="240" y="152" text-anchor="middle" font-size="9.5" fill="#065f46">(E_max &lt; E_d)</text>
 
-  <text x="362" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">III. Bölge</text>
-  <text x="362" y="138" text-anchor="middle" font-size="10" fill="#991b1b">Tam Delinme</text>
-  <text x="362" y="152" text-anchor="middle" font-size="9.5" fill="#991b1b">(Kararsız!)</text>
+  <text x="348" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">III. Bölge</text>
+  <text x="348" y="136" text-anchor="middle" font-size="9.5" fill="#991b1b">Tam Del.</text>
+  <text x="348" y="149" text-anchor="middle" font-size="9" fill="#991b1b">(Kararsız!)</text>
 
   <rect x="42" y="352" width="392" height="44" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="238" y="371" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065f46">Elektriksel Opt.: p = 2,  η = 0,5  ⇒  (E_max)_min = 4U/r₂ = 2U/r₁</text>
-  <text x="238" y="387" text-anchor="middle" font-size="10.5" fill="#475569">Ekonomik Opt. (min hacim): p ≈ 1,8  (%30 ağırlık azalması)</text>
+  <text x="238" y="387" text-anchor="middle" font-size="10.2" fill="#475569">Ekonomik Opt. (min hacim): p ≈ 1,8 (sabit r₁'de ~%31 hacim↓)</text>
 
   <!-- Sağ Panel: Ud(r1/r2) Ters Parabol -->
   <rect x="468" y="48" width="428" height="360" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -74,7 +74,7 @@
   <!-- Eksenler -->
   <line x1="520" y1="318" x2="868" y2="318" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
   <line x1="520" y1="318" x2="520" y2="88" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
-  <text x="868" y="338" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="868" y="350" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">r₁ / r₂</text>
   <text x="512" y="98" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">U_d</text>
 
   <!-- Ters Parabol -->
@@ -83,7 +83,7 @@
   <!-- U1, U2, U3 Gerilim Seviyeleri -->
   <line x1="520" y1="228" x2="854" y2="228" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,3"/>
   <text x="514" y="232" text-anchor="end" font-size="11" font-weight="700" fill="#059669">U₁</text>
-  <text x="854" y="222" text-anchor="end" font-size="9.5" fill="#065f46">U₁ &lt; U_d,max</text>
+  <text x="870" y="218" text-anchor="end" font-size="9.2" fill="#065f46">U₁ &lt; U_d,max</text>
 
   <line x1="520" y1="174" x2="854" y2="174" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,3"/>
   <text x="514" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#d97706">U₂</text>
@@ -100,7 +100,7 @@
   <line x1="684" y1="174" x2="684" y2="318" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
   <text x="684" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">I (Kararsız)</text>
   <text x="572" y="218" text-anchor="end" font-size="10.5" font-weight="700" fill="#065f46">II</text>
-  <text x="795" y="218" font-size="10.5" font-weight="700" fill="#065f46">III</text>
+  <text x="774" y="220" text-anchor="end" font-size="10.2" font-weight="700" fill="#065f46">III</text>
 
   <text x="684" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Deşarj Yok (U &lt; U_d)</text>
   <text x="520" y="335" text-anchor="middle" font-size="11" fill="#334155">0</text>

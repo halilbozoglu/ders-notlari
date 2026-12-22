@@ -13,7 +13,7 @@
   <!-- Eksenler: x from 92 (0) to 532 (1.0) -> 440px; y from 310 (0 kV) to 94 (300 kV) -> 216px (0.72 px/kV) -->
   <line x1="92" y1="310" x2="554" y2="310" stroke="#334155" stroke-width="2" marker-end="url(#qx)"/>
   <line x1="92" y1="310" x2="92" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#qx)"/>
-  <text x="556" y="314" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="578" y="328" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">r₁ / r₂</text>
   <text x="84" y="90" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">U_d (kV)</text>
 
   <!-- Yatay Referans Çizgileri -->

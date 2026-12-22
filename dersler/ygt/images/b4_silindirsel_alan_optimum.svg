@@ -16,7 +16,7 @@
   <circle cx="118" cy="144" r="52" fill="#dbeafe" stroke="#059669" stroke-width="5"/>
   <circle cx="118" cy="144" r="19" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/>
   <text x="118" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">r₁</text>
-  <text x="155" y="120" font-size="10.5" font-weight="700" fill="#065f46">r₂</text>
+  <text x="160" y="114" font-size="10.5" font-weight="700" fill="#065f46">r₂</text>
   <text x="118" y="213" text-anchor="middle" font-size="10.5" fill="#475569">Kablo Kesiti (Boy l)</text>
 
   <!-- Temel Formüller (sağ üst) -->
@@ -58,8 +58,8 @@
   <text x="878" y="332" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">r₁ / r₂</text>
   <text x="494" y="98" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">E_max</text>
 
-  <!-- Asimetrik U-Eğrisi (min r1/r2 = 0.368) -->
-  <path d="M 526 104 Q 544 190, 578 214 Q 636 258, 708 242 Q 748 232, 772 214 Q 820 176, 844 102" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+  <!-- Asimetrik U-Eğrisi (gerçek min tam x=636, y=246 -> 1/e = 0,368) -->
+  <path d="M 526 104 C 540 198, 594 246, 636 246 C 676 246, 738 232, 772 214 C 810 192, 830 156, 844 102" fill="none" stroke="#2563eb" stroke-width="3.2"/>
 
   <!-- E_d Çizgisi -->
   <line x1="502" y1="214" x2="868" y2="214" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="6,3"/>
@@ -68,14 +68,14 @@
   <!-- Elektriksel Optimum (1/e = 0.368) -->
   <line x1="636" y1="246" x2="636" y2="312" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,2"/>
   <circle cx="636" cy="246" r="4.8" fill="#059669"/>
-  <text x="636" y="266" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065f46">e·U/r₂</text>
+  <text x="630" y="268" text-anchor="end" font-size="10" font-weight="700" fill="#065f46">e·U/r₂</text>
   <text x="636" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">1/e = 0,368</text>
 
   <!-- Ekonomik Optimum (1/2.21 = 0.452) -->
-  <line x1="670" y1="245" x2="670" y2="312" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2"/>
-  <circle cx="670" cy="245" r="4.5" fill="#7c3aed"/>
-  <text x="706" y="280" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5b21b6">Ekonomik</text>
-  <text x="706" y="292" text-anchor="middle" font-size="9.5" fill="#5b21b6">0,452 (p=2,21)</text>
+  <line x1="670" y1="243" x2="670" y2="312" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <circle cx="670" cy="243" r="4.5" fill="#7c3aed"/>
+  <text x="678" y="276" font-size="9.6" font-weight="700" fill="#5b21b6">Ekonomik</text>
+  <text x="678" y="289" font-size="9.2" fill="#5b21b6">0,452 (p=2,21)</text>
 
   <!-- A ve B kökleri -->
   <circle cx="578" cy="214" r="4" fill="#d97706"/>
@@ -83,13 +83,13 @@
   <text x="578" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">A</text>
   <text x="772" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">B</text>
 
-  <text x="540" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">I. Bölge</text>
-  <text x="540" y="132" text-anchor="middle" font-size="9.5" fill="#92400e">Korona</text>
+  <text x="550" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400e">I. Bölge</text>
+  <text x="550" y="131" text-anchor="middle" font-size="9.2" fill="#92400e">Korona</text>
   <text x="675" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">II. Bölge — Sağlıklı</text>
-  <text x="820" y="118" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">III. Bölge</text>
-  <text x="820" y="132" text-anchor="middle" font-size="9.5" fill="#991b1b">Tam Del.</text>
+  <text x="802" y="118" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">III. Bölge</text>
+  <text x="802" y="131" text-anchor="middle" font-size="9.2" fill="#991b1b">Tam Del.</text>
 
   <rect x="476" y="344" width="400" height="44" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="676" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Elektriksel: p = e ≈ 2,718, η = 0,582  |  Ekonomik: p ≈ 2,21</text>
-  <text x="676" y="379" text-anchor="middle" font-size="10.3" fill="#475569">p=2,21 seçilince hacim %39 düşer, U_d yaklaşık %20,7 azalır.</text>
+  <text x="676" y="379" text-anchor="middle" font-size="10.1" fill="#475569">p=2,21 (sabit r₁): hacim %39 düşer, U_d yaklaşık %20,7 azalır.</text>
 </svg>

@@ -62,8 +62,8 @@
 
   <!-- Kırılan E2 (normalle 70.7°) -->
   <line x1="682" y1="206" x2="808" y2="250" stroke="#dc2626" stroke-width="3.2" marker-end="url(#qr)"/>
-  <text x="748" y="248" font-size="11.2" font-weight="700" fill="#b91c1c">E₂ = 78,11</text>
-  <text x="720" y="270" font-size="10.5" font-weight="700" fill="#dc2626">α₂ = 70,7°</text>
+  <text x="752" y="224" font-size="11" font-weight="700" fill="#b91c1c">E₂ = 78,11</text>
+  <text x="716" y="274" font-size="10.5" font-weight="700" fill="#dc2626">α₂ = 70,7°</text>
 
   <text x="682" y="348" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">Eₜ = 73,72  |  Eₙ₁ = 51,62  →  Eₙ₂ = 25,81 kV/cm  (&lt; 55)</text>
 </svg>

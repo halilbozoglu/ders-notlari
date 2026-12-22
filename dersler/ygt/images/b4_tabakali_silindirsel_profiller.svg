@@ -68,8 +68,8 @@
   <!-- Kesit -->
   <circle cx="106" cy="360" r="40" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <circle cx="106" cy="360" r="28" fill="none" stroke="#1d4ed8" stroke-width="5"/>
-  <circle cx="106" cy="360" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-  <text x="106" y="364" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">İletken</text>
+  <circle cx="106" cy="360" r="16" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="106" y="363" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">İletken</text>
 
   <text x="172" y="336" font-size="11.5" font-weight="700" fill="#1e293b">• Amaç: Trafo yağındaki nemli/lifli parçacıkların yüksek alan bölgesinde</text>
   <text x="182" y="353" font-size="11.5" fill="#1e293b">köprü kurarak erken delinmeye yol açmasını fiziksel bariyerle kesmektir.</text>

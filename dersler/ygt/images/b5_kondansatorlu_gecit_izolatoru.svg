@@ -15,14 +15,12 @@
   <rect x="24" y="48" width="564" height="350" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="306" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(a) Boyuna Kesit — Eşit Kapasiteli Alüminyum Folyolar (ε₁ = ε₂ = … = εₙ)</text>
 
-  <!-- Merkez YG İletken Çubuğu -->
+  <!-- Yalıtkan Gövde (RIP / Yağlı Kağıt) -->
+  <polygon points="274,108 338,108 424,186 424,230 338,312 274,312 188,230 188,186" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.6"/>
+  <!-- Merkez YG İletken Çubuğu (üstte, 100% opak) -->
   <rect x="292" y="88" width="28" height="270" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
   <text x="306" y="108" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">YG</text>
   <text x="306" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">r₁</text>
-
-  <!-- Yalıtkan Gövde (RIP / Yağlı Kağıt) -->
-  <polygon points="274,108 338,108 424,186 424,230 338,312 274,312 188,230 188,186" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="1.6"/>
-  <rect x="292" y="88" width="28" height="270" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
 
   <!-- Kondansatör Folyoları (Solda ve Sağda Simetrik) -->
   <!-- Folyo 1 (en iç, en uzun: l1) -->
@@ -46,7 +44,7 @@
 
   <!-- Boyut Etiketleri -->
   <line x1="436" y1="108" x2="436" y2="312" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="444" y="213" font-size="11" font-weight="700" fill="#1d4ed8">l₁ (en uzun)</text>
+  <text x="444" y="162" font-size="10.8" font-weight="700" fill="#1d4ed8">l₁ (en uzun)</text>
   <line x1="174" y1="170" x2="174" y2="250" stroke="#059669" stroke-width="1.5"/>
   <text x="166" y="236" text-anchor="end" font-size="11" font-weight="700" fill="#047857">lₙ (en kısa)</text>
 
@@ -58,7 +56,7 @@
   <text x="148" y="152" text-anchor="middle" font-size="9.8" fill="#475569">(yüzeysel boşalma)</text>
 
   <!-- Kademeli Seri Kapasiteler -->
-  <text x="306" y="376" text-anchor="middle" font-size="11.2" font-weight="700" fill="#334155">Eşit kalınlıkta yalıtkan katmanları + Al folyolar ⇒ C₁ ≈ C₂ ≈ … ≈ Cₙ (düzgün gerilim paylaşımı)</text>
+  <text x="306" y="378" text-anchor="middle" font-size="9.6" font-weight="700" fill="#334155">Eşit kalınlıklı katmanlar + Al folyolar ⇒ C₁ ≈ C₂ ≈ … ≈ Cₙ (düzgün gerilim paylaşımı)</text>
 
   <!-- Sağ Panel: Formül ve Pratik Bilgiler -->
   <rect x="606" y="48" width="290" height="350" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>

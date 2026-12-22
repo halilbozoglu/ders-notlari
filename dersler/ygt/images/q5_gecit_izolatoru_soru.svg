@@ -11,7 +11,7 @@
   <circle cx="231" cy="186" r="18" fill="#f59e0b" stroke="#92400e" stroke-width="2.2"/>
 
   <text x="231" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">r₁</text>
-  <text x="231" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Hava (εᵣ=1)</text>
+  <text x="231" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991b1b">Hava (εᵣ=1)</text>
   <text x="231" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">Porselen (εᵣ=5)</text>
   <text x="231" y="294" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Çap: 24 mm → r₁ = 1,2 cm | Flanş: 180 mm → R = 9 cm</text>
 
@@ -24,7 +24,6 @@
   <text x="676" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">(b) 180 kV Üç Tabakalı Kondansatörlü Buşing (εᵣ = 4)</text>
 
   <!-- Kesit -->
-  <rect x="658" y="88" width="36" height="196" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
   <polygon points="632,96 720,96 792,158 792,214 720,276 632,276 560,214 560,158" fill="#d1fae5" fill-opacity="0.7" stroke="#059669" stroke-width="1.6"/>
   <rect x="658" y="88" width="36" height="196" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
 
@@ -47,5 +46,5 @@
 
   <rect x="478" y="306" width="396" height="48" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
   <text x="676" y="325" text-anchor="middle" font-size="10.8" font-weight="700" fill="#065f46">C₁=263,4 | C₂=247,5 | C₃=239,3 pF  ⇒  C_eş = 83,23 pF</text>
-  <text x="676" y="344" text-anchor="middle" font-size="10.5" fill="#047857">U = (56,87 / 60,53 / 62,60) kV  |  E₁max = E₂max = E₃max = 70,13 kV/cm</text>
+  <text x="676" y="344" text-anchor="middle" font-size="9.5" fill="#047857">U = (56,87 / 60,53 / 62,60) kV  |  E₁max = E₂max = E₃max = 70,13 kV/cm</text>
 </svg>
