@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Maksimum Elektrik Alanın Yaklaşık Hesabı — Dört Temel Geometri (K' Yaklaşımı)</text>
+
+  <!-- Panel 1: Küre - Düzlem -->
+  <rect x="24" y="48" width="428" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="238" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">(a) Küre – Düzlem Sistemi</text>
+
+  <!-- Hayali Dış Küre K' -->
+  <path d="M 134 78 A 56 56 0 0 1 134 190" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="166" y="96" font-size="10" fill="#64748b">Hayali K' (r₂ = r+a)</text>
+  <!-- Küre -->
+  <circle cx="110" cy="134" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+  <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">r</text>
+  <text x="110" y="172" text-anchor="middle" font-size="10" fill="#92400e">V = U</text>
+  <!-- A-B çizgisi -->
+  <circle cx="134" cy="134" r="3" fill="#dc2626"/>
+  <line x1="134" y1="134" x2="188" y2="134" stroke="#dc2626" stroke-width="2"/>
+  <text x="142" y="128" font-size="9.5" font-weight="700" fill="#dc2626">A (E_max)</text>
+  <text x="162" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">a</text>
+  <!-- Düzlem D -->
+  <rect x="188" y="84" width="10" height="100" fill="#475569"/>
+  <text x="193" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">V = 0</text>
+  <!-- Formül -->
+  <rect x="218" y="92" width="218" height="108" rx="8" fill="#ffffff" stroke="#dbeafe" stroke-width="1.3"/>
+  <text x="327" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">E_max = k · (U / a) · (r + a) / r</text>
+  <text x="327" y="148" text-anchor="middle" font-size="10.5" fill="#475569">r₁ = r,  r₂ = r + a</text>
+  <text x="327" y="170" text-anchor="middle" font-size="10.5" fill="#475569">Tipik düzeltme: k = 0,9 – 1,0</text>
+  <text x="327" y="189" text-anchor="middle" font-size="10" fill="#64748b">Delinme deneyi elektrotları</text>
+
+  <!-- Panel 2: Simetrik Küre - Küre -->
+  <rect x="468" y="48" width="428" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="682" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">(b) Simetrik Küre – Küre Sistemi</text>
+
+  <circle cx="524" cy="134" r="21" fill="#fef3c7" stroke="#d97706" stroke-width="2.3"/>
+  <text x="524" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">r</text>
+  <text x="524" y="168" text-anchor="middle" font-size="10" fill="#92400e">+U/2</text>
+  <!-- Simetri Düzlemi D -->
+  <line x1="578" y1="84" x2="578" y2="184" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="578" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#6d28d9">D (V = 0)</text>
+  <circle cx="632" cy="134" r="21" fill="#dbeafe" stroke="#2563eb" stroke-width="2.3"/>
+  <text x="632" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">r</text>
+  <text x="632" y="168" text-anchor="middle" font-size="10" fill="#1e40af">−U/2</text>
+  <line x1="545" y1="134" x2="611" y2="134" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="561" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">a/2</text>
+  <text x="595" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">a/2</text>
+  <rect x="668" y="92" width="212" height="108" rx="8" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.3"/>
+  <text x="774" y="122" text-anchor="middle" font-size="12.2" font-weight="700" fill="#5b21b6">E_max = k·(U/a)·(r + a/2) / r</text>
+  <text x="774" y="148" text-anchor="middle" font-size="10.5" fill="#475569">U → U/2,  a → a/2 simetrisi</text>
+  <text x="774" y="170" text-anchor="middle" font-size="10.5" fill="#475569">Eşdeğer küre–düzlem dönüşümü</text>
+  <text x="774" y="189" text-anchor="middle" font-size="10" fill="#64748b">Ölçü küreleri uygulaması</text>
+
+  <!-- Panel 3: Silindir - Düzlem -->
+  <rect x="24" y="236" width="428" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="238" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">(c) Silindir – Düzlem Sistemi</text>
+
+  <path d="M 134 266 A 56 56 0 0 1 134 378" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="166" y="284" font-size="10" fill="#64748b">Hayali K' (r₂ = r+a)</text>
+  <circle cx="110" cy="322" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+  <text x="110" y="326" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">r</text>
+  <text x="110" y="360" text-anchor="middle" font-size="10" fill="#065f46">İletken (U)</text>
+  <line x1="134" y1="322" x2="188" y2="322" stroke="#dc2626" stroke-width="2"/>
+  <text x="162" y="336" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">a</text>
+  <rect x="188" y="272" width="10" height="100" fill="#475569"/>
+  <text x="193" y="386" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Toprak</text>
+  <rect x="218" y="280" width="218" height="108" rx="8" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.3"/>
+  <text x="327" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">E_max = k·U / [r · ln((r+a)/r)]</text>
+  <text x="327" y="336" text-anchor="middle" font-size="10.5" fill="#475569">Eş eksenli silindir benzeşimi</text>
+  <text x="327" y="358" text-anchor="middle" font-size="10.5" fill="#475569">Tek iletken – toprak / duvar</text>
+  <text x="327" y="377" text-anchor="middle" font-size="10" fill="#64748b">İletken–yer mesafesi hesabı</text>
+
+  <!-- Panel 4: Simetrik Silindir - Silindir -->
+  <rect x="468" y="236" width="428" height="174" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="682" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">(d) Simetrik Silindir – Silindir (Havai Hat)</text>
+
+  <circle cx="524" cy="322" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2.3"/>
+  <text x="524" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">r</text>
+  <text x="524" y="356" text-anchor="middle" font-size="10" fill="#991b1b">+U/2</text>
+  <line x1="578" y1="272" x2="578" y2="372" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="578" y="386" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Simetri D</text>
+  <circle cx="632" cy="322" r="20" fill="#dbeafe" stroke="#2563eb" stroke-width="2.3"/>
+  <text x="632" y="326" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">r</text>
+  <text x="632" y="356" text-anchor="middle" font-size="10" fill="#1e40af">−U/2</text>
+  <line x1="544" y1="322" x2="612" y2="322" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="561" y="316" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">a/2</text>
+  <text x="595" y="316" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">a/2</text>
+  <rect x="668" y="280" width="212" height="108" rx="8" fill="#ffffff" stroke="#fecaca" stroke-width="1.3"/>
+  <text x="774" y="310" text-anchor="middle" font-size="11.6" font-weight="700" fill="#991b1b">E_max = k·(U/2) / [r·ln((r+a/2)/r)]</text>
+  <text x="774" y="336" text-anchor="middle" font-size="10.5" fill="#475569">İki paralel faz iletkeni arası</text>
+  <text x="774" y="358" text-anchor="middle" font-size="10.5" fill="#475569">Havai hat ve dairesel baralar</text>
+  <text x="774" y="377" text-anchor="middle" font-size="10" fill="#64748b">Korona başlangıç tahmininde temel</text>
+</svg>

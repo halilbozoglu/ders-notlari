@@ -22,5 +22,17 @@ window.COURSES_DATA = [
     summary: 'Karmaşık sayılar ve AC fazörler, matrisler, determinant ve ters matris, 2B dönüşümler, özdeğer ve özvektörler, Laplace ve ters Laplace dönüşümleri, kutup-sıfır haritaları, ODE sistemleri, Fourier serileri, Parseval güç teoremi, FD, AFD, dairesel konvolüsyon, HFD ve çalışma soruları.',
     tags: ['Karmaşık Sayılar', 'Matrisler & Özdeğer', 'Laplace & ODE', 'Fourier & Parseval', 'AFD & HFD'],
     url: 'dersler/emm/index.html'
+  },
+  {
+    id: 'ygt',
+    code: 'YGT',
+    title: 'Yüksek Gerilim Tekniği',
+    icon: '🌩️',
+    status: 'active',
+    chapters: 11,
+    figures: 22,
+    summary: 'Yüksek gerilim temelleri ve ekipmanları, koordinat sistemleri, temel alan denklemleri, düzlemsel / küresel / silindirsel elektrot sistemleri, çok tabakalı yapılar ve delinme zinciri, düzgün zorlanmalı kablolar, kondansatörlü geçit izolatörleri, Schwaiger yararlanma faktörü, yaklaşık alan hesabı, Townsend, Paschen, Streamer, SF₆ ve vakum, korona deşarjı ve demet iletkenler.',
+    tags: ['Elektrot Sistemleri', 'Kablolar & Buşing', 'Townsend & Paschen', 'Korona & Demet', 'YG Ekipmanları'],
+    url: 'dersler/ygt/index.html'
   }
 ];

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="ax7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">İki Tabakalı Silindirsel Sistemler: E(r) Profilleri ve Paravanalı (Bariyerli) Yapı</text>
+
+  <!-- Panel 1: ε1 < ε2 -->
+  <rect x="24" y="48" width="210" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="129" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">(a) ε₁ &lt; ε₂</text>
+  <line x1="48" y1="220" x2="216" y2="220" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <line x1="48" y1="220" x2="48" y2="88" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <path d="M 64 104 Q 90 128, 124 140" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="124" y1="140" x2="124" y2="188" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 124 188 Q 160 198, 198 203" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="64" y="234" text-anchor="middle" font-size="10">r₁</text>
+  <text x="124" y="234" text-anchor="middle" font-size="10">r₂</text>
+  <text x="198" y="234" text-anchor="middle" font-size="10">R</text>
+  <text x="129" y="256" text-anchor="middle" font-size="10" fill="#475569">r₂'de aşağı sıçrama (E₁min &gt; E₂max)</text>
+
+  <!-- Panel 2: ε1 > ε2, ε1r1 < ε2r2 -->
+  <rect x="246" y="48" width="210" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="351" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">(b) ε₁ &gt; ε₂  (ε₁r₁ &lt; ε₂r₂)</text>
+  <line x1="270" y1="220" x2="438" y2="220" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <line x1="270" y1="220" x2="270" y2="88" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <path d="M 286 108 Q 312 152, 346 170" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="346" y1="170" x2="346" y2="128" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 346 128 Q 382 150, 420 166" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="286" y="234" text-anchor="middle" font-size="10">r₁</text>
+  <text x="346" y="234" text-anchor="middle" font-size="10">r₂</text>
+  <text x="420" y="234" text-anchor="middle" font-size="10">R</text>
+  <text x="351" y="256" text-anchor="middle" font-size="10" fill="#475569">E₁max &gt; E₂max, yukarı sıçrama</text>
+
+  <!-- Panel 3: ε1r1 = ε2r2 (Düzgün Zorlanma) -->
+  <rect x="468" y="48" width="210" height="220" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.8"/>
+  <text x="573" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">(c) ε₁·r₁ = ε₂·r₂ (İdeal)</text>
+  <line x1="492" y1="220" x2="660" y2="220" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <line x1="492" y1="220" x2="492" y2="88" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <line x1="492" y1="120" x2="646" y2="120" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <path d="M 508 120 Q 536 164, 568 178" fill="none" stroke="#059669" stroke-width="2.8"/>
+  <line x1="568" y1="178" x2="568" y2="120" stroke="#059669" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 568 120 Q 604 150, 642 164" fill="none" stroke="#059669" stroke-width="2.8"/>
+  <text x="508" y="234" text-anchor="middle" font-size="10">r₁</text>
+  <text x="568" y="234" text-anchor="middle" font-size="10">r₂</text>
+  <text x="642" y="234" text-anchor="middle" font-size="10">R</text>
+  <text x="573" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">E₁max = E₂max (Denge!)</text>
+
+  <!-- Panel 4: ε1r1 > ε2r2 -->
+  <rect x="690" y="48" width="206" height="220" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="793" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">(d) ε₁·r₁ &gt; ε₂·r₂</text>
+  <line x1="714" y1="220" x2="878" y2="220" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <line x1="714" y1="220" x2="714" y2="88" stroke="#334155" stroke-width="1.6" marker-end="url(#ax7)"/>
+  <path d="M 730 144 Q 756 178, 790 190" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+  <line x1="790" y1="190" x2="790" y2="106" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <path d="M 790 106 Q 824 140, 862 158" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="730" y="234" text-anchor="middle" font-size="10">r₁</text>
+  <text x="790" y="234" text-anchor="middle" font-size="10">r₂</text>
+  <text x="862" y="234" text-anchor="middle" font-size="10">R</text>
+  <text x="793" y="256" text-anchor="middle" font-size="10" fill="#475569">E₂max &gt; E₁max (dış baskın)</text>
+
+  <!-- Alt Panel: Paravanalı (Bariyerli) Sistem -->
+  <rect x="24" y="284" width="872" height="126" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="44" y="308" font-size="13" font-weight="700" fill="#92400e">Paravanalı (Bariyerli) Trafo Yağı – Sert Kağıt Sistemi (E_1max / E_2max = ε₂r₂ / ε₁r₁)</text>
+
+  <!-- Kesit -->
+  <circle cx="106" cy="360" r="40" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <circle cx="106" cy="360" r="28" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <circle cx="106" cy="360" r="14" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <text x="106" y="364" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">İletken</text>
+
+  <text x="172" y="336" font-size="11.5" font-weight="700" fill="#1e293b">• Amaç: Trafo yağındaki nemli/lifli parçacıkların yüksek alan bölgesinde</text>
+  <text x="182" y="353" font-size="11.5" fill="#1e293b">köprü kurarak erken delinmeye yol açmasını fiziksel bariyerle kesmektir.</text>
+  <text x="172" y="374" font-size="11.5" font-weight="700" fill="#b91c1c">• Bedel: ε_yağ (2,2) &lt; ε_kağıt (4) olduğu için yağdaki E_max biraz yükselir (%8–%23).</text>
+  <text x="172" y="394" font-size="11.5" font-weight="600" fill="#065f46">• Kural: Paravanalar mümkün olduğunca ince seçilir; nem için silikajel kullanılır.</text>
+</svg>

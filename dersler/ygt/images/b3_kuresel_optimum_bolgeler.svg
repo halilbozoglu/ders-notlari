@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="ax4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Küresel Sistemde En Elverişli Düzen (r₁/r₂ = 0,5) ve Üç Delinme Bölgesi</text>
+
+  <!-- Sol Panel: Emax(r1/r2) U Eğrisi -->
+  <rect x="24" y="48" width="428" height="360" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="238" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(a) E_max = f(r₁/r₂)  (r₂ ve U Sabit)</text>
+
+  <!-- Bölge Gölgeleri -->
+  <rect x="76" y="96" width="84" height="222" fill="#fef3c7" fill-opacity="0.45"/>
+  <rect x="160" y="96" width="160" height="222" fill="#dcfce7" fill-opacity="0.45"/>
+  <rect x="320" y="96" width="84" height="222" fill="#fee2e2" fill-opacity="0.5"/>
+
+  <!-- Eksenler -->
+  <line x1="76" y1="318" x2="424" y2="318" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
+  <line x1="76" y1="318" x2="76" y2="88" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
+  <text x="424" y="338" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="66" y="98" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">E_max</text>
+
+  <!-- U-Eğrisi (r1/r2 = 0.5 minimum) -->
+  <path d="M 96 98 Q 112 195, 160 218 Q 240 278, 320 218 Q 368 195, 384 98" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+
+  <!-- E_d Yatay Çizgisi -->
+  <line x1="76" y1="218" x2="412" y2="218" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="70" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">E_d</text>
+
+  <!-- Düşey Kök Çizgileri -->
+  <line x1="160" y1="218" x2="160" y2="318" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <line x1="240" y1="248" x2="240" y2="318" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <line x1="320" y1="218" x2="320" y2="318" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,2"/>
+
+  <circle cx="160" cy="218" r="4.5" fill="#d97706"/>
+  <circle cx="240" cy="248" r="4.5" fill="#059669"/>
+  <circle cx="320" cy="218" r="4.5" fill="#dc2626"/>
+
+  <text x="160" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">A</text>
+  <text x="320" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">B</text>
+  <text x="240" y="266" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065f46">min: 4U/r₂</text>
+
+  <!-- Eksen Etiketleri -->
+  <text x="76" y="335" text-anchor="middle" font-size="11" fill="#334155">0</text>
+  <text x="160" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">r_A/r₂</text>
+  <text x="240" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">0,5</text>
+  <text x="320" y="335" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">r_B/r₂</text>
+  <text x="404" y="335" text-anchor="middle" font-size="11" fill="#334155">1</text>
+
+  <!-- Bölge İsimleri -->
+  <text x="118" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">I. Bölge</text>
+  <text x="118" y="138" text-anchor="middle" font-size="10" fill="#92400e">Kısmi Deşarj</text>
+  <text x="118" y="152" text-anchor="middle" font-size="9.5" fill="#78350f">(r₁ → r_A)</text>
+
+  <text x="240" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">II. Bölge</text>
+  <text x="240" y="138" text-anchor="middle" font-size="10" fill="#065f46">Sağlıklı</text>
+  <text x="240" y="152" text-anchor="middle" font-size="9.5" fill="#065f46">(E_max &lt; E_d)</text>
+
+  <text x="362" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">III. Bölge</text>
+  <text x="362" y="138" text-anchor="middle" font-size="10" fill="#991b1b">Tam Delinme</text>
+  <text x="362" y="152" text-anchor="middle" font-size="9.5" fill="#991b1b">(Kararsız!)</text>
+
+  <rect x="42" y="352" width="392" height="44" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="238" y="371" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065f46">Elektriksel Opt.: p = 2,  η = 0,5  ⇒  (E_max)_min = 4U/r₂ = 2U/r₁</text>
+  <text x="238" y="387" text-anchor="middle" font-size="10.5" fill="#475569">Ekonomik Opt. (min hacim): p ≈ 1,8  (%30 ağırlık azalması)</text>
+
+  <!-- Sağ Panel: Ud(r1/r2) Ters Parabol -->
+  <rect x="468" y="48" width="428" height="360" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="682" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">(b) U_d = E_d·(r₂−r₁)·(r₁/r₂)  Parabolü</text>
+
+  <!-- Eksenler -->
+  <line x1="520" y1="318" x2="868" y2="318" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
+  <line x1="520" y1="318" x2="520" y2="88" stroke="#334155" stroke-width="2" marker-end="url(#ax4)"/>
+  <text x="868" y="338" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f172a">r₁ / r₂</text>
+  <text x="512" y="98" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">U_d</text>
+
+  <!-- Ters Parabol -->
+  <path d="M 520 318 Q 684 30, 848 318" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="3.2"/>
+
+  <!-- U1, U2, U3 Gerilim Seviyeleri -->
+  <line x1="520" y1="228" x2="854" y2="228" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="514" y="232" text-anchor="end" font-size="11" font-weight="700" fill="#059669">U₁</text>
+  <text x="854" y="222" text-anchor="end" font-size="9.5" fill="#065f46">U₁ &lt; U_d,max</text>
+
+  <line x1="520" y1="174" x2="854" y2="174" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="514" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#d97706">U₂</text>
+  <text x="854" y="168" text-anchor="end" font-size="9.5" fill="#92400e">U₂ = U_d,max (teğet)</text>
+
+  <line x1="520" y1="126" x2="854" y2="126" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="514" y="130" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">U₃</text>
+  <text x="854" y="120" text-anchor="end" font-size="9.5" fill="#991b1b">U₃ &gt; U_d,max (her yer tam del.)</text>
+
+  <!-- Kesişim Noktaları -->
+  <circle cx="585" cy="228" r="4" fill="#059669"/>
+  <circle cx="783" cy="228" r="4" fill="#059669"/>
+  <circle cx="684" cy="174" r="4.5" fill="#d97706"/>
+  <line x1="684" y1="174" x2="684" y2="318" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="684" y="163" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">I (Kararsız)</text>
+  <text x="572" y="218" text-anchor="end" font-size="10.5" font-weight="700" fill="#065f46">II</text>
+  <text x="795" y="218" font-size="10.5" font-weight="700" fill="#065f46">III</text>
+
+  <text x="684" y="274" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Deşarj Yok (U &lt; U_d)</text>
+  <text x="520" y="335" text-anchor="middle" font-size="11" fill="#334155">0</text>
+  <text x="684" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0,5</text>
+  <text x="848" y="335" text-anchor="middle" font-size="11" fill="#334155">1</text>
+
+  <rect x="486" y="352" width="392" height="44" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="682" y="371" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">U_d,max = E_d · r₂ / 4  (r₁/r₂ = 0,5 noktasında)</text>
+  <text x="682" y="387" text-anchor="middle" font-size="10.5" fill="#475569">U₁ için: sol=kısmi deşarj | orta=sağlıklı | sağ=tam delinme</text>
+</svg>

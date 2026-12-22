@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Yalıtkanlarda Delinme (İç Yol d) ve Atlama (Dış Yüzey Yolu a) Karşılaştırması</text>
+
+  <!-- Sol Panel: Kesit Şeması -->
+  <rect x="28" y="48" width="494" height="318" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Üst Elektrot (YG) -->
+  <rect x="130" y="88" width="290" height="28" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+  <text x="275" y="107" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Üst Elektrot (V = U — Yüksek Gerilim)</text>
+
+  <!-- Alt Elektrot (Toprak) -->
+  <rect x="130" y="294" width="290" height="28" rx="4" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+  <text x="275" y="313" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Alt Elektrot (V = 0 — Toprak)</text>
+  <!-- Toprak Sembolü -->
+  <line x1="275" y1="322" x2="275" y2="338" stroke="#0f172a" stroke-width="2"/>
+  <line x1="259" y1="338" x2="291" y2="338" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="265" y1="344" x2="285" y2="344" stroke="#0f172a" stroke-width="2"/>
+  <line x1="270" y1="350" x2="280" y2="350" stroke="#0f172a" stroke-width="1.8"/>
+
+  <!-- Katı Yalıtkan Blok -->
+  <rect x="175" y="116" width="200" height="178" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Katı</text>
+  <text x="220" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Yalıtkan</text>
+  <text x="220" y="242" text-anchor="middle" font-size="11" fill="#1e3a8a">(εᵣ, E_d)</text>
+
+  <!-- Delinme Yolu (Yıldırım) -->
+  <polyline points="295,116 283,158 308,168 286,214 310,224 292,268 298,292" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arr-rd)"/>
+  <text x="330" y="198" font-size="12" font-weight="700" fill="#b91c1c">Delinme</text>
+  <text x="330" y="214" font-size="11" font-weight="600" fill="#dc2626">(Yol: d)</text>
+
+  <!-- Atlama Yolu (Dış Yüzey) -->
+  <path d="M 164 116 C 142 156, 142 254, 164 292" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6,3" marker-end="url(#arr-o)"/>
+  <text x="94" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Atlama</text>
+  <text x="94" y="210" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706">(Yol: a)</text>
+  <text x="94" y="226" text-anchor="middle" font-size="10" fill="#64748b">Hava/Yüzey</text>
+
+  <!-- Sağ taraf boyut çizgisi -->
+  <path d="M 386 116 C 412 156, 412 254, 386 292" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="454" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">Kaçak Yolu</text>
+  <text x="454" y="210" text-anchor="middle" font-size="10.5" fill="#475569">Şemsiye ile</text>
+  <text x="454" y="224" text-anchor="middle" font-size="10.5" fill="#475569">uzatılır</text>
+
+  <!-- Sağ Panel: Karşılaştırma ve Emniyet -->
+  <rect x="542" y="48" width="350" height="102" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="560" y="72" font-size="13" font-weight="700" fill="#991b1b">Delinme (Breakdown — İç Yol d)</text>
+  <text x="560" y="93" font-size="11.2" fill="#1e293b">• Yalıtkanın hacmi (içi) boyunca akım geçişi.</text>
+  <text x="560" y="111" font-size="11.2" fill="#1e293b">• Katı yalıtkanda kalıcı tahribat — değiştirilir.</text>
+  <text x="560" y="129" font-size="11.2" font-weight="600" fill="#b91c1c">• Gaz/sıvı yalıtkan kısmen kendini yenileyebilir.</text>
+
+  <rect x="542" y="162" width="350" height="100" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="560" y="186" font-size="13" font-weight="700" fill="#92400e">Atlama (Flashover — Dış Yol a)</text>
+  <text x="560" y="207" font-size="11.2" fill="#1e293b">• Yalıtkanın dış yüzeyi boyunca gazda boşalma.</text>
+  <text x="560" y="225" font-size="11.2" fill="#1e293b">• Nem ve kirlilik atlama gerilimini hızla düşürür.</text>
+  <text x="560" y="243" font-size="11.2" font-weight="600" fill="#b45309">• Genelde küçük/onarılabilir yüzey hasarı bırakır.</text>
+
+  <rect x="542" y="274" width="350" height="92" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <text x="560" y="298" font-size="13" font-weight="700" fill="#065f46">Emniyet Katsayısı ve Boşalma Kriteri</text>
+  <text x="560" y="322" font-size="13" font-weight="700" fill="#0f172a">e = U_d / U_n &gt; 1    |    E_d = U_d / a</text>
+  <text x="560" y="346" font-size="11.8" font-weight="700" fill="#047857">Boşalma Başlangıcı:  E_max ≥ E_d</text>
+</svg>

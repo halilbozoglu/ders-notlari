@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+  <defs>
+    <marker id="ax5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="460" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Küresel Sistemde r₁ Sabit, r₂ Değişken: U_d(r₂/r₁) Doyum Eğrisi ve Asimptot</text>
+
+  <!-- Sol Panel: Grafik -->
+  <rect x="28" y="48" width="546" height="316" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <line x1="88" y1="308" x2="540" y2="308" stroke="#334155" stroke-width="2" marker-end="url(#ax5)"/>
+  <line x1="88" y1="308" x2="88" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#ax5)"/>
+  <text x="546" y="312" font-size="11.5" font-weight="700" fill="#0f172a">p = r₂/r₁</text>
+  <text x="80" y="92" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">U_d</text>
+
+  <!-- Yatay Asimptot -->
+  <line x1="88" y1="118" x2="532" y2="118" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="7,4"/>
+  <text x="82" y="122" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">U_d∞</text>
+  <text x="405" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Asimptot:  U_d∞ = E_d · r₁</text>
+
+  <!-- 0.5 Ud_inf çizgisi (p=2) -->
+  <line x1="88" y1="213" x2="178" y2="213" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="178" y1="213" x2="178" y2="308" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="82" y="217" text-anchor="end" font-size="10" fill="#475569">0,5·U_d∞</text>
+
+  <!-- 0.8 Ud_inf (p=5) -->
+  <line x1="88" y1="156" x2="268" y2="156" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="268" y1="156" x2="268" y2="308" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="82" y="160" text-anchor="end" font-size="10" fill="#475569">0,8·U_d∞</text>
+
+  <!-- Doyum Eğrisi: Ud/Ud_inf = (p-1)/p -->
+  <path d="M 118 308 Q 140 232, 178 213 Q 222 175, 268 156 Q 350 133, 524 125" fill="none" stroke="#2563eb" stroke-width="3.4"/>
+  <circle cx="118" cy="308" r="4" fill="#2563eb"/>
+  <circle cx="178" cy="213" r="4.5" fill="#059669"/>
+  <circle cx="268" cy="156" r="4.5" fill="#d97706"/>
+  <circle cx="430" cy="129" r="4" fill="#2563eb"/>
+
+  <text x="118" y="325" text-anchor="middle" font-size="11" fill="#334155">1</text>
+  <text x="178" y="325" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">2</text>
+  <text x="268" y="325" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">5</text>
+  <text x="355" y="325" text-anchor="middle" font-size="11" fill="#334155">10</text>
+  <text x="430" y="325" text-anchor="middle" font-size="11" fill="#334155">20</text>
+  <text x="515" y="325" text-anchor="middle" font-size="11" fill="#334155">40</text>
+
+  <!-- Verimsiz Bölge Vurgusu -->
+  <rect x="295" y="242" width="222" height="50" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="406" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Büyük r₂/r₁ Bölgesi (Doyum)</text>
+  <text x="406" y="280" text-anchor="middle" font-size="10.2" fill="#78350f">r₂'yi büyütmek U_d'yi neredeyse artırmaz!</text>
+
+  <text x="310" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">U_d = E_d · r₁ · (p − 1) / p</text>
+
+  <!-- Sağ Panel: L'Hospital Türetimi -->
+  <rect x="592" y="48" width="300" height="316" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="742" y="74" text-anchor="middle" font-size="13.2" font-weight="700" fill="#0f172a">Analitik Limit (L'Hôpital Kuralı)</text>
+
+  <rect x="610" y="92" width="264" height="54" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="742" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">dE_max / dr₂ = −U / (r₂ − r₁)² ≠ 0</text>
+  <text x="742" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">Sonlu ekstremum (minimum) yoktur!</text>
+
+  <rect x="610" y="160" width="264" height="72" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="742" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">lim (r₂ → ∞)  [ U / (r₂ − r₁) ] · (r₂ / r₁)</text>
+  <text x="742" y="202" text-anchor="middle" font-size="11" fill="#475569">(∞/∞ belirsizliği → L'Hôpital)</text>
+  <text x="742" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">= U / r₁   ⇒   U_d∞ = E_d · r₁</text>
+
+  <rect x="610" y="246" width="264" height="102" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2"/>
+  <text x="626" y="268" font-size="12" font-weight="700" fill="#065f46">Mühendislik Çıkarımı:</text>
+  <text x="626" y="289" font-size="11" fill="#1e293b">• p = 2 iken U_d = 0,50·U_d∞</text>
+  <text x="626" y="307" font-size="11" fill="#1e293b">• p = 10 iken U_d = 0,90·U_d∞</text>
+  <text x="626" y="325" font-size="11" fill="#1e293b">• Daha yüksek U_d gerekiyorsa r₂ değil,</text>
+  <text x="626" y="340" font-size="11" font-weight="700" fill="#047857">  iç yarıçap r₁ büyütülmelidir!</text>
+</svg>
