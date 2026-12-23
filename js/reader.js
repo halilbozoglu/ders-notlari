@@ -401,6 +401,29 @@
       el.textContent = el.dataset.source;
     });
     const isDark = theme === 'dark';
+    const isSepia = theme === 'sepia';
+    const lightVars = isSepia
+      ? {
+          background: '#f9f2e3',
+          primaryColor: '#fbf6ea',
+          primaryBorderColor: '#9c5320',
+          primaryTextColor: '#2a1e10',
+          secondaryColor: '#f3ead7',
+          secondaryBorderColor: '#b8a27e',
+          secondaryTextColor: '#40321f',
+          tertiaryColor: '#efe4cc',
+          tertiaryBorderColor: '#c9b38a',
+          tertiaryTextColor: '#40321f',
+          lineColor: '#7b6750',
+          textColor: '#2a1e10',
+          mainBkg: '#fbf6ea',
+          nodeBorder: '#9c5320',
+          clusterBkg: '#f3ead7',
+          clusterBorder: '#ddd0b2',
+          edgeLabelBackground: '#f9f2e3',
+          fontFamily: 'Inter, Segoe UI, sans-serif'
+        }
+      : null;
     window.mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
@@ -411,26 +434,26 @@
       },
       themeVariables: isDark
         ? {
-            background: '#0f172a',
-            primaryColor: '#1e293b',
-            primaryBorderColor: '#38bdf8',
-            primaryTextColor: '#f1f5f9',
-            secondaryColor: '#0f172a',
-            secondaryBorderColor: '#64748b',
-            secondaryTextColor: '#e2e8f0',
-            tertiaryColor: '#172033',
-            tertiaryBorderColor: '#475569',
-            tertiaryTextColor: '#e2e8f0',
-            lineColor: '#94a3b8',
-            textColor: '#e2e8f0',
-            mainBkg: '#1e293b',
-            nodeBorder: '#38bdf8',
-            clusterBkg: '#111827',
-            clusterBorder: '#334155',
-            edgeLabelBackground: '#0f172a',
+            background: '#181b21',
+            primaryColor: '#21252d',
+            primaryBorderColor: '#6fa8ef',
+            primaryTextColor: '#eef0f3',
+            secondaryColor: '#181b21',
+            secondaryBorderColor: '#5c6472',
+            secondaryTextColor: '#cfd3da',
+            tertiaryColor: '#1c2027',
+            tertiaryBorderColor: '#3a404b',
+            tertiaryTextColor: '#cfd3da',
+            lineColor: '#8f97a5',
+            textColor: '#cfd3da',
+            mainBkg: '#21252d',
+            nodeBorder: '#6fa8ef',
+            clusterBkg: '#14161b',
+            clusterBorder: '#2a2e37',
+            edgeLabelBackground: '#181b21',
             fontFamily: 'Inter, Segoe UI, sans-serif'
           }
-        : {
+        : lightVars || {
             background: '#ffffff',
             primaryColor: '#ffffff',
             primaryBorderColor: '#2563eb',
@@ -555,13 +578,120 @@
     if (e.key === 'Escape') closeLightbox();
   });
 
+  // Reading meta strip (approx. reading time, chapters, figures)
+  (function addDocMeta() {
+    const h1 = container.querySelector('h1');
+    if (!h1) return;
+    const words = (container.textContent || '').split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 180));
+    const timeText = mins >= 60 ? `${Math.floor(mins / 60)} sa ${mins % 60} dk` : `${mins} dk`;
+    const chapterCount = container.querySelectorAll('h2.chapter-banner').length;
+    const figCount = container.querySelectorAll('.figure-box').length;
+    const meta = document.createElement('div');
+    meta.className = 'doc-meta';
+    const items = [`⏱️ ≈ ${timeText} okuma`];
+    if (chapterCount) items.push(`📚 ${chapterCount} bölüm`);
+    if (figCount) items.push(`🖼️ ${figCount} şekil`);
+    items.push(`📝 ${words.toLocaleString('tr-TR')} kelime`);
+    items.forEach((t) => {
+      const s = document.createElement('span');
+      s.textContent = t;
+      meta.appendChild(s);
+    });
+    h1.insertAdjacentElement('afterend', meta);
+  })();
+
+  // Reading progress bar inside sticky header
+  let progressFill = null;
+  if (headerEl) {
+    const bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    progressFill = document.createElement('span');
+    bar.appendChild(progressFill);
+    headerEl.appendChild(bar);
+  }
+  function scrollPct() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  }
+
+  // Remember reading position per course ("Kaldığın yerden devam et")
+  const courseMatch = location.pathname.match(/dersler\/([^/]+)\//);
+  const POS_KEY = courseMatch ? `read-pos:${courseMatch[1]}` : null;
+  let currentHeadingId = null;
+  let saveTimer = null;
+  function savePosition() {
+    if (!POS_KEY || !currentHeadingId || window.scrollY < 300) return;
+    const a = tocAnchorMapRef().get(currentHeadingId);
+    const data = {
+      id: currentHeadingId,
+      title: a ? a.textContent : '',
+      pct: Math.round(scrollPct() * 100),
+      t: Date.now()
+    };
+    try { localStorage.setItem(POS_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+  function queueSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePosition, 700);
+  }
+
+  function showResumeToast() {
+    if (!POS_KEY || location.hash) return;
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null'); } catch (e) {}
+    if (!saved || !saved.id || (saved.pct || 0) < 2) return;
+    const target = document.getElementById(saved.id);
+    if (!target) return;
+    const toast = document.createElement('div');
+    toast.className = 'resume-toast';
+    toast.setAttribute('role', 'status');
+    const text = document.createElement('div');
+    text.className = 'resume-text';
+    const small = document.createElement('small');
+    small.textContent = `📍 Kaldığın yer • %${saved.pct}`;
+    const b = document.createElement('b');
+    b.textContent = saved.title || 'Son okunan bölüm';
+    text.appendChild(small);
+    text.appendChild(b);
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'resume-go';
+    go.textContent = 'Devam et →';
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'resume-x';
+    x.setAttribute('aria-label', 'Kapat');
+    x.textContent = '✕';
+    toast.appendChild(text);
+    toast.appendChild(go);
+    toast.appendChild(x);
+    document.body.appendChild(toast);
+    const close = () => {
+      toast.classList.add('hide');
+      setTimeout(() => toast.remove(), 250);
+    };
+    go.addEventListener('click', () => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      close();
+    });
+    x.addEventListener('click', close);
+    setTimeout(close, 15000);
+  }
+
   // Back to Top + Active TOC Highlight
   const backToTopBtn = document.getElementById('back-to-top');
   const tocAnchors = tocList ? Array.from(tocList.querySelectorAll('a')) : [];
   const tocAnchorMap = new Map(tocAnchors.map((a) => [a.getAttribute('href').slice(1), a]));
+  function tocAnchorMapRef() { return tocAnchorMap; }
 
   function setActiveToc(id) {
     if (!id || !tocAnchorMap.has(id)) return;
+    if (currentHeadingId !== id) {
+      currentHeadingId = id;
+      queueSave();
+    }
     tocAnchors.forEach((a) => a.classList.remove('active'));
     const activeLink = tocAnchorMap.get(id);
     activeLink.classList.add('active');
@@ -586,7 +716,15 @@
     observedHeadings.forEach((h) => observer.observe(h));
   }
 
+  let progressRaf = 0;
   function onScrollUpdate() {
+    if (progressFill && !progressRaf) {
+      progressRaf = requestAnimationFrame(() => {
+        progressRaf = 0;
+        progressFill.style.transform = `scaleX(${scrollPct()})`;
+      });
+    }
+    if (currentHeadingId) queueSave();
     if (backToTopBtn) {
       if (window.scrollY > 400) backToTopBtn.classList.add('visible');
       else backToTopBtn.classList.remove('visible');
@@ -610,27 +748,44 @@
     });
   }
 
-  // Theme with localStorage persistence
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('toggle-theme');
-  function applyTheme(theme) {
-    const next = theme === 'light' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    if (themeBtn) {
-      themeBtn.textContent = next === 'dark' ? '☀️ Açık Tema' : '🌙 Koyu Tema';
+  showResumeToast();
+
+  // Content is rendered by JS, so jump to an initial #hash manually
+  if (location.hash.length > 1) {
+    let hashId = location.hash.slice(1);
+    try { hashId = decodeURIComponent(hashId); } catch (e) {}
+    const hashTarget = document.getElementById(hashId);
+    if (hashTarget) {
+      requestAnimationFrame(() => hashTarget.scrollIntoView({ block: 'start' }));
     }
-    renderMermaid(next);
   }
 
-  let savedTheme = 'dark';
-  try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
-  applyTheme(savedTheme);
+  // Theme / appearance preferences (managed by js/prefs.js)
+  const root = document.documentElement;
+  function currentTheme() {
+    if (window.SitePrefs) return window.SitePrefs.get().theme;
+    return root.getAttribute('data-theme') || 'dark';
+  }
+  renderMermaid(currentTheme());
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme');
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+  if (window.SitePrefs) {
+    window.SitePrefs.onChange((p, themeChanged) => {
+      if (themeChanged) renderMermaid(p.theme);
+      constrainWideInlineMath();
+      syncMermaidSizing();
+      syncScrollHints();
+      onScrollUpdate();
     });
+  } else {
+    // Fallback: legacy single theme toggle
+    const themeBtn = document.getElementById('toggle-theme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        renderMermaid(next);
+      });
+    }
   }
 })();

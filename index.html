@@ -4,49 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mühendislik Ders Notları — Konu Anlatım Arşivi</title>
+  <meta name="description" content="Elektrik mühendisliği dersleri için konu anlatımı, formül özetleri ve çözümlü örneklerden oluşan, göz dostu çevrimiçi ders notu arşivi.">
+  <meta name="theme-color" content="#121418">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23181b21'/%3E%3Cpath d='M4 16c3-9 6-9 8 0s5 9 8 0 5-9 8 0' fill='none' stroke='%236fa8ef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221d">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261222a">
+  <script src="js/prefs.js?v=20261222a"></script>
 </head>
-<body>
+<body class="home-page">
   <header class="vscode-header">
     <div class="vscode-tab">
-      <span>📚 Mühendislik Ders Notları</span>
+      <a class="brand" href="index.html" aria-label="Ana sayfa">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="0.5" y="0.5" width="31" height="31" rx="9"/>
+          <path class="ph1" d="M4 16c2.7-8 5.3-8 8 0s5.3 8 8 0 5.3-8 8 0"/>
+          <path class="ph2" d="M4 16c2.7-8 5.3-8 8 0s5.3 8 8 0 5.3-8 8 0" transform="translate(-2.7 0)" opacity="0.55"/>
+        </svg>
+        <span>Ders Notları<span class="brand-text-long"> · Mühendislik</span></span>
+      </a>
       <span class="vscode-badge">Çevrimiçi Arşiv</span>
     </div>
     <div class="vscode-actions">
-      <button class="vscode-btn" id="toggle-theme" type="button">☀️ Açık Tema</button>
+      <button class="vscode-btn" id="open-prefs" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="prefs-panel">
+        <span class="btn-aa">Aa</span> Görünüm
+      </button>
     </div>
   </header>
 
   <main class="home-container">
     <section class="home-hero">
-      <div class="hero-pill">Sadece Konu Anlatımı • Formüller • Çözümlü Örnekler</div>
-      <h1>Ders Seçimi</h1>
+      <div class="hero-waves" id="hero-waves" aria-hidden="true"></div>
+      <div class="hero-pill"><span class="dot"></span>Konu Anlatımı • Formüller • Çözümlü Örnekler</div>
+      <h1>Elektrik mühendisliği notları,<br><span class="accent">rahat okunacak şekilde.</span></h1>
       <p class="hero-desc">
-        Aşağıdan çalışmak istediğin dersi seçerek etkileşimli konu anlatımına, formül özetlerine ve devre şemalarına doğrudan erişebilirsin.
+        Çalışmak istediğin dersi seç; konu anlatımlarına, formül özetlerine ve devre şemalarına tek tıkla ulaş.
+        Kaldığın yeri hatırlıyorum, sen sadece okumaya devam et.
       </p>
+      <ul class="hero-stats" id="hero-stats" aria-label="Arşiv istatistikleri"></ul>
       <div class="search-bar-wrap">
-        <input
-          type="search"
-          id="course-search"
-          class="course-search-input"
-          placeholder="Ders ara (ör. Elektrik Makinaları, Transformatör, DA Motor)..."
-          aria-label="Ders ara"
-        >
-        <span class="course-count-badge" id="course-count">1 aktif ders</span>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input
+            type="search"
+            id="course-search"
+            class="course-search-input"
+            placeholder="Ders veya konu ara (ör. Transformatör, Laplace, Korona)…"
+            aria-label="Ders ara"
+            autocomplete="off"
+          >
+          <span class="kbd" aria-hidden="true">/</span>
+        </label>
+        <span class="course-count-badge" id="course-count" aria-live="polite"></span>
       </div>
     </section>
 
+    <div class="section-title"><span>Dersler</span></div>
     <section class="course-grid" id="course-grid" aria-label="Ders Listesi"></section>
   </main>
 
   <footer class="home-footer">
-    <span>Mobil ve masaüstü tarayıcılarla tam uyumlu statik ders notu arşivi</span>
+    <span>⚡ Mobil ve masaüstü uyumlu statik ders notu arşivi</span>
+    <span>Aramaya geçmek için <kbd>/</kbd> tuşuna bas</span>
   </footer>
 
-  <script src="js/courses-data.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/courses-data.js?v=20261222a"></script>
+  <script src="js/home.js?v=20261222a"></script>
 </body>
 </html>

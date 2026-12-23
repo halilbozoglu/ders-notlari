@@ -1,6 +1,6 @@
 # Mühendislik Ders Notları — Statik Web Sitesi
 
-Modern, mobil uyumlu, koyu/açık temalı ve ders seçim ekranlı statik çalışma notu sitesi. GitHub Pages üzerinden ek bir sunucu veya kurulum gerektirmeden ücretsiz yayınlanabilir.
+Modern, mobil uyumlu ve ders seçim ekranlı statik çalışma notu sitesi. Üç göz dostu tema (Gece, Gündüz, Sepya) ve okuma ayarları (yazı boyutu, Sans/Serif yazı tipi, satır genişliği) ile cihazda saklanan tercihler sunar. GitHub Pages üzerinden ek bir sunucu veya kurulum gerektirmeden ücretsiz yayınlanabilir.
 
 ## Klasör Yapısı
 
@@ -11,7 +11,8 @@ DersNotlariSitesi/
 ├── css/style.css           # Ortak responsive stil (masaüstü, telefon, yazdırma)
 ├── js/
 │   ├── courses-data.js     # Ders kataloğu listesi
-│   ├── home.js             # Ana sayfa kartları, arama ve tema
+│   ├── home.js             # Ana sayfa kartları, arama ve ilerleme
+│   ├── prefs.js            # Görünüm tercihleri paneli (tema ve okuma ayarları)
 │   └── reader.js           # Okuyucu (KaTeX, Mermaid, TOC, Lightbox)
 └── dersler/
     └── elmak/              # Elektrik Makinaları I ders notu, HTML ve görselleri
