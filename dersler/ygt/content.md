@@ -1070,12 +1070,22 @@ Korona gerilimini yükseltmek için iletken yüzeyindeki $E_{\max}$ düşürülm
 
 | Demet Sayısı ($n$) | Alt İletken Düzeni | Doğru Geometrik Ortalama Yarıçap ($\text{GMR}$) | Demet Sabiti ($A$) |
 | :---: | :--- | :--- | :---: |
-| **$n = 2$** | Doğrusal (aralık $d$) | $\text{GMR} = \sqrt{r \cdot d}$ | $1{,}00$ |
-| **$n = 3$** | Eşkenar üçgen (kenar $d$) | $\text{GMR} = \sqrt[3]{r \cdot d^2}$ | $1{,}73$ |
-| **$n = 4$** | Kare (kenar $d$, köşegen $d\sqrt{2}$) | $\text{GMR} = 1{,}09\,\sqrt[4]{r \cdot d^3}$ | $2{,}12$ |
+| **$n = 2$** | Doğrusal (aralık $d$) | $\text{GMR}_2 = \sqrt{r' \cdot d}$ | $1{,}00$ |
+| **$n = 3$** | Eşkenar üçgen (kenar $d$) | $\text{GMR}_3 = \sqrt[3]{r' \cdot d^2}$ | $1{,}73$ |
+| **$n = 4$** | Kare (kenar $d$, köşegen $d\sqrt{2}$) | $\text{GMR}_4 = 1{,}09\,\sqrt[4]{r' \cdot d^3}$ | $2{,}12$ |
+
+* **2'li, 3'lü ve 4'lü Demet İletkenlerin Geometrik Ortalama Yarıçapı / Uzaklığı ($\text{GMR}$):**
+  $$\begin{aligned}
+  \text{2'li demet:}\quad \text{GMR}_2 &= \sqrt{r'\cdot d} \\
+  \text{3'lü demet:}\quad \text{GMR}_3 &= \sqrt[3]{r'\cdot d^2} \\
+  \text{4'lü demet:}\quad \text{GMR}_4 &= \sqrt[4]{r'\cdot d\cdot d\cdot(d\sqrt{2})} = 2^{1/8}\sqrt[4]{r'\cdot d^3} = \mathbf{1{,}09\,\sqrt[4]{r'\cdot d^3}}
+  \end{aligned}$$
+  *(Burada $r'$, tek alt iletkenin etkin yarıçapıdır: tek/som iletkende veya ortalama yarıçap verilmişse $r' = r$, dış çapı verilen örgülü iletkende ise $r' = 0{,}81\,r$ alınır.)*
+* **Fazlar Arası Geometrik Ortalama Uzaklık ($\text{GMD} = a_{\text{eş}}$):** Üç fazlı hatta fazlar arası mesafeler ($a_{12}, a_{23}, a_{31}$) eşit değilse korona ve kapasite/endüktans formüllerindeki $a$ yerine geometrik ortalama uzaklık konur:
+  $$a_{\text{eş}} = \text{GMD} = \sqrt[3]{a_{12}\cdot a_{23}\cdot a_{31}} \qquad (\text{yatay dizilim } a,a,2a \implies \text{GMD} = \sqrt[3]{2}\,a \approx 1{,}26\,a)$$
 
 > [!CAUTION]
-> **Yaygın Yazım Hatası Uyarısı:** Bazı el yazısı notlarda 3'lü demet için yanlışlıkla $(d\cdot r^2)^{1/3}$ yazılabilmektedir! Eşkenar üçgen geometride her iletkenin diğer iki iletkene uzaklığı $d$, kendi yarıçapı $r$ olduğundan doğru ifade **$\text{GMR} = \sqrt[3]{r \cdot d^2}$** biçimindedir.
+> **Yaygın Yazım Hatası Uyarısı:** Bazı el yazısı notlarda 3'lü demet için yanlışlıkla $(d\cdot r'^2)^{1/3}$ yazılabilmektedir! Eşkenar üçgen geometride her iletkenin diğer iki iletkene uzaklığı $d$, kendi etkin yarıçapı $r'$ olduğundan doğru ifade **$\text{GMR}_3 = \sqrt[3]{r' \cdot d^2}$** biçimindedir.
 
 * **Demet İletkenli Hatlarda Görünür Korona Gerilimi ($\text{kV}_{\text{eff}}$):**
   * **1-fazlı demet (fazlar arası $a$):**
@@ -1090,13 +1100,13 @@ flowchart TD
     K1["Adım 1 — p ve T_hava ile δ hesapla"] --> K2["Adım 2 — Tek / Demet için U_k ve U_0 bul"]
     K2 --> K3{"U_işletme &gt; U_0 mı?"}
     K3 -- "Hayır" --> K4["Korona Kaybı Yok: P_k = 0"]
-    K3 -- "Evet" --> K5["Adım 3 — Peek veya Peterson ile P_k hesapla"]
+    K3 -- "Evet" --> K5["Adım 3 — Peek Formülü ile P_k hesapla"]
     K5 --> K6["Adım 4 — P_k yüksekse r büyüt veya Demet İletkene geç"]
 ```
 
 ---
 
-### 8.4. Korona Güç Kaybı Hesabı (Peek ve Peterson)
+### 8.4. Korona Güç Kaybı Hesabı (Peek)
 
 * **Peek Kayıp Formülü:** Tipik iyi hava kayıpları $500\text{ kV}$'ta $0{,}3\text{–}1{,}7\text{ kW/(faz}\cdot\text{km)}$ iken yağışlı havalarda **$\ge 10$ kat** artar.
   * **1-fazlı (faz başına, faz-nötr $U_f, U_{f0}$):**
@@ -1105,9 +1115,9 @@ flowchart TD
     $$P_k = \frac{241}{\delta}(f + 25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U - U_0)^2\ \left[\frac{\text{kW}}{\text{km}}\right], \qquad P_T = P_k \cdot l\ \text{[kW]}$$
   * **Eşdeğer korona direnci:**
     $$P_k = \frac{(U - U_0)^2}{R_k} \implies R_k = \frac{\delta}{241(f + 25)}\sqrt{\frac{a}{r}}\cdot 10^5\ [\text{k}\Omega\cdot\text{km}]$$
-* **Peterson Kayıp Formülü (3-fazlı, özellikle iyi havada ve korona eşiğine yakın düşük kayıp bölgesinde $U/U_0 < 1{,}8$):**
-  $$P_k = F\cdot\frac{2{,}1\times 10^{-5}\,f\,U^2}{\left(\log_{10}\frac{a}{r}\right)^2}\ \left[\frac{\text{kW}}{\text{km}}\right], \qquad U_0 = \sqrt{3}\,E_0\,m\,\delta^{2/3}\,r\ln\frac{a}{r}$$
-  Burada $\delta$ hesabında **iletken yüzey sıcaklığı** kullanılır ve $F$ katsayısı $U/U_0$ oranına bağlı grafikten okunur.
+
+> [!NOTE]
+> **Sınav Kapsamı Notu:** Peterson korona kayıp formülü sınavda **sorulmayacaktır**; tüm korona güç kaybı hesaplarında yalnızca **Peek kayıp formülü** ($P_{fk}, P_k, R_k, P_T$) kullanılır.
 
 ---
 
@@ -1215,7 +1225,7 @@ Alternatif, DC ($\pm$) ve darbe gerilimlerinin **tepe değeri** standart ölçü
 | **Hava ampirik & $\delta$** | $U_d = 6{,}72\sqrt{pa} + 24{,}36\,pa$ ($p\text{ [atm]}, a\text{ [cm]}, U_d\text{ [kV]}$) · $\delta = 0{,}386\frac{p\text{ [mmHg]}}{273 + T[^\circ\text{C}]}$ · $U_d(\delta)=\delta U_d$ |
 | **Peek korona alanı** | $E_k = 21{,}2\,m\,\delta\left(1 + \frac{0{,}301}{\sqrt{r\delta}}\right)\text{ kV}_{\text{eff}}/\text{cm}$ ($r$ [cm]) |
 | **Korona gerilimleri** | $U_0 = \{2;\,\sqrt{3}\}E_0 m r\ln(a/r)$ (1-faz: $2$, 3-faz: $\sqrt{3}$) · $U_k = U_0\delta(1 + 0{,}301/\sqrt{r\delta})$ |
-| **Demet GMR** | $n=2:\sqrt{rd}$ · $n=3:\sqrt[3]{r d^2}$ · $n=4:1{,}09\sqrt[4]{r d^3}$ ($A$: $1,\; 1{,}73,\; 2{,}12$) |
+| **Demet GMR & GMD** | $n=2:\sqrt{r'd}$ · $n=3:\sqrt[3]{r' d^2}$ · $n=4:1{,}09\sqrt[4]{r' d^3}$ ($A$: $1,\; 1{,}73,\; 2{,}12$) · $\text{GMD}=\sqrt[3]{a_{12}a_{23}a_{31}}$ |
 | **Peek 3-faz kaybı** | $P_k = \frac{241}{\delta}(f+25)\sqrt{\frac{r}{a}}\cdot 10^{-5}\cdot(U - U_0)^2\ \text{kW/km}$ |
 
 ### 10.4. Temel Sabitler ve Kritik Kontrol Listesi
