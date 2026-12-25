@@ -8,7 +8,7 @@
     </marker>
   </defs>
   <rect width="760" height="280" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="380" y="26" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Soru S6 — Üç Fazlı Δ–Y Transformatör Sargı Bağlantı Şeması (3 × 60 VA, 120/208 V)</text>
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Soru S6 — Üç Fazlı Δ–Y Transformatör Sargı Bağlantı Şeması (3 × 15 kVA, 240/400 V)</text>
 
   <!-- LEFT PANEL: PRIMER DELTA -->
   <rect x="20" y="42" width="352" height="220" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
@@ -45,14 +45,14 @@
   <text x="68" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">C₁</text>
 
   <!-- Winding voltage/current labels -->
-  <text x="88" y="140" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V</text>
-  <text x="196" y="138" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V</text>
-  <text x="145" y="230" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">120 V (I₁φ = 0.50 A)</text>
+  <text x="88" y="140" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">240 V</text>
+  <text x="196" y="138" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">240 V</text>
+  <text x="145" y="230" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626">240 V (I₁φ = 62.50 A)</text>
 
   <!-- Hat labels right side -->
-  <text x="326" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L1 = 120 V</text>
+  <text x="326" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L1 = 240 V</text>
   <text x="326" y="146" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hat Gerilimi)</text>
-  <text x="326" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626">I_L1 = 0.866 A</text>
+  <text x="326" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#dc2626">I_L1 = 108.25 A</text>
   <text x="196" y="251" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Δ'da V_L1 = V_φ1 ve I_L1 = √3 · I_φ1</text>
 
   <!-- RIGHT PANEL: SEKONDER Y -->
@@ -91,13 +91,13 @@
   <text x="466" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">C₂</text>
 
   <!-- Winding voltage labels -->
-  <text x="562" y="130" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
-  <text x="485" y="176" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
-  <text x="598" y="176" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">208 V</text>
+  <text x="562" y="130" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">400 V</text>
+  <text x="485" y="176" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">400 V</text>
+  <text x="598" y="176" text-anchor="start" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">400 V</text>
 
   <!-- Hat labels right side -->
-  <text x="698" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L2 = 360.27 V</text>
+  <text x="698" y="130" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">V_L2 = 692.82 V</text>
   <text x="698" y="146" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">(Hat Gerilimi)</text>
-  <text x="698" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">I_L2 = 0.2885 A</text>
-  <text x="564" y="251" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Y'de V_L2 = √3 · V_φ2 ve I_L2 = I_φ2 = 0.2885 A</text>
+  <text x="698" y="176" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">I_L2 = 37.50 A</text>
+  <text x="564" y="251" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#475569">Y'de V_L2 = √3 · V_φ2 ve I_L2 = I_φ2 = 37.50 A</text>
 </svg>
