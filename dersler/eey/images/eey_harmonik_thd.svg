@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="100%" height="auto" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="8" y="8" width="844" height="384" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="430" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Harmonik Dalga Şekli ve Frekans Spektrumu (THD Analizi)</text>
+  <text x="430" y="61" text-anchor="middle" font-size="12.5" fill="#475569">i(t) = 90 sin(ωt) + 30 sin(3ωt) + 20 sin(5ωt) + 15 sin(7ωt)  →  THD = %43,4  ·  μ = 0,917</text>
+
+  <!-- Left panel: waveform -->
+  <rect x="34" y="82" width="420" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="244" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">1. Zaman Alanında Akım Dalga Şekli</text>
+  <!-- Zero axis -->
+  <line x1="60" y1="215" x2="432" y2="215" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="60" y1="120" x2="60" y2="310" stroke="#64748b" stroke-width="1.5"/>
+  <text x="52" y="138" text-anchor="end" font-size="10" fill="#475569">+I</text>
+  <text x="52" y="219" text-anchor="end" font-size="10" fill="#475569">0</text>
+  <text x="52" y="298" text-anchor="end" font-size="10" fill="#475569">−I</text>
+  <text x="424" y="232" text-anchor="end" font-size="10" fill="#475569">ωt</text>
+
+  <!-- Pure sine (fundamental, dashed blue) y = 215 - 65*sin(angle), x = 60..420 (2pi = 360px) -->
+  <path d="M60,215 C90,150 120,150 150,150 C180,150 210,215 240,215 C270,215 300,280 330,280 C360,280 390,215 420,215"
+        fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Distorted waveform (1 + 3 + 5 + 7 exact sampled polyline every 15 deg, scaled 0.7px per A) -->
+  <polyline fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linejoin="round"
+    points="60,215 75,163 90,141 105,152 120,165 135,163 150,152 165,163 180,165 195,152 210,141 225,163 240,215 255,267 270,289 285,278 300,265 315,267 330,278 345,267 360,265 375,278 390,289 405,267 420,215"/>
+
+  <!-- Legend left -->
+  <line x1="76" y1="322" x2="106" y2="322" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="112" y="326" font-size="11" fill="#1e3a8a">Temel (50 Hz, sinüs)</text>
+  <line x1="252" y1="322" x2="282" y2="322" stroke="#dc2626" stroke-width="2.6"/>
+  <text x="288" y="326" font-size="11" fill="#991b1b">Bozulmuş Toplam Akım</text>
+
+  <!-- Right panel: Harmonic Spectrum -->
+  <rect x="476" y="82" width="350" height="258" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="651" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2. Frekans Spektrumu (Genlik, A)</text>
+
+  <!-- Axes right -->
+  <line x1="518" y1="290" x2="800" y2="290" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="518" y1="290" x2="518" y2="128" stroke="#0f172a" stroke-width="1.8"/>
+  <!-- Grid right: 0..100 => 150px height (1.5px/A) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="518" y1="245" x2="800" y2="245"/>
+    <line x1="518" y1="200" x2="800" y2="200"/>
+    <line x1="518" y1="155" x2="800" y2="155"/>
+  </g>
+  <g font-size="10.5" fill="#475569" text-anchor="end">
+    <text x="510" y="294">0</text>
+    <text x="510" y="249">30</text>
+    <text x="510" y="204">60</text>
+    <text x="510" y="159">90</text>
+  </g>
+
+  <!-- Bars -->
+  <!-- h=1: 90A => h=135px, y=155 -->
+  <rect x="542" y="155" width="44" height="135" rx="4" fill="#2563eb"/>
+  <text x="564" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">90 A</text>
+  <text x="564" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">h = 1</text>
+  <text x="564" y="323" text-anchor="middle" font-size="10" fill="#475569">50 Hz</text>
+
+  <!-- h=3: 30A => h=45px, y=245 -->
+  <rect x="612" y="245" width="44" height="45" rx="4" fill="#dc2626"/>
+  <text x="634" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">30 A</text>
+  <text x="634" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">h = 3</text>
+  <text x="634" y="323" text-anchor="middle" font-size="10" fill="#475569">150 Hz</text>
+
+  <!-- h=5: 20A => h=30px, y=260 -->
+  <rect x="682" y="260" width="44" height="30" rx="4" fill="#f59e0b"/>
+  <text x="704" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">20 A</text>
+  <text x="704" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">h = 5</text>
+  <text x="704" y="323" text-anchor="middle" font-size="10" fill="#475569">250 Hz</text>
+
+  <!-- h=7: 15A => h=22.5px, y=267.5 -->
+  <rect x="748" y="267" width="44" height="23" rx="4" fill="#7c3aed"/>
+  <text x="770" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">15 A</text>
+  <text x="770" y="308" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">h = 7</text>
+  <text x="770" y="323" text-anchor="middle" font-size="10" fill="#475569">350 Hz</text>
+
+  <!-- Bottom formula bar -->
+  <rect x="34" y="350" width="792" height="30" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="430" y="369" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">
+    THD = √(30² + 20² + 15²) / 90 = √1525 / 90 = 0,4339 = %43,4   |   PF = μ · cosφ₁   (μ = 1 / √(1 + (THD% / 100)²))
+  </text>
+</svg>

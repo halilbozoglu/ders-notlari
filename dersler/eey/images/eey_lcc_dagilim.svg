@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="100%" height="auto" font-family="Segoe UI, Arial, sans-serif">
+  <rect x="8" y="8" width="844" height="394" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="430" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Ömür Boyu Maliyet (LCC) Bileşenleri Yüzdelik Dağılımı</text>
+  <text x="430" y="61" text-anchor="middle" font-size="12.5" fill="#475569">Satın alma fiyatı buzdağının görünen kısmıdır; toplam maliyetin %75–%97'sini enerji tüketimi oluşturur</text>
+
+  <!-- Vertical stacked bar comparison (chart area: y=95..305 => height 210px => 2.1px per 1%) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="85" y1="305" x2="795" y2="305"/>
+    <line x1="85" y1="252.5" x2="795" y2="252.5"/>
+    <line x1="85" y1="200" x2="795" y2="200"/>
+    <line x1="85" y1="147.5" x2="795" y2="147.5"/>
+    <line x1="85" y1="95" x2="795" y2="95"/>
+  </g>
+  <g font-size="11" fill="#475569" text-anchor="end">
+    <text x="76" y="309">%0</text>
+    <text x="76" y="256">%25</text>
+    <text x="76" y="204">%50</text>
+    <text x="76" y="151">%75</text>
+    <text x="76" y="99">%100</text>
+  </g>
+
+  <!-- Bar 1: Elektrik Motoru (x=150, w=130): Enerji 97% (203.7px), Satınalma 2% (4.2px), Sarım/Bakım 1% (2.1px) -->
+  <rect x="150" y="101" width="130" height="204" rx="4" fill="#dc2626"/>
+  <text x="215" y="208" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">%97</text>
+  <text x="215" y="226" text-anchor="middle" font-size="11.5" fill="#fee2e2">Enerji (C<tspan baseline-shift="sub" font-size="8.5">e</tspan>)</text>
+  <rect x="150" y="97" width="130" height="4" fill="#2563eb"/>
+  <rect x="150" y="95" width="130" height="2" fill="#f59e0b"/>
+  <text x="290" y="100" font-size="10.5" font-weight="600" fill="#1e3a8a">%2 İlk · %1 Bakım</text>
+  <text x="215" y="327" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Elektrik Motoru</text>
+
+  <!-- Bar 2: Pompa ve Fan (x=405, w=130): Enerji 75% (157.5px), Bakım 10% (21px), İlk yatırım 10% (21px), Diğer 5% (10.5px) -->
+  <rect x="405" y="147.5" width="130" height="157.5" rx="4" fill="#dc2626"/>
+  <text x="470" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">%75</text>
+  <text x="470" y="246" text-anchor="middle" font-size="11.5" fill="#fee2e2">Enerji (C<tspan baseline-shift="sub" font-size="8.5">e</tspan>)</text>
+  <rect x="405" y="126.5" width="130" height="21" fill="#f59e0b"/>
+  <text x="470" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">%10 Bakım</text>
+  <rect x="405" y="105.5" width="130" height="21" fill="#2563eb"/>
+  <text x="470" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">%10 Yatırım</text>
+  <rect x="405" y="95" width="130" height="10.5" fill="#64748b"/>
+  <text x="543" y="104" font-size="10.5" font-weight="600" fill="#475569">%5 Diğer</text>
+  <text x="470" y="327" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Pompa / Fan</text>
+
+  <!-- Bar 3: Kompresör (x=640, w=130): Enerji 80% (168px), Bakım 5% (10.5px), İlk yatırım 9% (18.9px), Diğer 6% (12.6px) -->
+  <rect x="640" y="137" width="130" height="168" rx="4" fill="#dc2626"/>
+  <text x="705" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">%80</text>
+  <text x="705" y="242" text-anchor="middle" font-size="11.5" fill="#fee2e2">Enerji (C<tspan baseline-shift="sub" font-size="8.5">e</tspan>)</text>
+  <rect x="640" y="126.5" width="130" height="10.5" fill="#f59e0b"/>
+  <rect x="640" y="107.6" width="130" height="18.9" fill="#2563eb"/>
+  <text x="705" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">%9 Yatırım</text>
+  <rect x="640" y="95" width="130" height="12.6" fill="#64748b"/>
+  <text x="778" y="135" font-size="10" font-weight="600" fill="#92400e">%5</text>
+  <text x="778" y="105" font-size="10" font-weight="600" fill="#475569">%6</text>
+  <text x="705" y="327" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Kompresör</text>
+
+  <!-- Legend row -->
+  <g font-size="11.5" fill="#1e293b">
+    <rect x="170" y="342" width="14" height="12" rx="2" fill="#dc2626"/><text x="190" y="352">Enerji (C<tspan baseline-shift="sub" font-size="8.5">e</tspan>)</text>
+    <rect x="295" y="342" width="14" height="12" rx="2" fill="#2563eb"/><text x="315" y="352">İlk Yatırım (C<tspan baseline-shift="sub" font-size="8.5">ic</tspan>)</text>
+    <rect x="445" y="342" width="14" height="12" rx="2" fill="#f59e0b"/><text x="465" y="352">Bakım–Onarım (C<tspan baseline-shift="sub" font-size="8.5">m</tspan>)</text>
+    <rect x="615" y="342" width="14" height="12" rx="2" fill="#64748b"/><text x="635" y="352">Diğer Kalemler</text>
+  </g>
+
+  <!-- LCC formula strip -->
+  <rect x="34" y="364" width="792" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="430" y="382" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">
+    LCC = C<tspan baseline-shift="sub" font-size="9">ic</tspan> + C<tspan baseline-shift="sub" font-size="9">in</tspan> + C<tspan baseline-shift="sub" font-size="9">e</tspan> + C<tspan baseline-shift="sub" font-size="9">o</tspan> + C<tspan baseline-shift="sub" font-size="9">m</tspan> + C<tspan baseline-shift="sub" font-size="9">s</tspan> + C<tspan baseline-shift="sub" font-size="9">env</tspan> + C<tspan baseline-shift="sub" font-size="9">d</tspan>  (Yatırım · Kurulum · Enerji · İşletme · Bakım · Arıza · Çevre · Elden Çıkarma)
+  </text>
+</svg>

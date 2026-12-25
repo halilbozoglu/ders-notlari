@@ -34,5 +34,17 @@ window.COURSES_DATA = [
     summary: 'Yüksek gerilim temelleri ve ekipmanları, koordinat sistemleri, temel alan denklemleri, düzlemsel / küresel / silindirsel elektrot sistemleri, çok tabakalı yapılar ve delinme zinciri, düzgün zorlanmalı kablolar, kondansatörlü geçit izolatörleri, Schwaiger yararlanma faktörü, yaklaşık alan hesabı, Townsend, Paschen, Streamer, SF₆ ve vakum, korona deşarjı, demet iletkenler ve çalışma soruları.',
     tags: ['Elektrot Sistemleri', 'Kablolar & Buşing', 'Townsend & Paschen', 'Korona & Demet', 'YG Ekipmanları'],
     url: 'dersler/ygt/index.html'
+  },
+  {
+    id: 'eey',
+    code: 'EEY',
+    title: 'Elektrik Enerjisi Yönetimi',
+    icon: '🔋',
+    status: 'active',
+    chapters: 10,
+    figures: 6,
+    summary: 'Enerji yönetimi ve mevzuat, TEP dönüşümü, tek/çift ve üç zamanlı elektrik tarifeleri, ekonomik yük dağılımı (ELD), yatırım ekonomisi (GÖS, NBD, İVO, ekonomik ömür), elektrik motorlarında verimlilik (IE1–IE5), güç kalitesi ve harmonikler (THD, kompanzasyon), aydınlatma ve lamba ekonomisi, değişken hız sürücüleri (VSD) ve LCC, kojenerasyon/trijenerasyon, BEP/EKB ile 42 çözümlü ve 20 sözel sınav sorusu.',
+    tags: ['TEP & Tarifeler', 'ELD & Yatırım', 'Motor & VSD/LCC', 'Harmonik & THD', 'Aydınlatma & Kojen'],
+    url: 'dersler/eey/index.html'
   }
 ];
