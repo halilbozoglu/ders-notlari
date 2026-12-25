@@ -301,6 +301,53 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 
 ---
 
+<!-- LMS_EXTRA_START: Bölüm 2.5 — Matrisle Lineer Eğri Uydurma ve Determinantla Üçgen Alanı (Ek Ders Uygulamaları) -->
+
+> [!EXTRA]
+> **Kaynak Notu:** Aşağıdaki **En Küçük Kareler ile lineer eğri uydurma** ve **determinantla üçgen alanı** uygulamaları ders içi tahta çözümlerinden derlenmiştir.
+
+### 2.5. Matrisle Lineer Eğri Uydurma (En Küçük Kareler) ve Determinantla Üçgen Alanı
+
+Deneysel veya ölçüm kaynaklı $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$ veri noktalarından tam geçen bir doğru çoğu zaman yoktur. Hata karelerinin toplamını ($\sum (y_i - (ax_i + b))^2$) en küçük yapan **$y = ax + b$** en iyi yaklaşım doğrusu, **normal denklem** matris formülüyle tek adımda bulunur:
+
+$$X = \begin{bmatrix} 1 & x_1 \\ 1 & x_2 \\ \vdots & \vdots \\ 1 & x_n \end{bmatrix}, \qquad Y = \begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}, \qquad A = \begin{bmatrix} b \\ a \end{bmatrix} = (X^T X)^{-1}(X^T Y)$$
+
+Burada $X^T X = \begin{bmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2 \end{bmatrix}$ ve $X^T Y = \begin{bmatrix} \sum y_i \\ \sum x_i y_i \end{bmatrix}$ biçiminde her zaman **$2 \times 2$ boyutunda simetrik bir matris** elde edilir.
+
+> [!WARNING]
+> **Sıra Tuzağı ($b$ Üstte, $a$ Altta!):** $X$ matrisinin **birinci sütunu $1$'lerden** oluştuğu için $A = (X^T X)^{-1}(X^T Y)$ vektörünün **üst satırı $b$ (sabit terim / $y$-kesişimi)**, **alt satırı ise $a$ (eğim)** değeridir. Satırların yerini karıştırmayınız!
+
+> **📌 Çözümlü Örnek 2.7: En Küçük Kareler Metodu ile Lineer Eğri Uydurma**
+>
+> $(1,1)$, $(2,2)$, $(3,4)$, $(4,4)$ ve $(5,6)$ noktalarına en küçük kareler yöntemiyle en uygun $y = ax + b$ doğrusunu bulunuz.
+>
+> **Çözüm:**
+> 1. $X$ ve $Y$ matrisleri ($n = 5$):
+>    $$X = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \\ 1 & 4 \\ 1 & 5 \end{bmatrix}, \qquad Y = \begin{bmatrix} 1 \\ 2 \\ 4 \\ 4 \\ 6 \end{bmatrix}$$
+> 2. $X^T X$ ve $X^T Y$ çarpımları:
+>    $$X^T X = \begin{bmatrix} 1 & 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 & 5 \end{bmatrix}\begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \\ 1 & 4 \\ 1 & 5 \end{bmatrix} = \begin{bmatrix} 5 & 15 \\ 15 & 55 \end{bmatrix}$$
+>    $$X^T Y = \begin{bmatrix} 1 & 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 & 5 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \\ 4 \\ 4 \\ 6 \end{bmatrix} = \begin{bmatrix} 17 \\ 63 \end{bmatrix}$$
+> 3. Determinant ve ters matris: $\det(X^T X) = 5 \cdot 55 - 15^2 = 275 - 225 = 50$.
+>    $$(X^T X)^{-1} = \frac{1}{50}\begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix}$$
+> 4. Katsayı vektörü $A = \begin{bmatrix} b \\ a \end{bmatrix}$:
+>    $$A = \frac{1}{50}\begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix}\begin{bmatrix} 17 \\ 63 \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 935 - 945 \\ -255 + 315 \end{bmatrix} = \frac{1}{50}\begin{bmatrix} -10 \\ 60 \end{bmatrix} = \begin{bmatrix} -0{,}2 \\ 1{,}2 \end{bmatrix}$$
+>    **Sonuç:** $b = -0{,}2$ ve $a = 1{,}2$ olduğundan yaklaşım doğrusu **$\mathbf{y = 1{,}2x - 0{,}2}$** bulunur. *(Doğru üzerindeki değerler: $x=0 \to -0{,}2;\; x=1 \to 1;\; x=2 \to 2{,}2;\; x=3 \to 3{,}4;\; x=4 \to 4{,}6;\; x=5 \to 5{,}8$.)*
+
+> **📌 Çözümlü Örnek 2.8: Determinant ile Üçgen Alanı Hesabı**
+>
+> Köşeleri $P_1(1, 0)$, $P_2(2, 2)$ ve $P_3(4, 3)$ noktaları olan üçgenin alanını determinant yöntemiyle hesaplayınız.
+>
+> **Çözüm:**
+> $$A = \begin{bmatrix} 1 & 0 & 1 \\ 2 & 2 & 1 \\ 4 & 3 & 1 \end{bmatrix} \implies \det A = 1\begin{vmatrix} 2 & 1 \\ 3 & 1 \end{vmatrix} - 0\begin{vmatrix} 2 & 1 \\ 4 & 1 \end{vmatrix} + 1\begin{vmatrix} 2 & 2 \\ 4 & 3 \end{vmatrix} = (2 - 3) + (6 - 8) = -3$$
+> Alan negatif olamayacağından mutlak değer alınır:
+> $$\text{Alan} = \frac{1}{2}|\det A| = \frac{1}{2}|-3| = \mathbf{\frac{3}{2} = 1{,}5\text{ br}^2}$$
+
+![Matrisle Lineer Eğri Uydurma (En Küçük Kareler) ve Determinantla Üçgen Alanı](images/b2_lineer_egri_uydurma.svg)
+
+<!-- LMS_EXTRA_END: Bölüm 2.5 — Matrisle Lineer Eğri Uydurma ve Determinantla Üçgen Alanı (Ek Ders Uygulamaları) -->
+
+---
+
 ## Bölüm 3: İki Boyutlu Matris Dönüşümleri
 
 ### 3.1. Koordinat Dönüşümleri ve Temel Dönüşüm Matrisleri
@@ -1115,7 +1162,7 @@ flowchart TD
 | Konu Alanı | Kritik Bağıntılar ve Kurallar |
 | :--- | :--- |
 | **Karmaşık Sayılar ve De Moivre** | $j^2 = -1$; $\;z = x+jy = r\angle\theta = r e^{j\theta}$ ($r=\sqrt{x^2+y^2}$, $\theta$ bölgeye göre!); $\;[r\angle\theta]^n = r^n\angle n\theta$; $\;n$. kökün $n$ çözümü vardır. |
-| **Matris ve Determinant** | $\mathbf{A}_{m\times n}\mathbf{B}_{n\times p}=\mathbf{C}_{m\times p}$ ($AB \neq BA$); $\;A^\dagger = (A^T)^*$; $\;(A^{-1})_{mn} = (-1)^{m+n}\dfrac{M_{nm}}{\det A}$ ($\det A \neq 0$ olmalı). |
+| **Matris ve Determinant** | $\mathbf{A}_{m\times n}\mathbf{B}_{n\times p}=\mathbf{C}_{m\times p}$ ($AB \neq BA$); $\;A^\dagger = (A^T)^*$; $\;(A^{-1})_{mn} = (-1)^{m+n}\dfrac{M_{nm}}{\det A}$ ($\det A \neq 0$ olmalı); $\;A=(X^T X)^{-1}X^T Y$ (eğri uydurma); $\;\text{Alan}=\frac{1}{2}\lvert\det A\rvert$. |
 | **2B Matris Dönüşümleri** | Orijin rotasyonu: $\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}$; $\;M_x=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$, $\;M_y=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$; öteleme $+t$; **sıra önemlidir**. |
 | **Özdeğer ve Özvektör** | $\mathbf{Ax} = \lambda\mathbf{x}$ ($\mathbf{x}\neq \mathbf{0}$), karakteristik denklem $\det(\mathbf{A}-\lambda\mathbf{I})=0$; $\lambda=0$ varsa $\mathbf{A}$ terslenemez. |
 | **Laplace ve Türevler** | $\mathcal{L}\{e^{at}f(t)\}=F(s-a)$; $\;\mathcal{L}\{f'\}=sF(s)-f(0)$; $\;\mathcal{L}\{f''\}=s^2F(s)-sf(0)-f'(0)$. |
@@ -1130,7 +1177,7 @@ flowchart TD
 
 > [!IMPORTANT]
 > **Bu Bölüm Nasıl Hazırlandı?**
-> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 16 kapsamlı problem (11.1–11.9)**, **13 sözel/kavramsal/yorum sorusu (11.10)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (11.11)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
+> Bu bölümde Elektrik Mühendisliği Matematiği dersinin geçmiş tüm sınav soru arketipleri, ders içi ödevleri ve kavram soruları konu bazında kategorize edilmiştir. Tekrar eden aynı mantıktaki sorular birleştirilerek **tamamen özgün sayısal verilere sahip 17 kapsamlı problem (11.1–11.9)**, **13 sözel/kavramsal/yorum sorusu (11.10)** ve **ders notlarında ödev olarak bırakılmış 4 birincil kaynak sorusunun tam çözümü (11.11)** oluşturulmuştur. Her çözümde **Çözüm Stratejisi + Adım Adım KaTeX Hesaplama + Kritik Tuzak** yer alır ve tüm sayısal sonuçlar ayrı ayrı doğrulanmıştır.
 >
 > **Sınav Etiketi Rehberi:**
 > * **`✅ Kesin Çıkmış Soru Kalıbı`:** Geçmiş vize, final veya bütünleme sınavlarında doğrudan sorulduğu doğrulanan soru kalıpları.
@@ -1147,7 +1194,7 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 | Konu Kategorisi | Vize Olasılığı | Final Olasılığı | Beklenen Ana Soru Kalıpları | En Kritik Sınav Tuzağı |
 | :--- | :---: | :---: | :--- | :--- |
 | **Karmaşık Sayılar & AC Fazörler** | **Yüksek** *(doğrudan + matris içi)* | **Orta** *(matris/AFD içi)* | $\ln z$, De Moivre üs/kök, paralel RLC admitans ve gerilim fazörü | $\ln z$'de açıyı derece yerine radyan almamak; 2./3. bölge faz hatası |
-| **3×3 Matris Determinant, Ters Matris ve Ax = b** | **Çok Yüksek (Garanti)** | **Çok Yüksek** | Kompleks $3\times 3$ matriste $\det A$, kutupsal form, $A^{-1}$; gerçel $A^{-1}$ ile $V = A^{-1}b$ | Kofaktör matrisinin **transpozunu** unutmak; $V = A^{-1}b$ yerine $A^{-1}V = b$ çözmek |
+| **3×3 Matris Determinant, Ters Matris ve Ax = b** | **Çok Yüksek (Garanti)** | **Çok Yüksek** | Kompleks $3\times 3$ matriste $\det A$, kutupsal form, $A^{-1}$; gerçel $A^{-1}$ ile $V = A^{-1}b$; en küçük kareler doğrusu $A=(X^T X)^{-1}X^T Y$ ve üçgen alanı | Kofaktör matrisinin **transpozunu** unutmak; $V = A^{-1}b$ yerine $A^{-1}V = b$ çözmek; eğri uydurmada $(b,a)$ sırasını karıştırmak |
 | **2B Matris Dönüşümleri** | **Çok Yüksek** | **Düşük–Orta** | Birim kareye öteleme + döndürme uygulayıp koordinat düzleminde çizme | Bileşik işlem sırasını ters uygulamak ($R(p+t) \neq Rp+t$) |
 | **Özdeğerler, Özvektörler ve Elastik Zar** | **Yüksek** | **Yüksek** | $3\times 3$ karakteristik denklem ($\lambda_1$ rasyonel + gerçel/kompleks kökler) ve seçilen özdeğer için özvektör; elastik zar temel yönleri | Bir bileşen sıfır çıkınca tüm vektörü $\mathbf{0}$ yazmak; $(a-\lambda)(b-\lambda)$ işaret hatası |
 | **İleri & Ters Laplace, Kutup-Sıfır, IVT/FVT** | **Çok Yüksek (Garanti)** | **Yüksek** | Kayma teoremi ($e^{at}\cos/\sinh$), tam kareye tamamlama, katlı/basit kök parçalı kesirler, FVT ile son değer | Katlı kökte $1/(n-1)!$ faktörünü unutmak; $\frac{k}{as-b}$'de payda katsayısını $1$ yapmamak |
@@ -1294,6 +1341,35 @@ matrisi veriliyor.
 
 > [!WARNING]
 > **Kritik Tuzak:** Sınav çözümlerinde $\det A = -1$ çıktığında $A^{-1} = \frac{1}{-1}\operatorname{adj}(A)$ adımında $(-1)^{i+j}$ ile $-1$ bölmesinin işaretlerini birbirine karıştırmak ve $V = A^{-1}b$ yerine $A^{-1}V = b$ çözmek çok yaygın puan kaybı nedenleridir. Ayrıca üçgen alanında $\frac{1}{2}$ çarpanını ve mutlak değeri asla unutmayın.
+
+#### Soru 2.3: En Küçük Kareler Metoduyla Lineer Eğri Uydurma
+
+> **Sınav Etiketi:** ⭐ Birincil Kaynak / 📘 Beklenen Kalıp
+
+Deneysel olarak ölçülen $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 7)$ ve $(4, 10)$ veri noktaları veriliyor.
+* **a)** En küçük kareler yöntemini matris formunda ($A = (X^T X)^{-1}(X^T Y)$) uygulayarak bu noktalara en uygun $y = ax + b$ doğrusunun denklemini bulunuz.
+* **b)** Bulduğunuz doğru denklemini kullanarak $x = 5$ noktasındaki tahmini $\hat{y}(5)$ değerini hesaplayınız.
+
+##### Konu Anlatımlı Çözüm
+
+**Çözüm Stratejisi:** $n = 5$ veri çifti için ilk sütunu $1$'lerden, ikinci sütunu $x_i$ değerlerinden oluşan $X$ tasarım matrisini ve $y_i$ sütun vektörü $Y$'yi kurun; ardından $X^T X$ ($2\times 2$) ve $X^T Y$ ($2\times 1$) çarpımlarını hesaplayıp ters matrisle $A = [b,\; a]^T$ vektörünü çekin.
+
+1. **a) Matrislerin Kurulumu ve Normal Denklem Çözümü:**
+   $$X = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \\ 1 & 4 \end{bmatrix}, \qquad Y = \begin{bmatrix} 1 \\ 3 \\ 4 \\ 7 \\ 10 \end{bmatrix}$$
+   * **Normal matris çarpımları:**
+     $$X^T X = \begin{bmatrix} 5 & 0+1+2+3+4 \\ 10 & 0+1+4+9+16 \end{bmatrix} = \begin{bmatrix} 5 & 10 \\ 10 & 30 \end{bmatrix}$$
+     $$X^T Y = \begin{bmatrix} 1+3+4+7+10 \\ 0\cdot 1 + 1\cdot 3 + 2\cdot 4 + 3\cdot 7 + 4\cdot 10 \end{bmatrix} = \begin{bmatrix} 25 \\ 72 \end{bmatrix}$$
+   * **Determinant ve ters matris:** $\det(X^T X) = 5 \cdot 30 - 10^2 = 150 - 100 = 50$.
+     $$(X^T X)^{-1} = \frac{1}{50}\begin{bmatrix} 30 & -10 \\ -10 & 5 \end{bmatrix}$$
+   * **Doğru katsayıları:**
+     $$A = \begin{bmatrix} b \\ a \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 30 & -10 \\ -10 & 5 \end{bmatrix}\begin{bmatrix} 25 \\ 72 \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 750 - 720 \\ -250 + 360 \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 30 \\ 110 \end{bmatrix} = \begin{bmatrix} \mathbf{0{,}6} \\ \mathbf{2{,}2} \end{bmatrix}$$
+   * **Doğru denklemi:** $\mathbf{y = 2{,}2x + 0{,}6}$.
+
+2. **b) $x = 5$ İçin Tahmin:**
+   $$\hat{y}(5) = 2{,}2(5) + 0{,}6 = 11 + 0{,}6 = \mathbf{11{,}6}$$
+
+> [!WARNING]
+> **Kritik Tuzak:** $X = [1,\; x]$ kurulduğunda $A$ vektörünün **ilk elemanı $b$ (sabit terim)**, **ikinci elemanı $a$ (eğim)** değeridir. Sonucu yanlışlıkla $y = 0{,}6x + 2{,}2$ yazmamak için elde ettiğiniz doğruyu birkaç noktada ($x=0 \to 0{,}6;\; x=4 \to 9{,}4$) hızlıca kontrol edin.
 
 ---
 

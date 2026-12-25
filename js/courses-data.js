@@ -18,8 +18,8 @@ window.COURSES_DATA = [
     icon: '📐',
     status: 'active',
     chapters: 11,
-    figures: 21,
-    summary: 'Karmaşık sayılar ve AC fazörler, matrisler, determinant ve ters matris, 2B dönüşümler, özdeğer ve özvektörler, Laplace ve ters Laplace dönüşümleri, kutup-sıfır haritaları, ODE sistemleri, Fourier serileri, Parseval güç teoremi, FD, AFD, dairesel konvolüsyon, HFD ve çalışma soruları.',
+    figures: 22,
+    summary: 'Karmaşık sayılar ve AC fazörler, matrisler, determinant, ters matris ve en küçük kareler eğri uydurma, 2B dönüşümler, özdeğer ve özvektörler, Laplace ve ters Laplace dönüşümleri, kutup-sıfır haritaları, ODE sistemleri, Fourier serileri, Parseval güç teoremi, FD, AFD, dairesel konvolüsyon, HFD ve çalışma soruları.',
     tags: ['Karmaşık Sayılar', 'Matrisler & Özdeğer', 'Laplace & ODE', 'Fourier & Parseval', 'AFD & HFD'],
     url: 'dersler/emm/index.html'
   },

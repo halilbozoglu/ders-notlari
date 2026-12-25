@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <rect x="0" y="0" width="880" height="390" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left Panel: En Küçük Kareler -->
+  <rect x="20" y="20" width="420" height="350" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="230" y="45" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">En Küçük Kareler: Lineer Eğri Uydurma</text>
+
+  <!-- Left Grid -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="80" y1="84" x2="380" y2="84"/>
+    <line x1="80" y1="120" x2="380" y2="120"/>
+    <line x1="80" y1="156" x2="380" y2="156"/>
+    <line x1="80" y1="192" x2="380" y2="192"/>
+    <line x1="80" y1="228" x2="380" y2="228"/>
+    <line x1="80" y1="264" x2="380" y2="264"/>
+    <line x1="130" y1="74" x2="130" y2="300"/>
+    <line x1="180" y1="74" x2="180" y2="300"/>
+    <line x1="230" y1="74" x2="230" y2="300"/>
+    <line x1="280" y1="74" x2="280" y2="300"/>
+    <line x1="330" y1="74" x2="330" y2="300"/>
+    <line x1="380" y1="74" x2="380" y2="300"/>
+  </g>
+
+  <!-- Left Axes -->
+  <line x1="65" y1="300" x2="405" y2="300" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="405,300 397,295.5 397,304.5" fill="#334155"/>
+  <line x1="80" y1="316" x2="80" y2="62" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="80,62 75.5,70 84.5,70" fill="#334155"/>
+  <text x="412" y="304" font-size="13" font-weight="700" fill="#0f172a">x</text>
+  <text x="80" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">y</text>
+
+  <!-- Left Axis Ticks -->
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="72" y="314">0</text>
+    <text x="130" y="316">1</text>
+    <text x="180" y="316">2</text>
+    <text x="230" y="316">3</text>
+    <text x="280" y="316">4</text>
+    <text x="330" y="316">5</text>
+    <text x="380" y="316">6</text>
+  </g>
+  <g font-size="11" fill="#475569" text-anchor="end">
+    <text x="72" y="268">1</text>
+    <text x="72" y="232">2</text>
+    <text x="72" y="196">3</text>
+    <text x="72" y="160">4</text>
+    <text x="72" y="124">5</text>
+    <text x="72" y="88">6</text>
+  </g>
+
+  <!-- Residual Segments (vertical orange lines) -->
+  <g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">
+    <line x1="180" y1="228" x2="180" y2="220.8"/>
+    <line x1="230" y1="156" x2="230" y2="177.6"/>
+    <line x1="280" y1="156" x2="280" y2="134.4"/>
+    <line x1="330" y1="84" x2="330" y2="91.2"/>
+  </g>
+
+  <!-- Fitted Line y = 1.2x - 0.2 -->
+  <line x1="80" y1="307.2" x2="352" y2="72.16" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,4"/>
+
+  <!-- Measured Data Points -->
+  <g fill="#2563eb" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="130" cy="264" r="5.5"/>
+    <circle cx="180" cy="228" r="5.5"/>
+    <circle cx="230" cy="156" r="5.5"/>
+    <circle cx="280" cy="156" r="5.5"/>
+    <circle cx="330" cy="84" r="5.5"/>
+  </g>
+
+  <!-- Small fitted markers -->
+  <g fill="#dc2626">
+    <circle cx="180" cy="220.8" r="2.8"/>
+    <circle cx="230" cy="177.6" r="2.8"/>
+    <circle cx="280" cy="134.4" r="2.8"/>
+    <circle cx="330" cy="91.2" r="2.8"/>
+  </g>
+
+  <!-- Point Labels -->
+  <g font-size="10.5" font-weight="600" fill="#1e3a8a">
+    <text x="139" y="274">(1,1)</text>
+    <text x="188" y="238">(2,2)</text>
+    <text x="202" y="148">(3,4)</text>
+    <text x="287" y="167">(4,4)</text>
+    <text x="303" y="77">(5,6)</text>
+  </g>
+  <text x="357" y="76" font-size="10.5" font-weight="700" fill="#b91c1c">y = 1,2x − 0,2</text>
+
+  <!-- Mini Legend -->
+  <g font-size="10.5" fill="#334155">
+    <circle cx="96" cy="83" r="4" fill="#2563eb"/>
+    <text x="105" y="87">Veri noktası</text>
+    <line x1="90" y1="101" x2="104" y2="101" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,2"/>
+    <text x="109" y="105">Uydurulan doğru</text>
+    <line x1="90" y1="119" x2="104" y2="119" stroke="#f59e0b" stroke-width="2.2"/>
+    <text x="109" y="123">Artık hata (eᵢ)</text>
+  </g>
+
+  <!-- Left Formula Pill -->
+  <rect x="65" y="330" width="330" height="28" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="230" y="348.5" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">A = (XᵀX)⁻¹(XᵀY)  →  y = 1,2x − 0,2</text>
+
+  <!-- Right Panel: Determinant ile Üçgen Alanı -->
+  <rect x="460" y="20" width="400" height="350" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="660" y="45" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">Determinant ile Üçgen Alanı</text>
+
+  <!-- Right Grid -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="520" y1="80" x2="810" y2="80"/>
+    <line x1="520" y1="132" x2="810" y2="132"/>
+    <line x1="520" y1="184" x2="810" y2="184"/>
+    <line x1="520" y1="236" x2="810" y2="236"/>
+    <line x1="578" y1="74" x2="578" y2="288"/>
+    <line x1="636" y1="74" x2="636" y2="288"/>
+    <line x1="694" y1="74" x2="694" y2="288"/>
+    <line x1="752" y1="74" x2="752" y2="288"/>
+    <line x1="810" y1="74" x2="810" y2="288"/>
+  </g>
+
+  <!-- Right Axes -->
+  <line x1="505" y1="288" x2="830" y2="288" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="830,288 822,283.5 822,292.5" fill="#334155"/>
+  <line x1="520" y1="304" x2="520" y2="62" stroke="#334155" stroke-width="1.8"/>
+  <polygon points="520,62 515.5,70 524.5,70" fill="#334155"/>
+  <text x="837" y="292" font-size="13" font-weight="700" fill="#0f172a">x</text>
+  <text x="520" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">y</text>
+
+  <!-- Right Axis Ticks -->
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="512" y="303">0</text>
+    <text x="578" y="304">1</text>
+    <text x="636" y="304">2</text>
+    <text x="694" y="304">3</text>
+    <text x="752" y="304">4</text>
+    <text x="810" y="304">5</text>
+  </g>
+  <g font-size="11" fill="#475569" text-anchor="end">
+    <text x="512" y="240">1</text>
+    <text x="512" y="188">2</text>
+    <text x="512" y="136">3</text>
+    <text x="512" y="84">4</text>
+  </g>
+
+  <!-- Projection dashed lines -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3">
+    <line x1="636" y1="184" x2="636" y2="288"/>
+    <line x1="636" y1="184" x2="520" y2="184"/>
+    <line x1="752" y1="132" x2="752" y2="288"/>
+    <line x1="752" y1="132" x2="520" y2="132"/>
+  </g>
+
+  <!-- Shaded Triangle -->
+  <polygon points="578,288 636,184 752,132" fill="rgba(13, 148, 136, 0.24)" stroke="#0f766e" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="660" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">1,5 br²</text>
+
+  <!-- Triangle Vertices -->
+  <g fill="#0f766e" stroke="#ffffff" stroke-width="1.6">
+    <circle cx="578" cy="288" r="5.5"/>
+    <circle cx="636" cy="184" r="5.5"/>
+    <circle cx="752" cy="132" r="5.5"/>
+  </g>
+
+  <!-- Vertex Labels -->
+  <g font-size="11.5" font-weight="700" fill="#115e59">
+    <text x="560" y="274">P₁(1, 0)</text>
+    <text x="598" y="172">P₂(2, 2)</text>
+    <text x="738" y="119">P₃(4, 3)</text>
+  </g>
+
+  <!-- Right Formula Pill -->
+  <rect x="498" y="330" width="324" height="28" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="660" y="348.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Alan = ½ · |det A| = ½ · |−3| = 1,5 br²</text>
+</svg>
