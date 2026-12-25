@@ -271,10 +271,13 @@
     i = endIdx;
   }
 
-  // 6.9 Convert questions, worked examples & conceptual Q&A banks into clean cards with collapsed solutions
-  function makeSolutionDetails(nodes, closedLabel, openLabel, compact) {
+  // 6.9 Convert questions, worked examples & conceptual Q&A banks into clean cards with two-box collapsed solutions
+  function makeSolutionDetails(nodes, closedLabel, openLabel, compact, extraClass) {
     const details = document.createElement('details');
-    details.className = compact ? 'q-solution q-solution-compact' : 'q-solution';
+    const classes = ['q-solution'];
+    if (compact) classes.push('q-solution-compact');
+    if (extraClass) extraClass.split(/\s+/).filter(Boolean).forEach((c) => classes.push(c));
+    details.className = classes.join(' ');
 
     const summary = document.createElement('summary');
     summary.className = 'q-solution-toggle';
@@ -356,8 +359,32 @@
     return clone.textContent.replace(/\s+/g, ' ').trim();
   }
 
+  function hasTrailingContentAfter(firstEl) {
+    for (let sib = firstEl.nextSibling; sib; sib = sib.nextSibling) {
+      if (sib.nodeType === 1) return true;
+      if (sib.nodeType === 3 && sib.nodeValue.replace(/[:\s]+/g, '') !== '') return true;
+    }
+    return false;
+  }
+
+  function isSimpleSolutionStartNode(el) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.tagName === 'H5' && /Basit\s+Çözüm/i.test(el.textContent)) {
+      return { mode: 'drop' };
+    }
+    if (el.tagName === 'P') {
+      const firstEl = el.firstElementChild;
+      if (!firstEl || firstEl.tagName !== 'STRONG' || hasTextBeforeFirstElem(el)) return null;
+      const st = firstEl.textContent.trim();
+      if (!/^Basit\s+Çözüm\s*:?$/i.test(st)) return null;
+      return { mode: hasTrailingContentAfter(firstEl) ? 'strip-prefix' : 'drop' };
+    }
+    return null;
+  }
+
   function isSolutionStartNode(el, allowExtraPatterns) {
     if (!el || el.nodeType !== 1) return null;
+    if (isSimpleSolutionStartNode(el)) return null;
     if (el.tagName === 'H5' && /Çözüm/i.test(el.textContent)) {
       const m = el.textContent.match(/\(([^)]+)\)/);
       return { mode: 'drop', suffix: m ? ` (${m[1]})` : '' };
@@ -367,20 +394,15 @@
       if (!firstEl || firstEl.tagName !== 'STRONG' || hasTextBeforeFirstElem(el)) return null;
       const st = firstEl.textContent.trim();
       const pattern = allowExtraPatterns
-        ? /^(?:Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı|Örnek Eleman Hesabı)/i
-        : /^(?:Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı)/i;
+        ? /^(?:Konu\s+Anlatımlı\s+Çözüm(?:\s*\([^)]*\))?|Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı|Örnek Eleman Hesabı)/i
+        : /^(?:Konu\s+Anlatımlı\s+Çözüm(?:\s*\([^)]*\))?|Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı)/i;
       if (!pattern.test(st)) return null;
 
-      // Check if <p> has only this <strong> (+ whitespace / colon)
-      let hasTrailing = false;
-      for (let sib = firstEl.nextSibling; sib; sib = sib.nextSibling) {
-        if (sib.nodeType === 1) { hasTrailing = true; break; }
-        if (sib.nodeType === 3 && sib.nodeValue.replace(/[:\s]+/g, '') !== '') { hasTrailing = true; break; }
-      }
-      if (!hasTrailing && /^(?:Çözüm|Adım Adım Çözüm|Cevap)\s*:?$/i.test(st)) {
+      const hasTrailing = hasTrailingContentAfter(firstEl);
+      if (!hasTrailing && /^(?:Konu\s+Anlatımlı\s+Çözüm|Çözüm|Adım Adım Çözüm|Cevap)\s*:?$/i.test(st)) {
         return { mode: 'drop', suffix: '' };
       }
-      if (/^(?:Çözüm|Cevap)\s*:?$/i.test(st)) {
+      if (/^(?:Konu\s+Anlatımlı\s+Çözüm|Çözüm|Cevap)\s*:?$/i.test(st)) {
         return { mode: 'strip-prefix', suffix: '' };
       }
       return { mode: 'keep', suffix: '' };
@@ -391,7 +413,8 @@
   function applySolMode(solNodes, mode) {
     if (solNodes.length === 0) return;
     if (mode === 'drop') {
-      solNodes.shift();
+      const dropped = solNodes.shift();
+      if (dropped) dropped.remove();
     } else if (mode === 'strip-prefix') {
       const firstP = solNodes[0];
       if (firstP && firstP.firstElementChild) {
@@ -402,6 +425,109 @@
         }
       }
     }
+  }
+
+  function splitSolutions(nodes, allowExtraPatterns) {
+    let simpleIdx = -1;
+    let simpleMatch = null;
+    let detailedIdx = -1;
+    let detailedMatch = null;
+
+    for (let i = 0; i < nodes.length; i++) {
+      if (simpleIdx === -1) {
+        const sm = isSimpleSolutionStartNode(nodes[i]);
+        if (sm) {
+          simpleIdx = i;
+          simpleMatch = sm;
+          continue;
+        }
+      }
+      if (detailedIdx === -1) {
+        const dm = isSolutionStartNode(nodes[i], allowExtraPatterns);
+        if (dm) {
+          detailedIdx = i;
+          detailedMatch = dm;
+        }
+      }
+    }
+
+    if (simpleIdx === -1 && detailedIdx === -1) {
+      return { prompt: nodes, simple: null, detailed: null, suffix: '' };
+    }
+
+    const suffix = detailedMatch ? detailedMatch.suffix : '';
+    if (simpleIdx === -1) {
+      const prompt = nodes.slice(0, detailedIdx);
+      const detailed = nodes.slice(detailedIdx);
+      applySolMode(detailed, detailedMatch.mode);
+      return { prompt, simple: [], detailed, suffix };
+    }
+    if (detailedIdx === -1) {
+      const prompt = nodes.slice(0, simpleIdx);
+      const simple = nodes.slice(simpleIdx);
+      applySolMode(simple, simpleMatch.mode);
+      return { prompt, simple, detailed: [], suffix: '' };
+    }
+    if (simpleIdx < detailedIdx) {
+      const prompt = nodes.slice(0, simpleIdx);
+      const simple = nodes.slice(simpleIdx, detailedIdx);
+      const detailed = nodes.slice(detailedIdx);
+      applySolMode(simple, simpleMatch.mode);
+      applySolMode(detailed, detailedMatch.mode);
+      return { prompt, simple, detailed, suffix };
+    } else {
+      const prompt = nodes.slice(0, detailedIdx);
+      const detailed = nodes.slice(detailedIdx, simpleIdx);
+      const simple = nodes.slice(simpleIdx);
+      applySolMode(detailed, detailedMatch.mode);
+      applySolMode(simple, simpleMatch.mode);
+      return { prompt, simple, detailed, suffix };
+    }
+  }
+
+  function appendTwoSolutions(card, simpleNodes, detailedNodes, suffix) {
+    const stack = document.createElement('div');
+    stack.className = 'q-solutions-stack';
+
+    const hasSimple = simpleNodes && simpleNodes.length > 0;
+    if (hasSimple) {
+      stack.appendChild(
+        makeSolutionDetails(
+          simpleNodes,
+          `Basit Çözüm${suffix}`,
+          `Basit Çözümü Gizle${suffix}`,
+          false,
+          'q-solution-simple'
+        )
+      );
+    } else {
+      const emptyP = document.createElement('p');
+      emptyP.className = 'q-solution-empty';
+      emptyP.textContent = 'Basit çözüm henüz eklenmedi.';
+      stack.appendChild(
+        makeSolutionDetails(
+          [emptyP],
+          `Basit Çözüm${suffix}`,
+          `Basit Çözümü Gizle${suffix}`,
+          false,
+          'q-solution-simple is-empty'
+        )
+      );
+    }
+
+    if (detailedNodes && detailedNodes.length > 0) {
+      stack.appendChild(
+        makeSolutionDetails(
+          detailedNodes,
+          `Konu Anlatımlı Çözüm${suffix}`,
+          `Konu Anlatımlı Çözümü Gizle${suffix}`,
+          false,
+          'q-solution-detailed'
+        )
+      );
+    }
+
+    card.appendChild(stack);
   }
 
   // Pattern A: Heading-based questions and worked examples (h4)
@@ -431,16 +557,7 @@
       sib = sib.nextElementSibling;
     }
 
-    let solIdx = -1;
-    let solMatch = null;
-    for (let i = 0; i < siblings.length; i++) {
-      const m = isSolutionStartNode(siblings[i], false);
-      if (m) {
-        solIdx = i;
-        solMatch = m;
-        break;
-      }
-    }
+    const res = splitSolutions(siblings, false);
 
     const card = document.createElement('section');
     card.className = 'question-card';
@@ -460,34 +577,21 @@
     h4.appendChild(titleText);
     card.appendChild(h4);
 
-    const promptNodes = solIdx === -1 ? siblings : siblings.slice(0, solIdx);
-    const solNodes = solIdx === -1 ? [] : siblings.slice(solIdx);
-
-    promptNodes.forEach((n) => {
+    res.prompt.forEach((n) => {
       if (n.tagName === 'BLOCKQUOTE' && /^Sınav Etiketi:/i.test(n.textContent.trim())) {
         n.classList.add('q-exam-tag');
       }
     });
 
-    if (promptNodes.length > 0) {
+    if (res.prompt.length > 0) {
       const promptWrap = document.createElement('div');
       promptWrap.className = 'q-prompt';
-      promptNodes.forEach((n) => promptWrap.appendChild(n));
+      res.prompt.forEach((n) => promptWrap.appendChild(n));
       card.appendChild(promptWrap);
     }
 
-    if (solIdx !== -1) {
-      applySolMode(solNodes, solMatch.mode);
-      if (solNodes.length > 0) {
-        card.appendChild(
-          makeSolutionDetails(
-            solNodes,
-            `Çözümü Göster${solMatch.suffix}`,
-            `Çözümü Gizle${solMatch.suffix}`,
-            false
-          )
-        );
-      }
+    if (res.simple !== null || res.detailed !== null) {
+      appendTwoSolutions(card, res.simple, res.detailed, res.suffix);
     }
   });
 
@@ -511,7 +615,6 @@
     const titleText = document.createElement('span');
     titleText.className = 'q-title-text';
 
-    // If firstP wraps title in a single <strong>, unwrap it cleanly
     const onlyEl = firstP.children.length === 1 && firstP.firstElementChild.tagName === 'STRONG' && !hasTextBeforeFirstElem(firstP);
     let hasAfterStrong = false;
     if (onlyEl) {
@@ -528,7 +631,6 @@
       while (strong.firstChild) titleText.appendChild(strong.firstChild);
       strong.remove();
       br.remove();
-      // Leave remaining prompt text inside firstP as a prompt paragraph
       trimLeadingText(firstP);
     } else {
       while (firstP.firstChild) titleText.appendChild(firstP.firstChild);
@@ -541,46 +643,25 @@
     h4.appendChild(titleText);
     card.appendChild(h4);
 
-    if (titleText.parentElement && firstP.childNodes.length === 0) {
+    if (firstP.childNodes.length === 0) {
       firstP.remove();
     } else if (firstP.textContent.trim() === '' && firstP.querySelectorAll('img,.katex').length === 0) {
       firstP.remove();
     }
 
     const rest = Array.from(bq.children);
-    let solIdx = -1;
-    let solMatch = null;
-    for (let i = 0; i < rest.length; i++) {
-      const m = isSolutionStartNode(rest[i], true);
-      if (m) {
-        solIdx = i;
-        solMatch = m;
-        break;
-      }
-    }
+    const res = splitSolutions(rest, true);
 
-    if (solIdx !== -1) {
-      const promptNodes = rest.slice(0, solIdx);
-      const solNodes = rest.slice(solIdx);
-      if (promptNodes.length > 0) {
+    if (res.simple !== null || res.detailed !== null) {
+      if (res.prompt.length > 0) {
         const promptWrap = document.createElement('div');
         promptWrap.className = 'q-prompt';
-        promptNodes.forEach((n) => promptWrap.appendChild(n));
+        res.prompt.forEach((n) => promptWrap.appendChild(n));
         card.appendChild(promptWrap);
       }
-      applySolMode(solNodes, solMatch.mode);
-      if (solNodes.length > 0) {
-        card.appendChild(
-          makeSolutionDetails(
-            solNodes,
-            `Çözümü Göster${solMatch.suffix}`,
-            `Çözümü Gizle${solMatch.suffix}`,
-            false
-          )
-        );
-      }
+      appendTwoSolutions(card, res.simple, res.detailed, res.suffix);
     } else if (rest.length > 0) {
-      card.appendChild(makeSolutionDetails(rest, 'Çözümü Göster', 'Çözümü Gizle', false));
+      appendTwoSolutions(card, [], rest, '');
     }
 
     bq.replaceWith(card);
@@ -594,7 +675,6 @@
     const firstSubLi = ul.firstElementChild;
     if (!firstSubLi || firstSubLi.tagName !== 'LI') return;
 
-    // Locate leading <em> or <strong> inside firstSubLi (or its first <p>)
     const host = (firstSubLi.firstElementChild && firstSubLi.firstElementChild.tagName === 'P' && !hasTextBeforeFirstElem(firstSubLi))
       ? firstSubLi.firstElementChild
       : firstSubLi;
@@ -632,7 +712,7 @@
     if (ul.parentNode === li) ul.remove();
   });
 
-  // Ensure any remaining <li> inside a .qa-list (e.g. multi-bullet graphic checklist) keeps card styling & collapsed answer
+  // Ensure any remaining <li> inside a .qa-list keeps card styling & collapsed answer
   Array.from(container.querySelectorAll('ol.qa-list > li:not(.qa-item)')).forEach((li) => {
     li.classList.add('qa-item');
     const ul = Array.from(li.children).find((ch) => ch.tagName === 'UL');
@@ -971,7 +1051,7 @@
       s.textContent = t;
       meta.appendChild(s);
     });
-    const allSols = Array.from(container.querySelectorAll('details.q-solution'));
+    const allSols = Array.from(container.querySelectorAll('details.q-solution:not(.is-empty)'));
     if (allSols.length > 0) {
       const btn = document.createElement('button');
       btn.type = 'button';

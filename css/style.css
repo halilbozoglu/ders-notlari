@@ -1464,6 +1464,29 @@ blockquote {
 .q-prompt > :last-child { margin-bottom: 0; }
 .q-prompt .figure-box { margin: 1.1em auto; }
 
+.q-solutions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.q-solutions-stack details.q-solution {
+  margin-top: 0;
+}
+details.q-solution-simple > summary.q-solution-toggle {
+  border-left: 3px solid var(--tip-border);
+  color: var(--tip-title);
+}
+details.q-solution-detailed > summary.q-solution-toggle {
+  border-left: 3px solid var(--link-color);
+  color: var(--link-color);
+}
+.q-solution-empty {
+  margin: 0;
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--text-muted);
+}
 details.q-solution {
   margin-top: 14px;
   border: 1px solid var(--border-color);
