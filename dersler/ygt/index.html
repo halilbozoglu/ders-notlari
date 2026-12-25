@@ -104,6 +104,11 @@ Gerilim bir transformatörle $k$ kat yükseltildiğinde taşınan aynı güç i�
 
 $S = 22\text{ kVA}$ gücündeki bir yük, direnci $R_{\text{hat}} = 2\,\Omega$ olan bir hat üzerinden beslenecektir. (a) Doğrudan $U_1 = 220\text{ V}$ ile iletim, (b) $220 / 22\,000\text{ V}$ yükseltici transformatör ile iletim durumlarında hat akımı, gerilim düşümü, yük ucu gerilimi ve hat güç kaybını hesaplayınız.
 
+**Basit Çözüm:**
+
+* **(a) $220\text{ V}$:** $I = 22\,000/220 = \mathbf{100\text{ A}}$, $\Delta V = 100\times 2 = \mathbf{200\text{ V}}$, $U_2 = 220 - 200 = \mathbf{20\text{ V}}$, $P_{\text{kayıp}} = 100^2\times 2 = \mathbf{20\,000\text{ W}}$.
+* **(b) $22\,000\text{ V}$:** $I = 22\,000/22\,000 = \mathbf{1\text{ A}}$, $\Delta V = 1\times 2 = \mathbf{2\text{ V}}$, $U_2 = 22\,000 - 2 = \mathbf{21\,998\text{ V}}$ ($\to \mathbf{219{,}98\text{ V}}$), $P_{\text{kayıp}} = 1^2\times 2 = \mathbf{2\text{ W}}$.
+
 **Çözüm:**
 
 1. **Durum (a) — Doğrudan $220\text{ V}$ İletimi:**
@@ -217,6 +222,10 @@ Yüksek gerilim mühendisliğinde elektrot geometrisine uygun koordinat sistemin
 Aşağıdaki vektör alanı için $\operatorname{div}(\vec{A}) = \nabla\cdot\vec{A}$ ifadesini bulunuz:
 $$\vec{A} = (x^3 y^2 \sin x)\vec{a}_x - (e^y \sin x)\vec{a}_y + (x\ln z)\vec{a}_z$$
 
+**Basit Çözüm:**
+
+$$\nabla\cdot\vec{A} = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z} = \mathbf{3x^2 y^2 \sin x + x^3 y^2 \cos x - e^y \sin x + \frac{x}{z}}$$
+
 **Çözüm:**
 
 Her bileşenin ilgili değişkene göre kısmi türevi alınır:
@@ -249,6 +258,11 @@ Yüksek gerilim tekniğinin beş ana problem başlığı vardır: **(1)** deşar
 #### 📌 Uygulama Örneği 1.3: Farklı Kalınlıklarda Delinme Dayanımı Kıyaslama Tuzağı
 
 İki farklı yalıtkan numunede şu ölçüm değerleri elde edilmiştir: Malzeme 1 kalınlığı $a_1 = 0{,}2\text{ cm}$ iken $U_{d1} = 20\text{ kV}$'ta; Malzeme 2 kalınlığı $a_2 = 0{,}1\text{ cm}$ iken $U_{d2} = 15\text{ kV}$'ta delinmiştir. Yalnızca bu verilerle Malzeme 2'nin kesinlikle daha iyi olduğunu söylemek doğru mudur?
+
+**Basit Çözüm:**
+
+$$E_{d1} = \frac{20}{0{,}2} = \mathbf{100\text{ kV/cm}}, \qquad E_{d2} = \frac{15}{0{,}1} = \mathbf{150\text{ kV/cm}}$$
+**Sonuç:** **Doğru değildir** (farklı kalınlıklarda $E_d$ doğrusal ölçeklenmez).
 
 **Çözüm:**
 
@@ -316,6 +330,15 @@ Aralarında $a$ açıklığı bulunan, kenar etkileri ihmal edilmiş (sonlu alan
 
 Aralarında $a = 2\text{ mm}$ açıklık bulunan, yüzey alanı $S = 4\text{ cm}^2$ olan hava yalıtımlı ($\varepsilon_r = 1$, $E_d = 30\text{ kV/cm}$) düzlemsel elektrot sistemine $U = 5\text{ kV}$ gerilim uygulanmıştır. $C$, $Q$, $E$, $D$, $\sigma$ ve delinme gerilimi $U_d$'yi hesaplayınız ($\varepsilon_0 = 8{,}854\times 10^{-12}\text{ F/m}$).
 
+**Basit Çözüm:**
+
+$$\begin{aligned}
+C &= \varepsilon_0 \varepsilon_r \frac{S}{a} = 8{,}854\times 10^{-12}\cdot\frac{4\times 10^{-4}}{2\times 10^{-3}} = \mathbf{1{,}7708\text{ pF}} \\
+Q &= C U = 1{,}7708\times 10^{-12}\cdot 5\times 10^3 = \mathbf{8{,}854\text{ nC}} \\
+E &= \frac{U}{a} = \frac{5}{0{,}2} = \mathbf{25\text{ kV/cm}}, \quad D = \sigma = \varepsilon_0 E = \mathbf{2{,}2135\times 10^{-5}\text{ C/m}^2} \\
+U_d &= E_d a = 30\times 0{,}2 = \mathbf{6\text{ kV}}
+\end{aligned}$$
+
 **Çözüm:**
 
 1. Birim dönüşümleri: $a = 2\times 10^{-3}\text{ m} = 0{,}2\text{ cm}$, $S = 4\times 10^{-4}\text{ m}^2$.
@@ -333,6 +356,13 @@ Aralarında $a = 2\text{ mm}$ açıklık bulunan, yüzey alanı $S = 4\text{ cm}
 #### 📌 Uygulama Örneği 2.2: Düzlemsel Sistemde Grafik ve Zeytinyağı Kapasitesi
 
 Boyutları $10\text{ cm}\times 20\text{ cm}$ olan iki paralel plaka arasına $a = 3\text{ cm}$ mesafe bırakılıp zeytinyağı ($\varepsilon_r = 3$) dolduruluyor ve $U = 150\text{ kV}$ uygulanıyor. $V(x)$, $E(x)$ denklemlerini ve $C$ kapasitesini bulunuz.
+
+**Basit Çözüm:**
+
+$$\begin{aligned}
+V(x) &= \frac{150}{3}\,x = \mathbf{50x\text{ [kV]}}, \qquad E(x) = \frac{150}{3} = \mathbf{50\text{ kV/cm}} \\
+C &= 8{,}854\times 10^{-12}\cdot 3\cdot\frac{0{,}02}{0{,}03} = \mathbf{17{,}71\text{ pF}}
+\end{aligned}$$
 
 **Çözüm:**
 
@@ -366,6 +396,13 @@ $$\frac{\tan\alpha_1}{\tan\alpha_2} = \frac{\varepsilon_1}{\varepsilon_2}, \qqua
 #### 📌 Uygulama Örneği 2.3: Trafo Yağı – Prespan Sınır Yüzeyinde Kırılma
 
 Elektrik alan çizgileri trafo yağından ($\varepsilon_{r1} = 2{,}7$) prespana ($\varepsilon_{r2} = 3{,}7$) normalle $\alpha_1 = 30^\circ$ açı yaparak $E_1 = 250\text{ kV/cm}$ şiddetiyle geçmektedir. Prespandaki kırılma açısı $\alpha_2$ ve alan şiddeti $E_2$'yi bulunuz.
+
+**Basit Çözüm:**
+
+$$\begin{aligned}
+\tan\alpha_2 &= \frac{3{,}7}{2{,}7}\tan 30^\circ = 0{,}7912 \implies \alpha_2 = \mathbf{38{,}4^\circ} \\
+E_2 &= 250\sqrt{\sin^2 30^\circ + (2{,}7/3{,}7)^2\cos^2 30^\circ} = \mathbf{201{,}5\text{ kV/cm}}
+\end{aligned}$$
 
 **Çözüm:**
 
@@ -418,6 +455,11 @@ Paralel düzende en kritik zayıflık **yüzeysel deşarjdır**: Havanın tek ba
 
 Toplam açıklık $a = 5\text{ cm}$, uygulanan gerilim $U = 100\text{ kV}$. Hava ($\varepsilon_{r1} = 1$, $E_{d1} = 30\text{ kV/cm}$) ve pertinaks ($\varepsilon_{r2} = 4$, $E_{d2} = 100\text{ kV/cm}$) seri bağlıdır. (a) $a_1 = 3\text{ cm}$, $a_2 = 2\text{ cm}$; (b) $a_1 = 0{,}1\text{ cm}$, $a_2 = 4{,}9\text{ cm}$ durumları için delinme analizi yapınız.
 
+**Basit Çözüm:**
+
+* **(a)** $A = 3/1 + 2/4 = 3{,}5 \implies E_1 = 100/(1\times 3{,}5) = \mathbf{28{,}57\text{ kV/cm}} < 30$, $E_2 = 100/(4\times 3{,}5) = \mathbf{7{,}14\text{ kV/cm}} < 100$ → **Sağlam.**
+* **(b)** $A = 0{,}1/1 + 4{,}9/4 = 1{,}325 \implies E_1 = 100/1{,}325 = \mathbf{75{,}5\text{ kV/cm}} > E_{d1}$ (hava delinir), $E_2' = 100/4{,}9 = \mathbf{20{,}4\text{ kV/cm}} < 100$ → **Kısmi deşarj.**
+
 **Çözüm:**
 
 **(a) $a_1 = 3\text{ cm},\; a_2 = 2\text{ cm}$:**
@@ -438,6 +480,11 @@ Başlangıçta **kısmi deşarj** oluşur (hemen tam delinme olmaz); ancak $\tex
 
 $\varepsilon_1 = 2,\; \varepsilon_2 = 1,\; \varepsilon_3 = 3,\; \varepsilon_4 = 4$; kalınlıklar $a_1 = 1,\; a_2 = 2,\; a_3 = 1,\; a_4 = 4\text{ cm}$; delinme dayanımları $E_{d1} = 100,\; E_{d2} = 30,\; E_{d3} = 80,\; E_{d4} = 60\text{ kV/cm}$ ve $U = 200\text{ kV}$. Sistemi inceleyiniz.
 
+**Basit Çözüm:**
+
+* $A = 1/2 + 2/1 + 1/3 + 4/4 = 3{,}833 \implies E_1 = 26{,}1$, **$E_2 = \mathbf{52{,}18} > 30$** (T2 delinir), $E_3 = 17{,}4$, $E_4 = 13{,}04\text{ kV/cm}$.
+* T2 kısa devre: $A' = 1/2 + 1/3 + 4/4 = 1{,}833 \implies E_1' = 54{,}55 < 100$, $E_3' = 36{,}37 < 80$, $E_4' = 27{,}28 < 60$ → **Kısmi deşarj.**
+
 **Çözüm:**
 
 1. **Adım 1 (4 tabaka):** $A = \dfrac{1}{2} + \dfrac{2}{1} + \dfrac{1}{3} + \dfrac{4}{4} = 3{,}833$.
@@ -454,6 +501,13 @@ $\varepsilon_1 = 2,\; \varepsilon_2 = 1,\; \varepsilon_3 = 3,\; \varepsilon_4 = 
 
 $110\text{ kV}$, $50\text{ Hz}$ bir transformatörün AG–YG sargıları arasındaki 13 yalıtım tabakasına $U = 220\text{ kV}$ deney gerilimi uygulanıyor: yağlı kağıt ($\varepsilon_1 = 3{,}1$; $0{,}5\text{ mm} + 1{,}5\text{ mm} = 2\text{ mm}$), trafo yağı ($\varepsilon_2 = 2{,}2$; altı adet $5\text{ mm}$ kanal = $30\text{ mm}$) ve sert kağıt ($\varepsilon_3 = 4{,}2$; beş adet $2\text{ mm}$ bariyer = $10\text{ mm}$). Her malzemede $E$'yi ve tek bir $5\text{ mm}$ yağ kanalındaki gerilimi bulunuz.
 
+**Basit Çözüm:**
+
+$$\begin{aligned}
+A &= \frac{0{,}2}{3{,}1} + \frac{3}{2{,}2} + \frac{1}{4{,}2} = 1{,}666 \\
+E_1 &= \mathbf{42{,}6}, \quad E_2 = \mathbf{60{,}0}, \quad E_3 = \mathbf{31{,}4\text{ kV/cm}}, \quad U_{\text{kanal}} = 60\times 0{,}5 = \mathbf{30\text{ kV}}
+\end{aligned}$$
+
 **Çözüm:**
 
 Aynı malzemeler birleştirilirse: $a_1 = 0{,}2\text{ cm}$, $a_2 = 3\text{ cm}$, $a_3 = 1\text{ cm}$.
@@ -464,6 +518,12 @@ Tek bir $5\text{ mm}$ ($0{,}5\text{ cm}$) yağ kanalı üzerindeki gerilim: $U_{
 #### 📌 Uygulama Örneği 2.7: Ölçü Transformatöründe Optimum Tabaka Kalınlığı
 
 Yağ kazanı ile YG sargısı arasında ($U = 110\text{ kV}$): (1) Porselen ($\varepsilon_1 = 5,\; a_1 = 1{,}5\text{ cm},\; E_{d1} = 250\text{ kV/cm}$), (2) Trafo yağı ($\varepsilon_2 = 2{,}2,\; a_2 = 2\text{ cm},\; E_{d2} = 150\text{ kV/cm}$), (3) Yağlı kağıt ($\varepsilon_3 = 3{,}1,\; a_3 = 1\text{ cm},\; E_{d3} = 200\text{ kV/cm}$). (a) $E_i$'leri, (b) hiçbir tabakanın delinmemesi için $U_{\max}$'ı, (c) porselen sabit kalıp kalan $3\text{ cm}$ yağ ($3-x$) ve yağlı kağıt ($x$) olarak paylaşılsa $U_{\max}$'ı maksimize eden $x$ değerini bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $A = 1{,}5/5 + 2/2{,}2 + 1/3{,}1 = 1{,}5317 \implies E_1 = \mathbf{14{,}36}$, $E_2 = \mathbf{32{,}64}$, $E_3 = \mathbf{23{,}17\text{ kV/cm}}$.
+* **(b)** $\min(E_{dk}\varepsilon_k) = 330$ (yağ) $\implies U_{\max} = 330\times 1{,}5317 = \mathbf{505{,}5\text{ kV}}$.
+* **(c)** $A(x) = 1{,}6636 - 0{,}1320\,x$ ($0 \le x < 3\text{ cm}$) $\implies$ en büyük değer **$x = 0\text{ cm}$**: $U_{\max}(0) = 330\times 1{,}6636 = \mathbf{549\text{ kV}}$ *(yağ tamamen kaldırılırsa $x=3\text{ cm}$'de $U_{\max} = 620\times 1{,}2677 = \mathbf{786\text{ kV}}$)*.
 
 **Çözüm:**
 
@@ -481,6 +541,11 @@ Sınırlayıcı tabaka hâlen yağ olduğundan $U_{\max}(x) = 330\,A(x)$ doğrus
 #### 📌 Uygulama Örneği 2.8: Üç Tabakalı Zincirleme Tam Delinme
 
 $U = 250\text{ kV}$ altında; Tabaka 1 ($\varepsilon_1 = 8,\; a_1 = 0{,}5\text{ cm},\; E_{d1} = 90\text{ kV/cm}$), Tabaka 2 ($\varepsilon_2 = 3,\; a_2 = 0{,}8\text{ cm},\; E_{d2} = 260\text{ kV/cm}$), Tabaka 3 ($\varepsilon_3 = 1,\; a_3 = 0{,}2\text{ cm},\; E_{d3} = 30\text{ kV/cm}$) için (a) delinme sürecini ve (b) hiçbir tabakanın delinmemesi için $U_{\max}$'ı bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $A = 0{,}5292 \implies E_3 = 472{,}44 > 30$ (T3 delinir) $\to A' = 0{,}3292 \implies E_1' = 94{,}94 > 90$ (T1 delinir) $\to E_2'' = 250/0{,}8 = 312{,}5 > 260$ (**TAM DELİNME**).
+* **(b)** $U_{\max} = \min(E_{dk}\varepsilon_k)\cdot A = 30\times 0{,}5292 = \mathbf{15{,}88\text{ kV}}$.
 
 **Çözüm:**
 
@@ -517,6 +582,14 @@ $U = 250\text{ kV}$ altında; Tabaka 1 ($\varepsilon_1 = 8,\; a_1 = 0{,}5\text{ 
 #### 📌 Uygulama Örneği 3.1: Eş Merkezli Küresel Sistemin Temel Parametreleri
 
 $r_1 = 3\text{ cm}$, $r_2 = 5\text{ cm}$, $U = 150\text{ kV}$ ve zeytinyağı ($\varepsilon_r = 3$) için $E_{\max}$, $E_{\min}$, $C$, $a$, $\alpha$, $p$, $q$ ve $\eta$ değerlerini hesaplayınız ($\varepsilon_0 = 8{,}86\times 10^{-12}\text{ F/m}$).
+
+**Basit Çözüm:**
+
+$$\begin{aligned}
+E_{\max} &= \frac{150}{2}\cdot\frac{5}{3} = \mathbf{125\text{ kV/cm}}, \quad E_{\min} = \frac{150}{2}\cdot\frac{3}{5} = \mathbf{45\text{ kV/cm}} \\
+C &= 4\pi(8{,}86\times 10^{-12})(3)\frac{0{,}03\cdot 0{,}05}{0{,}02} = \mathbf{25{,}05\text{ pF}} \\
+a &= \mathbf{2\text{ cm}}, \quad \alpha = \mathbf{1{,}2\text{ cm}}, \quad p = q = \mathbf{1{,}67}, \quad \eta = \mathbf{0{,}60}
+\end{aligned}$$
 
 **Çözüm:**
 
@@ -576,6 +649,11 @@ Sabit $U_d$ ve $E_d$ için küresel yalıtkan kabuğun hacmi $V = \dfrac{4}{3}\p
 
 $r_1 = 1\text{ cm}$, $r_2 = 8\text{ cm}$, $E_d = 100\text{ kV/cm}$ ve $U = 150\text{ kV}$ olan eş merkezli küresel sistemin delinme durumunu inceleyiniz.
 
+**Basit Çözüm:**
+
+* $(E_{\max})_{\min} = \dfrac{4\times 150}{8} = 75 < 100$; $r_{AB}^2 - 8r_{AB} + 12 = 0 \implies r_A = \mathbf{2\text{ cm}},\; r_B = \mathbf{6\text{ cm}}$.
+* $r_1 = 1 < 2\text{ cm}$ → **I. Bölge (kısmi deşarj).**
+
 **Çözüm:**
 
 1. Minimum mümkün maksimum alan:
@@ -590,6 +668,12 @@ $r_1 = 1\text{ cm}$, $r_2 = 8\text{ cm}$, $E_d = 100\text{ kV/cm}$ ve $U = 150\t
 
 Elektriksel olarak en elverişli eş merkezli küresel sistemde $r_2 = 50\text{ cm}$ ve $E_d = 30\text{ kV/cm}$'dir. (a) $r_1$'i, (b) $U_{d,\max}$'ı, (c) $U = 300\text{ kV}$ için $r_A/r_2$ ve $r_B/r_2$ sınırlarını bulunuz.
 
+**Basit Çözüm:**
+
+* **(a)** $r_1 = 50/2 = \mathbf{25\text{ cm}}$.
+* **(b)** $U_{d,\max} = 30\times 50/4 = \mathbf{375\text{ kV}}$.
+* **(c)** $r_1^2 - 50r_1 + 500 = 0 \implies r_A = \mathbf{13{,}82\text{ cm}}$ ($\mathbf{0{,}276}$), $r_B = \mathbf{36{,}18\text{ cm}}$ ($\mathbf{0{,}724}$).
+
 **Çözüm:**
 
 * **(a)** $r_1 = r_2/2 = \mathbf{25\text{ cm}}$.
@@ -601,6 +685,11 @@ Elektriksel olarak en elverişli eş merkezli küresel sistemde $r_2 = 50\text{ 
 #### 📌 Uygulama Örneği 3.4: Delinme Gerilimi Eğrisi (r₁/r₂) Üzerinde Çok Aşamalı Yorum
 
 Bir $U_d$–$(r_1/r_2)$ parabolü $U_1$ gerilimini $r_1/r_2 = 0{,}2$ (nokta II) ve $r_1/r_2 = 0{,}8$ (nokta III) noktalarında kesmektedir. (a) $E_d = 30\text{ kV/cm}$ ve $r_2 = 10\text{ cm}$ için $U_1$'i bulunuz. (b) Aynı yalıtkanda $r_1 = 0{,}3\text{ cm}$, $r_2 = 3\text{ cm}$ ve $U = 10\text{ kV}$ uygulanırsa ne olur?
+
+**Basit Çözüm:**
+
+* **(a)** $U_1 = 30\times (10 - 2)\times 0{,}2 = \mathbf{48\text{ kV}}$.
+* **(b)** $U_d = 30\times 2{,}7\times 0{,}1 = \mathbf{8{,}1\text{ kV}} < 10 < U_{d,\max} = \mathbf{22{,}5\text{ kV}}$ ve $p = 10 > 2$ → **Kısmi deşarj.**
 
 **Çözüm:**
 
@@ -614,6 +703,12 @@ Bir $U_d$–$(r_1/r_2)$ parabolü $U_1$ gerilimini $r_1/r_2 = 0{,}2$ (nokta II) 
 #### 📌 Uygulama Örneği 3.5: Elektriksel (p = 2) vs Ekonomik (p = 1,8) Optimum Karşılaştırması
 
 $E_d = 100\text{ kV/cm}$ ve $r_1 = 10\text{ cm}$ için elektriksel ve ekonomik optimum tasarımların $U_d$ ve yalıtkan hacmi (maliyet) yüzdelerini karşılaştırınız.
+
+**Basit Çözüm:**
+
+* **$p = 2$ ($r_2 = 20\text{ cm}$):** $U_d = \mathbf{500\text{ kV}}$, $V_{\text{el}} = \mathbf{29\,322\text{ cm}^3}$.
+* **$p = 1{,}8$ ($r_2 = 18\text{ cm}$):** $U_d = \mathbf{444{,}4\text{ kV}}$, $V_{\text{ek}} = \mathbf{20\,240\text{ cm}^3}$.
+* **Fark:** Hacim **$\approx \%31$ azalır**, $U_d$ **$\approx \%11{,}1$ düşer**.
 
 **Çözüm:**
 
@@ -671,6 +766,11 @@ Yüksek gerilim kablolarında akım taşıma kesiti örneğin $S_{\text{akım}} 
 
 İletken kesiti $S = 240\text{ mm}^2$, $E_d = 200\text{ kV/cm}$ ve $\varepsilon_r = 6$ olan kablo için (a) elektriksel optimumda $r_1$, $r_2$, $U_d$ ve birim uzunluk kapasitesini ($C/l$); (b) aynı $r_1$ ile $p = 3$ yapıldığında $U_d$ aşılırsa ne olacağını belirleyiniz.
 
+**Basit Çözüm:**
+
+* **(a)** $r_1 = \sqrt{240/\pi} = \mathbf{0{,}874\text{ cm}}$, $r_2 = e r_1 = \mathbf{2{,}376\text{ cm}}$, $U_d = 200\times 0{,}874\times 1 = \mathbf{174{,}8\text{ kV}}$, $C/l = 2\pi\varepsilon_0(6)/1 = \mathbf{334\text{ pF/m}}$.
+* **(b)** $r_1/r_2 = 1/3 = 0{,}333 < 0{,}368$ → **I. Bölge (kısmi deşarj).**
+
 **Çözüm:**
 
 * **(a)** $\pi r_1^2 = 240\text{ mm}^2 \implies r_1 = 8{,}74\text{ mm} = \mathbf{0{,}874\text{ cm}}$; $r_2 = e\cdot r_1 = \mathbf{2{,}376\text{ cm}}$.
@@ -680,6 +780,12 @@ Yüksek gerilim kablolarında akım taşıma kesiti örneğin $S_{\text{akım}} 
 #### 📌 Uygulama Örneği 4.2: Silindirsel Sistemde Elektriksel vs Ekonomik Optimum
 
 $E_d = 100\text{ kV/cm}$, $l = 100\text{ m}$ ($10\,000\text{ cm}$) ve $r_1 = 10\text{ cm}$ için $p = 2{,}718$ (elektriksel) ve $p = 2{,}21$ (ekonomik) tasarımlarını karşılaştırınız.
+
+**Basit Çözüm:**
+
+* **$p = 2{,}718$ ($r_2 = 27{,}18\text{ cm}$):** $U_d = \mathbf{1000\text{ kV}}$, $V = \mathbf{20{,}07\times 10^6\text{ cm}^3}$.
+* **$p = 2{,}21$ ($r_2 = 22{,}1\text{ cm}$):** $U_d = \mathbf{793\text{ kV}}$, $V = \mathbf{12{,}20\times 10^6\text{ cm}^3}$.
+* **Fark:** Hacim **$\%39$ azalır**, $U_d$ **$\%20{,}7$ düşer**.
 
 **Çözüm:**
 
@@ -716,6 +822,12 @@ Transformatör ve geçit izolatörlerinde kullanılan yağ içerisindeki nemli/l
 
 $r_1 = 2\text{ cm}$, $r_2 = 6\text{ cm}$ ($a = 4\text{ cm}$), $R = 8\text{ cm}$ ($b = 2\text{ cm}$), $\varepsilon_1 = 2{,}2$, $\varepsilon_2 = 3{,}1$, $E_{d1} = 50\text{ kV/cm}$, $E_{d2} = 80\text{ kV/cm}$, $U = 154\text{ kV}$. Delinme analizi yapınız.
 
+**Basit Çözüm:**
+
+* $A = \frac{\ln 3}{2{,}2} + \frac{\ln(8/6)}{3{,}1} = 0{,}5922 \implies E_{1\max} = \mathbf{59{,}10} > 50$ (T1'de deşarj), $E_{2\max} = \mathbf{13{,}98} < 80$.
+* $r_{1,\text{opt}} = \frac{6}{e}(8/6)^{2{,}2/3{,}1} = \mathbf{2{,}7072\text{ cm}}$, $A_{\text{opt}} = 0{,}4545 \implies (E_{1\max})_{\min} = \mathbf{56{,}89} > 50$ (T1 tam delinir).
+* Kalan T2: $E_{2\max}' = \frac{154}{6\ln(8/6)} = \mathbf{89{,}2} > 80$ ve $6/8 = 0{,}75 > 0{,}368$ (III. Bölge) → **TAM DELİNME.**
+
 **Çözüm:**
 
 1. **Adım 1 (2 tabaka):** $A = \dfrac{1}{2{,}2}\ln\dfrac{6}{2} + \dfrac{1}{3{,}1}\ln\dfrac{8}{6} = 0{,}5922$.
@@ -737,6 +849,13 @@ $r_1 = 2\text{ cm}$, $r_2 = 6\text{ cm}$ ($a = 4\text{ cm}$), $R = 8\text{ cm}$ 
 
 $U = 22\text{ kV}$, $r_1 = 2\text{ cm}$, $r_2 = 2{,}4\text{ cm}$, $r_3 = 2{,}6\text{ cm}$, $R = 3{,}2\text{ cm}$; yağ ($\varepsilon_1 = \varepsilon_3 = 2{,}2$), sert kağıt paravana ($\varepsilon_2 = 4$). Paravanalı ve paravanasız $E_{\max}$ değerlerini karşılaştırınız.
 
+**Basit Çözüm:**
+
+$$\begin{aligned}
+A &= \frac{\ln(2{,}4/2)}{2{,}2} + \frac{\ln(2{,}6/2{,}4)}{4} + \frac{\ln(3{,}2/2{,}6)}{2{,}2} = 0{,}1973 \implies E_{1\max} = \mathbf{25{,}34\text{ kV/cm}} \\
+E_{\text{paravanasız}} &= \frac{22}{2\ln(3{,}2/2)} = \mathbf{23{,}4\text{ kV/cm}}, \quad \text{Oran} = \frac{25{,}34}{23{,}4} = \mathbf{1{,}083}\ (+\%8{,}3)
+\end{aligned}$$
+
 **Çözüm:**
 
 * **Paravanalı:**
@@ -748,6 +867,11 @@ $U = 22\text{ kV}$, $r_1 = 2\text{ cm}$, $r_2 = 2{,}4\text{ cm}$, $r_3 = 2{,}6\t
 #### 📌 Uygulama Örneği 4.5: Yüksek-ε İç Katman ile Yağlı Kabloda Alan Düşürme
 
 $S = 350\text{ mm}^2$, $U = 220\text{ kV}$, $p = 2{,}5$, $\varepsilon_{\text{yağ}} = 2{,}2$. (a) Tek tabakalı yağlı kabloda $E_{\max}$'ı; (b) iletken üstüne $0{,}5\text{ cm}$ kalınlığında $\varepsilon_1 = 5$ katı yalıtkan konulduğunda yağdaki yeni $E_{2\max}$ ve iç katmanın gereken $E_{d1}$ değerini bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $r_1 = 1{,}0555\text{ cm}$, $R = 2{,}6388\text{ cm} \implies E_{\max} = \dfrac{220}{1{,}0555\ln 2{,}5} = \mathbf{227{,}47\text{ kV/cm}}$.
+* **(b)** $r_2 = 1{,}5555\text{ cm}$, $A = \frac{\ln(1{,}5555/1{,}0555)}{5} + \frac{\ln(2{,}6388/1{,}5555)}{2{,}2} = 0{,}3178 \implies E_{2\max} = \mathbf{202{,}30\text{ kV/cm}}$, $E_{d1} \ge \mathbf{131{,}18\text{ kV/cm}}$.
 
 **Çözüm:**
 
@@ -815,6 +939,13 @@ $$\mathbf{l_1 r_1 = l_2 r_2 = l_3 r_3 = \dots = l_n r_n}$$
 
 $110\text{ kV}$ geçit izolatöründe $n = 10$ eşit kalınlıklı tabaka vardır. İletken çapı $50\text{ mm}$ ($r_1 = 25\text{ mm}$), en dış kondansatör çapı $200\text{ mm}$ ($R = 100\text{ mm}$) ve en dış folyo boyu $l_{10} = 250\text{ mm}$'dir. İlk iki tabakanın boylarını bulunuz.
 
+**Basit Çözüm:**
+
+$$\begin{aligned}
+a &= \frac{200 - 50}{2\times 10} = 7{,}5\text{ mm}, \quad r_{10} = 92{,}5\text{ mm}, \quad l_{10}r_{10} = 23\,125\text{ mm}^2 \\
+l_1 &= \frac{23\,125}{25} = \mathbf{925\text{ mm}}, \qquad l_2 = \frac{23\,125}{32{,}5} = \mathbf{711{,}54\text{ mm}}\ (\approx 712\text{ mm})
+\end{aligned}$$
+
 **Çözüm:**
 
 Tabaka kalınlığı: $a = \dfrac{200 - 50}{2\times 10} = 7{,}5\text{ mm}$.
@@ -826,6 +957,13 @@ $$l_1 = \frac{23\,125}{25} = \mathbf{925\text{ mm}}, \qquad l_2 = \frac{23\,125}
 #### 📌 Uygulama Örneği 5.2: 200 kV, 3 Katmanlı Kondansatörlü Geçit İzolatörü
 
 $\varepsilon_{r1} = \varepsilon_{r2} = \varepsilon_{r3} = 4$, $r_1 = 2{,}5\text{ cm}$, $r_2 = 3{,}25\text{ cm}$, $r_3 = 4\text{ cm}$, $R = 4{,}75\text{ cm}$, $l_3 = 20\text{ cm}$ ve $U = 200\text{ kV}$ için (a) $l_1, l_2$; (b) $C_1, C_2, C_3$ ve $C$; (c) $U_1, U_2, U_3$ ve (d) $E_{i,\max}$ değerlerini bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $l_i r_i = 80\text{ cm}^2 \implies l_1 = \mathbf{32\text{ cm}}$, $l_2 = \mathbf{24{,}615\text{ cm}}$, $l_3 = \mathbf{20\text{ cm}}$.
+* **(b)** $C_1 = \mathbf{271{,}4}$, $C_2 = \mathbf{263{,}8}$, $C_3 = \mathbf{259{,}0\text{ pF}} \implies C = \mathbf{88{,}2\text{ pF}}$.
+* **(c)** $U_1 = \mathbf{65{,}0}$, $U_2 = \mathbf{66{,}9}$, $U_3 = \mathbf{68{,}1\text{ kV}}$.
+* **(d)** $E_{1\max} = E_{2\max} = E_{3\max} = \mathbf{99{,}1\text{ kV/cm}}$.
 
 **Çözüm:**
 
@@ -899,6 +1037,11 @@ flowchart TD
 
 Yarıçapı $r = 10\text{ mm} = 1\text{ cm}$ olan küre ve düzlem elektrot arasında ($k = 0{,}9$) 6 numune test edilmiştir. Ölçülen $(a\text{ [mm]},\; U_d\text{ [kV]})$ çiftleri için $E_d$ değerlerini, minimum ve ortalama dayanımı bulunuz.
 
+**Basit Çözüm:**
+
+$E_d = 0{,}9\cdot\dfrac{U_d}{a\text{ [cm]}}(1 + a\text{ [cm]})$ formülünden: $217{,}5;\; 229{,}2;\; 227{,}6;\; 215{,}6;\; 218{,}7;\; 211{,}1\text{ kV/cm}$.
+$$E_{d,\min} = \mathbf{211{,}1\text{ kV/cm}}, \qquad E_{d,\text{ort}} = \mathbf{219{,}9\text{ kV/cm}}$$
+
 **Çözüm:**
 
 Formül: $E_d = 0{,}9\cdot\dfrac{U_d}{a\text{ [cm]}}\cdot\dfrac{1 + a\text{ [cm]}}{1}$.
@@ -919,6 +1062,10 @@ Formül: $E_d = 0{,}9\cdot\dfrac{U_d}{a\text{ [cm]}}\cdot\dfrac{1 + a\text{ [cm]
 
 Yarıçapları $r_1 = r_2 = 32\text{ mm} = 3{,}2\text{ cm}$, iletken yüzeyleri arası açıklık $a = 6\text{ m} = 600\text{ cm}$, hat gerilimi $U = 400\text{ kV}$ ve $k = 0{,}9$ için $E_{\max}$ değerini hesaplayınız.
 
+**Basit Çözüm:**
+
+$$E_{\max} = 0{,}9\cdot\frac{400/2}{3{,}2\ln\!\left(\frac{3{,}2+300}{3{,}2}\right)} = \mathbf{12{,}36\text{ kV/cm}}$$
+
 **Çözüm:**
 
 $$E_{\max} = 0{,}9\cdot\frac{400/2}{3{,}2\ln\!\left(\frac{3{,}2 + 300}{3{,}2}\right)} = 0{,}9\cdot\frac{200}{3{,}2\times 4{,}551} = \mathbf{12{,}36\text{ kV/cm}}$$
@@ -926,6 +1073,11 @@ $$E_{\max} = 0{,}9\cdot\frac{400/2}{3{,}2\ln\!\left(\frac{3{,}2 + 300}{3{,}2}\ri
 #### 📌 Uygulama Örneği 6.3: Bileşik Küre + Silindir Basınçlı Gaz Kondansatörü
 
 $U = 300\text{ kV}$ için elektriksel olarak optimum ($p_{\text{küre}} = 2$, $p_{\text{sil}} = e$) tasarlanan basınçlı gaz kondansatöründe $E_d = 75\text{ kV/cm}$, $\varepsilon_r = 1$ ve silindir boyu $l = 2\text{ m}$'dir. (a) Yarıçapları ve toplam kapasiteyi; (b) iç yarıçaplar sabitken $U_d = 100\text{ kV}$ için gereken yeni dış yarıçapları bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** Küre: $r_{k1}=\mathbf{8}$, $r_{k2}=\mathbf{16\text{ cm}}$, $C_{\text{küre}}=\mathbf{17{,}80\text{ pF}}$. Silindir: $r_{s1}=\mathbf{4}$, $r_{s2}=\mathbf{10{,}87\text{ cm}}$, $C_{\text{sil}}=\mathbf{111{,}26\text{ pF}}$. Toplam: $C = \mathbf{129{,}06\text{ pF}}$.
+* **(b)** $U_d = 100\text{ kV}$: $r_{k2} = \mathbf{9{,}6\text{ cm}}$, $r_{s2} = 4e^{1/3} = \mathbf{5{,}58\text{ cm}}$.
 
 **Çözüm:**
 
@@ -942,6 +1094,12 @@ $U = 300\text{ kV}$ için elektriksel olarak optimum ($p_{\text{küre}} = 2$, $p
 #### 📌 Uygulama Örneği 6.4: 380 kV Havai Hatta Minimum Fazlar Arası Açıklık
 
 İletken çapı $32\text{ mm}$ ($r = 1{,}6\text{ cm}$), $U = 380\text{ kV}$, $E_d = 30\text{ kV/cm}$ ve $k = 1$ için (a) boşalma olmaması adına minimum açıklık $a_{\min}$, (b) $a = 2\text{ m}$ için maksimum gerilim ve (c) $a = 4\text{ m}$ için $E_{\max}$'ı bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $30 = \dfrac{190}{1{,}6\ln((1{,}6+a/2)/1{,}6)} \implies a_{\min} = \mathbf{164{,}4\text{ cm}}$.
+* **(b)** $U = 2\times 30\times 1{,}6\ln(101{,}6/1{,}6) = \mathbf{398{,}5\text{ kV}}$.
+* **(c)** $E_{\max} = \dfrac{190}{1{,}6\ln(201{,}6/1{,}6)} = \mathbf{24{,}55\text{ kV/cm}}$.
 
 **Çözüm:**
 
@@ -1175,6 +1333,11 @@ flowchart TD
 
 3-fazlı, $U = 400\text{ kV}$, $l = 200\text{ km}$, $r = 16\text{ mm} = 1{,}6\text{ cm}$, $m = 0{,}98$, $a = 12\text{ m} = 1200\text{ cm}$, $p = 650\text{ mmHg}$, $T_{\text{hava}} = 25^\circ\text{C}$, $f = 50\text{ Hz}$ hattında (a) $U_k$ ve $U_0$'ı, (b) Peek korona kaybını hesaplayınız.
 
+**Basit Çözüm:**
+
+* **(a)** $\delta = 0{,}386\cdot\frac{650}{298} = \mathbf{0{,}84} \implies U_k = \mathbf{403{,}3\text{ kV}_{\text{eff}}}$, $U_0 = \mathbf{381{,}16\text{ kV}_{\text{eff}}}$.
+* **(b)** $P_k = \frac{241}{0{,}84}(75)\sqrt{\frac{1{,}6}{1200}}\times 10^{-5}(400 - 381{,}16)^2 = \mathbf{2{,}8\text{ kW/km}}$, $P_T = 2{,}8\times 200 = \mathbf{560\text{ kW}}$.
+
 **Çözüm:**
 
 * **(a)** $\delta = 0{,}386\cdot\dfrac{650}{273 + 25} = \mathbf{0{,}84}$.
@@ -1187,6 +1350,13 @@ flowchart TD
 #### 📌 Uygulama Örneği 8.2: 400 kV Hattın 4'lü Demet İletkene Dönüştürülmesi
 
 3-fazlı, $U = 400\text{ kV}$, $l = 300\text{ km}$, $r = 1{,}4\text{ cm}$ ($28\text{ mm}$ dış çap), $p = 750\text{ mmHg}$, $T_{\text{hava}} = 20^\circ\text{C}$, $a = 1200\text{ cm}$, $m = 0{,}98$, $f = 50\text{ Hz}$. Örgülü tek iletkenin etkin yarıçapıyla ($r_{\text{eff}} = 0{,}81\times 1{,}4 = 1{,}134\text{ cm}$) baz değerler $U_0 = 284\text{ kV}$, $U_k = 360\text{ kV}$ ve $P_T = 22{,}7\text{ MW}$'tır. Hat **$n = 4$**, $d = 24{,}5\text{ cm}$ ($A = 2{,}12$) demet iletkene çevriliyor. Yeni $U_k, U_0$ ve kayıp azalmasını bulunuz.
+
+**Basit Çözüm:**
+
+$$\begin{aligned}
+\delta &= 0{,}386\cdot\frac{750}{293} = \mathbf{0{,}988}, \qquad \text{GMR} = 1{,}09\,\sqrt[4]{1{,}4\times 24{,}5^3} = \mathbf{13{,}057\text{ cm}} \\
+U_k &= \mathbf{910{,}0\text{ kV}_{\text{eff}}}, \qquad U_0 = \mathbf{733{,}3\text{ kV}_{\text{eff}}} > 400\text{ kV} \implies \mathbf{P_k = 0\ (\%100\text{ azalma})}
+\end{aligned}$$
 
 **Çözüm:**
 
@@ -1357,6 +1527,15 @@ Yüzey alanı $S = 500\text{ cm}^2 = 0{,}05\text{ m}^2$ olan 4 tabakalı seri d�
 
 ![Soru 1.1 — Dört Tabakalı Seri Düzlemsel Sistem ve Kısmi Delinme Aralığı](images/q1_dort_tabakali_duzlemsel.svg)
 
+##### Basit Çözüm
+
+* **(a)** $A = \frac{0{,}15}{1} + \frac{0{,}6}{2{,}4} + \frac{1{,}2}{4} + \frac{1{,}8}{6} = \mathbf{1{,}00\text{ cm}}$; $E_i = \frac{420}{\varepsilon_{ri} A}$, $U_i = E_i a_i$:
+  * T1: $\mathbf{420\text{ kV/cm}},\; \mathbf{63\text{ kV}}$ · T2: $\mathbf{175\text{ kV/cm}},\; \mathbf{105\text{ kV}}$ · T3: $\mathbf{105\text{ kV/cm}},\; \mathbf{126\text{ kV}}$ · T4: $\mathbf{70\text{ kV/cm}},\; \mathbf{126\text{ kV}}$.
+* **(b)** $C_{\text{eş}} = \dfrac{8{,}854\times 10^{-12}\times 0{,}05}{0{,}01} = \mathbf{44{,}27\text{ pF}}$.
+* **(c)** $E_1=420>30$ (T1 delinir) $\to A'=0{,}85 \implies E_2'=205{,}88>200$ (T2 delinir) $\to A''=0{,}60 \implies E_3''=175{,}0>150$ (T3 delinir) $\to E_4'''=420/1{,}8=233{,}33>120$ (**TAM DELİNME**).
+* **(d)** $\min(E_{di}\varepsilon_{ri}) = 30 \implies U_{\max} = 30\times 1{,}00 = \mathbf{30\text{ kV}}$.
+* **(e)** T1 sonrası $A' = 0{,}85 \implies U_{d2}' = 480\times 0{,}85 = \mathbf{408\text{ kV}} \implies \mathbf{30\text{ kV} < U < 408\text{ kV}}$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Eşit alanlı seri tabakalarda önce $A = \sum a_i/\varepsilon_{ri}$ hesaplanır. Delinme zincirinde her kırılan tabaka devreden çıkarılır (kısa devre edilir) ve **kalan tabakalarla yeni $A'$** hesaplanır.
@@ -1407,6 +1586,13 @@ Yüzey alanı $S = 500\text{ cm}^2 = 0{,}05\text{ m}^2$ olan 4 tabakalı seri d�
   $A_S$ ifadesini çıkararak $E_i, U_i, C_{\text{eş}}$, delinme kontrolünü ve $U_{\max}$'ı bulunuz.
 * **Bölüm B (T1 ve T3 Delinirken T2 Sağlam Kalsın):** Eşit alanlı 3 tabakalı seri sistemde T1 ($a_1 = 4\text{ mm},\; \varepsilon_{r1} = 6,\; E_{d1} = 85\text{ kV/cm}$), T2 ($a_2 = 10\text{ mm},\; \varepsilon_{r2} = 3,\; E_{d2} = 280\text{ kV/cm}$) ve T3 ($a_3 = 2\text{ mm},\; \varepsilon_{r3} = 1,\; E_{d3} = 30\text{ kV/cm}$) veriliyor. Yalnızca T1 ve T3'ün delinip T2'nin sağlam kalması için gerilim aralığını bulunuz.
 
+##### Basit Çözüm
+
+* **Bölüm A:** $A_S = \frac{2}{10} + \frac{3}{30} + \frac{4}{10} = \mathbf{0{,}70\text{ cm}^{-1}}$ ($70\text{ m}^{-1}$).
+  * T1: $\mathbf{17{,}14\text{ kV/cm}},\; \mathbf{34{,}29\text{ kV}}$ · T2: $\mathbf{5{,}71\text{ kV/cm}},\; \mathbf{17{,}14\text{ kV}}$ · T3: $\mathbf{17{,}14\text{ kV/cm}},\; \mathbf{68{,}57\text{ kV}}$ (hepsi sağlam).
+  * $C_{\text{eş}} = \dfrac{8{,}854\times 10^{-12}}{70} = \mathbf{0{,}126\text{ pF}}$, $U_{\max} = \min(E_{di}\varepsilon_{ri}S_i)\cdot A_S = 250\times 0{,}70 = \mathbf{175\text{ kV}}$.
+* **Bölüm B:** Sıra T3 ($30$) → T1 ($510$) → T2 ($840$). T3 sonrası $A' = \frac{0{,}4}{6} + \frac{1{,}0}{3} = 0{,}40\text{ cm} \implies U > 85\times 6\times 0{,}40 = \mathbf{204\text{ kV}}$ ve $U < 280\times 1{,}0 = \mathbf{280\text{ kV}}$ → **$\mathbf{204\text{ kV} < U < 280\text{ kV}}$**.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Seri bağlı kapasitörlerde $Q_1 = Q_2 = Q_3 = U C_{\text{eş}}$ eşitliği **alanlar farklı olsa da** geçerlidir. Ancak $C_i = \varepsilon_0\varepsilon_{ri}S_i/a_i$ içinde $S_i$ sadeleşmez!
@@ -1443,6 +1629,11 @@ Yüzey alanı $S = 500\text{ cm}^2 = 0{,}05\text{ m}^2$ olan 4 tabakalı seri d�
 * **Bölüm B (Eğik Sınır Yüzeyde Kırılma):** Trafo yağından ($\varepsilon_{r1} = 2{,}4$) porselene ($\varepsilon_{r2} = 4{,}8,\; E_{d2} = 55\text{ kV/cm}$) geçen elektrik alan çizgisi **yatayla $35^\circ$** açı yaparak $E_1 = 90\text{ kV/cm}$ şiddetinde gelmektedir. $\alpha_2$, $E_{t2}$, $E_{n2}$, bileşke $|E_2|$ değerlerini bularak delinme yorumu yapınız.
 
 ![Soru 1.3 — Karma Seri–Paralel Düzlemsel Sistem ve Eğik Sınır Yüzeyde Kırılma](images/q2_karma_duzlemsel_kirilma.svg)
+
+##### Basit Çözüm
+
+* **Bölüm A:** $A_{\text{sol}} = 1{,}5\text{ cm} \implies U_1 = \mathbf{100}$, $U_2 = \mathbf{50}$, $U_3 = \mathbf{150\text{ kV}}$; $E_1 = \mathbf{100}$, $E_2 = \mathbf{25}$, $E_3 = \mathbf{50\text{ kV/cm}}$; $C_{\text{eş}} = 0{,}708 + 1{,}062 = \mathbf{1{,}771\text{ pF}}$. T1 delinir ($100>30$), $E_2'=75<110$, $E_3=50<65$ (**kısmi deşarj**); $U_{\max} = \mathbf{45\text{ kV}}$.
+* **Bölüm B:** $\alpha_1 = 90^\circ - 35^\circ = \mathbf{55^\circ}$, $E_{t2} = 90\sin 55^\circ = \mathbf{73{,}72\text{ kV/cm}}$, $E_{n2} = 90\cos 55^\circ\cdot\frac{2{,}4}{4{,}8} = \mathbf{25{,}81\text{ kV/cm}}$, $\tan\alpha_2 = 2\tan 55^\circ \implies \alpha_2 = \mathbf{70{,}7^\circ}$, $|E_2| = \sqrt{73{,}72^2 + 25{,}81^2} = \mathbf{78{,}11\text{ kV/cm}}$ (yüzeysel atlama riski).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1484,6 +1675,13 @@ Yüzey alanı $S = 500\text{ cm}^2 = 0{,}05\text{ m}^2$ olan 4 tabakalı seri d�
 
 Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 70\text{ kV/cm}$) eş merkezli küresel sistem $U = 140\text{ kV}$ altında elektriksel optimumda ($r_2 = 2r_1$) ve **$E_{\max} = 0{,}6\,E_d$** emniyet sınırında tasarlanacaktır. **(a)** $r_1, r_2$, **(b)** $E_{\min}, \alpha, \eta$, **(c)** $C$ ve yalıtkan hacmi $V$, **(d)** bulunan $r_2$ sabitken $U = 140\text{ kV}$ ve $E_d = 70\text{ kV/cm}$ için güvenli $r_1$ aralığı ve $r_1 = 1{,}5,\; 5,\; 12\text{ cm}$ için deşarj türünü belirleyiniz.
 
+##### Basit Çözüm
+
+* **(a)** $E_{\max} = 0{,}6\times 70 = 42 \implies r_1 = \frac{2\times 140}{42} = \mathbf{6{,}667\text{ cm}}$, $r_2 = \mathbf{13{,}333\text{ cm}}$.
+* **(b)** $E_{\min} = \mathbf{10{,}5\text{ kV/cm}}$, $\alpha = \mathbf{3{,}333\text{ cm}}$, $\eta = \mathbf{0{,}50}$.
+* **(c)** $C = 4\pi\varepsilon_0(4/30) = \mathbf{14{,}84\text{ pF}}$, $V = \frac{4}{3}\pi(13{,}333^3 - 6{,}667^3) = \mathbf{8\,687{,}9\text{ cm}^3}$.
+* **(d)** $r_1^2 - 13{,}333\,r_1 + 26{,}667 = 0 \implies \mathbf{2{,}45\text{ cm} < r_1 < 10{,}88\text{ cm}}$ ($1{,}5$: I. kısmi, $5$: II. sağlıklı, $12$: III. tam delinme).
+
 ##### Konu Anlatımlı Çözüm
 
 1. **(a)** Tasarım sınırı: $E_{\max} = 0{,}6\times 70 = 42\text{ kV/cm}$. Optimumda ($E_{\max} = 2U/r_1$):
@@ -1511,6 +1709,13 @@ Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 70\text{ kV/cm}$) eş merkezli k�
 Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 30\text{ kV/cm}$) eş merkezli küresel sistemde $r_2 = 36\text{ cm}$'dir. **(a)** $U_d$–$(r_1/r_2)$ parabolü üzerinde $r_1/r_2 = 0{,}25$ (Nokta 1), $0{,}50$ (Nokta 2) ve $0{,}75$ (Nokta 3) gerilimlerini bulunuz. **(b)** $U = 180\text{ kV}$ için sınır yarıçapları ($r_A, r_B$). **(c)** Aynı dış küreyle $C = 80\text{ pF}$ veren $r_1$'i hesaplayınız. **(d)** $r_1 = 12\text{ cm}$ için elektriksel ($p = 2$) ve ekonomik ($p = 1{,}8$) tasarımları hacim ve $U_d$ açısından karşılaştırınız.
 
 ![Soru 2.2 — Küresel Delinme Parabolü](images/q3_kuresel_delinme_parabolu.svg)
+
+##### Basit Çözüm
+
+* **(a)** $U_d(x) = 1080x(1-x) \implies U_1 = \mathbf{202{,}5}$, $U_2 = \mathbf{270}$, $U_3 = \mathbf{202{,}5\text{ kV}}$.
+* **(b)** $r_1^2 - 36r_1 + 216 = 0 \implies r_A = \mathbf{7{,}61\text{ cm}}$, $r_B = \mathbf{28{,}39\text{ cm}}$.
+* **(c)** $r_1 = \dfrac{Cr_2}{4\pi\varepsilon_0 r_2 + C} = \mathbf{23{,}99\text{ cm}}$.
+* **(d)** $p=2$: $U_d=\mathbf{180\text{ kV}},\; V=\mathbf{50\,667{,}6\text{ cm}^3}$; $p=1{,}8$: $U_d=\mathbf{160\text{ kV}},\; V=\mathbf{34\,975{,}1\text{ cm}^3}$ (hacim **$-\%30{,}97$**, $U_d$ **$-\%11{,}11$**).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1541,6 +1746,11 @@ Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 30\text{ kV/cm}$) eş merkezli k�
 
 3-fazlı, $U_{\text{hat}} = 154\text{ kV}$ tek damarlı kabloda akım kesiti $S_{\text{akım}} = 300\text{ mm}^2$, $E_d = 75\text{ kV/cm}$ ve $\varepsilon_r = 3{,}5$'tir. **(a)** Elektriksel optimumda ($p = e$) $r_1, r_2$, oyuk iç yarıçapı $r_{\text{iç}}$ ve $C/l$ değerini bulunuz. **(b)** Aynı $r_1$'de ekonomik optimum ($p = 2{,}21$) seçilirse $r_2, U_{d,\text{faz}}$ ve hacim tasarrufu ne olur?
 
+##### Basit Çözüm
+
+* **(a)** $U_{\text{faz}} = 154/\sqrt{3} = \mathbf{88{,}912\text{ kV}} \implies r_1 = 88{,}912/75 = \mathbf{1{,}185\text{ cm}}$, $r_2 = e r_1 = \mathbf{3{,}223\text{ cm}}$, $r_{\text{iç}} = \sqrt{(\pi\cdot 11{,}85^2 - 300)/\pi} = \mathbf{6{,}71\text{ mm}}$, $C/l = \mathbf{194{,}71\text{ pF/m}}$.
+* **(b)** $r_2 = 2{,}21\times 1{,}185 = \mathbf{2{,}620\text{ cm}}$, $U_{d,\text{faz}} = \mathbf{70{,}51\text{ kV}}$, hacim tasarrufu **$\mathbf{\%39{,}21}$**.
+
 ##### Konu Anlatımlı Çözüm
 
 1. **(a) Elektriksel Optimum ($p = e$):** Faz gerilimi $U_{\text{faz}} = \dfrac{154}{\sqrt{3}} = \mathbf{88{,}912\text{ kV}}$.
@@ -1561,6 +1771,15 @@ Hava yalıtımlı ($\varepsilon_r = 1,\; E_d = 30\text{ kV/cm}$) eş merkezli k�
 Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka kalınlığı $0{,}5\text{ cm}$ ($r_2 = 1{,}5,\; r_3 = 2{,}0,\; R = 2{,}5\text{ cm}$) olan 3 tabakalı koaksiyel kabloya $U = 160\text{ kV}$ uygulanmıştır. Tabakalar: $\varepsilon_{r1} = 2{,}5,\; E_{d1} = 95$; $\varepsilon_{r2} = 4,\; E_{d2} = 60$; $\varepsilon_{r3} = 5,\; E_{d3} = 70\text{ kV/cm}$. **(a)** $A_0, U_i, E_{i,\max}$, **(b)** zincirleme delinme incelemesi, **(c)** hiçbir tabaka delinmeden $U_{\max}$, **(d)** toplam kapasite $C$ [nF], **(e)** düzgün zorlanma kontrolü yapınız.
 
 ![Soru 3.2 — Üç Tabakalı Eş Eksenli Silindirsel Kablo](images/q4_uc_tabakali_silindir_kablo.svg)
+
+##### Basit Çözüm
+
+* **(a)** $A_0 = \frac{\ln 1{,}5}{2{,}5} + \frac{\ln(2/1{,}5)}{4} + \frac{\ln(2{,}5/2)}{5} = \mathbf{0{,}27874}$.
+  * T1: $\mathbf{93{,}10\text{ kV}},\; \mathbf{229{,}61\text{ kV/cm}}$ · T2: $\mathbf{41{,}28\text{ kV}},\; \mathbf{95{,}67\text{ kV/cm}}$ · T3: $\mathbf{25{,}62\text{ kV}},\; \mathbf{57{,}40\text{ kV/cm}}$.
+* **(b)** T1 ve T2 delinir $\to E_{3\max}'' = \dfrac{160}{2\ln(2{,}5/2)} = \mathbf{358{,}51} > 70$ (**TAM DELİNME**).
+* **(c)** $U_{\max} = \min(E_{di}\varepsilon_{ri}r_i)\cdot A_0 = 237{,}5\times 0{,}27874 = \mathbf{66{,}20\text{ kV}}$.
+* **(d)** $C = \dfrac{2\pi\varepsilon_0(80)}{0{,}27874} = \mathbf{15{,}967\text{ nF}}$.
+* **(e)** $\varepsilon_{ri}r_i = (2{,}5;\; 6{,}0;\; 10{,}0)$ → **Eşit değil** (düzgün zorlanmalı değil).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1584,6 +1803,11 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 
 * **Bölüm A (Paravanalı):** $U = 35\text{ kV}$, $r_1 = 2{,}5,\; r_2 = 3{,}0,\; r_3 = 3{,}3,\; R = 4{,}0\text{ cm}$; yağ ($\varepsilon_1 = \varepsilon_3 = 2{,}2$), sert kağıt paravana ($\varepsilon_2 = 4{,}2$). Paravanalı ve paravanasız yağdaki $E_{\max}$ artış yüzdesini bulunuz.
 * **Bölüm B (2 Tabakalı $r_{1,\text{opt}}$ Testi):** $r_1 = 1{,}5,\; r_2 = 4{,}5,\; R = 6{,}5\text{ cm}$, $\varepsilon_1 = 2{,}4,\; \varepsilon_2 = 3{,}6$, $E_{d1} = 55,\; E_{d2} = 90\text{ kV/cm}$, $U = 130\text{ kV}$. Tabaka 1'de kısmi mi tam delinme mi olduğunu belirleyiniz.
+
+##### Basit Çözüm
+
+* **Bölüm A:** $A = \frac{\ln(3/2{,}5)}{2{,}2} + \frac{\ln(3{,}3/3)}{4{,}2} + \frac{\ln(4/3{,}3)}{2{,}2} = \mathbf{0{,}19301} \implies E_{1\max} = \mathbf{32{,}97}$, $E_{\text{paravanasız}} = \mathbf{29{,}79\text{ kV/cm}}$ (**$+\%10{,}69$**).
+* **Bölüm B:** $A = \mathbf{0{,}5599} \implies E_{1\max} = \mathbf{64{,}50} > 55$, $E_{2\max} = \mathbf{14{,}33} < 90$; $r_{1,\text{opt}} = \mathbf{2{,}115\text{ cm}} \implies (E_{1\max})_{\min} = \mathbf{61{,}46} > 55$ (T1 tam delinir); $E_{2\max}' = \mathbf{78{,}56} < 90$ (**kısmi deşarj**).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1615,6 +1839,13 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 
 3-fazlı, $U_{\text{hat}} = 66\text{ kV}$ bir hatta kullanılan $S = 300\text{ mm}^2$ kesitli, $R = 30\text{ mm}$ ($3{,}0\text{ cm}$), $l = 500\text{ m}$ uzunluğundaki tek damarlı kablo ($E_d = 220\text{ kV/cm}$) iki şekilde tasarlanıyor: **Kablo A** tek tabakalı ($\varepsilon_r = 2{,}5$), **Kablo B** 2 tabakalı düzgün zorlanmalı ($\varepsilon_{r1} = 4{,}5,\; \varepsilon_{r2} = 2{,}5$). **(a)** $r_1, r_2$, tabaka kalınlıkları, **(b)** $U_{\text{faz}}$ ile $E_{A,\max}, E_{B,\max}, \eta_A, \eta_B$, **(c)** $U_{dA}, U_{dB}$, **(d)** aynı $U_d$'de hacim oranı $V_A/V_B$ değerlerini bulunuz.
 
+##### Basit Çözüm
+
+* **(a)** $U_{\text{faz}} = 66/\sqrt{3} = \mathbf{38{,}105\text{ kV}}$, $r_1 = \mathbf{0{,}977\text{ cm}}$, $r_2 = \mathbf{1{,}759\text{ cm}}$ ($a_1 = 0{,}782$, $a_2 = 1{,}241$, $a_{\text{top}} = 2{,}023\text{ cm}$).
+* **(b)** $E_{A,\max} = \mathbf{34{,}76}$, $\eta_A = \mathbf{0{,}5419}$; $A_B = 0{,}34417 \implies E_{B,\max} = \mathbf{25{,}18}$, $\eta_B = \mathbf{0{,}7482}$ ($C_A = 62{,}00$, $C_B = 80{,}82\text{ nF}$).
+* **(c)** $U_{dA} = \mathbf{241{,}14\text{ kV}}$, $U_{dB} = \mathbf{332{,}96\text{ kV}}$ ($+\%38{,}1$).
+* **(d)** Sabit $\eta_B$: $R_{B,\text{eş}} = 2{,}442\text{ cm} \implies V_A/V_B = \mathbf{1{,}606}$ ($-\%37{,}7$; kesin: $2{,}366\text{ cm}$, $1{,}732$, $-\%42{,}3$).
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Faz gerilimi $U_{\text{faz}} = 66/\sqrt{3} = \mathbf{38{,}105\text{ kV}}$. Kablo B'de düzgün zorlanma $\varepsilon_{r1}r_1 = \varepsilon_{r2}r_2$ bağıntısını sağlar.
@@ -1644,6 +1875,13 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 * **Bölüm B (3 Tabakalı Kondansatörlü Buşing):** $r_1 = 2\text{ cm},\; r_2 = 3\text{ cm},\; r_3 = 4\text{ cm},\; R = 5\text{ cm}$, tüm tabakalarda $\varepsilon_r = 4$, $l_3 = 24\text{ cm}$ ve $U = 180\text{ kV}$ için $l_1, l_2$, $C_1, C_2, C_3, C_{\text{eş}}$, $U_1, U_2, U_3$ ve $E_{i,\max}$ değerlerini bulunuz.
 
 ![Soru 4.2 — İki Tabakalı Geçit İzolatörü ve Üç Tabakalı Kondansatörlü Buşing](images/q5_gecit_izolatoru_soru.svg)
+
+##### Basit Çözüm
+
+* **Bölüm A:** $r_1 = 1{,}2\text{ cm}$, $R = 9{,}0\text{ cm}$, $U_{\text{faz,rms}} = \mathbf{19{,}919\text{ kV}}$ ($U_{\text{tepe}} = \mathbf{28{,}169\text{ kV}}$).
+  * $A_0 = 0{,}8\ln r_2 - \ln 1{,}2 + 0{,}2\ln 9 \implies$ rms: $a_{1,\min} = \mathbf{2{,}48\text{ mm}}$; tepe: $a_{1,\min} = \mathbf{7{,}28\text{ mm}}$.
+  * $l_1 = \dfrac{5\times 9{,}0\times 5}{1\times 1{,}2} = \mathbf{187{,}5\text{ cm}}$.
+* **Bölüm B:** $l_i r_i = 96 \implies l = (\mathbf{48;\; 32;\; 24\text{ cm}})$; $C = (\mathbf{263{,}43;\; 247{,}52;\; 239{,}34\text{ pF}}) \implies C_{\text{eş}} = \mathbf{83{,}23\text{ pF}}$; $U = (\mathbf{56{,}87;\; 60{,}53;\; 62{,}60\text{ kV}})$; $E_{i,\max} = \mathbf{70{,}13\text{ kV/cm}}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1694,6 +1932,13 @@ Uzunluğu $l = 80\text{ m}$, iç yarıçapı $r_1 = 1{,}0\text{ cm}$, her tabaka
 
 ![Soru 5.1 ve 5.2 — Yaklaşık Elektrot Sistemleri ve Bileşik Gaz Kondansatörü](images/q6_yaklasik_schwaiger_soru.svg)
 
+##### Basit Çözüm
+
+* **5.1(a):** $U_d = \dfrac{30\times 1{,}4\ln(19{,}4/1{,}4)}{0{,}90} = \mathbf{122{,}68\text{ kV}}$.
+* **5.1(b):** $E_{\max} = 0{,}90\cdot\dfrac{172{,}5}{3{,}6\ln(278{,}6/3{,}6)} = \mathbf{9{,}92\text{ kV/cm}}$.
+* **5.2(a):** $E_{\max} = 0{,}92\cdot\frac{280}{15}\cdot\frac{17{,}5}{10} = \mathbf{30{,}05\text{ kV/cm}}$, $E_{\text{ort}} = 18{,}67$, $\eta = \mathbf{0{,}6211}$.
+* **5.2(b):** Küre: $r_{k1}=\mathbf{6}$, $r_{k2}=\mathbf{12\text{ cm}}$, $C_k=\mathbf{13{,}35\text{ pF}}$. Silindir: $r_{s1}=\mathbf{3}$, $r_{s2}=\mathbf{8{,}155\text{ cm}}$, $C_s=\mathbf{100{,}14\text{ pF}}$. Toplam: $\mathbf{113{,}49\text{ pF}}$.
+
 ##### Konu Anlatımlı Çözüm (Soru 5.1 & 5.2)
 
 1. **Soru 5.1(a) — Silindir–Düzlem ($r = 28/2 = 14\text{ mm} = 1{,}4\text{ cm}$):**
@@ -1730,6 +1975,12 @@ Açıklığı $a = 2{,}5\text{ cm}$ olan düzgün hava aralığında **(a)** nor
 
 ![Soru 6.1 ve 7.2 — Paschen Hesap Noktaları ve Demet İletken Kıyaslaması](images/q7_paschen_korona_soru.svg)
 
+##### Basit Çözüm
+
+* **6.1:** $\alpha a = \ln 501 = \mathbf{6{,}2166}$; $(pa)_{\min} = \frac{e\cdot 6{,}2166}{14{,}6} = \mathbf{1{,}157\text{ mmHg}\cdot\text{cm}}$, $U_{d,\min} = \mathbf{422{,}5\text{ V}}$.
+  * $pa = (0{,}5;\; 1{,}0;\; 10;\; 100) \implies U_d = (\mathbf{1\,136{,}0;\; 427{,}5;\; 1\,156{,}4;\; 6\,686{,}2\text{ V}})$.
+* **6.2:** $U_{d0} = \mathbf{71{,}53\text{ kV}}$; $\delta_{\text{yaz}} = \mathbf{0{,}8021} \implies U_{d,\text{yaz}} = \mathbf{57{,}37\text{ kV}}$; $\delta_{\text{kış}} = \mathbf{1{,}0567} \implies U_{d,\text{kış}} = \mathbf{75{,}58\text{ kV}}$ (**$+\%31{,}75$**).
+
 ##### Konu Anlatımlı Çözüm (Soru 6.1 & 6.2)
 
 1. **Soru 6.1(a):** $\alpha a = \ln(1 + 1/\gamma) = \ln(501) = \mathbf{6{,}2166}$.
@@ -1760,6 +2011,12 @@ Açıklığı $a = 2{,}5\text{ cm}$ olan düzgün hava aralığında **(a)** nor
 
 $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta iletken **çapı** $26\text{ mm}$, $m = 0{,}85$, fazlar arası açıklık $a = 8\text{ m}$, ortalama basınç $p = 710\text{ mmHg}$ ve hava sıcaklığı $T = 22^\circ\text{C}$'dir. $\delta$, $U_k$, $U_0$, $R_k$, $P_k$ ve toplam kayıp $P_T$'yi bulunuz.
 
+##### Basit Çözüm
+
+* $r = 1{,}3\text{ cm}$, $a = 800\text{ cm}$, $\delta = 0{,}386\cdot\frac{710}{295} = \mathbf{0{,}9290}$, $1 + \frac{0{,}301}{\sqrt{1{,}3\cdot 0{,}9290}} = \mathbf{1{,}2739}$.
+* $U_0 = \mathbf{260{,}58\text{ kV}_{\text{eff}}}$, $U_k = U_0\delta(1{,}2739) = \mathbf{308{,}39\text{ kV}_{\text{eff}}}$ *(klasik $U_{0,\text{kl}} = \mathbf{242{,}09\text{ kV}}$)*.
+* $R_k = \mathbf{127{,}50\text{ k}\Omega\cdot\text{km}} \implies P_k = \dfrac{(345 - 260{,}58)^2}{127{,}50} = \mathbf{55{,}89\text{ kW/km}}$, $P_T = \mathbf{10{,}06\text{ MW}}$ *(kl.: $83{,}07\text{ kW/km}$, $14{,}95\text{ MW}$)*.
+
 ##### Konu Anlatımlı Çözüm
 
 1. $r = 26/2 = 13\text{ mm} = \mathbf{1{,}3\text{ cm}}$, $a = \mathbf{800\text{ cm}}$.
@@ -1784,6 +2041,12 @@ $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta ile
 > **Sınav Etiketi:** ✅ Kesin Çıkmış Soru Kalıbı
 
 3-fazlı $U = 380\text{ kV}$, $l = 250\text{ km}$, $f = 50\text{ Hz}$ hatta dış çapı $30\text{ mm}$ olan örgülü iletkenler ($0{,}81$ düzeltme katsayısıyla), $a = 10\text{ m}$ ($1000\text{ cm}$), $p = 740\text{ mmHg}$, $T = 20^\circ\text{C}$, $m = 0{,}90$ ve alt iletken aralığı $d = 30\text{ cm}$ kullanılacaktır. **(a)** 3'lü demet ($A = 1{,}73$) ve **(b)** 4'lü demet ($A = 2{,}12$) için $\text{GMR}$, $U_k$, $U_0$ ve korona kaybı durumunu karşılaştırınız.
+
+##### Basit Çözüm
+
+* $r' = 0{,}81\times 1{,}5 = \mathbf{1{,}215\text{ cm}}$, $\delta = 0{,}386\cdot\frac{740}{293} = \mathbf{0{,}9749}$, çarpan $= \mathbf{1{,}2766}$.
+* **(a) 3'lü ($A=1{,}73$):** $\text{GMR}_3 = \sqrt[3]{1{,}215\cdot 30^2} = \mathbf{10{,}302\text{ cm}}$, $U_{k3} = \mathbf{601{,}60}$, $U_{03} = \mathbf{483{,}40\text{ kV}_{\text{eff}}} > 380 \implies \mathbf{P_k = 0}$.
+* **(b) 4'lü ($A=2{,}12$):** $\text{GMR}_4 = 1{,}09\sqrt[4]{1{,}215\cdot 30^3} = \mathbf{14{,}669\text{ cm}}$, $U_{k4} = \mathbf{720{,}22}$, $U_{04} = \mathbf{578{,}72\text{ kV}_{\text{eff}}} > 380 \implies \mathbf{P_k = 0}$ (**$+\%19{,}7$**).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1813,6 +2076,11 @@ $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta ile
 
 * **Bölüm A (Zincir İzolatör):** 3-fazlı $U_{\text{hat}} = 34{,}5\text{ kV}$ hatta 4 elemanlı zincir izolatörün öz kapasitesi $C_0 = 50\text{ pF}$ ve direğe göre kaçak kapasitesi $C_e = 5\text{ pF}$'dir ($k = 0{,}1$). Her elemanın gerilimini ve zincir verimini bulunuz.
 * **Bölüm B (Schering Köprüsü):** $f = 50\text{ Hz}$, $U = 20\text{ kV}$ altında $C_2 = 100\text{ pF}$, $R_3 = 500\,\Omega$, $R_4 = 3183\,\Omega$, $C_4 = 0{,}02\,\mu\text{F}$ değerlerinde köprü dengededir. $\tan\delta_x$, $C_x$ ve $P_d$'yi hesaplayınız.
+
+##### Basit Çözüm
+
+* **Bölüm A:** $U_f = 34{,}5/\sqrt{3} = \mathbf{19{,}919\text{ kV}}$, $k = 0{,}1$; $5{,}061\,V_1 = 19{,}919 \implies V = (\mathbf{3{,}936;\; 4{,}329;\; 5{,}156;\; 6{,}498\text{ kV}})$, $\eta_{\text{zincir}} = \dfrac{19{,}919}{4\times 6{,}498} = \mathbf{\%76{,}64}$.
+* **Bölüm B:** $\omega = 314{,}16\text{ rad/s} \implies \tan\delta_x = \omega R_4 C_4 = \mathbf{0{,}0200}$, $C_x = \dfrac{R_4 C_2}{R_3(1+\tan^2\delta_x)} = \mathbf{636{,}35\text{ pF}}$, $P_d = \omega C_x U^2\tan\delta_x = \mathbf{1{,}60\text{ W}}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1902,6 +2170,11 @@ $l = 180\text{ km}$, 3-fazlı, $U = 345\text{ kV}$, $f = 50\text{ Hz}$ hatta ile
 
 $U_d = 120\text{ kV}$ ve $E_d = 60\text{ kV/cm}$ değerleri için elektriksel optimumda tasarlanan eş merkezli küresel ($p = 2$) ve $l = 1\text{ m}$ ($100\text{ cm}$) boyundaki eş eksenli silindirsel ($p = e$) sistemlerin yarıçaplarını ve yalıtkan hacimlerini karşılaştırınız.
 
+##### Basit Çözüm
+
+* **Küresel ($p=2$):** $r_1 = \mathbf{4\text{ cm}}$, $r_2 = \mathbf{8\text{ cm}}$, $V_{\text{küre}} = \frac{4}{3}\pi(8^3 - 4^3) = \mathbf{1\,876{,}6\text{ cm}^3}$.
+* **Silindirsel ($p=e$):** $r_1 = \mathbf{2\text{ cm}}$, $r_2 = 2e = \mathbf{5{,}437\text{ cm}}$, $V_{\text{sil}} = 100\pi(5{,}437^2 - 2^2) = \mathbf{8\,028{,}7\text{ cm}^3}$.
+
 ##### Konu Anlatımlı Çözüm
 
 * **Küresel ($p = 2$):** $r_1 = \dfrac{2U_d}{E_d} = \dfrac{240}{60} = \mathbf{4\text{ cm}}$, $r_2 = \mathbf{8\text{ cm}}$, $V_{\text{küre}} = \dfrac{4}{3}\pi(8^3 - 4^3) = \mathbf{1\,876{,}6\text{ cm}^3}$.
@@ -1912,6 +2185,13 @@ $U_d = 120\text{ kV}$ ve $E_d = 60\text{ kV/cm}$ değerleri için elektriksel op
 > **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış
 
 Tek tabakalı eş eksenli silindirsel sistemde $V(r)$, $E(r)$ ve $r_2/r_1 = e$ sonucunu Laplace denkleminden çıkarınız; ardından çok tabakalı sistemde $\varepsilon_i r_i = \text{sabit}$ koşulunu ispatlayınız.
+
+##### Basit Çözüm
+
+$$\begin{aligned}
+\frac{d^2V}{dr^2} + \frac{1}{r}\frac{dV}{dr} &= 0 \implies E(r) = \frac{U}{r\ln(r_2/r_1)},\quad V(r) = \frac{U\ln(r_2/r)}{\ln(r_2/r_1)} \\
+\frac{dE_{\max}}{dr_1} &= 0 \implies \mathbf{\frac{r_2}{r_1} = e}, \qquad E_{i,\max} = \frac{UC}{2\pi l\,\varepsilon_i r_i} = \text{sbt} \implies \mathbf{\varepsilon_i r_i = \text{sbt}}
+\end{aligned}$$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1929,6 +2209,14 @@ Tek tabakalı eş eksenli silindirsel sistemde $V(r)$, $E(r)$ ve $r_2/r_1 = e$ s
 
 3 tabakalı ölçü trafosu yalıtımında porselen sabittir ($a_1 = 1{,}2\text{ cm},\; \varepsilon_{r1} = 5,\; E_{d1} = 250\text{ kV/cm}$). Kalan $2{,}8\text{ cm}$ açıklık trafo yağı ($a_2 = 2{,}8 - x,\; \varepsilon_{r2} = 2{,}2,\; E_{d2} = 140\text{ kV/cm}$) ve yağlı kağıt ($a_3 = x,\; \varepsilon_{r3} = 3{,}2,\; E_{d3} = 190\text{ kV/cm}$) arasında paylaştırılacaktır. $U_{\max}$'ı maksimize eden $x$ değerini bulunuz.
 
+##### Basit Çözüm
+
+$$\begin{aligned}
+\min(E_{di}\varepsilon_{ri}) &= 308\ (\text{T2}), \qquad A(x) = \frac{1{,}2}{5} + \frac{2{,}8 - x}{2{,}2} + \frac{x}{3{,}2} = 1{,}5127 - 0{,}1420\,x \\
+0 \le x < 2{,}8\text{ cm} &\implies \mathbf{x = 0\text{ cm}}:\; U_{\max}(0) = 308\times 1{,}5127 = \mathbf{465{,}92\text{ kV}}
+\end{aligned}$$
+*(Yağ tamamen kaldırılırsa $x=2{,}8\text{ cm}$'de $U_{\max} = 608\times 1{,}115 = \mathbf{677{,}92\text{ kV}}$.)*
+
 ##### Konu Anlatımlı Çözüm
 
 $E_{di}\varepsilon_{ri}$ çarpımları: T1 = $1250$, **T2 = $308$** (sınırlayıcı!), T3 = $608$. Yağ tabakasının bulunması koşuluyla ($0 \le x < 2{,}8\text{ cm}$, $a_2 > 0$) $U_{\max}(x) = 308\,A(x)$:
@@ -1942,6 +2230,11 @@ $A(x)$ doğrusal **azalan** olduğu için bu aralıkta maksimum değer **$x = 0\
 > **Sınav Etiketi:** ⭐ Birincil Kaynak — ✅ Kesin Çıkmış
 
 Yarıçapı $r = 1{,}2\text{ cm}$ ($k = 0{,}95$) küre–düzlem düzeneğiyle 6 numunede ölçülen $(a\text{ [cm]},\; U_d\text{ [kV]})$ verileri için $E_{d,\min}$ ve $E_{d,\text{ort}}$ değerlerini bulunuz: $(0{,}42;\,74)$, $(0{,}48;\,84)$, $(0{,}50;\,86)$, $(0{,}45;\,78)$, $(0{,}52;\,89)$, $(0{,}46;\,79)$.
+
+##### Basit Çözüm
+
+$E_d = 0{,}95\cdot\dfrac{U_d}{a}\cdot\dfrac{1{,}2 + a}{1{,}2}$ formülünden: $225{,}96;\; 232{,}75;\; 231{,}48;\; 226{,}42;\; 233{,}05;\; 225{,}69\text{ kV/cm}$.
+$$E_{d,\min} = \mathbf{225{,}69\text{ kV/cm}}, \qquad E_{d,\text{ort}} = \mathbf{229{,}23\text{ kV/cm}}$$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1964,6 +2257,11 @@ Formül: $E_d = 0{,}95\cdot\dfrac{U_d}{a}\cdot\dfrac{1{,}2 + a}{1{,}2}$.
 > **Sınav Etiketi:** ⭐ Birincil Kaynak — 📘 Ek Pekiştirme
 
 Düzgün $E_0 = 40\text{ kV/cm}$ elektrik alan altındaki trafo yağı ($\varepsilon_{r1} = 2{,}2$) içinde **(a)** küresel hava kabarcığı ($\varepsilon_{r2} = 1$) içindeki alanı ($E_{\text{iç}}$) ve **(b)** küresel su damlacığı ($\varepsilon_{r2} = 80$) sınırındaki yağ tepe alanını ($E_{1,\max}$) hesaplayıp yorumlayınız.
+
+##### Basit Çözüm
+
+* **(a) Hava kabarcığı ($\varepsilon_{r2}=1$):** $E_{\text{iç}} = \dfrac{3(2{,}2)}{4{,}4 + 1}\times 40 = \mathbf{48{,}89\text{ kV/cm}} > 30$ (kısmi boşalma başlar).
+* **(b) Su damlacığı ($\varepsilon_{r2}=80$):** $E_{1,\max} = \dfrac{3(80)}{4{,}4 + 80}\times 40 = \mathbf{113{,}74\text{ kV/cm}}$ ($2{,}84\times$ artış).
 
 ##### Konu Anlatımlı Çözüm
 
