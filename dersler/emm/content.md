@@ -61,6 +61,12 @@ $$j \times j = -1 \implies j = \sqrt{-1}$$
 >
 > $z_1 = 3 + j4$ ve $z_2 = 1 - j2$ sayıları için toplama, çıkarma, çarpma ve bölme işlemlerini yapınız.
 >
+> **Basit Çözüm:**
+> * $z_1 + z_2 = (3+1) + j(4-2) = 4 + j2$
+> * $z_1 - z_2 = (3-1) + j(4+2) = 2 + j6$
+> * $z_1 z_2 = (3+j4)(1-j2) = 3 - j6 + j4 + 8 = 11 - j2$
+> * $z_1/z_2 = \dfrac{(3+j4)(1+j2)}{1^2+2^2} = \dfrac{-5+j10}{5} = -1 + j2$
+>
 > **Çözüm:**
 > 1. **Toplama:** $z_1 + z_2 = (3 + 1) + j(4 - 2) = 4 + j2$
 > 2. **Çıkarma:** $z_1 - z_2 = (3 - 1) + j(4 - (-2)) = 2 + j6$
@@ -105,6 +111,11 @@ $$Z_R = R, \qquad Z_L = j\omega L = jX_L, \qquad Z_C = \frac{1}{j\omega C} = -j\
 >
 > $R = 300\,\Omega$, $L = 2\text{ mH}$ ve $C = 10\,\mu\text{F}$ elemanları paralel bağlanmıştır. Bu devre $f = 2\text{ kHz}$ frekansında genliği $12\text{ A}$ (fazı $0^\circ$) olan bir akım kaynağı ile beslenmektedir. Devrenin admitansını ($Y$) ve paralel uçlarındaki gerilimin ($V$) genlik ile fazını hesaplayınız.
 >
+> **Basit Çözüm:**
+> * $\omega = 2\pi(2000) = 4000\pi\text{ rad/s}$
+> * $Y = \dfrac{1}{300} + j\omega(10\,\mu\text{F}) - \dfrac{j}{\omega(2\text{ mH})} \approx 0{,}003333 + j0{,}08587 \approx 0{,}08594\angle 87{,}78^\circ\text{ S}$
+> * $V = \dfrac{I}{Y} = \dfrac{12\angle 0^\circ}{0{,}08594\angle 87{,}78^\circ} \approx 139{,}6\angle -87{,}78^\circ\text{ V}$
+>
 > **Çözüm:**
 > 1. Açısal frekans: $\omega = 2\pi f = 2\pi (2 \times 10^3) = 4000\pi\text{ rad/s} \approx 12\,566{,}37\text{ rad/s}$.
 > 2. Paralel kollardaki admitansların toplamı:
@@ -126,6 +137,11 @@ $$Z_R = R, \qquad Z_L = j\omega L = jX_L, \qquad Z_C = \frac{1}{j\omega C} = -j\
 > * 3. Kol: $R_3 = 12\,\Omega$ ile seri $X_C = 5\,\Omega$
 >
 > İlgili $L$ ve $C$ değerlerini bularak toplam kaynak akımını ($I_T$) kutupsal formda ifade ediniz.
+>
+> **Basit Çözüm:**
+> * $L = \dfrac{3}{100\pi} \approx 9{,}55\text{ mH}$, $C = \dfrac{1}{500\pi} \approx 636{,}62\,\mu\text{F}$
+> * $Y_T = \dfrac{1}{4+j3} + \dfrac{1}{10} + \dfrac{1}{12-j5} = 0{,}3310 - j0{,}0904 \approx 0{,}3431\angle -15{,}28^\circ\text{ S}$
+> * $I_T = E Y_T = 240\angle 0^\circ \cdot 0{,}3431\angle -15{,}28^\circ \approx 82{,}34\angle -15{,}28^\circ\text{ A}$ *(yuvarlamasız $82{,}35\text{ A}$)*
 >
 > **Çözüm:**
 > 1. Endüktans ve kapasitans değerleri ($f = 50\text{ Hz} \implies \omega = 100\pi\text{ rad/s}$):
@@ -153,6 +169,10 @@ $$[r\angle\theta]^n = r^n\angle(n\theta) \qquad \Longleftrightarrow \qquad [r(\c
 >
 > $(-2 + j3)^6$ işleminin sonucunu kutupsal formda bulunuz.
 >
+> **Basit Çözüm:**
+> * $r = \sqrt{(-2)^2+3^2} = \sqrt{13}$, $\theta = 180^\circ - \tan^{-1}(3/2) = 123{,}69^\circ$ (2. bölge)
+> * $(-2+j3)^6 = (\sqrt{13})^6\angle(6\cdot 123{,}69^\circ) = 2197\angle 742{,}14^\circ = 2197\angle 22{,}14^\circ$
+>
 > **Çözüm:**
 > 1. Modül: $r = \sqrt{(-2)^2 + 3^2} = \sqrt{13}$.
 > 2. Açı ve bölge kontrolü: Hesap makinesi $\tan^{-1}(3 / (-2)) = -56{,}31^\circ$ verir; ancak $x = -2 < 0$ ve $y = +3 > 0$ olduğundan sayı **2. bölgededir**. Bu nedenle gerçek açı:
@@ -165,6 +185,11 @@ $$[r\angle\theta]^n = r^n\angle(n\theta) \qquad \Longleftrightarrow \qquad [r(\c
 > **📌 Çözümlü Örnek 1.5: Karmaşık Sayının İki Karekökünü Bulma**
 >
 > $(5 + j12)$ sayısının sahip olduğu iki karekökü hem kutupsal hem kartezyen formda bulunuz.
+>
+> **Basit Çözüm:**
+> * $5+j12 = 13\angle 67{,}38^\circ \implies w_k = \sqrt{13}\angle\!\left(\dfrac{67{,}38^\circ + 360^\circ k}{2}\right)$
+> * $k=0:\; w_0 \approx 3{,}61\angle 33{,}69^\circ = 3 + j2$
+> * $k=1:\; w_1 \approx 3{,}61\angle 213{,}69^\circ = -3 - j2$
 >
 > **Çözüm:**
 > 1. Kutupsala çevirme (1. bölge):
@@ -209,6 +234,11 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 >
 > $$\mathbf{AB} = \begin{bmatrix} 3 & 5 & -1 \\ 4 & 0 & 2 \\ -6 & -3 & 2 \end{bmatrix}_{3\times 3} \begin{bmatrix} 2 & -2 & 3 & 1 \\ 5 & 0 & 7 & 8 \\ 9 & -4 & 1 & 1 \end{bmatrix}_{3\times 4} = \begin{bmatrix} 22 & -2 & 43 & 42 \\ 26 & -16 & 14 & 6 \\ -9 & 4 & -37 & -28 \end{bmatrix}_{3\times 4}$$
 >
+> **Basit Çözüm:**
+> * Boyut kontrolü: $(3\times 3)(3\times 4) = 3\times 4$.
+> * $c_{jk} = \sum_{l=1}^3 a_{jl}b_{lk}$ uygulanır; örneğin $c_{23} = 4(3)+0(7)+2(1) = 14$.
+> * Sonuç: $\mathbf{AB} = \begin{bmatrix} 22 & -2 & 43 & 42 \\ 26 & -16 & 14 & 6 \\ -9 & 4 & -37 & -28 \end{bmatrix}$.
+>
 > **Örnek Eleman Hesabı ($c_{23}$):** $\mathbf{A}$'nın 2. satırı $[4 \;\; 0 \;\; 2]$ ile $\mathbf{B}$'nin 3. sütunu $[3 \;\; 7 \;\; 1]^T$ skaler çarpılır:
 > $$c_{23} = (4 \cdot 3) + (0 \cdot 7) + (2 \cdot 1) = 12 + 0 + 2 = 14$$
 
@@ -219,6 +249,11 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 
 > **📌 Çözümlü Örnek 2.2: Matris Çarpımında Değişme Özelliğinin Olmaması ($AB \neq BA$)**
 >
+> **Basit Çözüm:**
+> * $AB = \begin{pmatrix} 4 & 9 \\ 2 & 3 \end{pmatrix}$, $BA = \begin{pmatrix} 7 & 6 \\ 1 & 0 \end{pmatrix} \implies AB \neq BA$.
+> * $3\times 3$ ile $3\times 1$ çarpımı: $\begin{pmatrix} 26 & 29 & -7 \end{pmatrix}^T$.
+>
+> **Çözüm:**
 > Cebirdeki $a \cdot b = b \cdot a$ eşitliği matrislerde genel olarak geçerli **değildir**. $A = \begin{pmatrix} 2 & 3 \\ 1 & 0 \end{pmatrix}$ ve $B = \begin{pmatrix} 2 & 3 \\ 0 & 1 \end{pmatrix}$ için:
 > $$A \cdot B = \begin{pmatrix} 2\cdot 2 + 3\cdot 0 & 2\cdot 3 + 3\cdot 1 \\ 1\cdot 2 + 0\cdot 0 & 1\cdot 3 + 0\cdot 1 \end{pmatrix} = \begin{pmatrix} 4 & 9 \\ 2 & 3 \end{pmatrix}, \qquad B \cdot A = \begin{pmatrix} 2\cdot 2 + 3\cdot 1 & 2\cdot 3 + 3\cdot 0 \\ 0\cdot 2 + 1\cdot 1 & 0\cdot 3 + 1\cdot 0 \end{pmatrix} = \begin{pmatrix} 7 & 6 \\ 1 & 0 \end{pmatrix}$$
 > Görüldüğü üzere $AB \neq BA$'dır. Ayrıca $3\times 3$ bir matrisin $3\times 1$ sütun vektörle çarpımına örnek:
@@ -260,6 +295,10 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 >
 > $A = \begin{bmatrix} 4 & 0 & -4 \\ 3 & 4 & 2 \\ -1 & -1 & 1 \end{bmatrix}$ matrisinin tersini bulunuz ve $A \cdot A^{-1} = I$ eşitliğini doğrulayınız.
 >
+> **Basit Çözüm:**
+> * $\det A = 4(4+2) - 4(-3+4) = 20$.
+> * $A^{-1} = \dfrac{C^T}{\det A} = \dfrac{1}{20}\begin{bmatrix} 6 & 4 & 16 \\ -5 & 0 & -20 \\ 1 & 4 & 16 \end{bmatrix} = \begin{bmatrix} 0{,}3 & 0{,}2 & 0{,}8 \\ -0{,}25 & 0 & -1 \\ 0{,}05 & 0{,}2 & 0{,}8 \end{bmatrix}$.
+>
 > **Çözüm:**
 > 1. **Determinant (1. satır açılımı):**
 >    $$\det A = 4\begin{vmatrix} 4 & 2 \\ -1 & 1 \end{vmatrix} - 0\begin{vmatrix} 3 & 2 \\ -1 & 1 \end{vmatrix} + (-4)\begin{vmatrix} 3 & 4 \\ -1 & -1 \end{vmatrix} = 4(4+2) - 4(-3+4) = 24 - 4 = 20$$
@@ -273,6 +312,13 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 
 > **📌 Çözümlü Örnek 2.4: Diğer Önemli $3 \times 3$ Ters Matris Örnekleri**
 >
+> **Basit Çözüm:**
+> * Her matriste $A^{-1} = \dfrac{C^T}{\det A}$ uygulanır:
+> * **A:** $\det A_1 = 7 \implies A_1^{-1} = \frac{1}{7}\begin{bmatrix} -3 & 8 & 6 \\ 7 & -14 & -7 \\ -1 & 5 & 2 \end{bmatrix}$
+> * **B:** $\det A_2 = -2 \implies A_2^{-1} = \begin{bmatrix} 17/2 & -23/2 & -9 \\ -9/2 & 13/2 & 5 \\ -15/2 & 21/2 & 8 \end{bmatrix}$
+> * **C:** $\det A_3 = 39 \implies A_3^{-1} = \frac{1}{39}\begin{bmatrix} 1 & 2 & 7 \\ 14 & -11 & 20 \\ 4 & 8 & -11 \end{bmatrix}$
+>
+> **Çözüm:**
 > * **Örnek A:** $A_1 = \begin{bmatrix} 1 & 2 & 4 \\ -1 & 0 & 3 \\ 3 & 1 & -2 \end{bmatrix} \implies \det A_1 = 7$, minör matrisi $M = \begin{bmatrix} -3 & -7 & -1 \\ -8 & -14 & -5 \\ 6 & 7 & 2 \end{bmatrix} \implies A_1^{-1} = \frac{1}{7}\begin{bmatrix} -3 & 8 & 6 \\ 7 & -14 & -7 \\ -1 & 5 & 2 \end{bmatrix}$.
 > * **Örnek B:** $A_2 = \begin{bmatrix} 1 & 5 & -2 \\ 3 & -1 & 4 \\ -3 & 6 & -7 \end{bmatrix} \implies \det A_2 = -2$, $C^T = \begin{bmatrix} -17 & 23 & 18 \\ 9 & -13 & -10 \\ 15 & -21 & -16 \end{bmatrix} \implies A_2^{-1} = \begin{bmatrix} 17/2 & -23/2 & -9 \\ -9/2 & 13/2 & 5 \\ -15/2 & 21/2 & 8 \end{bmatrix}$.
 > * **Örnek C:** $A_3 = \begin{bmatrix} -1 & 2 & 3 \\ 6 & -1 & 2 \\ 4 & 0 & -1 \end{bmatrix} \implies \det A_3 = 39$, $M_{22} = (-1)(-1)-12 = -11 \implies A_3^{-1} = \frac{1}{39}\begin{bmatrix} 1 & 2 & 7 \\ 14 & -11 & 20 \\ 4 & 8 & -11 \end{bmatrix}$.
@@ -281,6 +327,10 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 >
 > $$A = \begin{bmatrix} j2 & 1+j & 3 \\ 1-j & 1 & j \\ 0 & j4 & 5 \end{bmatrix}$$
 > matrisinin determinantını kutupsal formda hesaplayınız.
+>
+> **Basit Çözüm:**
+> * 1. sütun açılımı: $\det A = j2(9) - (1-j)(5-j7) = 2 + j30$.
+> * Kutupsal: $|\det A| = \sqrt{2^2+30^2} = \sqrt{904} \approx 30{,}07$, $\theta = \tan^{-1}(30/2) \approx 86{,}19^\circ \implies 30{,}07\angle 86{,}19^\circ$.
 >
 > **Çözüm (1. sütundaki sıfırdan yararlanarak 1. sütuna göre açılım):**
 > $$\det A = j2\begin{vmatrix} 1 & j \\ j4 & 5 \end{vmatrix} - (1-j)\begin{vmatrix} 1+j & 3 \\ j4 & 5 \end{vmatrix} + 0$$
@@ -292,6 +342,10 @@ $$\underbrace{\mathbf{A}}_{[m \times n]} \;\cdot\; \underbrace{\mathbf{B}}_{[n \
 > **📌 Çözümlü Örnek 2.6: Ters Matris ile Üç Bilinmeyenli Lineer Sistem Çözümü**
 >
 > $\begin{cases} 3x + 4y + 2z = 4 \\ x + 2y + 3z = 6 \\ 2x + 3y + 6z = 1 \end{cases}$ sistemini $V = A^{-1} b$ yöntemiyle çözünüz.
+>
+> **Basit Çözüm:**
+> * $\det A = 7 \implies A^{-1} = \frac{1}{7}\begin{bmatrix} 3 & -18 & 8 \\ 0 & 14 & -7 \\ -1 & -1 & 2 \end{bmatrix}$.
+> * $V = A^{-1}\begin{bmatrix} 4 & 6 & 1 \end{bmatrix}^T = \begin{bmatrix} -88/7 & 11 & -8/7 \end{bmatrix}^T$.
 >
 > **Çözüm:**
 > $A = \begin{bmatrix} 3 & 4 & 2 \\ 1 & 2 & 3 \\ 2 & 3 & 6 \end{bmatrix}$, $\det A = 3(12-9) - 4(6-6) + 2(3-4) = 7$. Minörlerden $A^{-1} = \begin{bmatrix} 3/7 & -18/7 & 8/7 \\ 0 & 2 & -1 \\ -1/7 & -1/7 & 2/7 \end{bmatrix}$ bulunur.
@@ -321,6 +375,10 @@ Burada $X^T X = \begin{bmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2 \end{bmatr
 >
 > $(1,1)$, $(2,2)$, $(3,4)$, $(4,4)$ ve $(5,6)$ noktalarına en küçük kareler yöntemiyle en uygun $y = ax + b$ doğrusunu bulunuz.
 >
+> **Basit Çözüm:**
+> * $X^T X = \begin{bmatrix} 5 & 15 \\ 15 & 55 \end{bmatrix}$, $X^T Y = \begin{bmatrix} 17 \\ 63 \end{bmatrix}$, $\det(X^T X) = 50$.
+> * $\begin{bmatrix} b \\ a \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix}\begin{bmatrix} 17 \\ 63 \end{bmatrix} = \begin{bmatrix} -0{,}2 \\ 1{,}2 \end{bmatrix} \implies y = 1{,}2x - 0{,}2$.
+>
 > **Çözüm:**
 > 1. $X$ ve $Y$ matrisleri ($n = 5$):
 >    $$X = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \\ 1 & 4 \\ 1 & 5 \end{bmatrix}, \qquad Y = \begin{bmatrix} 1 \\ 2 \\ 4 \\ 4 \\ 6 \end{bmatrix}$$
@@ -336,6 +394,10 @@ Burada $X^T X = \begin{bmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2 \end{bmatr
 > **📌 Çözümlü Örnek 2.8: Determinant ile Üçgen Alanı Hesabı**
 >
 > Köşeleri $P_1(1, 0)$, $P_2(2, 2)$ ve $P_3(4, 3)$ noktaları olan üçgenin alanını determinant yöntemiyle hesaplayınız.
+>
+> **Basit Çözüm:**
+> * $\det\begin{bmatrix} 1 & 0 & 1 \\ 2 & 2 & 1 \\ 4 & 3 & 1 \end{bmatrix} = (2-3)+(6-8) = -3$.
+> * $\text{Alan} = \frac{1}{2}|-3| = \frac{3}{2} = 1{,}5\text{ br}^2$.
 >
 > **Çözüm:**
 > $$A = \begin{bmatrix} 1 & 0 & 1 \\ 2 & 2 & 1 \\ 4 & 3 & 1 \end{bmatrix} \implies \det A = 1\begin{vmatrix} 2 & 1 \\ 3 & 1 \end{vmatrix} - 0\begin{vmatrix} 2 & 1 \\ 4 & 1 \end{vmatrix} + 1\begin{vmatrix} 2 & 2 \\ 4 & 3 \end{vmatrix} = (2 - 3) + (6 - 8) = -3$$
@@ -378,6 +440,12 @@ Bilgisayar grafiklerinde (özellikle GUI — *Grafiksel Kullanıcı Arayüzü* p
 
 > **📌 Çözümlü Örnek 3.1: Birim Karenin $30^\circ$ Döndürülmesi ve Ötelenmesi**
 >
+> **Basit Çözüm:**
+> * **a)** $p' = R(30^\circ)p \implies A'(0,0),\; B'(0{,}866;\, 0{,}5),\; C'(0{,}366;\, 1{,}366),\; D'(-0{,}5;\, 0{,}866)$.
+> * **b)** $p' = R_{\text{eksen}}(30^\circ)p \implies A'(0,0),\; B'(0{,}866;\, -0{,}5),\; C'(1{,}366;\, 0{,}366),\; D'(0{,}5;\, 0{,}866)$.
+> * **c)** $p' = p + (3,4)^T \implies A'(3,4),\; B'(4,4),\; C'(4,5),\; D'(3,5)$.
+>
+> **Çözüm:**
 > * **a) Orijin etrafında $30^\circ$ döndürme:** $\cos 30^\circ = 0{,}866$, $\sin 30^\circ = 0{,}5$ için
 >   $$R(30^\circ)\,[A\; B\; C\; D] = \begin{bmatrix} 0{,}866 & -0{,}5 \\ 0{,}5 & 0{,}866 \end{bmatrix}\begin{bmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \end{bmatrix} = \begin{bmatrix} 0 & 0{,}866 & 0{,}366 & -0{,}5 \\ 0 & 0{,}5 & 1{,}366 & 0{,}866 \end{bmatrix}$$
 >   Sonuç: $A'(0,0)$, $B'(0{,}866;\, 0{,}5)$, $C'(0{,}366;\, 1{,}366)$, $D'(-0{,}5;\, 0{,}866)$.
@@ -387,6 +455,12 @@ Bilgisayar grafiklerinde (özellikle GUI — *Grafiksel Kullanıcı Arayüzü* p
 > **📌 Çözümlü Örnek 3.2: Bileşik Dönüşümde Sıra Farkı ($50^\circ$ Döndürme ve $(-1, 2)$ Öteleme)**
 >
 > $ABCD$ birim karesi için $R(50^\circ) = \begin{bmatrix} 0{,}643 & -0{,}766 \\ 0{,}766 & 0{,}643 \end{bmatrix}$ ve $t = \begin{bmatrix} -1 \\ 2 \end{bmatrix}$ veriliyor.
+>
+> **Basit Çözüm:**
+> * **a) $p' = Rp + t$:** $A'(-1;\,2),\; B'(-0{,}357;\,2{,}766),\; C'(-1{,}123;\,3{,}409),\; D'(-1{,}766;\,2{,}643)$.
+> * **b) $p'' = R(p+t)$:** $A''(-2{,}175;\,0{,}520),\; B''(-1{,}532;\,1{,}286),\; C''(-2{,}298;\,1{,}929),\; D''(-2{,}941;\,1{,}163)$.
+>
+> **Çözüm:**
 > * **a) Önce $50^\circ$ döndür, sonra $(-1, 2)$ ötele ($p' = R p + t$):**
 >   $$A' = (-1;\, 2), \quad B' = (-0{,}357;\, 2{,}766), \quad C' = (-1{,}123;\, 3{,}409), \quad D' = (-1{,}766;\, 2{,}643)$$
 > * **b) Önce $(-1, 2)$ ötele, sonra $50^\circ$ döndür ($p'' = R(p + t)$):**
@@ -428,6 +502,10 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 >
 > $A = \begin{bmatrix} 3/2 & 1/2 \\ 1/2 & 3/2 \end{bmatrix}$ matrisinin özdeğerlerini ve özvektörlerini bulunuz.
 >
+> **Basit Çözüm:**
+> * $\det(A-\lambda I) = (\lambda-2)(\lambda-1) = 0 \implies \lambda_1 = 2,\; \lambda_2 = 1$.
+> * $(A-\lambda I)\mathbf{v} = \mathbf{0} \implies \mathbf{v}_1 = k\begin{bmatrix} 1 & 1 \end{bmatrix}^T,\; \mathbf{v}_2 = k\begin{bmatrix} -1 & 1 \end{bmatrix}^T$ ($k\neq 0$).
+>
 > **Çözüm:**
 > 1. **Karakteristik denklem:**
 >    $$\det(A - \lambda I) = \begin{vmatrix} \frac{3}{2}-\lambda & \frac{1}{2} \\ \frac{1}{2} & \frac{3}{2}-\lambda \end{vmatrix} = \left(\frac{3}{2}-\lambda\right)^2 - \frac{1}{4} = \lambda^2 - 3\lambda + 2 = (\lambda - 2)(\lambda - 1) = 0$$
@@ -438,6 +516,10 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 > **📌 Çözümlü Örnek 4.2: $3 \times 3$ Simetrik Matrisin Özdeğer ve Özvektörleri**
 >
 > $A = \begin{bmatrix} 2 & 3 & 3 \\ 3 & -1 & 0 \\ 3 & 0 & -1 \end{bmatrix}$ matrisinin özdeğerlerini ve özvektörlerini bulunuz.
+>
+> **Basit Çözüm:**
+> * $\det(A-\lambda I) = -(\lambda+1)(\lambda+4)(\lambda-5) = 0 \implies \lambda = -4,\; -1,\; 5$.
+> * $(A-\lambda I)\mathbf{x}=\mathbf{0} \implies \mathbf{x}_1 = [-1,\;1,\;1]^T,\; \mathbf{x}_2 = [0,\;1,\;-1]^T,\; \mathbf{x}_3 = [2,\;1,\;1]^T$.
 >
 > **Çözüm:**
 > 1. **Karakteristik denklem:**
@@ -452,6 +534,10 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 >
 > $A = \begin{bmatrix} 2 & 1 & 1 \\ 2 & 3 & 4 \\ -1 & -1 & -2 \end{bmatrix}$ matrisinin özdeğerlerini ve özvektörlerini hesaplayınız.
 >
+> **Basit Çözüm:**
+> * $\det(A-\lambda I) = -(\lambda+1)(\lambda-1)(\lambda-3) = 0 \implies \lambda = -1,\; 1,\; 3$.
+> * $(A-\lambda I)\mathbf{x}=\mathbf{0} \implies \mathbf{x}_1 = [0,\;1,\;-1]^T,\; \mathbf{x}_2 = [1,\;-1,\;0]^T,\; \mathbf{x}_3 = [2,\;3,\;-1]^T$.
+>
 > **Çözüm:**
 > 1. **Karakteristik denklem:** $\det(A - \lambda I) = -(\lambda + 1)(\lambda - 1)(\lambda - 3) = 0 \implies \lambda_1 = -1,\; \lambda_2 = 1,\; \lambda_3 = 3$.
 > 2. **Özvektörler ($A\mathbf{x} = \lambda\mathbf{x}$ doğrulamasıyla):**
@@ -462,6 +548,10 @@ Bir $\mathbf{A}$ matrisi uzaydaki çoğu vektörü çarptığında yönünü de�
 > **📌 Çözümlü Örnek 4.4: Elastik Zar (Membran) Gerilmesinde Temel Yönler Uygulaması**
 >
 > $x_1$–$x_2$ düzleminde birim çember ($x_1^2 + x_2^2 = 1$) üzerindeki bir elastik zar, $\mathbf{y} = \mathbf{A}\mathbf{x} = \begin{bmatrix} 5 & 3 \\ 3 & 5 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$ dönüşümüyle gerilerek elips şeklini almaktadır. Gerilmenin **temel yönlerini** (asal eksenlerini) bulunuz.
+>
+> **Basit Çözüm:**
+> * $(5-\lambda)^2 - 9 = 0 \implies \lambda_1 = 8,\; \lambda_2 = 2$.
+> * $\mathbf{v}_1 = [1,\;1]^T$ ($45^\circ$, 8 kat), $\mathbf{v}_2 = [-1,\;1]^T$ ($135^\circ$, 2 kat).
 >
 > **Çözüm:**
 > 1. $\det(A - \lambda I) = (5-\lambda)^2 - 9 = \lambda^2 - 10\lambda + 16 = (\lambda - 8)(\lambda - 2) = 0 \implies \lambda_1 = 8,\; \lambda_2 = 2$.
@@ -541,6 +631,11 @@ $$F(s) = \mathcal{L}\{f(t)\} = \int_{0^-}^{\infty} f(t)\,e^{-st}\,dt$$
 
 > **📌 Çözümlü Örnek 5.1: Standart Laplace Dönüşümü Örnekleri (7 Çözüm)**
 >
+> **Basit Çözüm:**
+> * 1) $\frac{1}{s} + \frac{2}{s^2} - \frac{8}{s^5}$ $\quad$ 2) $\frac{2s+11}{s^2-s-2}$ $\quad$ 3) $\frac{-4s^3+18s^2-36s+450}{s^4+34s^2+225}$
+> * 4) $\frac{2}{s(s^2+4)}$ $\quad$ 5) $\frac{s^2-18}{s(s^2-36)}$ $\quad$ 6) $\frac{3(\omega\cos\alpha+s\sin\alpha)}{s^2+\omega^2}$ $\quad$ 7) $\frac{16}{s(s^2-16)}$
+>
+> **Çözüm:**
 > 1. $\mathcal{L}\left\{1 + 2t - \dfrac{1}{3}t^4\right\} = \dfrac{1}{s} + \dfrac{2}{s^2} - \dfrac{1}{3}\cdot\dfrac{4!}{s^5} = \dfrac{1}{s} + \dfrac{2}{s^2} - \dfrac{8}{s^5}$
 > 2. $\mathcal{L}\{5e^{2t} - 3e^{-t}\} = \dfrac{5}{s-2} - \dfrac{3}{s+1} = \dfrac{5(s+1) - 3(s-2)}{(s-2)(s+1)} = \dfrac{2s + 11}{s^2 - s - 2}$
 > 3. $\mathcal{L}\{6\sin 3t - 4\cos 5t\} = \dfrac{18}{s^2+9} - \dfrac{4s}{s^2+25} = \dfrac{-4s^3 + 18s^2 - 36s + 450}{s^4 + 34s^2 + 225}$
@@ -562,6 +657,12 @@ $$\mathcal{L}\{e^{at} f(t)\} = F(s - a) \qquad (a \in \mathbb{R})$$
 
 > **📌 Çözümlü Örnek 5.2: Birinci Kayma Teoremi Uygulamaları**
 >
+> **Basit Çözüm:**
+> * Her terimde $s \to s-a$ kaydırması uygulanır:
+> * 1) $\frac{48}{(s-3)^5}$ $\quad$ 2) $\frac{4(s-3)}{(s-3)^2+25}$ $\quad$ 3) $\frac{8s-44}{s^2-6s+13}$ $\quad$ 4) $\frac{48}{(2s+1)(4s^2+4s+17)}$
+> * 5) $\frac{5(s+2)}{s^2+4s+13}$ $\quad$ 6) $\frac{3(s-2)}{s^2-4s-12}$ $\quad$ 7) $\frac{-6(s+1)}{s(s+4)}$
+>
+> **Çözüm:**
 > 1. $\mathcal{L}\{2t^4 e^{3t}\} = 2\cdot\dfrac{4!}{(s-3)^5} = \dfrac{48}{(s-3)^5}$
 > 2. $\mathcal{L}\{4e^{3t}\cos 5t\} = \dfrac{4(s-3)}{(s-3)^2 + 25}$
 > 3. $\mathcal{L}\{2e^{3t}(4\cos 2t - 5\sin 2t)\} = \dfrac{8(s-3) - 20}{(s-3)^2 + 4} = \dfrac{8s - 44}{s^2 - 6s + 13}$
@@ -584,6 +685,12 @@ $$\mathcal{L}\{e^{at} f(t)\} = F(s - a) \qquad (a \in \mathbb{R})$$
 
 > **📌 Çözümlü Örnek 5.3: Başlangıç ve Son Değer Teoremleri**
 >
+> **Basit Çözüm:**
+> * 1) $\lim_{s\to\infty} s\!\left(\frac{5}{s}+\frac{2s}{s^2+9}\right) = 5+2 = 7\text{ V}$.
+> * 2) $\lim_{s\to 0} s\cdot\frac{3}{s+4} = 0$.
+> * 3) $\lim_{s\to 0} \left[2+\frac{12s}{(s+2)^2+16}\right] = 2\text{ cm}$.
+>
+> **Çözüm:**
 > 1. **Gerilim Fonksiyonu İlk Değeri:** $f(t) = 5 + 2\cos 3t$ için $F(s) = \frac{5}{s} + \frac{2s}{s^2+9}$.
 >    $$\lim_{s\to\infty}\left[s\left(\frac{5}{s} + \frac{2s}{s^2+9}\right)\right] = \lim_{s\to\infty}\left[5 + \frac{2}{1 + 9/s^2}\right] = 5 + 2 = 7\text{ V} \quad (\text{doğrudan: } f(0) = 5 + 2\cos 0 = 7\text{ V})$$
 > 2. **Üstel Sönüm:** $f(t) = 3e^{-4t} \implies \lim_{s\to 0}\left[s\cdot\frac{3}{s+4}\right] = 0$.
@@ -607,6 +714,11 @@ $f(t) = \mathcal{L}^{-1}\{F(s)\}$ ters dönüşümü, verilen $F(s)$ kesri Tablo
 
 > **📌 Çözümlü Örnek 6.1: Doğrudan ve Tam Kareye Tamamlama ile Ters Laplace (8 Örnek)**
 >
+> **Basit Çözüm:**
+> * 1) $\frac{1}{3}\sin 3t$ $\quad$ 2) $\frac{5}{3}e^{t/3}$ $\quad$ 3) $\frac{1}{2}t^3$ $\quad$ 4) $\frac{3}{\sqrt{7}}\sinh(\sqrt{7}\,t)$
+> * 5) $2e^{-t}\cos 3t$ $\quad$ 6) $\frac{5}{2}e^{-t}\sinh 2t$ $\quad$ 7) $e^{2t}(4\cosh 3t + \frac{5}{3}\sinh 3t)$ $\quad$ 8) $e^{4t}(3\cos 3t + \frac{14}{3}\sin 3t)$
+>
+> **Çözüm:**
 > 1. $\mathcal{L}^{-1}\left\{\dfrac{1}{s^2+9}\right\} = \dfrac{1}{3}\mathcal{L}^{-1}\left\{\dfrac{3}{s^2+3^2}\right\} = \dfrac{1}{3}\sin 3t$
 > 2. $\mathcal{L}^{-1}\left\{\dfrac{5}{3s-1}\right\} = \dfrac{5}{3}\mathcal{L}^{-1}\left\{\dfrac{1}{s - 1/3}\right\} = \dfrac{5}{3}e^{t/3}$
 > 3. $\mathcal{L}^{-1}\left\{\dfrac{3}{s^4}\right\} = \dfrac{1}{2}\mathcal{L}^{-1}\left\{\dfrac{3!}{s^4}\right\} = \dfrac{1}{2}t^3$
@@ -630,6 +742,13 @@ $F(s) = \frac{\phi(s)}{\theta(s)}$ kesinlikle uygun bir rasyonel kesir ($\deg\ph
 
 > **📌 Çözümlü Örnek 6.2: Basit, Katlı ve Kompleks Köklerde Parçalı Kesirler**
 >
+> **Basit Çözüm:**
+> * **a)** $A=1, B=3 \implies e^{2t} + 3e^{-t}$.
+> * **b)** $A=2, B=1, C=-4, D=3 \implies 2e^{3t} + e^{-t} - 4te^{-t} + \frac{3}{2}t^2 e^{-t}$.
+> * **c)** $A=1, B=-1, C=3 \implies 1 - e^{-2t}\cos 3t + \frac{5}{3}e^{-2t}\sin 3t$.
+> * **d)** $e^{-3t}(3-2t-3t^2)$ ve $2+t-4\cos(\sqrt{3}\,t)+\sqrt{3}\sin(\sqrt{3}\,t)$.
+>
+> **Çözüm:**
 > * **a) Basit Kökler:** $F(s) = \dfrac{4s-5}{s^2-s-2} = \dfrac{A}{s-2} + \dfrac{B}{s+1} \implies 4s-5 = A(s+1) + B(s-2)$.
 >   $s=2 \implies 3 = 3A \implies A=1$; $\quad s=-1 \implies -9 = -3B \implies B=3$.
 >   $$\mathcal{L}^{-1}\{F(s)\} = e^{2t} + 3e^{-t}$$
@@ -657,6 +776,12 @@ Mühendislik problemlerinde sistemin giriş-çıkış ilişkisi $H(s) = \frac{\p
 
 > **📌 Çözümlü Örnek 6.3: Kutupların ve Sıfırların Belirlenmesi**
 >
+> **Basit Çözüm:**
+> * Pay $=0 \to$ sıfırlar; payda $=0 \to$ kutuplar:
+> * **1)** Sıfır: $4$; Kutuplar: $-1,\; 2$. $\quad$ **2)** Sıfır: $-3$; Kutuplar: $-1$ (çift), $-5/2$.
+> * **3)** Sıfır: $-10$; Kutuplar: $0,\; -25,\; -5\pm j10$. $\quad$ **4)** Sıfırlar: $-3,\; 2$; Kutuplar: $-4,\; -1\pm j$.
+>
+> **Çözüm:**
 > * **1)** $\dfrac{s-4}{(s+1)(s-2)} \implies$ Basit kutuplar: $s = -1,\; 2$; Sıfır: $s = 4$.
 > * **2)** $\dfrac{s+3}{(s+1)^2(2s+5)} \implies$ Çift katlı kutup: $s = -1$; Basit kutup: $s = -\dfrac{5}{2}$; Sıfır: $s = -3$.
 > * **3)** $R(s) = \dfrac{400(s+10)}{s(s+25)(s^2+10s+125)}$ için:
@@ -680,6 +805,12 @@ flowchart LR
 
 > **📌 Çözümlü Örnek 6.4: İkinci Derece Adi Diferansiyel Denklemler (3 Örnek)**
 >
+> **Basit Çözüm:**
+> * **A)** $Y(s) = \frac{12}{2s-1}-\frac{2}{s+3} \implies y(t) = 6e^{t/2} - 2e^{-3t}$.
+> * **B)** $Y(s) = \frac{3(s+3)+16}{(s+3)^2+4} \implies y(t) = e^{-3t}(3\cos 2t + 8\sin 2t)$.
+> * **C)** $Y(s) = -\frac{1}{s}-\frac{3}{s^2}+\frac{1}{s-3} \implies y(t) = e^{3t} - 3t - 1$.
+>
+> **Çözüm:**
 > * **Örnek A (Gerçel Kökler):** $2y'' + 5y' - 3y = 0$, $\;y(0) = 4,\; y'(0) = 9$.
 >   Laplace dönüşümü alınırsa:
 >   $$2\big[s^2 Y(s) - 4s - 9\big] + 5\big[s Y(s) - 4\big] - 3Y(s) = 0 \implies (2s^2 + 5s - 3)Y(s) = 8s + 38$$
@@ -698,6 +829,12 @@ Kuplajlı endüktörler ($L_1 i_1' + M i_2' + R_1 i_1 = E$, $\;L_2 i_2' + M i_1'
 
 > **📌 Çözümlü Örnek 6.5: Eşzamanlı Diferansiyel Denklem Sistemleri (3 Örnek)**
 >
+> **Basit Çözüm:**
+> * **Sistem 1:** $x(t) = 1 - 2e^t + \cos t - 2\sin t$, $\;y(t) = 2e^t - 2\cos t - \sin t$.
+> * **Sistem 2:** $x(t) = 2 + \frac{1}{2}t^2$, $\;y(t) = -1 - \frac{1}{2}t^2$.
+> * **Sistem 3:** $X(s)=\frac{3}{s}+\frac{5}{s+2},\; Y(s)=\frac{1}{s}+\frac{2}{s+2} \implies x(t) = 3 + 5e^{-2t}$, $\;y(t) = 1 + 2e^{-2t}$.
+>
+> **Çözüm:**
 > * **Sistem 1:** $\dfrac{dy}{dt} + x = 1$, $\;\dfrac{dx}{dt} - y + 4e^t = 0$, $\;x(0) = 0,\; y(0) = 0$.
 >   1. Laplace dönüşümü: $s Y(s) + X(s) = \dfrac{1}{s}$ ve $s X(s) - Y(s) = -\dfrac{4}{s-1}$.
 >   2. Yok etme ile ara çözümler:
@@ -768,6 +905,11 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 >
 > $f(x) = \begin{cases} -k, & -\pi < x < 0 \\ +k, & 0 < x < \pi \end{cases}$ ($2\pi$ periyotlu) fonksiyonunu Fourier serisine açınız ($k = 1$ ve $k = \pi$ durumlarını inceleyiniz).
 >
+> **Basit Çözüm:**
+> * Tek simetri: $a_0 = a_n = 0$; $b_n = \frac{2k}{n\pi}[1-(-1)^n]$ (tek $n$ için $\frac{4k}{n\pi}$).
+> * $f(x) = \frac{4k}{\pi}\!\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right)$.
+> * $k=\pi,\; x=\frac{\pi}{2}$ için $S_3(\frac{\pi}{2}) = 4 - \frac{4}{3} + \frac{4}{5} = \frac{52}{15} \approx 3{,}4667$.
+>
 > **Çözüm:**
 > 1. Tek fonksiyon simetrisinden $a_0 = 0$ ve $a_n = 0$'dır.
 > 2. $b_n = \frac{2}{\pi}\int_0^\pi k\sin(nx)\,dx = \frac{2k}{n\pi}[1 - (-1)^n]$. Çift $n$ için $b_n = 0$, tek $n$ için $b_n = \frac{4k}{n\pi}$:
@@ -782,6 +924,11 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 >
 > $2\pi$ periyotlu $f(x) = \begin{cases} x, & 0 < x < \pi \\ 0, & \pi < x < 2\pi \end{cases}$ fonksiyonu için:
 > (a) Fourier serisini bulunuz, (b) $x = \pi$ noktasındaki seri toplamını belirleyiniz, (c) 3. harmoniğin genlik ve faz açısını bulunuz, (d) $x = 0$ yazarak $\frac{\pi^2}{8}$ toplamını elde ediniz.
+>
+> **Basit Çözüm:**
+> * **a)** $a_0=\frac{\pi}{4}$, $a_{\text{tek}}=-\frac{2}{\pi n^2}$, $b_n=\frac{(-1)^{n+1}}{n}$:
+>   $f(x)=\frac{\pi}{4}-\frac{2}{\pi}\!\left(\cos x+\frac{\cos 3x}{9}+\cdots\right)+\left(\sin x-\frac{\sin 2x}{2}+\frac{\sin 3x}{3}-\cdots\right)$.
+> * **b)** $S(\pi)=\frac{\pi+0}{2}=\frac{\pi}{2}$. **c)** $C_3=0{,}341,\; \alpha_3=-0{,}209\text{ rad}$. **d)** $x=0 \implies \frac{\pi^2}{8} = 1+\frac{1}{3^2}+\frac{1}{5^2}+\cdots$.
 >
 > **Çözüm ($[0, 2\pi]$ aralığı seçilerek):**
 > * **a)**
@@ -808,6 +955,10 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 >
 > $0 < \theta < 2\pi$ aralığında $i(\theta) = 5\sin(\theta/2)$ olan $2\pi$ periyotlu doğrultulmuş akımın Fourier serisini bulunuz.
 >
+> **Basit Çözüm:**
+> * $a_0 = \frac{10}{\pi}$, $b_n = 0$, $a_n = \frac{-20}{\pi(4n^2-1)}$.
+> * $i(\theta) = \frac{20}{\pi}\!\left(\frac{1}{2} - \frac{1}{3}\cos\theta - \frac{1}{15}\cos 2\theta - \frac{1}{35}\cos 3\theta - \cdots\right)$.
+>
 > **Çözüm:**
 > 1. $a_0 = \frac{1}{2\pi}\int_0^{2\pi} 5\sin(\theta/2)\,d\theta = \frac{5}{2\pi}\left[-2\cos(\theta/2)\right]_0^{2\pi} = \frac{10}{\pi}$.
 > 2. $\sin A \cos B = \frac{1}{2}[\sin(A+B)+\sin(A-B)]$ özdeşliğiyle:
@@ -818,6 +969,11 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 > **📌 Çözümlü Örnek 7.4: Periyodik Olmayan $f(x) = 2x$ Fonksiyonunun $(-\pi, \pi)$ Açılımı**
 >
+> **Basit Çözüm:**
+> * Tek simetri: $a_0 = a_n = 0$, $b_n = -\frac{4}{n}(-1)^n$.
+> * $f(x) = 4\!\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \frac{\sin 4x}{4} + \cdots\right)$.
+>
+> **Çözüm:**
 > Tek fonksiyon olduğundan $a_0 = a_n = 0$'dır. Kısmi integrasyonla:
 > $$b_n = \frac{2}{\pi}\int_0^\pi 2x\sin(nx)\,dx = -\frac{4}{n}\cos(n\pi) \implies f(x) = 4\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \frac{\sin 4x}{4} + \cdots\right) \quad (-\pi < x < \pi)$$
 
@@ -834,6 +990,13 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 > **📌 Çözümlü Örnek 7.5 (LMS): Çift/Tek Simetri ve Yarım Aralık Açılımları (4 Örnek)**
 >
+> **Basit Çözüm:**
+> * **a)** $f(x) = \frac{8}{\pi}\!\left(\cos x - \frac{\cos 3x}{3} + \frac{\cos 5x}{5} - \cdots\right)$
+> * **b)** $|x| = \frac{\pi}{2} - \frac{4}{\pi}\!\left(\cos x + \frac{\cos 3x}{9} + \frac{\cos 5x}{25} + \cdots\right)$
+> * **c)** $f(x) = \frac{32}{\pi^3}\sum_{k=1}^{\infty}\frac{1}{(2k-1)^3}\sin\!\left(\frac{(2k-1)\pi x}{2}\right)$
+> * **d)** $e^x = \frac{e^\pi-1}{\pi} + \frac{2}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n e^\pi - 1}{n^2+1}\cos(nx)$
+>
+> **Çözüm:**
 > * **a) Çift Kare Dalga:** $f(x) = 2$ ($|x| < \pi/2$), $f(x) = -2$ ($\pi/2 < |x| < \pi$). Çift olduğundan $b_n = 0$; $a_0 = 0$, $a_n = \frac{8}{\pi n}\sin\left(\frac{n\pi}{2}\right)$:
 >   $$f(x) = \frac{8}{\pi}\left(\cos x - \frac{\cos 3x}{3} + \frac{\cos 5x}{5} - \frac{\cos 7x}{7} + \cdots\right)$$
 > * **b) Üçgen Dalga $f(x) = |x|$ ($-\pi < x < \pi$):** Çift fonksiyon ($b_n = 0$, $L = \pi$). Ortalama değer $\frac{\pi}{2}$ ve $a_n = \frac{2}{\pi n^2}[(-1)^n - 1]$:
@@ -854,6 +1017,11 @@ $$a_0 = \frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)\,dx \quad (\text{DC bileşen / orta
 
 > **📌 Çözümlü Örnek 7.6 (LMS): Keyfi Periyotlu Gerilim ve Testere Dişi Sinyalleri**
 >
+> **Basit Çözüm:**
+> * **a) $L=8\text{ ms}$:** $V(t) = 5 + \frac{20}{\pi}\!\left[\sin\!\left(\frac{\pi t}{4}\right) + \frac{1}{3}\sin\!\left(\frac{3\pi t}{4}\right) + \frac{1}{5}\sin\!\left(\frac{5\pi t}{4}\right) + \cdots\right]$.
+> * **b) $L=3$:** $f(t) = \frac{3}{2} - \frac{3}{\pi}\!\left[\sin\!\left(\frac{2\pi t}{3}\right) + \frac{1}{2}\sin\!\left(\frac{4\pi t}{3}\right) + \frac{1}{3}\sin\!\left(\frac{6\pi t}{3}\right) + \cdots\right]$.
+>
+> **Çözüm:**
 > * **a) $L = 8\text{ ms}$ Periyotlu Kare Dalga Gerilimi:** $V(t) = 0$ ($-4 < t < 0$), $V(t) = 10\text{ V}$ ($0 < t < 4\text{ ms}$).
 >   $a_0 = \frac{1}{8}\int_0^4 10\,dt = 5\text{ V}$, $a_n = 0$, $b_n = \frac{1}{4}\int_0^4 10\sin\left(\frac{n\pi t}{4}\right)dt = \frac{10}{n\pi}[1 - (-1)^n]$:
 >   $$V(t) = 5 + \frac{20}{\pi}\left[\sin\left(\frac{\pi t}{4}\right) + \frac{1}{3}\sin\left(\frac{3\pi t}{4}\right) + \frac{1}{5}\sin\left(\frac{5\pi t}{4}\right) + \cdots\right] \quad (t\text{ ms cinsinden})$$
@@ -880,6 +1048,10 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 >
 > Genliği $V_0 = 10\text{ V}$ olan simetrik kare dalga ($+10\text{ V}$ ve $-10\text{ V}$) $1\,\Omega$ yüke uygulanıyor. İlk üç tek harmoniğin ($n=1, 3, 5$) taşıdığı gücün toplam güce oranını (%) bulunuz.
 >
+> **Basit Çözüm:**
+> * $P_{\text{toplam}} = 10^2 = 100\text{ W}$, $P_n = \frac{1}{2}\!\left(\frac{40}{n\pi}\right)^2$.
+> * $P_1 + P_3 + P_5 = 81{,}06 + 9{,}01 + 3{,}24 = 93{,}31\text{ W} \implies \mathbf{\%93{,}31}$.
+>
 > **Çözüm:**
 > * **Zaman Domeninde Toplam Güç:** $P_{\text{toplam}} = \frac{1}{T}\left(\int_0^{T/2} 100\,dt + \int_{T/2}^T 100\,dt\right) = 100\text{ W}$.
 > * **Frekans Domeninde Harmonik Güçler:** $b_n = \frac{4V_0}{n\pi} = \frac{40}{n\pi}$ ($n = 1, 3, 5, \dots$) ve $P_n = \frac{1}{2}b_n^2$:
@@ -891,6 +1063,10 @@ $$P_{\text{ort}} = \frac{1}{T}\int_{t_0}^{t_0+T} |x(t)|^2\,dt = \underbrace{\lef
 > **📌 Çözümlü Örnek 7.8 (LMS): Testere Dişi Sinyalinde Parseval ile $\sum_{n=1}^{\infty} \frac{1}{n^2}$ İspatı**
 >
 > $2\pi$ periyotlu ve $(-\pi, \pi)$ aralığında $i(t) = t\text{ A}$ testere dişi akım sinyali veriliyor.
+>
+> **Basit Çözüm:**
+> * $c_0 = 0$, $|c_n|^2 = \frac{1}{n^2}$; $P_{\text{ort}} = \frac{1}{2\pi}\int_{-\pi}^\pi t^2\,dt = \frac{\pi^2}{3}$.
+> * $2\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{3} \implies \sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$.
 >
 > **Çözüm:**
 > * **a) Kompleks Katsayılar ($\omega_0 = 1$):** $c_0 = \frac{1}{2\pi}\int_{-\pi}^\pi t\,dt = 0$; $\;n \neq 0$ için:
@@ -920,11 +1096,18 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 >
 > $t \in \left[-\frac{1}{2}, \frac{1}{2}\right]$ aralığında $x(t) = 1$, dışında $0$ olan birim dikdörtgen darbe işaretinin Fourier dönüşümünü bulunuz.
 >
+> **Basit Çözüm:**
+> * $\int_{-1/2}^{1/2} e^{-j2\pi ft}\,dt = \dfrac{e^{j\pi f}-e^{-j\pi f}}{j2\pi f} = \dfrac{\sin(\pi f)}{\pi f} = \operatorname{sinc}(f)$.
+>
 > **Çözüm:**
 > $$\mathcal{F}\{x(t)\} = \int_{-1/2}^{1/2} 1 \cdot e^{-j2\pi f t}\,dt = \left[\frac{e^{-j2\pi f t}}{-j2\pi f}\right]_{-1/2}^{1/2} = \frac{e^{-j\pi f} - e^{j\pi f}}{-j2\pi f} = \frac{e^{j\pi f} - e^{-j\pi f}}{j2\pi f} = \frac{\sin(\pi f)}{\pi f} = \operatorname{sinc}(f)$$
 
 > **📌 Çözümlü Örnek 8.2 (LMS): Birim Dürtü Fonksiyonu $\delta(t) \Longleftrightarrow 1$**
 >
+> **Basit Çözüm:**
+> * Eleme özelliği ($t=0$): $\mathcal{F}\{\delta(t)\} = \int_{-\infty}^{\infty} \delta(t)e^{-j2\pi ft}\,dt = e^0 = 1$.
+>
+> **Çözüm:**
 > $\delta(t)$ dürtü (impuls) fonksiyonunun eleme (sifting) özelliği kullanılırsa:
 > $$\mathcal{F}\{\delta(t)\} = \int_{-\infty}^{\infty} \delta(t)\,e^{-j2\pi f t}\,dt = e^{0} = 1$$
 > Benzer şekilde $\int_{-\infty}^{\infty} \delta(f)\,e^{j2\pi f t}\,df = 1$ sağlanır. **Fiziksel Yorum:** Bir dürtü sinyalinin tayfında **birim genlik** ve **sıfır faz** ile **tüm frekanslar** eşit ağırlıkta mevcuttur.
@@ -932,6 +1115,10 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 > **📌 Çözümlü Örnek 8.3 (LMS): Signum (İşaret) Fonksiyonu $\operatorname{sgn}(t) \Longleftrightarrow \frac{1}{j\pi f}$**
 >
 > $t > 0$ için $+1$, $t < 0$ için $-1$ olan $\operatorname{sgn}(t)$ işaretinin Fourier dönüşümünü limit yaklaşımıyla bulunuz.
+>
+> **Basit Çözüm:**
+> * $X_n(f) = \dfrac{-j4\pi f}{1/n^2 + 4\pi^2 f^2} \xrightarrow{n\to\infty} \dfrac{-j}{\pi f} = \dfrac{1}{j\pi f}$.
+> * Genlik: $\frac{1}{\pi |f|}$; faz: $f<0$ için $+\frac{\pi}{2}$, $f>0$ için $-\frac{\pi}{2}$.
 >
 > **Çözüm:** Mutlak integrallenebilir yaklaşım dizisi $x_n(t) = \begin{cases} e^{-t/n}, & t > 0 \\ -e^{t/n}, & t < 0 \\ 0, & t = 0 \end{cases}$ tanımlanır:
 > $$X_n(f) = -\int_{-\infty}^{0} e^{t\left(\frac{1}{n} - j2\pi f\right)}\,dt + \int_{0}^{\infty} e^{-t\left(\frac{1}{n} + j2\pi f\right)}\,dt = \frac{-1}{\frac{1}{n} - j2\pi f} + \frac{1}{\frac{1}{n} + j2\pi f} = \frac{-j4\pi f}{\frac{1}{n^2} + 4\pi^2 f^2}$$
@@ -971,6 +1158,11 @@ Fourier serileri sonlu bir $T_0$ periyoduyla tekrarlayan periyodik sinyaller iç
 
 > **📌 Çözümlü Örnek 8.4: FD Özellikleri ile 8 Örnek Uygulaması**
 >
+> **Basit Çözüm:**
+> * 1) $\frac{1}{2}\delta(f) + \frac{1}{j2\pi f}$ $\quad$ 2) $\Pi(f)$ $\quad$ 3) $e^{-j3\pi f}\operatorname{sinc}(f)$ $\quad$ 4) $12e^{-j4\pi f}\operatorname{sinc}(4f)$
+> * 5) $\delta(f-f_0)$ $\quad$ 6) $\frac{1}{2}[\delta(f-f_0)+\delta(f+f_0)]$ $\quad$ 7) $\frac{1}{2}[X(f-f_0)+X(f+f_0)]$ $\quad$ 8) $\frac{1}{2}[\operatorname{sinc}(f-\frac{1}{2})+\operatorname{sinc}(f+\frac{1}{2})]$
+>
+> **Çözüm:**
 > 1. **Birim Basamak ($u(t)$):** $u(t) = \frac{1}{2} + \frac{1}{2}\operatorname{sgn}(t)$ olduğundan doğrusallıkla:
 >    $$\mathcal{F}\{u(t)\} = \frac{1}{2}\delta(f) + \frac{1}{j2\pi f}$$
 > 2. **Çifteşlik ile $\operatorname{sinc}(t)$:** $\Pi(t) \leftrightarrow \operatorname{sinc}(f)$ bilindiğinden çifteşlikle $\mathcal{F}\{\operatorname{sinc}(t)\} = \Pi(-f) = \Pi(f)$ (çift simetri).
@@ -1012,6 +1204,11 @@ $$\textbf{Ters AFD (IDFT): } x[n] = \frac{1}{N}\sum_{k=0}^{N-1} X[k]\,e^{+j\frac
 >
 > $x[n] = [2,\; 3,\; 1]$ ($N = 3$) dizisinin AFD'sini ($X[k]$) hesaplayarak genlik ($|X[k]|$) ve faz ($\angle X[k]$) spektrumlarını belirleyiniz.
 >
+> **Basit Çözüm:**
+> * $X[0] = 2+3+1 = 6\angle 0$.
+> * $X[1] = 2 + 3e^{-j2\pi/3} + e^{-j4\pi/3} = -j1{,}732 = 1{,}732e^{-j\pi/2}$.
+> * $X[2] = X^*[1] = +j1{,}732 = 1{,}732e^{+j\pi/2}$.
+>
 > **Çözüm ($\frac{2\pi}{N} = \frac{2\pi}{3}$):**
 > * **$k = 0$ ($\Omega = 0$):** $X[0] = 2 + 3 + 1 = 6 \implies |X[0]| = 6,\; \angle X[0] = 0$.
 > * **$k = 1$ ($\Omega = \frac{2\pi}{3}$):**
@@ -1040,6 +1237,11 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 >
 > $x_1[n] = [1,\; 0,\; 2,\; 1]$ ve $x_2[n] = [1,\; 2,\; 3,\; 4]$ ($N = 4$) için $x_3[n] = x_1[n] \circledast_4 x_2[n]$ dizisini ve AFD'si $X_3[k]$'yı iki ayrı yöntemle bulunuz.
 >
+> **Basit Çözüm:**
+> * Çemberlerle: $x_3[n] = [9,\; 13,\; 9,\; 9]$.
+> * AFD ($W_4^1=-j$): $X_3[k] = [40,\; -j4,\; -4,\; j4] = X_1[k]\cdot X_2[k]$.
+>
+> **Çözüm:**
 > **Yöntem 1 — Eş Merkezli Çemberlerle Zaman Domeni:**
 > İç çember sabit (saat 3, 6, 9, 12): $(1,\; 0,\; 2,\; 1)$. Dış çember $n=0$'da CCW (saat 3, 6, 9, 12): $(1,\; 4,\; 3,\; 2)$.
 > * $n = 0$: $x_3[0] = (1\cdot 1) + (0\cdot 4) + (2\cdot 3) + (1\cdot 2) = 9$
@@ -1064,6 +1266,10 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 >
 > $x_1[n] = [1,\; 0,\; 2,\; -1]$ ($N_1=4$) ve $x_2[n] = [0,\; 2,\; 3]$ ($N_2=3$) için $x_3$'ün AFD'sini bulunuz.
 >
+> **Basit Çözüm:**
+> * Sıfır ekleme: $x_2 = [0, 2, 3, 0] \implies$ çemberlerle $x_3[n] = [4,\; -1,\; 3,\; 4]$.
+> * AFD: $X_3[k] = [10,\; 1+j5,\; 4,\; 1-j5]$.
+>
 > **Çözüm:**
 > 1. Uzunluk eşitleme (zero-padding): $x_2[n] = [0,\; 2,\; 3,\; 0]$ ($N = 4$).
 > 2. Eş merkezli çemberler ($x_1$: $(1, 0, 2, -1)$; $x_2$ başlangıçta $(0, 0, 3, 2)$):
@@ -1084,6 +1290,11 @@ Farklı uzunluktaki iki ayrık dizi ($N_1$ ve $N_2$) dairesel konvolüsyona soku
 
 > **📌 Çözümlü Örnek 9.4: Ek Dairesel Konvolüsyon Örneği ($[1,2,3,4] \circledast [1,1]$)**
 >
+> **Basit Çözüm:**
+> * $x_2 = [1, 1, 0, 0] \implies x_3[n] = [5,\; 3,\; 5,\; 7]$.
+> * $X_3[k] = X_1[k]\cdot X_2[k] = [20,\; j4,\; 0,\; -j4]$.
+>
+> **Çözüm:**
 > $x_1[n] = [1,\; 2,\; 3,\; 4]$ ve $x_2[n] = [1,\; 1] \xrightarrow{\text{zero-pad}} [1,\; 1,\; 0,\; 0]$ ($N=4$) için:
 > * Çemberlerle: $x_3[0] = 5$, $x_3[1] = 3$, $x_3[2] = 5$, $x_3[3] = 7 \implies x_3[n] = [5,\; 3,\; 5,\; 7]$.
 > * Doğrulama: $X_1[k] = [10,\; -2+j2,\; -2,\; -2-j2]$ ve $X_2[k] = [2,\; 1-j,\; 0,\; 1+j] \implies X_3[k] = [20,\; j4,\; 0,\; -j4]$.
@@ -1121,6 +1332,11 @@ $$X[k] = X_1[k] + W_N^k\,X_2[k], \qquad X\!\left[k + \frac{N}{2}\right] = X_1[k]
 > **📌 Çözümlü Örnek 9.5: 8-Noktalı Radix-2 DIT-HFD Uygulaması**
 >
 > $x[n] = [1,\; 3,\; 0,\; 2,\; 4,\; 1,\; 0,\; 2]$ ($N = 8$) dizisinin HFD'sini zamanda örnek seyreltme (DIT) yöntemiyle hesaplayınız.
+>
+> **Basit Çözüm:**
+> * $N=2$: $X_{tt}=[5,-3],\; X_{t\text{ç}}=[0,0],\; X_{\text{ç}t}=[4,2],\; X_{\text{ç}\text{ç}}=[4,0]$.
+> * $N=4$: $X_t=[5,-3,5,-3],\; X_{\text{ç}}=[8,2,0,2]$.
+> * $N=8$ kelebekleri: $X[k] = [13,\; -1{,}586-j1{,}414,\; 5,\; -4{,}414-j1{,}414,\; -3,\; -4{,}414+j1{,}414,\; 5,\; -1{,}586+j1{,}414]$.
 >
 > **Çözüm:**
 > 1. **Bit-Terslenmiş $2$-Noktalı Alt Diziler ve $N=2$ AFD ($[a+b,\; a-b]$):**
@@ -1235,6 +1451,14 @@ Elektrik Mühendisliği Matematiği sınavları genellikle **4 veya 5 klasik yaz
 * **b)** $R = 200\,\Omega$, $L = 5\text{ mH}$ ve $C = 8\,\mu\text{F}$ elemanlarının paralel bağlandığı bir AC devreye $f = 1\text{ kHz}$ frekansında $I = 10\angle 0^\circ\text{ A}$ akım kaynağı uygulanmaktadır. Devrenin toplam admitansını ($Y$) ve paralel uçlardaki gerilimin ($V$) genlik ile faz açısını hesaplayınız.
 * **c)** $f = 50\text{ Hz}$'de ölçülen bir yük empedansı $Z = 10\angle -36{,}87^\circ\,\Omega$ ise, bu yükün eşdeğer seri $R$ direncini ve $L$ veya $C$ reaktif eleman değerini bulunuz.
 
+##### Basit Çözüm
+
+* **a)** $z_1 = 5\angle 126{,}87^\circ$ (2. bölge) $\implies z_1^4 = 625\angle 507{,}48^\circ = \mathbf{625\angle 147{,}48^\circ = -527 + j336}$.
+  $z_2 = 5e^{j4{,}0689}$ (3. bölge, radyan) $\implies w = \ln 5 + j4{,}0689 = 1{,}6094 + j4{,}0689 = \mathbf{4{,}3756\angle 68{,}42^\circ}$.
+* **b)** $\omega = 2000\pi \implies Y = 0{,}005 + j(0{,}050265 - 0{,}031831) = \mathbf{0{,}0191\angle 74{,}82^\circ\text{ S}}$.
+  $V = \dfrac{10\angle 0^\circ}{0{,}0191005\angle 74{,}82^\circ} \approx \mathbf{523{,}55\angle -74{,}82^\circ\text{ V}}$.
+* **c)** $Z = 10\angle -36{,}87^\circ = 8 - j6\,\Omega \implies R = \mathbf{8\,\Omega},\; C = \dfrac{1}{100\pi\cdot 6} \approx \mathbf{530{,}52\,\mu\text{F}}$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Karmaşık sayılarda açı hesaplarken daima reel ve imajiner eksenlerin işaretlerine bakılarak doğru çeyrek (bölge) seçilir. $\ln(r e^{j\theta}) = \ln r + j\theta$ kuralında ise $\theta$'nın **kesinlikle radyan** cinsinden yazılması zorunludur. Paralel AC devrede $Y_L = \frac{1}{j\omega L} = -j\frac{1}{\omega L}$ ve $Y_C = +j\omega C$ işaretlerine dikkat edilir.
@@ -1288,6 +1512,12 @@ matrisi veriliyor.
 * **a)** $\det(A)$ değerini hesaplayarak **kutupsal formda** ifade ediniz.
 * **b)** Minör, kofaktör ve ek (adjugate) matris adımlarını açıkça göstererek $A^{-1}$ ters matrisini bulunuz.
 
+##### Basit Çözüm
+
+* **a)** 1. sütun açılımı: $\det(A) = j(8) - (1-j)(3-j) = \mathbf{-2 + j12 = 12{,}1655\angle 99{,}46^\circ}$ (2. bölge).
+* **b)** $\operatorname{adj}(A) = C^T = \begin{bmatrix} 8 & -3+j & -5+j \\ -3+j3 & j3 & 3-j2 \\ 2+j2 & 2 & -2+j2 \end{bmatrix}$, $\;\dfrac{1}{\det A} = \dfrac{-2-j12}{148}$.
+  $$A^{-1} = \frac{-2-j12}{148}\operatorname{adj}(A) \approx \begin{bmatrix} -0{,}1081 - j0{,}6486 & 0{,}1216 + j0{,}2297 & 0{,}1486 + j0{,}3919 \\ 0{,}2838 + j0{,}2027 & 0{,}2432 - j0{,}0405 & -0{,}2027 - j0{,}2162 \\ 0{,}1351 - j0{,}1892 & -0{,}0270 - j0{,}1622 & 0{,}1892 + j0{,}1351 \end{bmatrix}$$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** $(3,1)$ elemanı $0$ olduğu için determinantı **1. sütuna** (veya 3. satıra) göre açmak işlem hatası riskini azaltır. Her kofaktör hesabında satır-sütun kapama sonrası $2\times 2$ determinant alınır ve satranç tahtası işaretleri $\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}$ uygulandıktan sonra **mutlaka transpozu** alınıp $\det(A)$'ya bölünür.
@@ -1322,6 +1552,12 @@ matrisi veriliyor.
 * **a)** $\begin{cases} x + 2y - z = 3 \\ 2x + 3y + z = 10 \\ x + y + 3z = 8 \end{cases}$ lineer sisteminin katsayılar matrisini ($A$) oluşturup $A^{-1}$ matrisini hesaplayarak $V = A^{-1} b$ yöntemiyle $(x, y, z)$ çözümünü bulunuz.
 * **b)** Köşeleri $P_1(1, 1)$, $P_2(5, 2)$ ve $P_3(3, 6)$ noktalarında bulunan üçgenin alanını determinant yöntemiyle hesaplayınız.
 
+##### Basit Çözüm
+
+* **a)** $\det A = -1 \implies A^{-1} = \begin{bmatrix} -8 & 7 & -5 \\ 5 & -4 & 3 \\ 1 & -1 & 1 \end{bmatrix}$.
+  $V = A^{-1}\begin{bmatrix} 3 & 10 & 8 \end{bmatrix}^T = \mathbf{\begin{bmatrix} 6 & -1 & 1 \end{bmatrix}^T}$.
+* **b)** $\det\begin{bmatrix} 1 & 1 & 1 \\ 5 & 2 & 1 \\ 3 & 6 & 1 \end{bmatrix} = 18 \implies \text{Alan} = \frac{1}{2}|18| = \mathbf{9\text{ br}^2}$.
+
 ##### Konu Anlatımlı Çözüm
 
 1. **a) Ters Matris ve Sistem Çözümü:**
@@ -1349,6 +1585,12 @@ matrisi veriliyor.
 Deneysel olarak ölçülen $(0, 1)$, $(1, 3)$, $(2, 4)$, $(3, 7)$ ve $(4, 10)$ veri noktaları veriliyor.
 * **a)** En küçük kareler yöntemini matris formunda ($A = (X^T X)^{-1}(X^T Y)$) uygulayarak bu noktalara en uygun $y = ax + b$ doğrusunun denklemini bulunuz.
 * **b)** Bulduğunuz doğru denklemini kullanarak $x = 5$ noktasındaki tahmini $\hat{y}(5)$ değerini hesaplayınız.
+
+##### Basit Çözüm
+
+* **a)** $X^T X = \begin{bmatrix} 5 & 10 \\ 10 & 30 \end{bmatrix}$, $\;X^T Y = \begin{bmatrix} 25 \\ 72 \end{bmatrix}$, $\;\det(X^T X) = 50$.
+  $\begin{bmatrix} b \\ a \end{bmatrix} = \dfrac{1}{50}\begin{bmatrix} 30 & -10 \\ -10 & 5 \end{bmatrix}\begin{bmatrix} 25 \\ 72 \end{bmatrix} = \begin{bmatrix} 0{,}6 \\ 2{,}2 \end{bmatrix} \implies \mathbf{y = 2{,}2x + 0{,}6}$.
+* **b)** $\hat{y}(5) = 2{,}2(5) + 0{,}6 = \mathbf{11{,}6}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1391,6 +1633,12 @@ Köşeleri $A(0,0)$, $B(1,0)$, $C(1,1)$ ve $D(0,1)$ olan birim kare veriliyor.
 
 ![Soru 3.1 — Öteleme ve 45 Derece Döndürme İşlemlerinde Sıra Farkı](images/b12_donusum_soru.svg)
 
+##### Basit Çözüm
+
+* **a) $P' = R(45^\circ)(p+t)$:** $A'(-3{,}535;\,0{,}707),\; B'(-2{,}828;\,1{,}414),\; C'(-3{,}535;\,2{,}121),\; D'(-4{,}242;\,1{,}414)$.
+* **b) $P'' = R(45^\circ)p + t$:** $A''(-2{,}000;\,3{,}000),\; B''(-1{,}293;\,3{,}707),\; C''(-2{,}000;\,4{,}414),\; D''(-2{,}707;\,3{,}707)$.
+* **c) $M_y P'$ ($x \to -x$):** $(3{,}535;\,0{,}707),\; (2{,}828;\,1{,}414),\; (3{,}535;\,2{,}121),\; (4{,}242;\,1{,}414)$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Döndürme matrisi $R(45^\circ) = \begin{bmatrix} 0{,}707 & -0{,}707 \\ 0{,}707 & 0{,}707 \end{bmatrix}$'dir. İşlem sırasında içten dışa gidilir: (a) şıkkında $P' = R(p + t)$, (b) şıkkında ise $P'' = R\,p + t$ hesaplanır. Tüm köşeler tek bir $2\times 4$ koordinat matrisinin sütunları olarak yazılırsa matris çarpımı tek seferde yapılabilir.
@@ -1431,6 +1679,11 @@ $$A = \begin{bmatrix} 4 & 3 & -3 \\ 6 & 4 & -6 \\ 6 & 3 & -5 \end{bmatrix}$$
 
 matrisinin tüm özdeğerlerini ($\lambda_1, \lambda_2, \lambda_3$) ve her birine karşılık gelen özvektörleri ($\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3$) bulunuz.
 
+##### Basit Çözüm
+
+* $\det(A-\lambda I) = (4-\lambda)(\lambda-1)(\lambda+2) = 0 \implies \mathbf{\lambda_1=1,\; \lambda_2=-2,\; \lambda_3=4}$.
+* $(A-\lambda_i I)\mathbf{v}_i=\mathbf{0} \implies \mathbf{v}_1 = [1,\;0,\;1]^T,\; \mathbf{v}_2 = [0,\;1,\;1]^T,\; \mathbf{v}_3 = [1,\;1,\;1]^T$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Üçüncü dereceden karakteristik polinomu kurduktan sonra katsayılar toplamına bakarak $\lambda = 1$ kökünün varlığını test etmek hızlı çarpanlara ayırma sağlar. Her aşamada $\operatorname{iz}(A) = \lambda_1+\lambda_2+\lambda_3$ ve $\det(A) = \lambda_1\lambda_2\lambda_3$ özdeşlikleriyle cebir hatası olup olmadığı hemen kontrol edilir.
@@ -1461,6 +1714,11 @@ matrisinin tüm özdeğerlerini ($\lambda_1, \lambda_2, \lambda_3$) ve her birin
 
 * **a)** $B = \begin{bmatrix} 0 & 1 & 1 \\ -4 & 0 & 4 \\ -4 & -1 & 5 \end{bmatrix}$ matrisinin tüm özdeğerlerini bulunuz ve **seçeceğiniz bir özdeğere** karşılık gelen özvektörü hesaplayınız.
 * **b)** $x_1$–$x_2$ düzleminde birim çember ($x_1^2 + x_2^2 = 1$) üzerindeki bir elastik zar, $y = \begin{bmatrix} 7 & 2 \\ 2 & 7 \end{bmatrix}x$ dönüşümüyle gerilmektedir. Gerilmenin **temel yönlerini** (asal yönlerini) bulunuz.
+
+##### Basit Çözüm
+
+* **a)** $(\lambda-1)(\lambda^2-4\lambda+8)=0 \implies \mathbf{\lambda_1=1,\; \lambda_{2,3}=2\pm j2}$. $\lambda_1=1$ için $\mathbf{v}_1 = [1,\;0,\;1]^T$.
+* **b)** $(7-\lambda)^2-4=0 \implies \mathbf{\lambda_1=9,\; \lambda_2=5}$; $\mathbf{v}_1=[1,\;1]^T$ ($45^\circ$), $\mathbf{v}_2=[-1,\;1]^T$ ($135^\circ$).
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1501,6 +1759,11 @@ Aşağıdaki ileri ve ters Laplace dönüşümlerini hesaplayınız:
 * **İleri Dönüşüm:** **a)** $\mathcal{L}\{3e^{-4t}\cos 3t\}$, $\;$ **b)** $\mathcal{L}\{4e^{3t}\sinh 2t\}$, $\;$ **c)** $\mathcal{L}\{2e^{-2t}(\sinh 4t - 3\cosh 2t)\}$, $\;$ **d)** $\mathcal{L}\{2\sinh^2 3t\}$
 * **Ters Dönüşüm:** **e)** $\mathcal{L}^{-1}\!\left\{\dfrac{1}{s^2 + 16}\right\}$, $\;$ **f)** $\mathcal{L}^{-1}\!\left\{\dfrac{10}{5s - 2}\right\}$, $\;$ **g)** $\mathcal{L}^{-1}\!\left\{\dfrac{4s + 5}{s^2 - 6s + 34}\right\}$
 
+##### Basit Çözüm
+
+* **a)** $\mathbf{\dfrac{3(s+4)}{(s+4)^2+9}}$ $\quad$ **b)** $\mathbf{\dfrac{8}{(s-3)^2-4}}$ $\quad$ **c)** $\mathbf{\dfrac{8}{(s+2)^2-16}-\dfrac{6(s+2)}{(s+2)^2-4}}$ $\quad$ **d)** $\mathbf{\dfrac{36}{s(s^2-36)}}$
+* **e)** $\mathbf{\dfrac{1}{4}\sin 4t}$ $\quad$ **f)** $\mathbf{2e^{\frac{2}{5}t}}$ $\quad$ **g)** $\dfrac{4(s-3)+17}{(s-3)^2+5^2} \implies \mathbf{e^{3t}\!\left(4\cos 5t + \dfrac{17}{5}\sin 5t\right)}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Trigonometrik ifadelerde payda $+$ ($s^2+\omega^2$), hiperbolik ifadelerde payda $-$ ($s^2-a^2$) işaretlidir; $e^{at}$ çarpanı ise her $s$'yi $s - a$ ile değiştirir. Ters Laplace'ta önce $s$'nin önündeki katsayı $1$'e çekilir, indirgenemez kuadratikler ise tam kareye tamamlanır.
@@ -1527,6 +1790,13 @@ Aşağıdaki kesirlerin ters Laplace dönüşümlerini **parçalı kesirlere ay�
 * **b)** $F_2(s) = \dfrac{1}{s(s - 3)^2}$
 * **c)** $F_3(s) = \dfrac{4 + 8s + 5s^2 - s^3}{s^2(s^2 + 4)}$
 * **d)** Bir mekanik parçanın zamana bağlı yer değiştirmesi $x(t) = (6 + 4e^{-2t}\cos 5t)\text{ cm}$'dir. Parçanın ilk ($t\to 0^+$) ve kararlı durum son ($t\to\infty$) yer değiştirmelerini **Laplace teoremlerini kullanarak** hesaplayınız.
+
+##### Basit Çözüm
+
+* **a)** $A=2, B=3, C=3 \implies \mathbf{e^{-2t}\!\left(2+3t+\frac{3}{2}t^2\right)}$.
+* **b)** $A=\frac{1}{9}, B=-\frac{1}{9}, C=\frac{1}{3} \implies \mathbf{\frac{1}{9}-\frac{1}{9}e^{3t}+\frac{1}{3}te^{3t}}$.
+* **c)** $A=2, B=1, C=-3, D=4 \implies \mathbf{2+t-3\cos 2t+2\sin 2t}$.
+* **d)** $X(s)=\frac{6}{s}+\frac{4(s+2)}{(s+2)^2+25}$; IVT: $\lim_{s\to\infty}sX(s)=\mathbf{10\text{ cm}}$; FVT: $\lim_{s\to 0}sX(s)=\mathbf{6\text{ cm}}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1577,6 +1847,12 @@ Aşağıdaki başlangıç değer problemlerini **Laplace ve Ters Laplace dönü�
 * **a)** $y'' - 5y' + 6y = 0, \qquad y(0) = 1,\; y'(0) = 4$
 * **b)** $y'' + 4y' + 13y = 0, \qquad y(0) = 2,\; y'(0) = 5$ (ayrıca ara çözüm $Y(s)$'in kutup ve sıfırlarını belirleyiniz)
 
+##### Basit Çözüm
+
+* **a)** $Y(s) = \dfrac{s-1}{(s-2)(s-3)} = \dfrac{-1}{s-2}+\dfrac{2}{s-3} \implies \mathbf{y(t)=2e^{3t}-e^{2t}}$.
+* **b)** $Y(s) = \dfrac{2(s+2)+9}{(s+2)^2+3^2} \implies \mathbf{y(t)=e^{-2t}(2\cos 3t+3\sin 3t)}$.
+  Sıfır: $\mathbf{s=-6{,}5}$; Kutuplar: $\mathbf{s=-2\pm j3}$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** $\mathcal{L}\{y''\} = s^2 Y(s) - s y(0) - y'(0)$ ve $\mathcal{L}\{y'\} = s Y(s) - y(0)$ bağıntıları dikkatlice yerine konur. Başlangıç koşulları yalnızca **sabit terim olarak kalır**; asla $Y(s)$ parantezine alınmaz!
@@ -1607,6 +1883,11 @@ Aşağıdaki başlangıç değer problemlerini **Laplace ve Ters Laplace dönü�
 * **b) 2. Derece Kuplajlı Sistem:**
   $$\frac{d^2 x}{dt^2} - 4x = 4y, \qquad \frac{d^2 y}{dt^2} + 4y = -4x, \qquad x(0) = 3,\; y(0) = -2,\; x'(0) = y'(0) = 0$$
   sistemini çözerek $x(t)$ ve $y(t)$ çözümlerini bulunuz *(İpucu: $x(t)$ bulunduktan sonra $y(t)$ için yerine koyma yöntemini kullanabilirsiniz)*.
+
+##### Basit Çözüm
+
+* **a)** $X(s) = \dfrac{2}{s} + \dfrac{1/10}{s-3} + \dfrac{-\frac{11}{10}s-\frac{3}{10}}{s^2+1} \implies \mathbf{x(t) = 2 + \dfrac{1}{10}e^{3t} - \dfrac{11}{10}\cos t - \dfrac{3}{10}\sin t}$.
+* **b)** $\Delta = s^4 \implies X(s) = \dfrac{3}{s}+\dfrac{4}{s^3} \implies \mathbf{x(t)=3+2t^2}$; $y = \dfrac{x''-4x}{4} \implies \mathbf{y(t)=-2-2t^2}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1657,6 +1938,13 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 
 ![Soru 7.1 — Keyfi Periyotlu Tek Kare Dalga ve Çift Dikdörtgen Darbe Dalgaları](images/b12_fourier_dalgalar.svg)
 
+##### Basit Çözüm
+
+* **a)** Tek simetri ($a_0=a_n=0$), $b_{\text{tek}}=\frac{16}{n\pi}$:
+  $$f(x)=\frac{16}{\pi}\!\left[\sin\!\left(\frac{\pi x}{3}\right)+\frac{1}{3}\sin(\pi x)+\frac{1}{5}\sin\!\left(\frac{5\pi x}{3}\right)+\cdots\right], \qquad f_{3h}(x)=\frac{16}{3\pi}\sin(\pi x)$$
+* **b)** Çift simetri ($b_n=0$), $a_0=3$, $a_n=\frac{12}{n\pi}\sin(\frac{n\pi}{2})$:
+  $$g(x)=3+\frac{12}{\pi}\!\left[\cos\!\left(\frac{\pi x}{4}\right)-\frac{1}{3}\cos\!\left(\frac{3\pi x}{4}\right)+\frac{1}{5}\cos\!\left(\frac{5\pi x}{4}\right)-\cdots\right]$$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Simetri tespiti süreyi yarıya indirir! (a) şıkkında $f(-x) = -f(x)$ (tek) olduğundan $a_0 = a_n = 0$; (b) şıkkında $g(-x) = g(x)$ (çift) olduğundan $b_n = 0$'dır. Açısal frekans $\omega_0 = \frac{2\pi}{T}$ alınır.
@@ -1690,6 +1978,13 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
   3. 3. harmoniğin genliğini ve faz açısını ($C_3\sin(3x + \alpha_3)$ formunda) hesaplayınız.
   4. $x = 0$ değerini kullanarak $\displaystyle\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}$ eşitliğini gösteriniz.
 * **b)** Genliği $V_0 = 12\text{ V}$ olan simetrik bir kare dalga gerilimi ($0 < t < T/2$ için $+12\text{ V}$, $T/2 < t < T$ için $-12\text{ V}$), $1\,\Omega$'luk bir yüke uygulanmaktadır. Parseval teoremini kullanarak ilk üç tek harmoniğin ($n = 1, 3, 5$) taşıdığı toplam gücün toplam ortalama güce oranını (%) hesaplayınız.
+
+##### Basit Çözüm
+
+* **a)** $a_0=\frac{\pi}{2},\; a_{\text{tek}}=-\frac{4}{\pi n^2},\; b_n=\frac{2(-1)^{n+1}}{n}$:
+  $$f(x)=\frac{\pi}{2}-\frac{4}{\pi}\!\left(\cos x+\frac{\cos 3x}{9}+\cdots\right)+2\!\left(\sin x-\frac{\sin 2x}{2}+\frac{\sin 3x}{3}-\cdots\right)$$
+  $S(\pi)=\mathbf{\pi}$; $\quad 3.$ harmonik: $\mathbf{0{,}6815\sin(3x-0{,}2091)}$; $\quad x=0 \implies \sum \frac{1}{(2k+1)^2}=\mathbf{\frac{\pi^2}{8}}$.
+* **b)** $P_{\text{top}}=144\text{ W}$; $P_1+P_3+P_5=116{,}72+12{,}97+4{,}67=134{,}36\text{ W} \implies \mathbf{\%93{,}31}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1737,6 +2032,12 @@ Aşağıdaki şekillerde verilen iki periyodik fonksiyonu inceleyiniz:
 
 ![Soru 8.1 — Modülatör Bloğu ve Genlik Tayfı](images/b12_modulasyon_soru.svg)
 
+##### Basit Çözüm
+
+* **a)** $X_1(f) = \mathbf{\frac{1}{2}\delta(f-2000)+\frac{1}{2}\delta(f+2000)}$.
+  $y(t)=2\cos(2\pi\cdot 12000t)+2\cos(2\pi\cdot 8000t) \implies Y(f)=\mathbf{\delta(f-12000)+\delta(f+12000)+\delta(f-8000)+\delta(f+8000)}$.
+* **b)** $x(t)=2\Pi\!\left(\frac{t-3}{6}\right) \implies X(f)=\mathbf{12\,e^{-j6\pi f}\operatorname{sinc}(6f)}$.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** $\mathcal{F}\{\cos(2\pi f_0 t)\} = \frac{1}{2}\delta(f - f_0) + \frac{1}{2}\delta(f + f_0)$ çifti ve $\cos A\cos B = \frac{1}{2}[\cos(A+B)+\cos(A-B)]$ veya modülasyon özelliği $\mathcal{F}\{x_1(t)\cos(2\pi f_2 t)\} = \frac{1}{2}X_1(f-f_2)+\frac{1}{2}X_1(f+f_2)$ kullanılır.
@@ -1781,6 +2082,12 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 
 ![Soru 9.1 — 4-Noktalı AFD, Genlik ve Faz Spektrumları](images/b12_afd_spektrum_soru.svg)
 
+##### Basit Çözüm
+
+* **a)** $X[k] = \mathbf{[10,\; -2-j2,\; -2,\; -2+j2]}$.
+* **b)** $|X[k]| = \mathbf{[10,\; 2\sqrt{2},\; 2,\; 2\sqrt{2}]}$, $\quad \angle X[k] = \mathbf{[0,\; -3\pi/4,\; \pm\pi,\; +3\pi/4]}$.
+* **c)** $\angle X[2]$'nin $\pi$ yerine $0$ okunması, $k=2$ bileşeninde **$180^\circ$ faz terslenmesi** ($-2 \to +2$) olduğunu gösterir.
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** $N = 4$ için dönme açısı adımı $\frac{2\pi}{4} = \frac{\pi}{2}$'dir ve birim çemberdeki güçler $(1,\; -j,\; -1,\; +j)$ değerlerini alır. Gerçel bir dizi için **eşlenik simetri** ($X[3] = X^*[1]$) daima sağlanmalıdır; bu mükemmel bir sınav sağlamasıdır!
@@ -1815,6 +2122,11 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 * **b) Farklı Uzunluklu Diziler ($N_1 = 4, N_2 = 2$):**
   $$x_1[n] = [3,\; 1,\; 0,\; 2], \qquad x_2[n] = [2,\; 1]$$
   dizilerinin dairesel konvolüsyonunu ($x_3[n]$) ve AFD'si $X_3[k]$'yı bularak $X_1[k]\cdot X_2[k]$ çarpımıyla doğrulayınız.
+
+##### Basit Çözüm
+
+* **a)** Çemberlerle $y[n]=\mathbf{[-0{,}02,\; 0{,}86,\; 1{,}16]}$; $Y[k]=\mathbf{[2,\; -1{,}03+j0{,}2598,\; -1{,}03-j0{,}2598]}$.
+* **b)** $x_2=[2,1,0,0] \implies x_3[n]=\mathbf{[8,\; 5,\; 1,\; 4]}$; $X_3[k]=X_1[k]\cdot X_2[k]=\mathbf{[18,\; 7-j,\; 0,\; 7+j]}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1852,6 +2164,13 @@ Ayrık zamanlı bir işaret $x[n] = [1,\; 4,\; 3,\; 2]$ ($N = 4$) olarak veriliy
 $$x[n] = [2,\; 1,\; 3,\; 0,\; 1,\; 2,\; 0,\; 3] \qquad (N = 8)$$
 
 ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kullanarak 8-noktalı Fourier dönüşümünü ($X[k]$) tüm ara kademeleriyle hesaplayınız.
+
+##### Basit Çözüm
+
+* $N=2$: $X_{tt}=[3,1],\; X_{t\text{ç}}=[3,3],\; X_{\text{ç}t}=[3,-1],\; X_{\text{ç}\text{ç}}=[3,-3]$.
+* $N=4$: $X_t=[6,\;1-j3,\;0,\;1+j3],\; X_{\text{ç}}=[6,\;-1+j3,\;0,\;-1-j3]$.
+* $N=8$ kelebekleri:
+  $$X[k]=\mathbf{[12,\; 2{,}4142-j0{,}1716,\; 0,\; -0{,}4142+j5{,}8284,\; 0,\; -0{,}4142-j5{,}8284,\; 0,\; 2{,}4142+j0{,}1716]}$$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1949,6 +2268,11 @@ ayrık zamanlı dizisinin **Zamanda Örnek Seyreltme (DIT-HFD)** yöntemini kull
 
 $0 < \theta < 2\pi$ aralığında tanımlı $f(\theta) = \theta^2$ fonksiyonunu Fourier serisine açınız; ardından $\theta = \pi$ koyarak $\displaystyle\frac{\pi^2}{12} = 1 - \frac{1}{2^2} + \frac{1}{3^2} - \frac{1}{4^2} + \cdots$ serisini elde ediniz.
 
+##### Basit Çözüm
+
+* $a_0=\frac{4\pi^2}{3},\; a_n=\frac{4}{n^2},\; b_n=-\frac{4\pi}{n} \implies \theta^2=\frac{4\pi^2}{3}+4\sum\frac{\cos n\theta}{n^2}-4\pi\sum\frac{\sin n\theta}{n}$.
+* $\theta=\pi \implies \pi^2=\frac{4\pi^2}{3}-4\sum\frac{(-1)^{n+1}}{n^2} \implies \mathbf{\frac{\pi^2}{12}=1-\frac{1}{2^2}+\frac{1}{3^2}-\frac{1}{4^2}+\cdots}$.
+
 ##### Konu Anlatımlı Çözüm
 
 1. **$a_0$ (Ortalama Değer):**
@@ -1969,6 +2293,11 @@ $0 < \theta < 2\pi$ aralığında tanımlı $f(\theta) = \theta^2$ fonksiyonunu 
 
 $F(s) = \dfrac{3 + 6s + 4s^2 - 2s^3}{s^2(s^2 + 3)}$ fonksiyonunun ters Laplace dönüşümünü bulunuz.
 
+##### Basit Çözüm
+
+* $A=2,\; B=1,\; C=-4,\; D=3 \implies F(s)=\dfrac{2}{s}+\dfrac{1}{s^2}-\dfrac{4s}{s^2+3}+\dfrac{3}{s^2+3}$.
+* Ters Laplace: $\mathbf{f(t)=2+t-4\cos(\sqrt{3}\,t)+\sqrt{3}\sin(\sqrt{3}\,t)}$.
+
 ##### Konu Anlatımlı Çözüm
 
 $$F(s) = \frac{A}{s} + \frac{B}{s^2} + \frac{Cs + D}{s^2 + 3} \implies As(s^2+3) + B(s^2+3) + (Cs+D)s^2 = -2s^3 + 4s^2 + 6s + 3$$
@@ -1982,6 +2311,11 @@ $$F(s) = \frac{A}{s} + \frac{B}{s^2} + \frac{Cs + D}{s^2 + 3} \implies As(s^2+3)
 
 $H(s) = \dfrac{s^2 - 5s - 6}{s(s^2 + 4)}$ ve $F(s) = \dfrac{(s-1)(s+2)}{(s+3)(s^2 - 2s + 5)}$ fonksiyonlarının kutup ve sıfırlarını bulunuz.
 
+##### Basit Çözüm
+
+* **$H(s)$:** Sıfırlar: $\mathbf{-1,\; 6}$; Kutuplar: $\mathbf{0,\; \pm j2}$.
+* **$F(s)$:** Sıfırlar: $\mathbf{1,\; -2}$; Kutuplar: $\mathbf{-3,\; 1\pm j2}$.
+
 ##### Konu Anlatımlı Çözüm
 
 * **$H(s)$ için:** Pay $s^2 - 5s - 6 = (s - 6)(s + 1) = 0 \implies$ **Sıfırlar:** $s = -1,\; 6$. Payda $s(s^2 + 4) = 0 \implies$ **Kutuplar:** $s = 0,\; +j2,\; -j2$.
@@ -1992,6 +2326,11 @@ $H(s) = \dfrac{s^2 - 5s - 6}{s(s^2 + 4)}$ ve $F(s) = \dfrac{(s-1)(s+2)}{(s+3)(s^
 > **Sınav Etiketi:** ⭐ Birincil Kaynak — Ders İçi Ödev
 
 $\mathcal{L}\{f''(t)\} = s^2\mathcal{L}\{f(t)\} - sf(0) - f'(0)$ bağıntısını kullanarak $\mathcal{L}\{\sin(at)\} = \dfrac{a}{s^2+a^2}$ eşitliğini türetiniz.
+
+##### Basit Çözüm
+
+* $f(t)=\sin(at),\; f(0)=0,\; f'(0)=a,\; f''=-a^2\sin(at)$.
+* $-a^2\mathcal{L}\{\sin at\} = s^2\mathcal{L}\{\sin at\} - a \implies \mathbf{\mathcal{L}\{\sin at\} = \dfrac{a}{s^2+a^2}}$.
 
 ##### Konu Anlatımlı Çözüm
 
