@@ -210,6 +210,13 @@ Gerçek bir manyetik devrede hesaplamalar yapılırken ideal olmayan şu fizikse
 
 **İstenen:** $1\ \text{A}$ giriş akımıyla çekirdekte ne kadar manyetik akı ($\phi$) üretileceğini bulunuz.
 
+**Basit Çözüm:**
+
+* $l_1 = 0.45\ \text{m},\; A_1 = 0.01\ \text{m}^2 \implies \mathcal{R}_1 = \dfrac{0.45}{2500 \cdot 4\pi \times 10^{-7} \cdot 0.01} = 14\,300\ \text{At/Wb}$
+* $l_2 = 1.3\ \text{m},\; A_2 = 0.015\ \text{m}^2 \implies \mathcal{R}_2 = \dfrac{1.3}{2500 \cdot 4\pi \times 10^{-7} \cdot 0.015} = 27\,600\ \text{At/Wb}$
+* $\mathcal{R}_{\text{eq}} = \mathcal{R}_1 + \mathcal{R}_2 = 14\,300 + 27\,600 = 41\,900\ \text{At/Wb}$
+* $\mathcal{F} = N i = 200 \times 1.0 = 200\ \text{At} \implies \phi = \dfrac{\mathcal{F}}{\mathcal{R}_{\text{eq}}} = \dfrac{200}{41\,900} = \mathbf{0.0048\ \text{Wb}}$
+
 **Çözüm:**
 
 1. **Ortalama akı yolları ve kesit alanlarının belirlenmesi:**
@@ -252,6 +259,12 @@ Gerçek bir manyetik devrede hesaplamalar yapılırken ideal olmayan şu fizikse
 **İstenenler:**
 - **(a)** Akı yolunun (nüve $+$ hava boşluğu) toplam relüktansını bulunuz.
 - **(b)** Hava boşluğunda $0.5\ \text{T}$'lik bir akı yoğunluğu elde etmek için gereken bobin akımını bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $\mathcal{R}_c = \dfrac{0.4}{4000 \cdot 4\pi \times 10^{-7} \cdot 0.0012} = 66\,300\ \text{At/Wb}$, $\;A_a = 1.05 \times 0.0012 = 0.00126\ \text{m}^2$
+* $\mathcal{R}_a = \dfrac{0.0005}{4\pi \times 10^{-7} \cdot 0.00126} = 316\,000\ \text{At/Wb} \implies \mathcal{R}_{\text{eq}} = 66\,300 + 316\,000 = \mathbf{382\,300\ \text{At/Wb}}$
+* **(b)** $i = \dfrac{B A_a \mathcal{R}_{\text{eq}}}{N} = \dfrac{0.5 \times 0.00126 \times 382\,300}{400} = \mathbf{0.602\ \text{A}}$
 
 **Çözüm:**
 
@@ -298,6 +311,12 @@ $$i = \frac{B A_a \mathcal{R}_{\text{eq}}}{N} = \frac{(0.5\ \text{T})(0.00126\ \
 > **Soru Varsayımı:** Ferromanyetik malzemenin manyetik geçirgenliği sabit kabul edilmiştir!
 
 **İstenen:** Hava boşluklarındaki manyetik akı yoğunluğunu ($B$) bulunuz.
+
+**Basit Çözüm:**
+
+* $\mathcal{R}_s = \dfrac{0.5}{2000 \cdot 4\pi \times 10^{-7} \cdot 0.0012} = 166\,000\ \text{At/Wb}$, $\;\mathcal{R}_r = \dfrac{0.05}{2000 \cdot 4\pi \times 10^{-7} \cdot 0.0012} = 16\,600\ \text{At/Wb}$
+* $\mathcal{R}_a = \dfrac{0.0005}{4\pi \times 10^{-7} \cdot 0.0014} = 284\,000\ \text{At/Wb} \implies \mathcal{R}_{\text{eq}} = 166\,000 + 16\,600 + 2(284\,000) = 751\,000\ \text{At/Wb}$
+* $\mathcal{F} = 200 \times 1.0 = 200\ \text{At} \implies \phi = \dfrac{200}{751\,000} = 0.000266\ \text{Wb} \implies B = \dfrac{\phi}{A_a} = \dfrac{0.000266}{0.0014} = \mathbf{0.19\ \text{T}}$
 
 **Çözüm:**
 
@@ -373,6 +392,14 @@ Bağıl geçirgenliğin ($\mu_r$) $H$ ile değişimi incelendiğinde, $\mu_r$ de
 
 **İstenen:** Her bir $H$ noktasında malzemenin bağıl geçirgenliğini ($\mu_r$) bulunuz ve $\mu_r$'nin grafiğini çiziniz.
 
+**Basit Çözüm:**
+
+* $\mu = B/H$, $\;\mu_r = \mu / \mu_0$ ($\mu_0 = 4\pi \times 10^{-7}\ \text{H/m}$):
+* **(a)** $H = 50,\; B = 0.25 \implies \mu = 0.0050 \implies \mu_r = \mathbf{3980}$
+* **(b)** $H = 100,\; B = 0.72 \implies \mu = 0.0072 \implies \mu_r = \mathbf{5730}$
+* **(c)** $H = 500,\; B = 1.40 \implies \mu = 0.0028 \implies \mu_r = \mathbf{2230}$
+* **(d)** $H = 1000,\; B = 1.51 \implies \mu = 0.00151 \implies \mu_r = \mathbf{1200}$
+
 **Çözüm:**
 
 Temel bağıntılar:
@@ -411,6 +438,12 @@ $$\mu = \frac{B}{H}, \qquad \mu_r = \frac{\mu}{\mu_0}$$
 - **(a)** Çekirdekte $0.012\ \text{Wb}$ akı üretmek için gereken akımı,
 - **(b)** (a) şıkkındaki akım seviyesinde çekirdeğin bağıl geçirgenliğini,
 - **(c)** Çekirdeğin relüktansını bulunuz.
+
+**Basit Çözüm:**
+
+* **(a)** $B = \dfrac{\phi}{A} = \dfrac{0.012}{0.015} = 0.8\ \text{T} \xrightarrow{\text{eğri}} H = 115\ \text{At/m} \implies \mathcal{F} = 115 \times 0.55 = 63.25\ \text{At} \implies i = \dfrac{63.25}{200} = \mathbf{0.316\ \text{A}}$
+* **(b)** $\mu = \dfrac{0.8}{115} = 0.00696\ \text{H/m} \implies \mu_r = \dfrac{0.00696}{4\pi \times 10^{-7}} = \mathbf{5540}$
+* **(c)** $\mathcal{R} = \dfrac{\mathcal{F}}{\phi} = \dfrac{63.25}{0.012} = \mathbf{5270\ \text{At/Wb}}$
 
 **Çözüm:**
 
@@ -541,6 +574,11 @@ $$\lambda = \sum_{i=1}^{N} \phi_i \implies e_{\text{ind}} = \frac{d\lambda}{dt}$
 1. Bobinin uçlarında üretilen gerilim kaç volttur?
 2. Bobin içinden yukarı doğru olan referans yönünde akı artarken gerilim hangi polaritededir?
 
+**Basit Çözüm:**
+
+* $e_{\text{ind}} = N\dfrac{d\phi}{dt} = 100 \cdot \dfrac{d}{dt}(0.05\sin 377t) = \mathbf{1885\cos 377t\ \text{V}} = \mathbf{1885\sin(377t + 90^\circ)\ \text{V}}$
+* Polarite: Yukarı akı artarken karşı akı aşağı yönlü $\implies$ sağ el kuralıyla **üst uç $+$, alt uç $-$**.
+
 **Çözüm:**
 
 1. **İndüklenen gerilimin bulunması:**
@@ -587,6 +625,11 @@ Kuvvetin yönü sağ el kuralıyla $(\mathbf{l} \times \mathbf{B})$ vektörel ç
 
 **İstenen:** Tel üzerindeki kuvvetin büyüklüğünü ve yönünü bulunuz.
 
+**Basit Çözüm:**
+
+* $F = i l B \sin\theta = (0.5)(1.0)(0.25)\sin 90^\circ = \mathbf{0.125\ \text{N}}$
+* Yön ($\mathbf{l} \times \mathbf{B}$): Aşağı $\times$ içeri $\implies$ **sağa doğru**.
+
 **Çözüm:**
 
 - **$\theta$ açısı neresidir?** $\theta$, akım yönündeki iletken vektörü $\mathbf{l}$ (sayfa düzleminde düşey aşağı) ile manyetik alan vektörü $\mathbf{B}$ (sayfa düzleminden dik içeri) arasındaki açıdır. Bu iki vektör birbirine dik olduğundan $\theta = 90^\circ$'dir.
@@ -622,6 +665,11 @@ $(\mathbf{v} \times \mathbf{B})$ vektörünün gösterdiği yön, iletken içind
 
 **İstenen:** İndüklenen gerilimin büyüklüğünü ve polaritesini bulunuz.
 
+**Basit Çözüm:**
+
+* $e_{\text{ind}} = v B l \sin 90^\circ \cos 0^\circ = (5.0)(0.5)(1.0) = \mathbf{2.5\ \text{V}}$
+* Polarite ($\mathbf{v} \times \mathbf{B}$): Sağa $\times$ içeri = yukarı $\implies$ **üst uç $+$, alt uç $-$**.
+
 **Çözüm:**
 
 - **$\sin 90^\circ$ ve $\cos 0^\circ$ neresidir?**
@@ -644,6 +692,11 @@ $$e_{\text{ind}} = (5.0\ \text{m/s})(0.5\ \text{T})(1.0\ \text{m}) = 2.5\ \text{
 - Sayfa düzleminden **dışarı** doğru ($\cdot$) manyetik akı yoğunluğu: $B = 0.5\ \text{T}$.
 
 **İstenen:** İndüklenen gerilimin büyüklüğünü ve polaritesini bulunuz.
+
+**Basit Çözüm:**
+
+* $e_{\text{ind}} = v B l \sin 90^\circ \cos 30^\circ = (10.0)(0.5)(1.0)\cos 30^\circ = \mathbf{4.33\ \text{V}}$
+* Polarite ($\mathbf{v} \times \mathbf{B}$): Sağa $\times$ dışarı = aşağı $\implies$ **alt uç $+$, üst uç $-$**.
 
 **Çözüm:**
 
@@ -936,6 +989,13 @@ Bir transformatörün etiketi, her bir sargının görünür güç ($S$) ve geri
   * $0.1 \le t \le 0.12\text{ s}$ aralığında $\Phi$, $0.009\text{ Wb}$'den $0$'a doğrusal olarak azalmaktadır:
     $$\frac{d\Phi}{dt} = \frac{0 - 0.009}{0.12 - 0.1} = -0.45\text{ Wb/s}$$
 
+**Basit Çözüm:**
+
+* $e_{ab} = -N_{ab}\dfrac{d\Phi}{dt}$ ve $e_{cd} = +N_{cd}\dfrac{d\Phi}{dt}$ ($N_{ab}=200,\; N_{cd}=500$):
+* $0 \le t \le 0.06\text{ s}$: $e_{ab} = -200(0.15) = \mathbf{-30\text{ V}}$, $\;e_{cd} = 500(0.15) = \mathbf{75\text{ V}}$
+* $0.06 \le t \le 0.1\text{ s}$: $e_{ab} = \mathbf{0\text{ V}}$, $\;e_{cd} = \mathbf{0\text{ V}}$
+* $0.1 \le t \le 0.12\text{ s}$: $e_{ab} = -200(-0.45) = \mathbf{90\text{ V}}$, $\;e_{cd} = 500(-0.45) = \mathbf{-225\text{ V}}$
+
 **Çözüm:**
 
 Sargılarda işaretlenen kutupsal gösterime (nokta kuralına) göre **$b$ ve $c$ sargı uçları benzerdir** (sağa doğru olan akı artarken hem $b$ hem $c$ ucu pozitif polarite kazanır).
@@ -973,6 +1033,13 @@ Sargılarda işaretlenen kutupsal gösterime (nokta kuralına) göre **$b$ ve $c
 
 **Verilenler:** $N_1 = 150$, $N_2 = 750$, $V_1 = 240\text{ V}$, $f = 50\text{ Hz}$, $I_2 = 4\text{ A}$, $\cos\theta = 0.8\text{ (geri)}$.
 
+**Basit Çözüm:**
+
+* **a)** $a = \dfrac{N_1}{N_2} = \dfrac{150}{750} = \mathbf{0.2}$
+* **b)** $I_1 = \dfrac{I_2}{a} = \dfrac{4}{0.2} = \mathbf{20\text{ A}}$
+* **c)** $V_2 = \dfrac{V_1}{a} = \dfrac{240}{0.2} = 1200\text{ V} \implies P_L = V_2 I_2 \cos\theta = 1200 \times 4 \times 0.8 = \mathbf{3840\text{ W}}$
+* **d)** $\Phi_m = \dfrac{V_1}{4.44 f N_1} = \dfrac{240}{4.44 \times 50 \times 150} = \mathbf{7.21\text{ mWb}}$
+
 **Çözüm:**
 
 * **a) Sarım oranı:**
@@ -996,6 +1063,14 @@ Sargılarda işaretlenen kutupsal gösterime (nokta kuralına) göre **$b$ ve $c
 
 * **a)** Doğrudan bağlantılı (trafosuz) güç sisteminde yük gerilimi nedir? İletim hattı kayıpları ne olur?
 * **b)** İletim hattının jeneratör ucuna $1:10$ yükseltici ($T_1$) ve hattın yük ucuna $10:1$ düşürücü ($T_2$) birer ideal transformatör yerleştirildiğini varsayalım. Buna göre yük gerilimi nedir? İletim hattı kayıpları ne olur?
+
+**Basit Çözüm:**
+
+* **a) Trafosuz:** $\mathbf{I}_{\text{line}} = \dfrac{480\angle 0^\circ}{(0.18+4)+j(0.24+3)} = 90.8\angle -37.8^\circ\text{ A}$
+  * $\mathbf{V}_{\text{load}} = (90.8\angle -37.8^\circ)(5\angle 36.9^\circ) = \mathbf{454\angle -0.9^\circ\text{ V}}$, $\;P_{\text{loss}} = 90.8^2 \times 0.18 = \mathbf{1484\text{ W}}$
+* **b) Trafolu ($a_1 = 1/10,\; a_2 = 10$):** $Z'_{\text{eq}} = \left(\dfrac{1}{10}\right)^2\big[(0.18+j0.24) + 10^2(4+j3)\big] = 5.003\angle 36.88^\circ\ \Omega$
+  * $\mathbf{I}_G = \dfrac{480\angle 0^\circ}{5.003\angle 36.88^\circ} = 95.94\angle -36.88^\circ\text{ A} \implies \mathbf{I}_{\text{line}} = 9.594\angle -36.88^\circ\text{ A},\; \mathbf{I}_{\text{load}} = 95.94\angle -36.88^\circ\text{ A}$
+  * $\mathbf{V}_{\text{load}} = (95.94\angle -36.88^\circ)(5\angle 36.87^\circ) = \mathbf{479.7\angle -0.01^\circ\text{ V}}$, $\;P_{\text{loss}} = 9.594^2 \times 0.18 = \mathbf{16.6\text{ W}}$
 
 **Çözüm:**
 
@@ -1142,6 +1217,14 @@ $23\text{ kVA}$, $2300/230\text{ V}$, $60\text{ Hz}$ değerlerine sahip gerilim 
 $$R_1 = 4\ \Omega, \quad R_2 = 0.04\ \Omega, \quad X_1 = 12\ \Omega, \quad X_2 = 0.12\ \Omega$$
 Transformatör anma gücünün $\%75$'inde çalışmaktadır. Yükün güç faktörünün $0.866$ ileri (kapasitif / leading) olması durumunda, transformatörün verimini bulunuz. *(Bu örnekte uyartım kolu / demir kayıpları henüz modele eklenmemiştir.)*
 
+**Basit Çözüm:**
+
+* $a = \dfrac{2300}{230} = 10$, $\;\tilde{V}_2 = 230\angle 0^\circ\text{ V}$, $\;\tilde{I}_2 = \dfrac{23000}{230}(0.75)\angle 30^\circ = 75\angle 30^\circ\text{ A}$
+* $\tilde{E}_2 = 230 + (75\angle 30^\circ)(0.04+j0.12) = 228.287\angle 2.33^\circ\text{ V} \implies \tilde{E}_1 = 2282.87\angle 2.33^\circ\text{ V}$, $\;\tilde{I}_1 = 7.5\angle 30^\circ\text{ A}$
+* $\tilde{V}_1 = 2282.87\angle 2.33^\circ + (7.5\angle 30^\circ)(4+j12) = 2269.578\angle 4.7^\circ\text{ V}$
+* $P_o = 230 \times 75 \cos(-30^\circ) = 14938.94\text{ W}$, $\;P_{in} = 2269.578 \times 7.5 \cos(4.7^\circ - 30^\circ) = 15389.14\text{ W}$
+* $\eta = \dfrac{14938.94}{15389.14} = \mathbf{0.971\;(\%97.1)}$
+
 **Çözüm:**
 
 **1. Adım — Sekonder akımının etkin değeri ve fazör formu:**
@@ -1286,6 +1369,13 @@ Sekonder taraftaki $R_2, jX_2, \hat{Z}_L, \tilde{V}_2, \tilde{I}_2$ büyüklükl
 **Soru:**
 Önceki örnekteki transformatörün ($23\text{ kVA}$, $2300/230\text{ V}$, $60\text{ Hz}$; $R_1 = 4\ \Omega$, $R_2 = 0.04\ \Omega$, $X_1 = 12\ \Omega$, $X_2 = 0.12\ \Omega$) primer tarafı için verilen eşdeğer demir kaybı direnci $R_{c1} = 20\text{ k}\Omega$ ve mıknatıslanma reaktansı $X_{m1} = 15\text{ k}\Omega$'dur. Transformatörün aynı yükte (anma gücünün $\%75$'inde, $0.866$ ileri güç faktöründe) çalışması durumunda verimini bulunuz.
 
+**Basit Çözüm:**
+
+* Önceki örnekten: $\tilde{E}_1 = 2282.87\angle 2.33^\circ\text{ V}$, $\;\tilde{I}_p = 7.5\angle 30^\circ\text{ A}$, $\;P_o = 14938.94\text{ W}$
+* $\tilde{I}_c = \dfrac{2282.87\angle 2.33^\circ}{20000} = 0.114\angle 2.33^\circ\text{ A}$, $\;\tilde{I}_m = \dfrac{2282.87\angle 2.33^\circ}{j15000} = 0.152\angle -87.67^\circ\text{ A} \implies \tilde{I}_\phi = 0.19\angle -50.8^\circ\text{ A}$
+* $\tilde{I}_1 = \tilde{I}_p + \tilde{I}_\phi = 7.53\angle 28.57^\circ\text{ A}$, $\;\tilde{V}_1 = \tilde{E}_1 + \tilde{I}_1(4+j12) = 2271.9\angle 4.71^\circ\text{ V}$
+* $P_{in} = 2271.9 \times 7.53 \cos(4.71^\circ - 28.57^\circ) = 15645.35\text{ W} \implies \eta = \dfrac{14938.94}{15645.35} = \mathbf{0.955\;(\%95.5)}$
+
 **Çözüm:**
 
 **1. Adım — Önceki örnekten elde edilen değişmeyen sekonder ve ideal ara değerler:**
@@ -1425,6 +1515,13 @@ Bu denklem doğrultusunda farklı yük tipleri için fazör diyagramları aşağ
 $$R_1 = 4\ \Omega, \quad R_2 = 0.04\ \Omega, \quad X_1 = 12\ \Omega, \quad X_2 = 0.12\ \Omega, \quad R_c = 20\text{ k}\Omega, \quad X_m = 15\text{ k}\Omega$$
 Transformatör anma gücünün **%75'inde** çalışmaktadır. Yükün güç faktörünün **$0.866$ ileri (kapasitif / leading)** olması durumunda, primer tarafa indirgenmiş yaklaşık eşdeğer devreyi kullanarak transformatörün **verimini** bulunuz ve **fazör diyagramını** çiziniz.
 
+**Basit Çözüm:**
+
+* $a = 10$, $\;\tilde{V}_2' = 2300\angle 0^\circ\text{ V}$, $\;\tilde{I}_p = 7.5\angle 30^\circ\text{ A}$, $\;\hat{Z}_{e1} = (4+10^2\cdot 0.04) + j(12+10^2\cdot 0.12) = 8 + j24\ \Omega$
+* $\tilde{V}_1 = 2300\angle 0^\circ + (7.5\angle 30^\circ)(8+j24) = 2269.59\angle 4.7^\circ\text{ V}$
+* $\tilde{I}_c = \dfrac{\tilde{V}_1}{20000} = 0.113\angle 4.7^\circ\text{ A}$, $\;\tilde{I}_m = \dfrac{\tilde{V}_1}{j15000} = 0.151\angle -85.3^\circ\text{ A} \implies \tilde{I}_1 = \tilde{I}_p + \tilde{I}_c + \tilde{I}_m = 7.54\angle 28.6^\circ\text{ A}$
+* $P_o = 2300 \times 7.5 \cos(-30^\circ) = 14938.94\text{ W}$, $\;P_{in} = 2269.59 \times 7.54 \cos(4.7^\circ - 28.6^\circ) = 15645.36\text{ W} \implies \eta = \mathbf{0.955\;(\%95.5)}$
+
 **Çözüm:**
 
 1. **Dönüştürme oranı ve primere indirgenmiş sekonder gerilimi:**
@@ -1493,6 +1590,14 @@ Burada $V_1$ primer taraftaki tam yük geriliminin genliğini, $V_2$ ise sekonde
 **Soru:** $2.2\text{ kVA}$, $440/220\text{ V}$, $50\text{ Hz}$ gerilim düşürücü transformatörün primer tarafa indirgenmiş parametreleri aşağıda verilmiştir:
 $$R_{e1} = 3\ \Omega, \quad X_{e1} = 4\ \Omega, \quad R_{c1} = 2.5\text{ k}\Omega, \quad X_{m1} = 2\text{ k}\Omega$$
 Transformatör tam yükte **$0.707$ geride** güç faktöründe çalışmaktadır. Transformatörün **verimini** ve **gerilim regülasyonunu** bulunuz.
+
+**Basit Çözüm:**
+
+* $a = \dfrac{440}{220} = 2$, $\;\tilde{V}_2' = 440\angle 0^\circ\text{ V}$, $\;I_2 = \dfrac{2200}{220} = 10\text{ A} \implies \tilde{I}_p = 5\angle -45^\circ\text{ A}$
+* $\tilde{V}_1 = 440 + (5\angle -45^\circ)(3+j4) = 464.762\angle 0.44^\circ\text{ V}$
+* $\tilde{I}_c = \dfrac{\tilde{V}_1}{2500} = 0.186\angle 0.44^\circ\text{ A}$, $\;\tilde{I}_m = \dfrac{\tilde{V}_1}{j2000} = 0.232\angle -89.56^\circ\text{ A} \implies \tilde{I}_1 = 5.296\angle -45.33^\circ\text{ A}$
+* $P_o = 440 \times 5 \cos 45^\circ = 1555.63\text{ W}$, $\;P_{in} = 464.762 \times 5.296 \cos(45.77^\circ) = 1716.91\text{ W} \implies \eta = \mathbf{\%90.6}$
+* $VR\% = \dfrac{464.762 - 440}{440}\times 100 = \mathbf{\%5.63}$
 
 **Çözüm:**
 
@@ -1609,6 +1714,14 @@ Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **m
 - **c)** Tam yükte $0.8$ geride güç faktöründe verimini,
 - **d)** Eşdeğer demir kaybı direncini (yüksüz çalışmada) bulunuz.
 
+**Basit Çözüm:**
+
+* $a = 10$, $\;I_p = \dfrac{120000}{2400} = 50\text{ A}$, $\;I_{p\eta} = 0.7 \times 50 = 35\text{ A}$, $\;R_{e1} = 0.75 + 10^2(0.01) = 1.75\ \Omega$
+* **a)** $S_{\eta_{\max}} = 0.7 \times 120 = \mathbf{84\text{ kVA}}$
+* **b)** $P_m = P_{cu\eta} = 35^2(1.75) = 2143.75\text{ W}$, $\;P_o = 2400 \times 35 \times 0.8 = 67200\text{ W} \implies \eta_{\max} = \dfrac{67200}{67200 + 2(2143.75)} = \mathbf{\%94}$
+* **c)** $P_o = 2400 \times 50 \times 0.8 = 96000\text{ W}$, $\;P_{cu} = 50^2(1.75) = 4375\text{ W} \implies \eta = \dfrac{96000}{96000 + 4375 + 2143.75} = \mathbf{\%93.6}$
+* **d)** $R_{c1} = \dfrac{V_1^2}{P_m} = \dfrac{2400^2}{2143.75} = \mathbf{2686.88\ \Omega}$
+
 **Çözüm:**
 
 - **Ön Hesaplar:**
@@ -1653,6 +1766,11 @@ Transformatör, anma gücünün **%70'inde** $0.8$ geride güç faktöründe **m
 **Soru:** $250\text{ kVA}$ gücünde bir transformatörün tam yükte bakır kayıpları $3\text{ kW}$, demir kayıpları $2\text{ kW}$ olarak verilmiştir.
 * **a)** Transformatör veriminin maksimum olduğu durumdaki görünür ($\text{kVA}$) gücünü,
 * **b)** Yükün güç faktörünün $0.8$ geride olması durumunda maksimum verim değerini bulunuz.
+
+**Basit Çözüm:**
+
+* **a)** $S_{\eta_{\max}} = S_n\sqrt{\dfrac{P_m}{P_{cu,\text{fl}}}} = 250\sqrt{\dfrac{2}{3}} = \mathbf{204.12\text{ kVA}}$
+* **b)** $P_o = 204.1241 \times 0.8 = 163.30\text{ kW}$, $\;P_{\text{kayıp}} = P_m + P_{cu,\eta} = 2 + 2 = 4\text{ kW} \implies \eta_{\max} = \dfrac{163.30}{163.30 + 4}\times 100\% = \mathbf{97.61\%}$
 
 **Çözüm:**
 
@@ -1836,6 +1954,15 @@ Transformatörün;
 - **(b)** Alçak gerilim tarafından görülen eşdeğer devrelerini belirleyiniz.
 - *(Ek)* **Optimum tasarım kriterine göre** tam (kesin) eşdeğer devresini oluşturunuz.
 
+**Basit Çözüm:**
+
+* $a = \dfrac{4800}{240} = 20$
+* **OC (AG tarafı):** $R_{cL} = \dfrac{240^2}{120} = \mathbf{480\ \Omega}$, $\;S_{oc} = 480\text{ VA}$, $\;Q_{oc} = \sqrt{480^2 - 120^2} = 464.76\text{ VAR} \implies X_{mL} = \dfrac{240^2}{464.76} = \mathbf{123.94\ \Omega}$
+* **YG'ye indirgeme:** $R_{cH} = 20^2(480) = \mathbf{192\text{ k}\Omega}$, $\;X_{mH} = 20^2(123.94) = \mathbf{49.58\text{ k}\Omega}$
+* **SC (YG tarafı):** $R_{eH} = \dfrac{600}{10^2} = \mathbf{6\ \Omega}$, $\;Z_{eH} = \dfrac{150}{10} = 15\ \Omega \implies X_{eH} = \sqrt{15^2 - 6^2} = \mathbf{13.75\ \Omega}$
+* **AG'ye indirgeme:** $R_{eL} = \dfrac{6}{20^2} = \mathbf{15\text{ m}\Omega}$, $\;X_{eL} = \dfrac{13.75}{20^2} = \mathbf{34\text{ m}\Omega}$
+* **Optimum Tam Devre:** $R_H = \mathbf{3\ \Omega},\; X_H = \mathbf{6.88\ \Omega},\; R_L = \mathbf{7.5\text{ m}\Omega},\; X_L = \mathbf{17\text{ m}\Omega}$
+
 **Çözüm:**
 
 **1. Adım — Açık Devre Deneyinin Analizi (Paralel Kol Parametreleri):**
@@ -2008,6 +2135,14 @@ $$\implies S_{oa} = \underbrace{S_o}_{\text{Manyetik İndüksiyon}} + \underbrac
 
 ![24 kVA dağıtım transformatörünün 4 ototransformatör bağlantı konfigürasyonu özeti](images/ototrafo_ornek_4_baglanti_ozet.png)
 
+**Basit Çözüm:**
+
+* $I_1 = \dfrac{24000}{2400} = 10\text{ A}$, $\;I_2 = \dfrac{24000}{240} = 100\text{ A}$
+* **(a)** $2640/240\text{ V}$, $\;a_T = 11$, $\;S_{oa} = 2640 \times 10 = \mathbf{26.4\text{ kVA}}$
+* **(b)** $240/2640\text{ V}$, $\;a_T = 0.091$, $\;S_{oa} = 2640 \times 10 = \mathbf{26.4\text{ kVA}}$
+* **(c)** $2640/2400\text{ V}$, $\;a_T = 1.1$, $\;S_{oa} = 2640 \times 100 = \mathbf{264\text{ kVA}}$
+* **(d)** $2400/2640\text{ V}$, $\;a_T = 0.91$, $\;S_{oa} = 2640 \times 100 = \mathbf{264\text{ kVA}}$
+
 **Çözüm:**
 
 Öncelikle iki sargılı transformatör için verilen bilgilerden sargıların anma gerilim ve akım değerleri elde edilir:
@@ -2088,6 +2223,15 @@ $$R_L = 2.1\ \Omega, \quad X_L = 2.4\ \Omega, \quad R_H = 18.9\ \Omega, \quad X_
 Bu transformatör **$120/480\text{ V}$ gerilim yükseltici ototransformatör** olarak bağlanmıştır. Ototransformatör tam yükte **$0.707$ ileri** güç faktörlü bir yükü beslediğine göre **verimini ($\eta$)** ve **gerilim regülasyonunu ($\%VR$)** hesaplayınız.
 
 ![720 VA Gerçek Yükseltici Ototransformatör Eşdeğer Devresi (LMS Dışı • Telegram)](images/b5_gercek_ototrafo_ornek_720va.svg)
+
+**Basit Çözüm:**
+
+* $a = 3$, $\;a_T = 0.25$, $\;R_{cL} = \dfrac{8640}{9} = 960\ \Omega$, $\;X_{mL} = \dfrac{6840}{9} = 760\ \Omega$
+* $\tilde{I}_{2a} = 2\angle 45^\circ\text{ A}$, $\;\tilde{I}_{Pa} = 8\angle 45^\circ\text{ A}$, $\;\tilde{I}_{\text{com}} = 6\angle 45^\circ\text{ A}$
+* Çıkış KVL'den $\tilde{E}_L = 119.74\angle 4.57^\circ\text{ V} \implies \tilde{V}_{1a} = \tilde{E}_L + \tilde{I}_{\text{com}}(2.1+j2.4) = 121.51\angle 13.63^\circ\text{ V}$
+* $\tilde{I}_{1a} = \tilde{I}_{Pa} + \dfrac{\tilde{V}_{1a}}{960} + \dfrac{\tilde{V}_{1a}}{j760} = 8.027\angle 43.56^\circ\text{ A}$
+* $P_o = 480 \times 2 \cos 45^\circ = 678.82\text{ W}$, $\;P_{in} = 121.5136 \times 8.0274 \cos(-29.93^\circ) = 845.40\text{ W} \implies \eta = \mathbf{80.30\%}$
+* $V_{2a,\text{nl}} = \dfrac{121.5136}{0.25} = 486.06\text{ V} \implies \%VR = \dfrac{486.06 - 480}{480}\times 100\% = \mathbf{1.26\%}$
 
 **Çözüm:**
 
@@ -2328,6 +2472,14 @@ $$R_H = 18.9\ \Omega, \quad X_H = 21.6\ \Omega, \quad R_L = 2.1\ \Omega, \quad X
 
 **İstenenler:** 4 farklı kombinasyonun ($Y/Y$, $\Delta/\Delta$, $Y/\Delta$, $\Delta/Y$) her biri için giriş ve çıkış anma gerilimlerini, 3 fazlı güç kapasitesini bulunuz; sargı bağlantılarını, eşdeğer $Y/Y$ gösterimlerini ve bir faz eşdeğer devrelerini çıkarınız.
 
+**Basit Çözüm:**
+
+* Tüm bağlantılarda $S_{3\phi} = 3 \times 720 = \mathbf{2.16\text{ kVA}}$; $\Delta$ taraftaki tüm empedanslar $3$'e bölünür ($18.9/3=6.3\ \Omega,\; 21.6/3=7.2\ \Omega,\; 2.1/3=0.7\ \Omega,\; 2.4/3=0.8\ \Omega,\; 8.64/3=2.88\text{ k}\Omega,\; 6.84/3=2.28\text{ k}\Omega$):
+* **a) $Y/Y$:** $624/208\text{ V}$, $\;a = 3$; empedanslar değişmez ($18.9+j21.6\ \Omega$, $8.64\text{ k}\Omega \parallel j6.84\text{ k}\Omega$, $2.1+j2.4\ \Omega$).
+* **b) $\Delta/\Delta$:** $360/120\text{ V}$, $\;a = 3$; iki taraf da $3$'e bölünür ($6.3+j7.2\ \Omega$, $2.88\text{ k}\Omega \parallel j2.28\text{ k}\Omega$, $0.7+j0.8\ \Omega$).
+* **c) $Y/\Delta$:** $624/120\text{ V}$, $\;a = 3\sqrt{3} \approx 5.196$; yalnızca sekonder $3$'e bölünür ($0.7+j0.8\ \Omega$).
+* **d) $\Delta/Y$:** $360/208\text{ V}$, $\;a = \sqrt{3} \approx 1.732$; yalnızca primer $3$'e bölünür ($6.3+j7.2\ \Omega$, $2.88\text{ k}\Omega \parallel j2.28\text{ k}\Omega$).
+
 **Ortak Güç Hesabı (Tüm Konfigürasyonlar İçin):**
 Görünür güç değerleri 3 adet tek fazlı transformatörün toplamı olarak bağımsızca yazılır ($3 \times 720\text{ VA}$):
 $$S_{3\phi} = 3 \times 720\text{ VA} = 2160\text{ VA} = 2.16\text{ kVA}$$
@@ -2443,6 +2595,12 @@ $$R_H = 133.5\ \text{m}\Omega, \quad X_H = 201\ \text{m}\Omega, \quad R_L = 39.5
 1. Üç fazlı transformatörün anma gerilimini, akımını ve görünür gücünü bulunuz.
 2. Eşdeğer $Y/Y$ bağlantı için gerilim ve akımları hesaplayınız.
 3. 3 fazlı transformatörün bir faz eşdeğer devresini oluşturunuz.
+
+**Basit Çözüm:**
+
+* **1)** $S_{3\phi} = 3 \times 12 = \mathbf{36\text{ kVA}}$; Primer ($Y$): $V_{1\phi} = 120\text{ V},\; V_{1L} = \mathbf{208\text{ V}},\; I_{1\phi} = I_{1L} = \mathbf{100\text{ A}}$; Sekonder ($\Delta$): $V_{2\phi} = V_{2L} = \mathbf{240\text{ V}},\; I_{2\phi} = 50\text{ A},\; I_{2L} = \mathbf{86.6\text{ A}}$
+* **2)** Eşdeğer $Y/Y$ sekonderi: $V_{2\phi\text{ (eşd)}} = \dfrac{240}{\sqrt{3}} = \mathbf{138.564\text{ V}}$, $\;I_{2\phi\text{ (eşd)}} = \mathbf{86.6\text{ A}}$ *(hat değerleri değişmez)*
+* **3)** Primer ($Y$): $39.5 + j61.5\text{ m}\Omega$, $R_{cL} = 240\ \Omega$, $jX_{ML} = j290\ \Omega$; Sekonder ($\Delta \to Y$): $\dfrac{133.5}{3} = \mathbf{44.5\text{ m}\Omega}$, $\;\dfrac{j201}{3} = \mathbf{j67\text{ m}\Omega}$
 
 **Çözüm:**
 
@@ -2561,6 +2719,12 @@ flowchart LR
 * **c)** İletim hattındaki gücü hesaplayınız.
 
 ![100:1 GT ve 80:5 AT İletim Hattı Ölçüm Uygulaması Şeması (LMS Dışı • Telegram)](images/b7_olcum_trafo_ornek_devre.svg)
+
+**Basit Çözüm:**
+
+* **a)** $I_{\text{hat}} = 4 \times \dfrac{80}{5} = \mathbf{64\text{ A}}$
+* **b)** $V_{\text{hat}} = 110 \times 100 = \mathbf{11\text{ kV}}$
+* **c)** $P_{\text{hat}} = 352 \times 100 \times 16 = \mathbf{563.2\text{ kW}}$
 
 **Çözüm:**
 
@@ -3060,6 +3224,14 @@ Bu denklem, $\phi$ akısı sabit olduğunda ($\tau_{ind}$'ye karşı $\omega_m$)
 - **(c)** $I_L = 300\text{ A}$ iken motorun hızını bulunuz.
 - **(d)** Motorun moment-hız karakteristiğini çiziniz (hesaplayınız).
 
+**Basit Çözüm:**
+
+* $I_F = \dfrac{250}{50} = 5\text{ A}$, boşta $E_{A1} = 250\text{ V},\; n_1 = 1200\text{ dev/dak}$
+* **(a)** $I_A = 100 - 5 = 95\text{ A} \implies E_A = 250 - 95(0.06) = 244.3\text{ V} \implies n = \dfrac{244.3}{250}(1200) = \mathbf{1173\text{ dev/dak}}$
+* **(b)** $I_A = 200 - 5 = 195\text{ A} \implies E_A = 250 - 195(0.06) = 238.3\text{ V} \implies n = \dfrac{238.3}{250}(1200) = \mathbf{1144\text{ dev/dak}}$
+* **(c)** $I_A = 300 - 5 = 295\text{ A} \implies E_A = 250 - 295(0.06) = 232.3\text{ V} \implies n = \dfrac{232.3}{250}(1200) = \mathbf{1115\text{ dev/dak}}$
+* **(d)** $\tau_{ind} = \dfrac{E_A I_A}{2\pi n/60} \implies \mathbf{190\text{ N}\cdot\text{m}},\; \mathbf{388\text{ N}\cdot\text{m}},\; \mathbf{587\text{ N}\cdot\text{m}}$ (boşta $0\text{ N}\cdot\text{m}$)
+
 **Çözüm:**
 
 Motor kompanzasyon sargılı olduğu için endüvi reaksiyonu yoktur; akı ($\phi$) sabittir. Sabit akı altında hız-emk oranı türetimi:
@@ -3145,6 +3317,12 @@ Makinadaki manyetik akı ($\phi$) ve üretilen iç gerilim ($E_A$), manyetomotor
 - **(a)** Giriş akımı $I_L = 200\text{ A}$ olduğunda bu motorun hızını bulunuz.
 - **(b)** $200\text{ A}$'lik yük akımında bu motorun hızını bir önceki örnekteki (kompanzasyon sargılı) motorun hızıyla karşılaştırınız.
 
+**Basit Çözüm:**
+
+* **(a)** $I_F = \dfrac{250}{50} = 5.0\text{ A}$, $\;I_A = 200 - 5.0 = 195\text{ A}$, $\;E_A = 250 - 195(0.06) = 238.3\text{ V}$
+* $I_F^* = 5.0 - \dfrac{840}{1200} = 4.3\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 233\text{ V} \implies n = \dfrac{238.3}{233}(1200) = \mathbf{1227\text{ dev/dak}}$
+* **(b)** Kompanzasyonsuz motor ($1227\text{ dev/dak}$) akı zayıflaması nedeniyle kompanzasyonludan ($1144\text{ dev/dak}$) **daha hızlı** döner.
+
 **Çözüm:**
 
 - **(a) $I_L = 200\text{ A}$ için Motor Hızının Bulunması:**
@@ -3228,6 +3406,11 @@ flowchart LR
 **Verilenler:**
 - Tipik değerlere sahip şönt DA motor: $V_T = 250\text{ V}$, $R_A = 0.25\,\Omega$, başlangıç iç gerilimi $E_{A1} = 245\text{ V}$.
 - Uyartım direnci artırılarak akıda $\%1$'lik bir azalma olduğu varsayılmaktadır.
+
+**Basit Çözüm:**
+
+* $I_{A1} = \dfrac{250 - 245}{0.25} = \mathbf{20\text{ A}}$
+* $E_{A2} = 0.99 \times 245 = 242.55\text{ V} \implies I_{A2} = \dfrac{250 - 242.55}{0.25} = \mathbf{29.8\text{ A}}$ ($\%1$ akı düşüşü $\implies \%49$ akım artışı)
 
 **Çözüm:**
 1. Başlangıçtaki endüvi akımı:
@@ -3349,6 +3532,11 @@ $$\tau_{ind} = K \phi \downarrow I_A \uparrow \quad (?)$$
 * Endüvi iç direnci: $R_A = 0.25\ \Omega$
 * Uç gerilimi: $V_T = 250\text{ V}$
 * Başlangıç indüklenen gerilimi: $E_{A1} = 245\text{ V}$
+
+**Basit Çözüm:**
+
+* $I_{A1} = \dfrac{250 - 245}{0.25} = \mathbf{20\text{ A}}$
+* $E_{A2} = 0.99 \times 245 = 242.55\text{ V} \implies I_{A2} = \dfrac{250 - 242.55}{0.25} = \mathbf{29.8\text{ A}}$ ($\Delta I_A = \mathbf{+\%49}$)
 
 **Adım 1 — Başlangıçtaki Endüvi Akımı:**
 $$I_{A1} = \frac{V_T - E_{A1}}{R_A} = \frac{250 - 245}{0.25} = 20\text{ A}$$
@@ -3519,6 +3707,12 @@ Motor kendi nominal uç geriliminde, nominal gücünde ve nominal uyarma akımı
 Soruların çözümünde mutlaka bir durumda bir hız değerine karşılık gelen $E_A$ değerini verilenlerle çözer, diğer duruma ait hız değerini orantı ile elde ederiz:
 $$\frac{E_{A2}}{E_{A1}} = \frac{k\phi_2 n_2}{k\phi_1 n_1}$$
 
+**Basit Çözüm:**
+
+* $I_{F1} = \dfrac{250}{41.67} = 6\text{ A}$, $\;I_{A1} = 126 - 6 = 120\text{ A}$, $\;E_{A1} = 250 - 120(0.03) = 246.4\text{ V}$
+* $I_A = \text{sbt} \implies E_{A2} = E_{A1}$, $\;I_{F2} = \dfrac{250}{50} = 5\text{ A}$
+* Eğriden: $6\text{ A} \to E_{A0,1} = 268\text{ V}$, $\;5\text{ A} \to E_{A0,2} = 250\text{ V} \implies n_2 = \dfrac{268}{250} \times 1103 \approx \mathbf{1182\text{ d/d}}$
+
 **Adım 1 — Başlangıç Durumu ($I_{F1}$, $I_{A1}$, $E_{A1}$):**
 * Uyartım akımı:
   $$I_{F1} = \frac{V_T}{R_{F1}} = \frac{250}{41.67} = 6\text{ A}$$
@@ -3566,6 +3760,12 @@ $$n_2 = \frac{\phi_1}{\phi_2} n_1 = \frac{268}{250} \times 1103 \approx \mathbf{
 * İkinci durum: $V_{A2} = 200\text{ V}$, $n_2 = ?$
 
 ![Serbest Uyarmalı DA Motor Endüvi Gerilimi Kontrolü Örnek 2 Devresi](images/da_hiz_kontrol_ornek2_devre.png)
+
+**Basit Çözüm:**
+
+* $E_{A1} = 250 - 120(0.03) = 246.4\text{ V}$
+* $\phi = \text{sbt},\; \tau = \text{sbt} \implies I_A = 120\text{ A} \implies E_{A2} = 200 - 120(0.03) = 196.4\text{ V}$
+* $n_2 = \dfrac{E_{A2}}{E_{A1}} n_1 = \dfrac{196.4}{246.4} \times 1103 = \mathbf{879\text{ d/d}}$
 
 **Adım 1 — Başlangıçtaki İç Gerilim ($E_{A1}$):**
 $$E_{A1} = V_{A1} - I_{A1} R_A = 250 - 120(0.03) = 246.4\text{ V}$$
@@ -3723,6 +3923,12 @@ Doğrusal mıknatıslanma eğrisi kabulü ($\phi = c I_A$) altında adım adım 
 * $V_T = 250\text{ V}$, $R_A + R_S = 0.08\ \Omega$
 * $N = 25\text{ sarım/kutup}$, $n_0 = 1200\text{ dev/dak}$
 * $I_A = I_F = 50\text{ A}$
+
+**Basit Çözüm:**
+
+* $E_A = 250 - 50(0.08) = 246\text{ V}$, $\;\mathcal{F} = 25 \times 50 = 1250\text{ At} \xrightarrow{\text{eğri}} E_{A0} = 80\text{ V}$
+* $n = \dfrac{246}{80}(1200) = \mathbf{3690\text{ d/d}}$
+* $\tau_{ind} = \dfrac{246 \times 50}{2\pi(3690)/60} = \mathbf{31.8\text{ N}\cdot\text{m}}$
 
 **Adım 1 — İndüklenen Gerilim ($E_A$):**
 $$E_A = V_T - I_A (R_A + R_S) = 250\text{ V} - (50\text{ A})(0.08\ \Omega) = 246\text{ V}$$
@@ -3942,6 +4148,12 @@ $100\text{ hp}$, $250\text{ V}$ **kompanzasyon sargılı** bir kompunt DA motoru
 
 ![100-hp Kompunt DA Motor Örneği İçin 1200 dev/dak Mıknatıslanma Eğrisi](images/da_miknatislanma_egri_9_9.png)
 
+**Basit Çözüm:**
+
+* **(a)** Boşta $E_A = V_T = 250\text{ V} \xrightarrow{\text{eğri}} I_F = \mathbf{5\text{ A}}$
+* **(b) Eklemeli ($I_A = 200\text{ A}$):** $E_A = 250 - 200(0.04) = 242\text{ V}$, $\;I_F^* = 5 + \dfrac{3}{1000}(200) = 5.6\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 262\text{ V} \implies n = \dfrac{242}{262}(1200) = \mathbf{1108\text{ dev/dak}}$
+* **(c) Diferansiyel ($I_A = 200\text{ A}$):** $I_F^* = 5 - \dfrac{3}{1000}(200) = 4.4\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 236\text{ V} \implies n = \dfrac{242}{236}(1200) = \mathbf{1230\text{ dev/dak}}$
+
 **Adım Adım Çözüm:**
 
 **(a) Boşta Çalışma Durumu:**
@@ -4088,6 +4300,14 @@ $50\text{ hp}$, $250\text{ V}$, $1200\text{ dev/dak}$ şönt DA motoru $5\text{ 
 
 ![50-hp Şönt DA Motor Çıkış Gücü ve Verim Örneği Eşdeğer Devresi](images/da_verim_ornek2_sont_devre.jpg)
 
+**Basit Çözüm:**
+
+* $R_A = \dfrac{10.2}{170} = 0.06\,\Omega$, $\;R_F = \dfrac{250}{5} = 50\,\Omega$, $\;I_L = 170 + 5 = 175\text{ A}$
+* $P_{in} = 250 \times 175 = 43750\text{ W}$
+* Kayıplar: $P_A = 170^2(0.06) = 1734\text{ W}$, $\;P_F = 5^2(50) = 1250\text{ W}$, $\;P_{brush} = 2(170) = 340\text{ W}$, $\;P_{rot} = 240(13.2) = 3168\text{ W}$, $\;P_{stray} = 0.01(43750) = 437.5\text{ W}$
+* **(a)** $P_{out} = 43750 - (1734 + 1250 + 340 + 3168 + 437.5) \approx \mathbf{36820\text{ W}}$
+* **(b)** $\eta = \dfrac{36820}{43750} \times 100\% = \mathbf{84.2\%}$
+
 **Adım Adım Çözüm:**
 
 **(a) Motorun Nominal Çıkış Gücünün Bulunması:**
@@ -4194,6 +4414,14 @@ $$R_A = 0.05\ \Omega, \quad R_F = 20\ \Omega, \quad R_{\text{adj}} = 0\text{–}
 * **e)** Uç gerilimini boştaki değerine getirmek için ne kadarlık uyarma akımı gerekir ve $R_{\text{adj}}$ direnci kaça ayarlanmalıdır? *(Kompanzasyon sargısının var olduğunu kabul ediniz.)*
 
 ![172 kW Serbest Uyartımlı DA Generatör Mıknatıslanma Eğrisi (1800 d/d)](images/da_gen_miknatislanma_172kw.png)
+
+**Basit Çözüm:**
+
+* **a)** $I_F = \dfrac{430}{20+63} \approx 5.2\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 430\text{ V} \implies V_T = E_A = 430\cdot\dfrac{1600}{1800} = \mathbf{382\text{ V}}$
+* **b)** $V_T = 382 - 360(0.05) = \mathbf{364\text{ V}}$
+* **c)** $I_F^* = 5.2 - \dfrac{450}{1000} = 4.75\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 410\text{ V} \implies E_A = 410\cdot\dfrac{1600}{1800} = 364\text{ V} \implies V_T = 364 - 18 = \mathbf{346\text{ V}}$
+* **d)** $R_{\text{adj}}$ azaltılır ($R_{\text{adj}}\downarrow \Rightarrow I_F\uparrow \Rightarrow \phi\uparrow \Rightarrow E_A\uparrow \Rightarrow V_T\uparrow$).
+* **e)** $E_A = 382 + 18 = 400\text{ V} \implies E_{A0} = 400\cdot\dfrac{1800}{1600} = 450\text{ V} \xrightarrow{\text{eğri}} I_F = \mathbf{6.15\text{ A}} \implies R_{\text{adj}} = \dfrac{430}{6.15} - 20 = \mathbf{49.92\,\Omega \approx 50\,\Omega}$
 
 **Çözüm:**
 
@@ -4436,6 +4664,14 @@ Kare olmayan dikdörtgen kesitli ferromanyetik bir çekirdeğin ortalama manyeti
 
 ![Soru 1.1 — Hava Aralıklı Ferromanyetik Çekirdek ve Manyetik Eşdeğer Devresi](images/b13_manyetik_devre.svg)
 
+##### Basit Çözüm
+
+* **a)** $\mathcal{F} = N I = 500 \times 2.0 = \mathbf{1000\text{ At}}$ (seri $\mathcal{R}_c + \mathcal{R}_g$ devresi)
+* **b)** $\mathcal{R}_c = \dfrac{0.48}{4\pi\times 10^{-7}\cdot 2500\cdot 0.002} = \mathbf{76394.4\text{ At/Wb}}$, $\;\mathcal{R}_g = \dfrac{0.0015}{4\pi\times 10^{-7}\cdot 0.002} = \mathbf{596831.0\text{ At/Wb}}$
+  * $\mathcal{R}_{\text{eş}} = \mathbf{673225.4\text{ At/Wb}}$, hava aralığı payı $= \dfrac{596831.0}{673225.4}\times 100 = \mathbf{\%88.65}$
+* **c)** $\Phi = \dfrac{1000}{673225.4} = \mathbf{1.4854\text{ mWb}}$, $\;B = \dfrac{1.4854\times 10^{-3}}{0.002} = \mathbf{0.7427\text{ T}}$
+* **d)** $\Phi_0 = \dfrac{1000}{76394.4} = 13.090\text{ mWb} \implies \dfrac{\Phi_0}{\Phi} = \mathbf{8.81\text{ kat}}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Manyetik devreler, elektriksel DC devrelere birebir analogdur. Sargının ürettiği manyetomotor kuvvet $\mathcal{F} = N \cdot I$ gerilim kaynağı gibi davranırken, çekirdek ve hava aralığı akı yolu boyunca **seri** bağlı iki relüktans ($\mathcal{R} = \frac{l}{\mu A}$) oluşturur. Tüm uzunluklar metreye ($\text{m}$), alanlar metrekareye ($\text{m}^2$) çevrilmeden hesap yapılmamalıdır.
@@ -4479,6 +4715,11 @@ Sayfa düzleminden **içeri doğru ($\otimes$)** yönelmiş, akı yoğunluğu $B
 * **a)** İletkenden soldan sağa doğru $I = 15\text{ A}$ sabit doğru akım geçirilirse iletkene etkiyen kuvvetin büyüklüğünü ve yönünü bulunuz.
 * **b)** İletkenin akımı kesilip dış bir mekanik kuvvetle sayfa düzleminde **yukarı doğru** $v = 8.0\text{ m/s}$ sabit hızla hareket ettirilirse uçlarında indüklenen gerilimin genliğini ve hangi ucun (+) pozitif polaritede olacağını belirleyiniz.
 
+##### Basit Çözüm
+
+* **a)** $F = I l B \sin 90^\circ = 15 \times 0.40 \times 0.6 = \mathbf{3.60\text{ N}}$; yön ($\vec{l}\times\vec{B}$): **yukarı ($+\hat{j}$)**
+* **b)** $e_{\text{ind}} = v B l = 8.0 \times 0.6 \times 0.40 = \mathbf{1.92\text{ V}}$; polarite ($\vec{v}\times\vec{B}$ sola): **sol uç ($+$), sağ uç ($-$)**
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Motor ilkesi ($\vec{F} = I(\vec{l} \times \vec{B})$) ile generatör ilkesi ($e_{\text{ind}} = (\vec{v} \times \vec{B}) \cdot \vec{l}$) aynı fiziksel olgunun iki yüzüdür. Vektörlerin birbirine dik ($\theta = 90^\circ$) olduğu durumda $\sin 90^\circ = 1$ alınır ve yönler sağ el kuralıyla bulunur.
@@ -4511,6 +4752,15 @@ Sayfa düzleminden **içeri doğru ($\otimes$)** yönelmiş, akı yoğunluğu $B
 * **Bölüm B (Kademeli Güç İletim Hattı):** Aşağıdaki devrede $\vec{V}_G = 400\angle 0^\circ\text{ V}$ kaynak gerilimi, dönüştürme oranı $1:8$ olan T1 yükseltici ideal trafosu üzerinden $\hat{Z}_{\text{hat}} = 16 + j32\,\Omega$ empedanslı iletim hattını beslemekte; hat sonunda $16:1$ oranlı T2 düşürücü ideal trafosu ile $\hat{Z}_{\text{yük}} = 8\angle 30^\circ\,\Omega$ yüküne bağlanmaktadır. Buna göre: (1) tüm devre elemanlarını kaynak tarafına (Bölge 1) indirgeyerek eşdeğer empedansı ($\hat{Z}_{\text{eş}}$) ve kaynak akımını ($\vec{I}_G$), (2) hat akımını ($I_{\text{hat}}$) ve hatta harcanan aktif güç kaybını ($P_{\text{hat}}$), (3) yük akımı ($I_{\text{yük}}$) ile yük uç gerilimini ($\vec{V}_{\text{yük}}$) hesaplayınız.
 
 ![Soru 2.1 (B) — İki İdeal Transformatörlü Kademeli Güç İletim Hattı](images/b13_kademeli_hat.svg)
+
+##### Basit Çözüm
+
+* **Bölüm A:** $a = \dfrac{800}{200} = \mathbf{4}$, $\;V_2 = \dfrac{2400}{4} = \mathbf{600\text{ V}}$, $\;\vec{I}_1 = \dfrac{40\angle -36.87^\circ}{4} = \mathbf{10\angle -36.87^\circ\text{ A}}$
+  * $P = 600\cdot 40\cdot 0.8 = \mathbf{19.2\text{ kW}}$, $\;Q = 600\cdot 40\cdot 0.6 = \mathbf{14.4\text{ kVAr}}$, $\;\Phi_{\max} = \dfrac{2400}{4.44\cdot 50\cdot 800} = \mathbf{13.51\text{ mWb}}$
+* **Bölüm B:** $\hat{Z}_{\text{yük}}' = 16^2(8\angle 30^\circ) = 1773.62 + j1024\,\Omega$
+  * $\hat{Z}_{\text{eş}} = \left(\dfrac{1}{8}\right)^2\big[(16+j32) + (1773.62+j1024)\big] = \mathbf{32.468\angle 30.54^\circ\,\Omega}$
+  * $\vec{I}_G = \dfrac{400\angle 0^\circ}{32.468\angle 30.54^\circ} = \mathbf{12.320\angle -30.54^\circ\text{ A}}$, $\;\vec{I}_{\text{hat}} = \dfrac{\vec{I}_G}{8} = \mathbf{1.540\angle -30.54^\circ\text{ A}}$, $\;P_{\text{hat}} = 1.540^2(16) = \mathbf{37.94\text{ W}}$
+  * $\vec{I}_{\text{yük}} = 16\,\vec{I}_{\text{hat}} = \mathbf{24.640\angle -30.54^\circ\text{ A}}$, $\;\vec{V}_{\text{yük}} = \vec{I}_{\text{yük}}(8\angle 30^\circ) = \mathbf{197.12\angle -0.54^\circ\text{ V}}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4562,6 +4812,15 @@ Primere indirgenmiş **yaklaşık eşdeğer devreyi** kullanarak ve yük uç ger
 * **d)** Tam yükteki bakır kaybını yarıya düşürmek için transformatörün çıkış görünür gücü ($S_{\text{yeni}}$) kaç $\text{kVA}$ olmalıdır?
 
 ![Soru 2.2 — Geri ve İleri Güç Faktörlerinde Fazör Diyagramı](images/b13_fazor_diyagrami.svg)
+
+##### Basit Çözüm
+
+* **a)** $a = 5 \implies R_{e1} = 1.2 + 25(0.048) = \mathbf{2.40\,\Omega}$, $\;X_{e1} = 3.0 + 25(0.120) = \mathbf{6.00\,\Omega}$
+* **b) Geri ($\vec{I}_p = 16\angle -36.87^\circ\text{ A}$):** $\vec{V}_1 = 2000 + (12.80 - j9.60)(2.40 + j6.00) = \mathbf{2089.01\angle 1.47^\circ\text{ V}}$
+  * $\%VR = \dfrac{2089.01 - 2000}{2000}\times 100 = \mathbf{+4.45\%}$
+  * $P_{\text{Fe}} = \dfrac{2089.01^2}{10000} = \mathbf{436.40\text{ W}}$, $\;P_{\text{Cu}} = 16^2(2.40) = \mathbf{614.40\text{ W}}$, $\;P_{\text{out}} = 25600\text{ W} \implies \eta = \dfrac{25600}{26650.80}\times 100 = \mathbf{96.06\%}$
+* **c) İleri ($\vec{I}_p = 16\angle +36.87^\circ\text{ A}$):** $\vec{V}_1 = 2000 + (12.80 + j9.60)(2.40 + j6.00) = \mathbf{1975.64\angle 2.90^\circ\text{ V}} \implies \%VR = \mathbf{-1.22\%}$
+* **d)** $S_{\text{yeni}} = \dfrac{40}{\sqrt{2}} = \mathbf{28.28\text{ kVA}}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4616,6 +4875,13 @@ $160\text{ kVA}$, $4000/400\text{ V}$, $50\text{ Hz}$'lik tek fazlı bir güç t
 
 ![Soru 2.3 — Yüke Bağlı Kayıp (Demir & Bakır) ve Verim Değişim Grafiği](images/b13_kayip_verim_grafigi.svg)
 
+##### Basit Çözüm
+
+* **a)** $S_{\eta\max} = 0.75(160) = \mathbf{120\text{ kVA}}$, $\;P_{\text{out},\max} = 120(0.8) = \mathbf{96\text{ kW}}$, $\;\eta_{\max} = \dfrac{96}{96 + 2(1.80)}\times 100 = \mathbf{96.39\%}$
+* **b)** $I_{p,\eta\max} = \dfrac{120000}{4000} = 30\text{ A} \implies R_{e1} = \dfrac{1800}{30^2} = \mathbf{2.00\,\Omega}$, $\;R_{c1} = \dfrac{4000^2}{1800} = \mathbf{8888.89\,\Omega}$
+* **c)** $P_{\text{Cu,tam}} = 40^2(2.00) = \mathbf{3.20\text{ kW}}$, $\;P_{\text{out,tam}} = 128\text{ kW} \implies \eta_{\text{tam}} = \dfrac{128}{128 + 1.80 + 3.20}\times 100 = \mathbf{96.24\%}$
+* **d)** $P_{\text{Fe}} = 1.80\text{ kW}$ sabit yatay doğru, $P_{\text{Cu}}(k) = 3.20\,k^2$ parabolüyle $k = \%75$'te kesişir ($\eta_{\max} = \%96.39$).
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Maksimum verim ancak sabit kayıpların değişken kayıplara eşit olduğu noktada ($P_{\text{Fe}} = P_{\text{Cu}}$) gerçekleşir. Bu kritik eşitlik bilindiğinde geriye doğru giderek $R_{e1}$ ve tam yük bakır kaybı tek hamlede bulunur.
@@ -4651,6 +4917,13 @@ $160\text{ kVA}$, $4000/400\text{ V}$, $50\text{ Hz}$'lik tek fazlı bir güç t
 
 * **Bölüm A (Kayıp Ayrıştırma):** $200\text{ kVA}$ gücündeki tek fazlı bir transformatörün tam yük ve $\cos\theta = 0.8$ geri güç faktöründeki verimi $\eta_1 = \%98.20$, yarım yük ($k = 0.5$) ve birim güç faktöründeki ($\cos\theta = 1.0$) verimi ise $\eta_2 = \%98.60$ olarak ölçülmüştür. Bu transformatörün çekirdek kaybını ($P_{\text{Fe}}$) ve tam yük bakır kaybını ($P_{\text{Cu,tam}}$) bulunuz.
 * **Bölüm B (Günlük Enerji Verimi):** Çekirdek kaybı $P_{\text{Fe}} = 1.2\text{ kW}$, tam yük bakır kaybı $P_{\text{Cu,tam}} = 2.0\text{ kW}$ olan $100\text{ kVA}$'lık bir dağıtım transformatörü 24 saatlik bir günde şu profille çalışmaktadır: **10 saat** tam yük ($\cos\theta = 0.8$), **8 saat** yarım yük ($\cos\theta = 1.0$) ve **6 saat** boşta çalışma (uyartım devrede, yük bağlı değil). Transformatörün **24 saatlik günlük (all-day) enerji verimini** hesaplayınız.
+
+##### Basit Çözüm
+
+* **Bölüm A:** $P_{\text{Fe}} + P_{\text{Cu,tam}} = 160000\left(\frac{1}{0.9820}-1\right) = 2932.79\text{ W}$ ve $P_{\text{Fe}} + 0.25\,P_{\text{Cu,tam}} = 100000\left(\frac{1}{0.9860}-1\right) = 1419.88\text{ W}$
+  * $0.75\,P_{\text{Cu,tam}} = 1512.91 \implies P_{\text{Cu,tam}} = \mathbf{2017.22\text{ W}}$, $\;P_{\text{Fe}} = \mathbf{915.57\text{ W}}$
+* **Bölüm B:** $E_{\text{out}} = 80(10) + 50(8) = 1200\text{ kWh}$, $\;E_{\text{Fe}} = 1.2(24) = 28.80\text{ kWh}$, $\;E_{\text{Cu}} = 2.0(10) + 0.5^2(2.0)(8) = 24.00\text{ kWh}$
+  * $\eta_{\text{günlük}} = \dfrac{1200}{1200 + 28.80 + 24.00}\times 100 = \mathbf{95.79\%}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4689,6 +4962,13 @@ $160\text{ kVA}$, $4000/400\text{ V}$, $50\text{ Hz}$'lik tek fazlı bir güç t
 
 * **Bölüm A (Empedans Yükü Altında $\hat{Z}_{\text{in}}$, $V_1$ ve $\%VR$):** $50\text{ kVA}$, $3000/300\text{ V}$, $50\text{ Hz}$ değerlerindeki tek fazlı bir transformatörün yüksek gerilim (primer) tarafına indirgenmiş eşdeğer seri parametreleri $R_{e1} = 3.5\,\Omega$ ve $X_{e1} = 8.0\,\Omega$'dır (uyartım kolu ihmal edilmektedir). Sekonder uçlarına $\hat{Z}_L = 5\angle 25^\circ\,\Omega$ değerinde bir yük empedansı bağlandığında yük geriliminin anma değerinde ($V_2 = 300\text{ V}$) tutulabilmesi için giriş empedansını ($\hat{Z}_{\text{in}}$), gereken giriş gerilimini ($\vec{V}_1$) ve yüzde gerilim regülasyonunu ($\%VR$) bulunuz.
 * **Bölüm B (Parametresiz Maksimum Verim Oranlama):** Sargı direnci ve nominal güç değerleri verilmemiş bir transformatör, tam yükte ve birim güç faktöründe ($\cos\theta = 1$) maksimum verime ulaşmakta olup bu noktadaki verimi $\eta_{\max} = \%92$'dir. Buna göre: (1) çekirdek kaybı ($P_{\text{Fe}}$) nominal çıkış gücünün ($P_{\text{out}}$) yüzde kaçıdır? (2) Transformatör aynı güç faktöründe yarı yüke ($k = 0.5$) düşürülürse verimi ($\eta_{\text{yarı}}$) yüzde kaç olur?
+
+##### Basit Çözüm
+
+* **Bölüm A:** $a = 10 \implies \hat{Z}_L' = 500\angle 25^\circ = 453.15 + j211.31\,\Omega \implies \hat{Z}_{\text{in}} = (3.5+j8.0) + \hat{Z}_L' = \mathbf{506.59\angle 25.65^\circ\,\Omega}$
+  * $\vec{I}_p = \dfrac{3000\angle 0^\circ}{500\angle 25^\circ} = 6\angle -25^\circ\text{ A} \implies \vec{V}_1 = 3000 + \vec{I}_p(3.5+j8.0) = \mathbf{3039.52\angle 0.65^\circ\text{ V}} \implies \%VR = \mathbf{+1.32\%}$
+* **Bölüm B:** $\dfrac{1}{0.92} = 1 + \dfrac{2P_{\text{Fe}}}{P_{\text{out}}} \implies \dfrac{P_{\text{Fe}}}{P_{\text{out}}} = \mathbf{0.04348\;(\%4.35)}$
+  * Yarı yükte ($P_{\text{Cu}} = 0.25\,P_{\text{Fe}}$): $\eta_{\text{yarı}} = \dfrac{0.5}{0.5 + 1.25(0.04348)}\times 100 = \mathbf{90.20\%}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4737,6 +5017,15 @@ $60\text{ kVA}$, $600/3000\text{ V}$ (gerilim yükseltici), $50\text{ Hz}$'lik t
 * **b)** Alçak gerilim (AG / primer) tarafına indirgenmiş **yaklaşık eşdeğer devreyi** (parametre değerleriyle) belirleyiniz.
 * **c)** Yüksek gerilim (YG / sekonder) tarafına indirgenmiş **yaklaşık eşdeğer devreyi** belirleyiniz.
 * **d)** Seri empedansın sargılar arasında eşit paylaştırıldığı ($R_H = k^2 R_L$, $X_H = k^2 X_L$) **tam (T) eşdeğer devre** parametrelerini ($R_L, X_L, R_H, X_H, R_{cL}, X_{mL}$) bulunuz.
+
+##### Basit Çözüm
+
+* **a)** $I_{L,n} = 100\text{ A},\; I_{H,n} = 20\text{ A} \implies$ **OC: AG ($600\text{ V}$)** ($480\text{ W}$ = demir kaybı), **SC: YG ($20\text{ A}$)**; $k_{HL} = 5,\; k_{HL}^2 = 25$
+* **b) AG devresi:** $R_{cL} = \dfrac{600^2}{480} = \mathbf{750\,\Omega}$, $\;Q_{oc} = \sqrt{2400^2 - 480^2} = 2351.51\text{ VAr} \implies X_{mL} = \dfrac{600^2}{2351.51} = \mathbf{153.09\,\Omega}$
+  * SC (YG): $R_{eH} = \dfrac{1200}{20^2} = 3.00\,\Omega$, $\;Z_{eH} = \dfrac{150}{20} = 7.50\,\Omega \implies X_{eH} = \sqrt{7.50^2 - 3.00^2} = 6.874\,\Omega$
+  * AG'ye indirgeme: $R_{eL} = \dfrac{3.00}{25} = \mathbf{0.120\,\Omega}$, $\;X_{eL} = \dfrac{6.874}{25} = \mathbf{0.2750\,\Omega}$
+* **c) YG devresi:** $R_{eH} = \mathbf{3.00\,\Omega}$, $\;X_{eH} = \mathbf{6.874\,\Omega}$, $\;R_{cH} = 25(750) = \mathbf{18.75\text{ k}\Omega}$, $\;X_{mH} = 25(153.09) = \mathbf{3.83\text{ k}\Omega}$
+* **d) Tam (T) devre:** $R_L = \mathbf{0.0600\,\Omega},\; X_L = \mathbf{0.1375\,\Omega},\; R_H = \mathbf{1.50\,\Omega},\; X_H = \mathbf{3.437\,\Omega},\; R_{cL} = \mathbf{750\,\Omega},\; X_{mL} = \mathbf{153.09\,\Omega}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4798,6 +5087,13 @@ Anma değerleri $12\text{ kVA}$, $240/480\text{ V}$, $50\text{ Hz}$ olan iki sar
 
 ![Soru 4.1 — 12 kVA, 240/480 V Trafonun Ototransformatör Bağlantıları](images/b13_ototrafo_baglanti.svg)
 
+##### Basit Çözüm
+
+* Sargı anma akımları: $I_{240} = \dfrac{12000}{240} = 50\text{ A}$, $\;I_{480} = \dfrac{12000}{480} = 25\text{ A}$
+* **a) $480/720\text{ V}$ Yükseltici:** Ortak $480\text{ V}$, seri $240\text{ V} \implies I_{2a} = \mathbf{50\text{ A}}$, $\;I_{1a} = 25 + 50 = \mathbf{75\text{ A}}$, $\;S_{oa} = 720\times 50 = \mathbf{36\text{ kVA}}$ ($S_{\text{ind}} = \mathbf{12\text{ kVA}}$, $S_{\text{ilet}} = \mathbf{24\text{ kVA}}$)
+* **b) $720/240\text{ V}$ Düşürücü:** Ortak $240\text{ V}$, seri $480\text{ V} \implies I_{1a} = \mathbf{25\text{ A}}$, $\;I_{2a} = 50 + 25 = \mathbf{75\text{ A}}$, $\;S_{oa,\text{düş}} = 720\times 25 = \mathbf{18\text{ kVA}}$
+* **c)** $|\hat{Z}_L| = 10\,\Omega \implies I_{\text{yük}} = \dfrac{240}{10} = 24\text{ A}$, $\;S_{\text{yük}} = 5.76\text{ kVA} \implies \dfrac{5.76}{18} = \mathbf{\%32.00}$, $\;\cos\theta = \dfrac{6}{10} = \mathbf{0.60\text{ geri}}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Her ototransformatör problemi ilk adımda sargıların **kendi başına taşıyabileceği maksimum anma akımlarını** bulmakla başlar ($I = S_{2w}/E_{\text{sargı}}$). İkinci adımda, düşük taraf gerilimine eşit sargı **ortak sargı**, $V_H - V_L$ farkını veren diğer sargı ise **seri sargı** seçilir. Yükselticinin çıkışından (veya düşürücünün girişinden) **yalnızca seri sargı akımı** geçebileceği için hat akımları ve yeni güç $S_{oa}$ buradan otomatik çıkar.
@@ -4852,6 +5148,15 @@ Anma değerleri $12\text{ kVA}$, $240/480\text{ V}$, $50\text{ Hz}$ olan iki sar
 * **Bölüm A (Tekil Trafo Değerleri Belirleme):** $300\text{ kVA}$, $13.8\text{ kV} / 400\text{ V}$, $50\text{ Hz}$ değerlerindeki 3 fazlı bir güç sistemi, 3 adet özdeş tek fazlı transformatörün bağlanmasıyla beslenecektir. (1) **Δ–Y** ve (2) **Y–Δ** bağlantılarının her biri için tek bir transformatörün anma görünür gücünü ($S_{1\phi}$), primer ve sekonder sargı (faz) gerilimlerini ($V_{p1}, V_{p2}$), sargı akımlarını ($I_{p1}, I_{p2}$) ve dönüştürme oranını ($a$) bulunuz.
 * **Bölüm B (3-Fazlı Eşdeğer Devreden Verim ve Regülasyon):** $90\text{ kVA}$, $6000/400\text{ V}$, $50\text{ Hz}$, **Y–Δ** bağlı 3 fazlı gerilim düşürücü bir transformatörün YG (Y bağlı primer) tarafına indirgenmiş **faz başı** eşdeğer devre parametreleri $R_{eqH} = 6.0\,\Omega$, $X_{eqH} = 18.0\,\Omega$ ve $R_{cH} = 240\text{ k}\Omega$'dır. Transformatör tam yükte, anma sekonder geriliminde ($400\text{ V}$ hat) ve $\cos\theta = 0.85$ geri güç faktöründe çalışmaktadır. Primer ve sekonder hat akımlarını ($I_{L1}, I_{L2}$), faz başı primer gerilimini ($\vec{V}_{1p}$), yüzde gerilim regülasyonunu ($\%VR$), toplam 3-fazlı kayıpları ($P_{\text{Fe},3\phi}, P_{\text{Cu},3\phi}$) ve verimi ($\eta$) hesaplayınız.
 
+##### Basit Çözüm
+
+* **Bölüm A ($S_{1\phi} = \dfrac{300}{3} = \mathbf{100\text{ kVA}}$):**
+  * **Δ–Y:** $V_{p1} = \mathbf{13800\text{ V}}$, $\;I_{p1} = \dfrac{100000}{13800} = \mathbf{7.246\text{ A}}$; $\;V_{p2} = \dfrac{400}{\sqrt{3}} = \mathbf{230.94\text{ V}}$, $\;I_{p2} = \dfrac{100000}{230.94} = \mathbf{433.01\text{ A}}$; $\;a = \dfrac{13800}{230.94} = \mathbf{59.76}$
+  * **Y–Δ:** $V_{p1} = \dfrac{13800}{\sqrt{3}} = \mathbf{7967.43\text{ V}}$, $\;I_{p1} = \dfrac{100000}{7967.43} = \mathbf{12.551\text{ A}}$; $\;V_{p2} = \mathbf{400\text{ V}}$, $\;I_{p2} = \dfrac{100000}{400} = \mathbf{250.00\text{ A}}$; $\;a = \dfrac{7967.43}{400} = \mathbf{19.92}$
+* **Bölüm B:** $S_{1\phi} = 30\text{ kVA}$, $\;V_{p1} = \dfrac{6000}{\sqrt{3}} = 3464.10\text{ V}$, $\;I_{L1} = I_{p1} = \mathbf{8.660\text{ A}}$, $\;I_{L2} = \dfrac{90000}{\sqrt{3}\cdot 400} = \mathbf{129.90\text{ A}}$
+* $\vec{V}_{1p} = 3464.10 + (8.660\angle -31.79^\circ)(6.0+j18.0) = \mathbf{3591.93\angle 1.68^\circ\text{ V}} \implies \%VR = \dfrac{3591.93-3464.10}{3464.10}\times 100 = \mathbf{3.69\%}$
+* $P_{\text{Fe},3\phi} = 3\cdot\dfrac{3591.93^2}{240000} = \mathbf{161.27\text{ W}}$, $\;P_{\text{Cu},3\phi} = 3(8.660^2\cdot 6.0) = \mathbf{1350.00\text{ W}}$, $\;\eta = \dfrac{25500}{25500 + 53.76 + 450.00}\times 100 = \mathbf{98.06\%}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** 3 fazlı transformatörlerin etiket gerilimleri aksi belirtilmedikçe **hat (fazlar arası) gerilimleridir**. Bağlantı Δ ise hat gerilimi faz gerilimine eşittir ($V_L = V_p$, akımda $\sqrt{3}$ çarpanı vardır); bağlantı Y ise hat akımı faz akımına eşittir ($I_L = I_p$, gerilimde $\sqrt{3}$ çarpanı vardır). 3 fazlı eşdeğer devre çözümünde ise her şey **tek bir eşdeğer faz (Y–Y eşdeğeri)** üzerinden çözülür.
@@ -4901,6 +5206,11 @@ Tek fazlı bir yüksek gerilim besleme hattına $15000/100\text{ V}$ oranlı bir
 * **a)** Hattın gerçek gerilimini ($V_{\text{hat}}$), gerçek akımını ($I_{\text{hat}}$), çekilen gerçek aktif gücü ($P_{\text{hat}}$) ve yükün güç faktörünü ($\cos\theta$) hesaplayınız.
 * **b)** Ölçüm sırasında akım transformatörünün sekonder uçları neden **kesinlikle açık devre bırakılmamalıdır**? Fiziksel mekanizmasıyla açıklayınız.
 
+##### Basit Çözüm
+
+* **a)** $k_{\text{GT}} = \dfrac{15000}{100} = 150$, $\;k_{\text{AT}} = \dfrac{400}{5} = 80 \implies V_{\text{hat}} = 150(96) = \mathbf{14.4\text{ kV}}$, $\;I_{\text{hat}} = 80(3.5) = \mathbf{280\text{ A}}$, $\;P_{\text{hat}} = 150(80)(285.6) = \mathbf{3427.2\text{ kW}}$, $\;\cos\theta = \dfrac{3427200}{14400\cdot 280} = \mathbf{0.850}$
+* **b)** AT sekonderi açılırsa $I_2 = 0 \implies$ tüm primer amper-sarımı ($N_1 I_1$) çekirdeği aşırı doyuma sokar; dik $d\Phi/dt$ geçişleri sekonderde **$\pm 2000\text{ V}$ ölümcül gerilim pikleri** ve yalıtım yanması doğurur (sökmeden önce kısa devre anahtarıyla köprülenir).
+
 ##### Konu Anlatımlı Çözüm
 
 1. **a) Gerçek Hat Değerleri:**
@@ -4936,6 +5246,13 @@ $240\text{ V}$, $40\text{ HP}$ anma değerlerine sahip şönt bir DA motorun end
 * **d)** Kompanzasyonlu motorda endüvi akımı $I_A = 120\text{ A}$'da sabit kalacak biçimde devir sayısını $n_d = 1800\text{ d/d}$ değerine yükseltmek için toplam uyartım direnci ($R_{F,\text{top}}$) kaç $\Omega$'a ayarlanmalıdır?
 
 ![Soru 6.1 ve 7.2 — DA Motor Mıknatıslanma Eğrisi (n₀ = 1500 d/d)](images/b13_da_motor_egrisi.svg)
+
+##### Basit Çözüm
+
+* **a)** $I_F = \dfrac{240}{60} = 4.0\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 240\text{ V} \implies n_{nl} = 1500\cdot\dfrac{240}{240} = \mathbf{1500\text{ d/d}}$
+* **b)** $I_A = 124 - 4.0 = 120\text{ A}$, $\;E_A = 240 - 120(0.12) = 225.60\text{ V}$, $\;I_F^* = 4.0 - \dfrac{600}{1000} = 3.4\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 224\text{ V} \implies n_b = 1500\cdot\dfrac{225.60}{224} = \mathbf{1510.71\text{ d/d}}$, $\;\tau_{\text{ind},b} = \dfrac{225.60(120)}{2\pi(1510.71)/60} = \mathbf{171.12\text{ N}\cdot\text{m}}$
+* **c)** Kompanzasyonlu ($\mathcal{F}_{AR}=0$): Akı korunduğundan **daha düşük hız, daha yüksek moment**; $E_{A0} = 240\text{ V} \implies n_c = 1500\cdot\dfrac{225.60}{240} = \mathbf{1410.00\text{ d/d}}$, $\;\tau_{\text{ind},c} = \dfrac{225.60(120)}{2\pi(1410)/60} = \mathbf{183.35\text{ N}\cdot\text{m}}$
+* **d)** $E_{A0,d} = 225.60\cdot\dfrac{1500}{1800} = 188.00\text{ V} \xrightarrow{\text{eğri}} I_{F,d} = 2.5\text{ A} \implies R_{F,\text{top}} = \dfrac{240}{2.5} = \mathbf{96.0\,\Omega}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -4977,6 +5294,11 @@ $240\text{ V}$, $40\text{ HP}$ anma değerlerine sahip şönt bir DA motorun end
 
 * **Bölüm A (Lineer Akılı Şönt Motorda Sabit Moment Altında $R_F$ Kontrolü):** Kompanzasyonlu bir şönt DA motor $V_T = 250\text{ V}$ kaynak altında $n_1 = 1200\text{ d/d}$ hızla çalışırken hattan $I_{L1} = 62.5\text{ A}$ akım çekmektedir. Motor parametreleri $R_A = 0.25\,\Omega$ ve $R_{F1} = 100\,\Omega$'dır. Mıknatıslanma eğrisinin **doğrusal ($\Phi \propto I_F$)** olduğu ve motor üzerindeki **yük momentinin sabit** kaldığı kabul edilerek, uyartım devresine seri $25\,\Omega$ ek direnç bağlandığında ($R_{F2} = 125\,\Omega$) motorun yeni çalışma hızını ($n_2$) bulunuz.
 * **Bölüm B (Serbest Uyartımlı Motorda Sabit Moment Altında $V_A$ Kontrolü):** Kompanzasyonlu serbest uyartımlı bir DA motor sabit uyartım altında $V_{A1} = 240\text{ V}$ endüvi gerilimiyle $I_A = 80\text{ A}$ çekerek $n_1 = 1200\text{ d/d}$ hızda dönmektedir ($R_A = 0.20\,\Omega$). Sabit yük momenti altında motor hızını $n_2 = 900\text{ d/d}$ değerine düşürmek için uygulanması gereken yeni endüvi gerilimi ($V_{A2}$) kaç Volt olmalıdır?
+
+##### Basit Çözüm
+
+* **Bölüm A:** $I_{F1} = \dfrac{250}{100} = 2.5\text{ A}$, $\;I_{A1} = 62.5 - 2.5 = 60.0\text{ A}$, $\;E_{A1} = 250 - 60.0(0.25) = 235.00\text{ V}$; $\;I_{F2} = \dfrac{250}{125} = 2.0\text{ A} \implies \dfrac{\Phi_2}{\Phi_1} = 0.80 \implies I_{A2} = \dfrac{60.0}{0.80} = 75.0\text{ A}$, $\;E_{A2} = 250 - 75.0(0.25) = 231.25\text{ V} \implies n_2 = 1200\cdot\dfrac{231.25}{235.00}\cdot\dfrac{2.5}{2.0} = \mathbf{1476.06\text{ d/d}}$
+* **Bölüm B:** $E_{A1} = 240 - 80(0.20) = 224.0\text{ V}$; $\;\Phi,\tau=\text{sbt} \implies I_A = 80\text{ A}$, $\;E_{A2} = 224.0\cdot\dfrac{900}{1200} = 168.0\text{ V} \implies V_{A2} = 168.0 + 80(0.20) = \mathbf{184.0\text{ V}}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5026,6 +5348,12 @@ $440\text{ V}$'luk bir şebekeden beslenen seri DA motorun endüvi direnci $R_A 
 * **b)** Yük azaltılıp akım $I_{A2} = 50\text{ A}$'e düştüğünde yeni hızı ($n_2$) ve yeni indüklenen momenti ($\tau_{\text{ind},2}$) bulunuz.
 * **c)** Motor tam yükteki **sabit yük momentini** taşırken akımını/hızını sınırlandırmak için devreye $R_{\text{ext}} = 1.60\,\Omega$ değerinde harici bir seri direnç bağlanırsa yeni devir sayısı ($n_3$) kaç $\text{d/d}$ olur?
 
+##### Basit Çözüm
+
+* **a)** $E_{A1} = 440 - 100(0.40) = \mathbf{400\text{ V}}$, $\;P_{\text{conv},1} = 400(100) = \mathbf{40\text{ kW}}$, $\;\tau_{\text{ind},1} = \dfrac{40000}{2\pi(800)/60} = \mathbf{477.46\text{ N}\cdot\text{m}}$
+* **b)** $E_{A2} = 440 - 50(0.40) = 420\text{ V}$, $\;\dfrac{\Phi_1}{\Phi_2} = \dfrac{100}{50} = 2 \implies n_2 = 800\cdot\dfrac{420}{400}\cdot 2 = \mathbf{1680.0\text{ d/d}}$, $\;\tau_{\text{ind},2} = \dfrac{477.46}{4} = \mathbf{119.37\text{ N}\cdot\text{m}}$
+* **c)** $\tau = \text{sbt} \implies I_{A3} = 100\text{ A},\; \Phi_3 = \Phi_1 \implies E_{A3} = 440 - 100(2.00) = 240\text{ V} \implies n_3 = 800\cdot\dfrac{240}{400} = \mathbf{480.0\text{ d/d}}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Seri motorda alan akımı endüvi akımının ta kendisidir ($I_F = I_A$). Akım değişirse akı da değişir ve $\tau_{\text{ind}} = K c I_A^2$ karesel bağıntısı geçerlidir. Tersine, **"yük momenti sabit"** denirse $\tau_{\text{ind}} = \text{sbt} \implies$ **akım $I_A$ ve akı $\Phi$ aynı anda sabit kalmak zorundadır** (bu kural seri motorun en pratik çözüm anahtarıdır!).
@@ -5058,6 +5386,13 @@ $240\text{ V}$ kaynakla çalışan, kompanzasyonlu ve ara kutuplu ($\mathcal{F}_
 * **a)** Boştaki şönt uyartım akımını ($I_F$) belirleyiniz.
 * **b)** Motor **eklemeli (kümülatif) kompunt** bağlanıp $I_A = 100\text{ A}$ çektiğinde motor hızını ($n_{\text{ekl}}$) ve hız regülasyonunu ($SR_{\text{ekl}}$) bulunuz.
 * **c)** Motor aynı $I_A = 100\text{ A}$ yükünde **diferansiyel (ters) kompunt** bağlansaydı hızı ($n_{\text{dif}}$) ve hız regülasyonu ($SR_{\text{dif}}$) ne olurdu? Kararlılık açısından yorumlayınız.
+
+##### Basit Çözüm
+
+* **a)** Boşta $E_A = 240\text{ V}$ ($1500\text{ d/d}$) $\xrightarrow{\text{eğri}} I_F = \mathbf{4.0\text{ A}}$
+* **b) Eklemeli:** $E_A = 240 - 100(0.15) = 225\text{ V}$, $\;I_F^* = 4.0 + \dfrac{10(100)}{1000} = 5.0\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 260\text{ V}$
+  * $n_{\text{ekl}} = 1500\cdot\dfrac{225}{260} = \mathbf{1298.08\text{ d/d}}$, $\;SR_{\text{ekl}} = \dfrac{1500 - 1298.08}{1298.08}\times 100 = \mathbf{+15.56\%}$
+* **c) Diferansiyel:** $I_F^* = 4.0 - 1.0 = 3.0\text{ A} \xrightarrow{\text{eğri}} E_{A0} = 210\text{ V} \implies n_{\text{dif}} = 1500\cdot\dfrac{225}{210} = \mathbf{1607.14\text{ d/d}}$, $\;SR_{\text{dif}} = \mathbf{-6.67\%}$ (kararsız / hız kaçması)
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5093,6 +5428,12 @@ $240\text{ V}$ şebekeden beslenen şönt bir DA motorun tam yükteki endüvi ak
 * **Dağılma (ekstra) yük kaybı:** Giriş gücünün **%1'i** kabul edilmektedir.
 
 Buna göre tüm kayıp bileşenlerini ayrı ayrı hesaplayarak motorun **net mekanik çıkış gücünü ($P_{\text{out}}$ in $\text{W}$ ve $\text{HP}$)** ve **verimini ($\eta$)** bulunuz.
+
+##### Basit Çözüm
+
+* $R_A = \dfrac{18}{90} = 0.20\,\Omega$, $\;R_F = \dfrac{240}{4} = 60\,\Omega$, $\;P_{\text{in}} = 240(100 + 4) = 24960\text{ W}$
+* Kayıplar: $P_{\text{Cu},A} = 100^2(0.20) = 2000\text{ W}$, $\;P_{\text{Cu},F} = 4^2(60) = 960\text{ W}$, $\;P_{\text{fırça}} = 2(100) = 200\text{ W}$, $\;P_{\text{ekstra}} = 0.01(24960) = 249.6\text{ W}$, $\;P_{\text{dönme}} \approx 240(6) = 1440\text{ W}$
+* $\sum P_{\text{kayıp}} = 4849.6\text{ W} \implies P_{\text{out}} = 24960 - 4849.6 = \mathbf{20110.4\text{ W} \approx 26.97\text{ HP}}$, $\;\eta = \dfrac{20110.4}{24960}\times 100 = \mathbf{80.57\%}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5137,6 +5478,13 @@ $250\text{ V}$, $50\text{ kW}$, $200\text{ A}$, $1800\text{ d/d}$ anma değerler
 
 ![Soru 8.1 — DA Generatör Mıknatıslanma Eğrisi (n₀ = 1800 d/d)](images/b13_da_gen_egrisi.svg)
 
+##### Basit Çözüm
+
+* **a)** $I_{F,\min} = \dfrac{240}{120} = 2.0\text{ A} \to E_{A0} = 174\text{ V}$, $\;I_{F,\max} = \dfrac{240}{40} = 6.0\text{ A} \to E_{A0} = 288\text{ V}$
+  * $1500\text{ d/d}$'da: $V_{T,\min} = 174\cdot\dfrac{1500}{1800} = \mathbf{145.0\text{ V}}$, $\;V_{T,\max} = 288\cdot\dfrac{1500}{1800} = \mathbf{240.0\text{ V}}$
+* **b)** $I_F = \dfrac{240}{40+20} = 4.0\text{ A} \xrightarrow{\text{eğri}} V_{T,nl} = \mathbf{252.0\text{ V}}$
+* **c)** $E_A = 252.0 + 160(0.08) = 264.8\text{ V} \xrightarrow{\text{eğri}} I_F^* = 4.5\text{ A} \implies I_{F,\text{yeni}} = 4.5 + \dfrac{400}{800} = 5.0\text{ A} \implies R_{\text{adj,yeni}} = \dfrac{240}{5.0} - 40 = \mathbf{8.0\,\Omega}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Generatörde endüvi akımı dışarı doğru akar; bu nedenle iç gerilim uç geriliminden büyüktür: $E_A = V_T + I_A R_A$. (a) ve (b) şıklarında verilen dirençten **ileri yönde** gerilim bulunur. (c) şıkkında ise istenen hedef gerilimi elde etmek için **geriye doğru** akım aranır: önce $E_A$ bulunur, eğriden **etkin akım $I_F^*$** okunur, sonra gerçek uyartım akımı $I_F = I_F^* + \mathcal{F}_{AR}/N_F$ hesaplanır.
@@ -5173,6 +5521,12 @@ $250\text{ V}$, $50\text{ kW}$, $200\text{ A}$, $1800\text{ d/d}$ anma değerler
 
 * **Bölüm A (Sayısal Düğüm Analizi):** $240\text{ V}$ uç geriliminde $24\text{ kW}$ yük besleyen şönt bir DA generatörün endüvi direnci $R_A = 0.15\,\Omega$ ve toplam uyartım devresi direnci $R_F = 60\,\Omega$'dır. Yük akımını ($I_L$), uyartım akımını ($I_F$), endüvi akımını ($I_A$), endüvide indüklenen gerilimi ($E_A$) ve mekanikten elektriğe dönüştürülen toplam iç gücü ($P_{\text{conv}}$) hesaplayınız.
 * **Bölüm B (Teorik / Sınavda Beklenen Soru):** Bir şönt DA generatörün yüksüz olarak döndürüldüğünde uçlarında anma gerilimini kendi kendine oluşturabilmesi (**kendiliğinden uyartım / build-up**) için sağlanması gereken **3 temel koşulu** yazınız ve generatör gerilim üretemiyorsa sırayla ne yapılabileceğini açıklayınız.
+
+##### Basit Çözüm
+
+* **Bölüm A:** $I_L = \dfrac{24000}{240} = \mathbf{100.0\text{ A}}$, $\;I_F = \dfrac{240}{60} = \mathbf{4.0\text{ A}}$, $\;I_A = 100 + 4 = \mathbf{104.0\text{ A}}$
+  * $E_A = 240 + 104(0.15) = \mathbf{255.60\text{ V}}$, $\;P_{\text{conv}} = 255.60 \times 104.0 = \mathbf{26582.4\text{ W} \approx 26.582\text{ kW}}$
+* **Bölüm B (3 Şart):** (1) Artık akı ($\phi_{\text{res}} > 0$), (2) Uyartım sargısının artık akıyı destekleyici yönde bağlanması, (3) $R_F + R_{\text{adj}} < R_{\text{kritik}}$. *(Çözüm sırası: $R_{\text{adj}}\downarrow$ / hız kontrolü → uyartım uçlarını ters çevirme → harici DC ile alan flaşı.)*
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5274,6 +5628,11 @@ Bir seri DC motorun endüvi ve uyartım dirençlerinin toplam değeri $R_A + R_S
 * **a)** Motor hareketsizken akan endüvi akımını hesaplayınız.
 * **b)** Endüvi akımının $28.28\text{ A}$ olması durumunda üretilen momenti hesaplayınız.
 
+##### Basit Çözüm
+
+* **a)** Duruyorken $E_A = 0 \implies I_{A1} = \dfrac{48 - 0}{1.2} = \mathbf{40.0\text{ A}}$
+* **b)** $T \propto I_A^2 \implies T_2 = 1500\left(\dfrac{28.28}{40}\right)^2 = 1500(0.50) = \mathbf{750.0\text{ N}\cdot\text{m}}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Durmakta olan bir DA motorda açısal hız sıfır ($\omega = 0$) olduğu için endüvide indüklenen zıt EMK da sıfırdır ($E_A = K\Phi\omega = 0$). Seri motorda akı uyartım akımıyla (dolayısıyla $I_A$ ile) doğru orantılı olduğundan ($\Phi \propto I_A$), üretilen moment akımın **karesiyle** orantılıdır: $T = K\Phi I_A \implies T \propto I_A^2$.
@@ -5304,6 +5663,12 @@ Uyartım sargısının besleme gerilimi $V_F = 24\text{ V}$'tur ve uyartım devr
 * **b)** Motor $1200\text{ d/d}$ hızda dönerken bir yükü sürmektedir. Uyartım direncinin $R_F = 60\,\Omega$ olması durumunda $1200\text{ d/d}$ hızdaki endüvi gerilimini ($E_A$) bulunuz.
 * **c)** (b) şıkkındaki çalışma durumundaki elektromanyetik momenti hesaplayınız.
 
+##### Basit Çözüm
+
+* **a)** Boşta $E_{A,\text{boş}} = V_T = 130\text{ V} \xrightarrow{\text{tablo}} I_F = \mathbf{0.7\text{ A}}$
+* **b)** $I_F = \dfrac{24}{60} = 0.4\text{ A} \xrightarrow{\text{tablo}} E_{A1} = 102\text{ V} \implies E_{A2} = 102\cdot\dfrac{1200}{1000} = \mathbf{122.4\text{ V}}$
+* **c)** $I_A = \dfrac{130 - 122.4}{0.2} = 38.0\text{ A}$, $\;\omega_m = \dfrac{2\pi(1200)}{60} = 125.66\text{ rad/s} \implies T = \dfrac{122.4 \times 38.0}{125.66} = \mathbf{37.01\text{ N}\cdot\text{m}}$
+
 ##### Konu Anlatımlı Çözüm
 
 **Çözüm Stratejisi:** Bu soruda mıknatıslanma karakteristiği grafik yerine doğrudan sayısal tablo olarak verilmiştir ve hız tablosu $n_1 = 1000\text{ d/d}$ referansı içindir. Farklı bir hızdaki ($n_2 = 1200\text{ d/d}$) zıt EMK için her zamanki gibi $E_{A2} = E_{A1} \frac{n_2}{n_1}$ oranı uygulanır.
@@ -5330,6 +5695,12 @@ Uyartım sargısının besleme gerilimi $V_F = 24\text{ V}$'tur ve uyartım devr
 > **Sınav Etiketi:** ⭐ Resmi LMS — ✅ Kesin Çıkmış (Ders İçi Çözümlü)
 
 $50\text{ hp}$, $250\text{ V}$, $1200\text{ d/d}$ anma değerlerine sahip, kompanzasyon sargılı bir şönt motorun endüvi direnci $0.06\,\Omega$'dur. Motorun uyartım devresi, motor yüksüz durumda $1200\text{ d/d}$ hızda dönecek şekilde $R_{\text{adj}} + R_F = 50\,\Omega$'lık toplam dirence sahiptir. Motorun uyartım direnci değiştirilmeden, hızının $1173\text{ d/d}$ olmasını sağlayacak $I_L$ giriş akımını ve bu çalışma durumunda motorun üreteceği elektromanyetik momenti hesaplayınız.
+
+##### Basit Çözüm
+
+* $I_F = \dfrac{250}{50} = 5.0\text{ A}$, $\;E_{A2} = 250\cdot\dfrac{1173}{1200} = 244.375\text{ V}$
+* $I_A = \dfrac{250 - 244.375}{0.06} = 93.75\text{ A} \implies I_L = 93.75 + 5.0 = \mathbf{98.75\text{ A}}$
+* $\omega_m = \dfrac{2\pi(1173)}{60} = 122.84\text{ rad/s} \implies T = \dfrac{244.375 \times 93.75}{122.84} = \mathbf{186.51\text{ N}\cdot\text{m}}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5359,6 +5730,13 @@ $48\text{ kVA}$, $480/240\text{ V}$, $60\text{ Hz}$'lik iki sargılı tek fazlı
 | :--- | :---: | :---: | :---: | :---: |
 | **Boşta Çalışma** | ? | ? | ? | ? |
 | **Kısa Devre** | ? | ? | ? | ? |
+
+##### Basit Çözüm
+
+* **Boşta ($U_0 = 480\text{ V}$):** $I_c = \dfrac{480}{2200} = 0.2182\text{ A}$, $\;I_m = -\dfrac{j480}{650} = -j0.7385\text{ A} \implies I_0 = \mathbf{0.770\text{ A}}$
+  * $P_0 = \dfrac{480^2}{2200} = \mathbf{104.73\text{ W}}$, $\;\cos\theta_0 = \dfrac{104.73}{480\times 0.770} = \mathbf{0.2834}$
+* **Kısa Devre ($a = 2$, $I_{1n} = \dfrac{48000}{480} = 100\text{ A}$):** $R_{eq} = 0.24 + 4(0.041) = 0.404\,\Omega$, $\;X_{eq} = 0.30 + 4(0.130) = 0.820\,\Omega \implies |Z_{eq}| = 0.9141\,\Omega$
+  * $U_{SC} = 100(0.9141) = \mathbf{91.41\text{ V}}$, $\;P_{SC} = 100^2(0.404) = \mathbf{4040\text{ W}}$, $\;\cos\theta_{SC} = \dfrac{4040}{91.41\times 100} = \mathbf{0.4420}$
 
 ##### Konu Anlatımlı Çözüm
 
@@ -5393,6 +5771,11 @@ $48\text{ kVA}$, $480/240\text{ V}$, $60\text{ Hz}$'lik iki sargılı tek fazlı
 
 $30\text{ kW}$, $300\text{ V}$ DC şönt generatörün endüvi direnci $R_A = 0.05\,\Omega$, uyartım direnci $R_F = 100\,\Omega$'dır. Generatörün tam yükte bir yükü beslemesi durumu için: (a) yük akımını ($I_L$), (b) uyartım akımını ($I_F$), (c) endüvi akımını ($I_A$), (d) endüvide üretilen gerilimi ($E_A$) ve (e) endüvide üretilen toplam gücü ($P_{\text{ü}}$) bulunuz.
 
+##### Basit Çözüm
+
+* **a)** $I_L = \dfrac{30000}{300} = \mathbf{100.0\text{ A}}$; **b)** $I_F = \dfrac{300}{100} = \mathbf{3.0\text{ A}}$; **c)** $I_A = 100 + 3 = \mathbf{103.0\text{ A}}$
+* **d)** $E_A = 300 + 103(0.05) = \mathbf{305.15\text{ V}}$; **e)** $P_{\text{ü}} = 305.15 \times 103 = \mathbf{31430.45\text{ W} \approx 31.43\text{ kW}}$
+
 ##### Konu Anlatımlı Çözüm
 
 * **a) Yük akımı:** $I_L = \frac{P}{V_T} = \frac{30000}{300} = 100.0\text{ A}$
@@ -5410,6 +5793,14 @@ $30\text{ kW}$, $300\text{ V}$ DC şönt generatörün endüvi direnci $R_A = 0.
 $60\text{ VA}$, $120/208\text{ V}$ tek fazlı üç adet transformatör kullanılarak $\Delta$–Y bağlı üç fazlı bir transformatör oluşturulmuştur. Üç fazlı transformatörün **sargı bağlantılarını çizerek** primer ve sekonder taraftaki: (a) faz gerilimlerini, (b) hat gerilimlerini, (c) faz akımlarını, (d) hat akımlarını ve (e) güç kapasitelerini bulunuz.
 
 ![Soru S6 — Üç Fazlı Δ–Y Sargı Bağlantı Şeması](images/b13_10_s6_delta_y.svg)
+
+##### Basit Çözüm
+
+* **a) Faz gerilimleri:** $V_{1\phi} = \mathbf{120\text{ V}}\;(\Delta)$, $\;V_{2\phi} = \mathbf{208\text{ V}}\;(\text{Y})$
+* **b) Hat gerilimleri:** $V_{L1} = \mathbf{120\text{ V}}$, $\;V_{L2} = \sqrt{3}(208) = \mathbf{360.27\text{ V}}$
+* **c) Faz akımları:** $I_{1\phi} = \dfrac{60}{120} = \mathbf{0.500\text{ A}}$, $\;I_{2\phi} = \dfrac{60}{208} = \mathbf{0.2885\text{ A}}$
+* **d) Hat akımları:** $I_{L1} = \sqrt{3}(0.500) = \mathbf{0.8660\text{ A}}$, $\;I_{L2} = \mathbf{0.2885\text{ A}}$
+* **e) Güç:** Tek faz $\mathbf{60\text{ VA}}$, toplam $S_{3\phi} = 3\times 60 = \mathbf{180\text{ VA}}$
 
 ##### Konu Anlatımlı Çözüm
 
