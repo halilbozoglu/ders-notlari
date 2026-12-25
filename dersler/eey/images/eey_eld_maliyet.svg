@@ -52,7 +52,7 @@
 
   <!-- G1: MC1 = 0.01*P + 8, [50..200] => (50, 8.5)->(159, 165) to (200, 10.0)->(366, 90) -->
   <line x1="159" y1="165" x2="366" y2="90" stroke="#7c3aed" stroke-width="3"/>
-  <text x="320" y="106" font-size="12" font-weight="700" fill="#6d28d9">Grup 1 (Pmin = 50 MW)</text>
+  <text x="380" y="100" font-size="12" font-weight="700" fill="#6d28d9">Grup 1 (Pmin = 50 MW)</text>
   <!-- Clamped G1 point at P1=50, MC1=8.5 -->
   <circle cx="159" cy="165" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
   <line x1="159" y1="165" x2="159" y2="340" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,4"/>
@@ -61,7 +61,7 @@
 
   <!-- G2: MC2 = 0.008*P + 5, [100..500] => (100, 5.8)->(228, 300) to (500, 9.0)->(780, 140) -->
   <line x1="228" y1="300" x2="780" y2="140" stroke="#2563eb" stroke-width="3"/>
-  <text x="688" y="156" font-size="12" font-weight="700" fill="#1d4ed8">Grup 2</text>
+  <text x="724" y="138" font-size="12" font-weight="700" fill="#1d4ed8">Grup 2</text>
   <!-- Optimal G2 point: P2=335 => x = 90 + 335*1.38 = 552.3, y=206 -->
   <circle cx="552" cy="206" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
   <line x1="552" y1="206" x2="552" y2="340" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,4"/>

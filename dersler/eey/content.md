@@ -27,13 +27,13 @@
 
 1. [Bölüm 1: Enerji Yönetimi Temelleri, Mevzuat, Enerji Yöneticisinin Görevleri ve TEP Dönüşüm Hesapları](#bölüm-1-enerji-yönetimi-temelleri-mevzuat-enerji-yöneticisinin-görevleri-ve-tep-dönüşüm-hesapları)
 2. [Bölüm 2: Elektrik Tarifeleri (Tek/Çift Terimli, Üç Zamanlı Gündüz–Puant–Gece, Güç Aşımı ve Fatura Optimizasyonu)](#bölüm-2-elektrik-tarifeleri-tekçift-terimli-üç-zamanlı-gündüzpuantgece-güç-aşımı-ve-fatura-optimizasyonu)
-3. [Bölüm 3: Ekonomik Yük Dağılımı (ELD — Artan Maliyet, Lagrange Çarpanı, Kayıpsız ve Kayıplı Dağıtım)](#bölüm-3-ekonomik-yük-dağılımı-eld--artan-maliyet-lagrange-çarpanı-kayıpsız-ve-kayıplı-dağıtım)
+3. [Bölüm 3: Ekonomik Yük Dağılımı (ELD — Artan Maliyet, Lagrange Çarpanı, Kayıpsız ve Kayıplı Dağıtım)](#bölüm-3-ekonomik-yük-dağılımı-eld-artan-maliyet-lagrange-çarpanı-kayıpsız-ve-kayıplı-dağıtım)
 4. [Bölüm 4: Enerji Yatırımlarının Ekonomik Analizi (Geri Ödeme Süresi, İskonto Oranı, NBD, İVO ve Ekonomik Ömür)](#bölüm-4-enerji-yatırımlarının-ekonomik-analizi-geri-ödeme-süresi-iskonto-oranı-nbd-ivo-ve-ekonomik-ömür)
 5. [Bölüm 5: Elektrik Motorlarında Verimlilik (IE1–IE5 Sınıfları, Yüklenme Oranı, Motor Değişim Tasarrufu ve Geri Ödeme Hesabı)](#bölüm-5-elektrik-motorlarında-verimlilik-ie1ie5-sınıfları-yüklenme-oranı-motor-değişim-tasarrufu-ve-geri-ödeme-hesabı)
 6. [Bölüm 6: Güç Kalitesi ve Harmonik Analizi (THD Hesabı, Aktif ve Pasif Filtreler, Güç Faktörü ve Kompanzasyon)](#bölüm-6-güç-kalitesi-ve-harmonik-analizi-thd-hesabı-aktif-ve-pasif-filtreler-güç-faktörü-ve-kompanzasyon)
 7. [Bölüm 7: Aydınlatmada Enerji Verimliliği ve Lamba Ekonomik Karşılaştırması](#bölüm-7-aydınlatmada-enerji-verimliliği-ve-lamba-ekonomik-karşılaştırması)
 8. [Bölüm 8: Değişken Hız Sürücüleri (VSD), AC Motor Hız Kontrolü ve Ömür Boyu Maliyet (LCC)](#bölüm-8-değişken-hız-sürücüleri-vsd-ac-motor-hız-kontrolü-ve-ömür-boyu-maliyet-lcc)
-9. [Bölüm 9: Kojenerasyon, Trijenerasyon, Binalarda Enerji Performansı (BEP / EKB) ve Kayıp Grafiği](#bölüm-9-kojenerasyon-trijenerasyon-binalarda-enerji-performansı-bep--ekb-ve-kayıp-grafiği)
+9. [Bölüm 9: Kojenerasyon, Trijenerasyon, Binalarda Enerji Performansı (BEP / EKB) ve Kayıp Grafiği](#bölüm-9-kojenerasyon-trijenerasyon-binalarda-enerji-performansı-bep-ekb-ve-kayıp-grafiği)
 10. [Bölüm 10: Sınav Stratejisi, Hızlı Formül Tablosu ve Sözel Soru Bankası](#bölüm-10-sınav-stratejisi-hızlı-formül-tablosu-ve-sözel-soru-bankası)
 
 <!-- TOPIC_DIVIDER: 1 | 📋 | ENERJİ YÖNETİMİ, MEVZUAT VE TEP | Bölüm 1 • Enerji Yöneticisinin Görevleri, Eşikler, TEP ve Enerji Yoğunluğu -->
@@ -46,9 +46,9 @@
 > * **Sayısal banko:** Farklı enerji türlerinin (elektrik, doğalgaz, LPG, kömür, motorin, linyit) yıllık tüketimlerinden **toplam TEP** hesabı.
 >
 > **Temel Formül ve Kavram Kutusu:**
-> * **1 TEP (Ton Eşdeğer Petrol):** $10^7\text{ kcal} = 10.000.000\text{ kcal} \approx 11.628\text{ kWh}$ *(pratikte $11.600\text{ kWh}$ kabul edilir; $1\text{ kWh} = 860\text{ kcal}$)*.
-> * **Katsayı ile TEP:** $$\text{TEP}_{\text{toplam}} = \sum \frac{\text{Miktar} \times \text{TEP Katsayısı}}{1.000}$$ *(tablodaki katsayı `1.000` birim karşılığı verilmişse)*
-> * **Alt Isıl Değer ile TEP:** $$\text{TEP} = \frac{\sum (\text{Tüketim Miktarı} \times \text{Alt Isıl Değer})}{10^7}$$
+> * **1 TEP (Ton Eşdeğer Petrol):** $10^7\text{ kcal} = 1\text{ ton} \times 10.000\text{ kcal/kg} = 10.000.000\text{ kcal} \approx 11.628\text{ kWh}$ *(pratikte $11.600\text{ kWh}$ kabul edilir; $1\text{ kWh} = 860\text{ kcal}$)*.
+> * **Katsayı ile TEP:** $\text{TEP}_{\text{toplam}} = \sum \dfrac{\text{Miktar} \times \text{TEP Katsayısı}}{1.000}$ *(tablodaki katsayı `1.000` birim karşılığı verilmişse)*
+> * **Alt Isıl Değer ile TEP:** $\text{TEP} = \dfrac{\sum (\text{Tüketim Miktarı} \times \text{Alt Isıl Değer})}{10^7}$
 > * **Enerji Yoğunluğu (EY) ve Spesifik Enerji Tüketimi (SET):**
 > $$\text{EY} = \frac{E}{D} = \frac{\text{Birincil Enerji Tüketimi}}{\text{GSYH veya Reel Üretim Değeri}}, \qquad \text{SET} = \frac{E}{P} = \frac{a + bP}{P} = \frac{a}{P} + b$$
 
@@ -235,7 +235,7 @@ Soru tablosu veya katsayı verilmeden **alt ısıl değer** verildiyse önce her
 
 **Adım 3 — Enerji Yoğunluğu ve Sınav Yorumu**
 * Her iki fabrika da $1.000\text{ TEP/yıl}$ sınırını aştığı için endüstriyel işletme olarak **enerji yöneticisi görevlendirmek zorundadır**.
-* **Enerji Yoğunluğu (EY):** Bir birim gayri safi yurtiçi hasıla (ör. $1.000\text{ \$}$) üretmek için tüketilen birincil enerji miktarıdır ($\text{TEP}/1.000\text{ \$}$). Enerji yoğunluğunun **düşük** olması, aynı enerjiyle daha yüksek katma değer üretildiğini (yüksek verimliliği) gösterir.
+* **Enerji Yoğunluğu (EY):** Bir birim gayri safi yurtiçi hasıla (ör. $1.000\text{ USD}$) üretmek için tüketilen birincil enerji miktarıdır ($\text{TEP}/1.000\text{ USD}$). Enerji yoğunluğunun **düşük** olması, aynı enerjiyle daha yüksek katma değer üretildiğini (yüksek verimliliği) gösterir.
 
 > ⚠️ **Kritik Tuzak:** Linyitin alt ısıl değeri $\text{kcal/kg}$ verildiğinde tonu **kg'a çevirmek için $1.000$ ile çarpmayı** unutma; payda ise $10^7$ *(yedi sıfır)* olmalıdır ($10^6$ veya $10^4$ değil!).
 
@@ -543,7 +543,7 @@ Aşağıda üç elektrik üretim grubunun maliyet katsayıları ($F_i = a_i P_i^
 
 ##### Basit Çözüm
 
-* **1. İterasyon:** $\lambda = \dfrac{525 + 800 + 625 + 500}{100 + 125 + 83{,}333} = 7{,}95 \implies P_1 = -5 < 50$ *(sınır dışı!)*.
+* **1. İterasyon:** $\lambda = \dfrac{525 + 800 + 625 + 500}{100 + 125 + 83{,}333} = 7{,}946 \implies P_1 = -5{,}41 < 50$ *(sınır dışı!)*.
 * **2. İterasyon ($P_1 = 50\text{ MW}$ sabit, $P_{2+3} = 475\text{ MW}$):**
   $$\lambda = \frac{475 + 625 + 500}{125 + 83{,}333} = \mathbf{7{,}68\text{ TL/MWh}}$$
   $$P_1 = \mathbf{50\text{ MW}}, \quad P_2 = \mathbf{335\text{ MW}}, \quad P_3 = \mathbf{140\text{ MW}}$$
@@ -594,7 +594,7 @@ Aşağıda verilen iki üretim grubu toplam **$P_T = 575\text{ MW}$** yükü eko
 
 ##### Basit Çözüm
 
-* **1. İterasyon:** $\lambda_1 = 8{,}22 \implies P_1 = 25{,}93 < 50$ ve $P_2 = 548{,}33 > 500$ *(iki sınır birden aşıldı!)*.
+* **1. İterasyon:** $\lambda_1 = 8{,}2226 \implies P_1 = 26{,}20 < 50$ ve $P_2 = 548{,}80 > 500$ *(iki sınır birden aşıldı!)*.
 * **2. İterasyon:** $P_1 = 50$ denenirse $P_2 = 525 > 500$ *(geçersiz)*.
 * **3. İterasyon:** $P_2 = P_{2,\max} = \mathbf{500\text{ MW}} \implies P_1 = 575 - 500 = \mathbf{75\text{ MW}}$.
 * **Toplam Maliyet:** $F_1 = 702{,}86$, $F_2 = 3.409{,}50 \implies \mathbf{F_T = 4.112{,}36\text{ TL/h}}$.
@@ -603,7 +603,7 @@ Aşağıda verilen iki üretim grubu toplam **$P_T = 575\text{ MW}$** yükü eko
 
 **Adım 1 — İlk Hesap (Sınırsız Optimum)**
 $$\lambda_1 = \frac{2(575) + \dfrac{7{,}97}{0{,}00482} + \dfrac{5{,}27}{0{,}00269}}{\dfrac{1}{0{,}00482} + \dfrac{1}{0{,}00269}} = \frac{1.150 + 1.653{,}53 + 1.959{,}11}{207{,}47 + 371{,}75} = \frac{4.762{,}63}{579{,}21} = 8{,}223\text{ TL/MWh}$$
-$$P_1 = \frac{8{,}223 - 7{,}97}{2(0{,}00482)} = 25{,}93\text{ MW} < 50\text{ MW}, \qquad P_2 = \frac{8{,}223 - 5{,}27}{2(0{,}00269)} = 548{,}33\text{ MW} > 500\text{ MW}$$
+$$P_1 = \frac{8{,}2226 - 7{,}97}{2(0{,}00482)} = 26{,}20\text{ MW} < 50\text{ MW}, \qquad P_2 = \frac{8{,}2226 - 5{,}27}{2(0{,}00269)} = 548{,}80\text{ MW} > 500\text{ MW}$$
 
 **Adım 2 — İki Sınır Birden Aşıldığında Karar Kuralı**
 * Önce $P_1$'i minimuma ($50\text{ MW}$) çektiğimizi düşünelim: kalan $P_2 = 575 - 50 = 525\text{ MW}$ hâlâ $P_{2,\max} = 500\text{ MW}$ üstündedir → **geçersiz**!
@@ -627,7 +627,7 @@ $MC_2(500) < MC_1(75)$ olduğu için ucuz ünite zaten tavanında çalışmaktad
 
 > **Sınav Etiketi:** 🎯 Derste Çözülen
 
-Toplam **$P_T = 450\text{ MW}$** yükü karşılayan üç ünitenin maliyet katsayıları ($\text{\$/h}$) ve sınırları aşağıdadır. Optimal dağılımı ve toplam maliyeti bulunuz.
+Toplam **$P_T = 450\text{ MW}$** yükü karşılayan üç ünitenin maliyet katsayıları ($\text{USD/h}$) ve sınırları aşağıdadır. Optimal dağılımı ve toplam maliyeti bulunuz.
 
 | Grup | $a_i$ | $b_i$ | $c_i$ | $P_{\min}$ (MW) | $P_{\max}$ (MW) |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -638,30 +638,30 @@ Toplam **$P_T = 450\text{ MW}$** yükü karşılayan üç ünitenin maliyet kats
 ##### Basit Çözüm
 
 * **1. İterasyon:** $\lambda_1 = 6{,}985 \implies P_1 = -91{,}5 < 10$ *(alt)*, $P_3 = 260{,}6 > 150$ *(üst)*.
-* **2. İterasyon:** $P_1 = \mathbf{10\text{ MW}}$, $P_3 = \mathbf{150\text{ MW}} \implies P_2 = 450 - 10 - 150 = \mathbf{290\text{ MW}}$, $\lambda_2 = \mathbf{7{,}04\text{ \$/MWh}}$.
-* **Toplam Maliyet:** $F_T = 154{,}50 + 1.879{,}30 + 885{,}00 = \mathbf{2.918{,}80\text{ \$/h}}$ *(ort. $6{,}486\text{ \$/MWh}$)*.
+* **2. İterasyon:** $P_1 = \mathbf{10\text{ MW}}$, $P_3 = \mathbf{150\text{ MW}} \implies P_2 = 450 - 10 - 150 = \mathbf{290\text{ MW}}$, $\lambda_2 = \mathbf{7{,}04\text{ USD/MWh}}$.
+* **Toplam Maliyet:** $F_T = 154{,}50 + 1.879{,}30 + 885{,}00 = \mathbf{2.918{,}80\text{ USD/h}}$ *(ort. $6{,}486\text{ USD/MWh}$)*.
 
 ##### Konu Anlatımlı Çözüm
 
 **Adım 1 — 1. İterasyon**
 * $1/(2a_i)$ değerleri: $100$, $166{,}667$, $125$ → toplam $= 391{,}667$.
 * $b_i/(2a_i)$ değerleri: $790$, $883{,}333$, $612{,}5$ → toplam $= 2.285{,}833$.
-$$\lambda_1 = \frac{450 + 2.285{,}833}{391{,}667} = 6{,}985\text{ \$/MWh}$$
+$$\lambda_1 = \frac{450 + 2.285{,}833}{391{,}667} = 6{,}985\text{ USD/MWh}$$
 * $P_1 = 100(6{,}985 - 7{,}9) = -91{,}49 < 10$ → **alt sınırda sabitlenir: $P_1 = 10\text{ MW}$**.
 * $P_3 = 125(6{,}985 - 4{,}9) = 260{,}64 > 150$ → **üst sınırda sabitlenir: $P_3 = 150\text{ MW}$**.
 
 **Adım 2 — Kalan Güç ve Kontrol**
 $$P_2 = 450 - 10 - 150 = \mathbf{290\text{ MW}} \in [50,\ 300]\ \checkmark$$
-$$\lambda_2 = MC_2(290) = 2(0{,}003)(290) + 5{,}3 = \mathbf{7{,}04\text{ \$/MWh}}$$
+$$\lambda_2 = MC_2(290) = 2(0{,}003)(290) + 5{,}3 = \mathbf{7{,}04\text{ USD/MWh}}$$
 KKT kontrolü:
 * Alt sınırdaki $G_1$: $MC_1(10) = 8{,}00 \ge 7{,}04$ ✓ *(daha fazla yüklemek pahalı olur)*
 * Üst sınırdaki $G_3$: $MC_3(150) = 6{,}10 \le 7{,}04$ ✓ *(daha fazla yükleyebilseydik ucuz olurdu)*
 
 **Adım 3 — Toplam Maliyet**
-* $F_1 = 0{,}005(10)^2 + 7{,}9(10) + 75 = 154{,}50\text{ \$/h}$
-* $F_2 = 0{,}003(290)^2 + 5{,}3(290) + 90 = 1.879{,}30\text{ \$/h}$
-* $F_3 = 0{,}004(150)^2 + 4{,}9(150) + 60 = 885{,}00\text{ \$/h}$
-* **$F_T = 2.918{,}80\text{ \$/h}$**
+* $F_1 = 0{,}005(10)^2 + 7{,}9(10) + 75 = 154{,}50\text{ USD/h}$
+* $F_2 = 0{,}003(290)^2 + 5{,}3(290) + 90 = 1.879{,}30\text{ USD/h}$
+* $F_3 = 0{,}004(150)^2 + 4{,}9(150) + 60 = 885{,}00\text{ USD/h}$
+* **$F_T = 2.918{,}80\text{ USD/h}$**
 
 > ⚠️ **Kritik Tuzak:** Ünite sayısı arttıkça hem alt hem üst sınır aynı anda ihlal edilebilir. Kısıtlanan üniteleri sabitledikten sonra **her zaman marjinal maliyet eşitsizliklerini** ($MC_{\min} \ge \lambda$, $MC_{\max} \le \lambda$) kontrol ederek optimumluğu doğrula.
 
@@ -712,13 +712,13 @@ $$2a_i P_i + b_i + 2 B_{ii} \lambda P_i = \lambda \implies P_i = \frac{\lambda -
 > * **Sayısal banko:** Yıllık tasarruf, hurda değeri, ekonomik ömür $n$ ve iskonto oranı $i$ verilip **"Bugünkü değer (BD/NBD) yöntemine göre yatırım yapılır mı?"** sorusu ve **basit geri ödeme süresi (GÖS)** hesabı.
 >
 > **Temel Formül Kutusu:**
-> * **Basit Geri Ödeme Süresi (GÖS):** $$\text{GÖS} = \frac{I_0}{\text{Yıllık Net Kazanç}}$$ *(net kazanç = tasarruf − yıllık işletme/bakım)*
+> * **Basit Geri Ödeme Süresi (GÖS):** $\text{GÖS} = \dfrac{I_0}{\text{Yıllık Net Kazanç}}$ *(net kazanç = tasarruf − yıllık işletme/bakım)*
 > * **Bugünkü Değer (BD) ve Net Bugünkü Değer (NBD):**
 > $$\text{BD} = A \cdot \frac{(1+i)^n - 1}{(1+i)^n \cdot i} + H \cdot \frac{1}{(1+i)^n}, \qquad \text{NBD} = \text{BD} - I_0$$
 > * **Karar Kuralı:** $\text{NBD} > 0$ ($\text{BD} > I_0$) ise **KABUL** · $\text{NBD} < 0$ ise **RET**.
 > * **İç Verim Oranı (İVO — Doğrusal Enterpolasyon):**
 > $$\text{İVO} = r_1 + \frac{\text{NBD}_1}{\text{NBD}_1 - \text{NBD}_2}\,(r_2 - r_1)$$
-> * **Yıllık Eşdeğer Maliyet (Ekonomik Ömür):** $$\text{YEM}_1 = I_0 \cdot \frac{r(1+r)^n}{(1+r)^n - 1}, \qquad \text{YENM}_n = \text{YEM}_1 + B_n$$
+> * **Yıllık Eşdeğer Maliyet (Ekonomik Ömür):** $\text{YEM}_1 = I_0 \cdot \dfrac{r(1+r)^n}{(1+r)^n - 1}$, $\text{YENM}_n = \text{YEM}_1 + B_n$
 
 ---
 
@@ -1040,7 +1040,7 @@ Mevcut **EFF3** ($75\text{ kW}$, **%92**, $3.500\text{ TL}$) motoru yerine **EFF
 
 * **EFF3 → EFF2:** $\Delta E = \mathbf{6.270{,}9\text{ kWh/yıl}}$ | $\Delta M = \mathbf{1.881{,}27\text{ TL/yıl}}$ | Tam GÖS $= \mathbf{2{,}39\text{ yıl}}$ *(fark $1.000$: $\mathbf{0{,}53\text{ yıl}}$)*.
 * **EFF3 → EFF1:** $\Delta E = \mathbf{10.835{,}17\text{ kWh/yıl}}$ | $\Delta M = \mathbf{3.250{,}55\text{ TL/yıl}}$ | Tam GÖS $= \mathbf{1{,}69\text{ yıl}}$ *(fark $2.000$: $\mathbf{0{,}62\text{ yıl}}$)*.
-* **EFF2 → EFF1 (artımsal):** $\Delta E = \mathbf{4.564{,}69\text{ kWh/yıl}}$ | $\Delta M = \mathbf{1.369{,}41\text{ TL/yıl}}$ | Fark GÖS $= \dfrac{5.500 - 4.500}{1.369{,}41} = \mathbf{0{,}73\text{ yıl}}$.
+* **EFF2 → EFF1 (artımsal):** $\Delta E = \mathbf{4.564{,}26\text{ kWh/yıl}}$ | $\Delta M = \mathbf{1.369{,}28\text{ TL/yıl}}$ | Fark GÖS $= \dfrac{5.500 - 4.500}{1.369{,}28} = \mathbf{0{,}73\text{ yıl}}$.
 
 ##### Konu Anlatımlı Çözüm
 
@@ -1054,7 +1054,7 @@ $$P \cdot LF \cdot h = 75 \times 0{,}75 \times 6.000 = 337.500\text{ kWh/yıl}$$
 2. **EFF3 → EFF1:** $\Delta E = 337.500\left(\frac{1}{0{,}92} - \frac{1}{0{,}948}\right) = \mathbf{10.835{,}17\text{ kWh/yıl}}$ → $\Delta M = \mathbf{3.250{,}55\text{ TL/yıl}}$.
    * Tam maliyet: $5.500 / 3.250{,}55 = 1{,}69\text{ yıl } (20{,}3\text{ ay})$.
    * İlave (fark) maliyet: $(5.500 - 3.500) / 3.250{,}55 = 0{,}62\text{ yıl}$.
-3. **EFF2 → EFF1 (iki yeni motor arası seçim):** $\Delta E = 337.500\left(\frac{1}{0{,}936} - \frac{1}{0{,}948}\right) = \mathbf{4.564{,}69\text{ kWh/yıl}}$ → Fark GÖS $= \frac{1.000}{1.369{,}41} = \mathbf{0{,}73\text{ yıl}}$.
+3. **EFF2 → EFF1 (iki yeni motor arası seçim):** $\Delta E = 337.500\left(\frac{1}{0{,}936} - \frac{1}{0{,}948}\right) = \mathbf{4.564{,}26\text{ kWh/yıl}}$ → Fark GÖS $= \frac{1.000}{1.369{,}28} = \mathbf{0{,}73\text{ yıl}}$.
 
 **Sonuç:** Yeni bir motor alınırken EFF2 yerine **EFF1** tercih edilirse yalnızca **$1.000\text{ TL}$** ekstra fark **$8{,}8$ ayda** ($0{,}73\text{ yıl}$) amorti edilir!
 
@@ -1129,11 +1129,11 @@ Bir endüstriyel motorun ömrü boyunca harcadığı paranın **%97'si elektrik 
 > * **Kompanzasyon & rezonans:** $Q_c = P(\tan\varphi_1 - \tan\varphi_2)$ ve harmonik filtre reaktörlü rezonans sırası $n_0 = 1/\sqrt{p}$.
 >
 > **Temel Formül Kutusu:**
-> * **Toplam Harmonik Bozulma (THD):** $$\text{THD} = \frac{\sqrt{\sum_{k=2}^{\infty} C_k^2}}{C_1} = \frac{\sqrt{I_3^2 + I_5^2 + I_7^2 + \dots}}{I_1}$$
+> * **Toplam Harmonik Bozulma (THD):** $\text{THD} = \dfrac{\sqrt{\sum_{k=2}^{\infty} C_k^2}}{C_1} = \dfrac{\sqrt{I_3^2 + I_5^2 + I_7^2 + \dots}}{I_1}$
 > * **Bozulma Faktörü ($\mu$) ve Gerçek Güç Faktörü ($PF$):**
 > $$\mu = \frac{1}{\sqrt{1 + \left(\dfrac{\text{THD}_{\%}}{100}\right)^2}}, \qquad PF = \frac{P}{S} = \mu \cdot \cos\varphi_1$$
-> * **Harmonikli Görünür Güç:** $$S^2 = P^2 + Q^2 + D^2 \qquad (D\text{: bozulma gücü, VA})$$
-> * **Kompanzasyon ve Rezonans:** $$Q_c = P(\tan\varphi_1 - \tan\varphi_2), \qquad n_0 = \sqrt{\frac{S_{scT}}{Q_c}}, \qquad n_0 = \frac{1}{\sqrt{p}} \quad \left(p = \frac{Z_L}{Z_C}\right)$$
+> * **Harmonikli Görünür Güç:** $S^2 = P^2 + Q^2 + D^2$ *($D$: bozulma gücü, VA)*
+> * **Kompanzasyon ve Rezonans:** $Q_c = P(\tan\varphi_1 - \tan\varphi_2)$, $n_0 = \sqrt{\dfrac{S_{scT}}{Q_c}}$, $n_0 = \dfrac{1}{\sqrt{p}}$ *($p = Z_L/Z_C$)*
 
 ![Harmonik Dalga Şekli ve Frekans Spektrumu — THD Analizi](images/eey_harmonik_thd.svg)
 
@@ -1821,7 +1821,7 @@ Sanayi üretim binaları, toplam kullanım alanı **$50\text{ m}^2$ altı** yap�
    * **Cevap:** (1) Paranın zaman değerini (faiz/iskonto oranını) dikkate almaz, (2) Geri ödemeden sonraki yıllarda elde edilen nakit akımlarını ve hurda değerini göz ardı eder.
 
 7. **Enerji yoğunluğu ile Spesifik Enerji Tüketimi (SET) arasındaki fark nedir?**
-   * **Cevap:** Enerji yoğunluğu birim *ekonomik değer* (GSYH veya reel parasal hasıla) başına tüketilen enerjiyi ($\text{TEP}/1.000\text{ \$}$); SET ise birim *fiziksel üretim* başına tüketilen enerjiyi (ör. $\text{Gcal/ton}$ veya $\text{kWh/adet}$) ölçer.
+   * **Cevap:** Enerji yoğunluğu birim *ekonomik değer* (GSYH veya reel parasal hasıla) başına tüketilen enerjiyi ($\text{TEP}/1.000\text{ USD}$); SET ise birim *fiziksel üretim* başına tüketilen enerjiyi (ör. $\text{Gcal/ton}$ veya $\text{kWh/adet}$) ölçer.
 
 8. **CUSUM (Kümülatif Toplam) grafiğinde negatif ve pozitif eğim ne anlama gelir?**
    * **Cevap:** Negatif eğim ve negatif bölgedeki alanlar hedefin altında enerji tüketildiğini (**iyi performans / tasarruf**), pozitif eğim ise aşırı tüketim ve verim kötüleşmesini gösterir.
