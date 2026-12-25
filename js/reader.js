@@ -271,6 +271,379 @@
     i = endIdx;
   }
 
+  // 6.9 Convert questions, worked examples & conceptual Q&A banks into clean cards with collapsed solutions
+  function makeSolutionDetails(nodes, closedLabel, openLabel, compact) {
+    const details = document.createElement('details');
+    details.className = compact ? 'q-solution q-solution-compact' : 'q-solution';
+
+    const summary = document.createElement('summary');
+    summary.className = 'q-solution-toggle';
+
+    const chev = document.createElement('span');
+    chev.className = 'q-sol-chevron';
+    chev.setAttribute('aria-hidden', 'true');
+    chev.textContent = '▸';
+
+    const closedSpan = document.createElement('span');
+    closedSpan.className = 'q-sol-label-closed';
+    closedSpan.textContent = closedLabel;
+
+    const openSpan = document.createElement('span');
+    openSpan.className = 'q-sol-label-open';
+    openSpan.textContent = openLabel;
+
+    summary.appendChild(chev);
+    summary.appendChild(closedSpan);
+    summary.appendChild(openSpan);
+
+    const body = document.createElement('div');
+    body.className = 'q-solution-body';
+    nodes.forEach((n) => body.appendChild(n));
+
+    details.appendChild(summary);
+    details.appendChild(body);
+
+    details.addEventListener('toggle', () => {
+      if (details.open) {
+        requestAnimationFrame(() => {
+          syncScrollHints();
+          constrainWideInlineMath();
+        });
+      }
+    });
+
+    return details;
+  }
+
+  function hasTextBeforeFirstElem(el) {
+    for (const ch of el.childNodes) {
+      if (ch.nodeType === 1) return false;
+      if (ch.nodeType === 3 && ch.nodeValue.trim() !== '') return true;
+    }
+    return false;
+  }
+
+  function trimLeadingText(parent) {
+    while (parent.firstChild && parent.firstChild.nodeType === 3) {
+      const cleaned = parent.firstChild.nodeValue.replace(/^\s+/, '');
+      if (cleaned === '') {
+        parent.firstChild.remove();
+      } else {
+        parent.firstChild.nodeValue = cleaned;
+        break;
+      }
+    }
+  }
+
+  function stripLeadingPin(el) {
+    for (const ch of el.childNodes) {
+      if (ch.nodeType === 3) {
+        if (ch.nodeValue.trim() === '') continue;
+        ch.nodeValue = ch.nodeValue.replace(/^\s*📌\s*/, '');
+        return;
+      }
+      if (ch.nodeType === 1) {
+        if (ch.classList && ch.classList.contains('katex')) return;
+        stripLeadingPin(ch);
+        return;
+      }
+    }
+  }
+
+  function getCleanNodeText(el) {
+    const clone = el.cloneNode(true);
+    clone.querySelectorAll('.katex-mathml').forEach((n) => n.remove());
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function isSolutionStartNode(el, allowExtraPatterns) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.tagName === 'H5' && /Çözüm/i.test(el.textContent)) {
+      const m = el.textContent.match(/\(([^)]+)\)/);
+      return { mode: 'drop', suffix: m ? ` (${m[1]})` : '' };
+    }
+    if (el.tagName === 'P') {
+      const firstEl = el.firstElementChild;
+      if (!firstEl || firstEl.tagName !== 'STRONG' || hasTextBeforeFirstElem(el)) return null;
+      const st = firstEl.textContent.trim();
+      const pattern = allowExtraPatterns
+        ? /^(?:Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı|Örnek Eleman Hesabı)/i
+        : /^(?:Çözüm(?:\s*\([^)]*\))?|Adım Adım Çözüm|Adım\s*1\b|Cevap|Ortak Güç Hesabı)/i;
+      if (!pattern.test(st)) return null;
+
+      // Check if <p> has only this <strong> (+ whitespace / colon)
+      let hasTrailing = false;
+      for (let sib = firstEl.nextSibling; sib; sib = sib.nextSibling) {
+        if (sib.nodeType === 1) { hasTrailing = true; break; }
+        if (sib.nodeType === 3 && sib.nodeValue.replace(/[:\s]+/g, '') !== '') { hasTrailing = true; break; }
+      }
+      if (!hasTrailing && /^(?:Çözüm|Adım Adım Çözüm|Cevap)\s*:?$/i.test(st)) {
+        return { mode: 'drop', suffix: '' };
+      }
+      if (/^(?:Çözüm|Cevap)\s*:?$/i.test(st)) {
+        return { mode: 'strip-prefix', suffix: '' };
+      }
+      return { mode: 'keep', suffix: '' };
+    }
+    return null;
+  }
+
+  function applySolMode(solNodes, mode) {
+    if (solNodes.length === 0) return;
+    if (mode === 'drop') {
+      solNodes.shift();
+    } else if (mode === 'strip-prefix') {
+      const firstP = solNodes[0];
+      if (firstP && firstP.firstElementChild) {
+        firstP.firstElementChild.remove();
+        trimLeadingText(firstP);
+        if (firstP.firstChild && firstP.firstChild.nodeType === 3) {
+          firstP.firstChild.nodeValue = firstP.firstChild.nodeValue.replace(/^:\s*/, '');
+        }
+      }
+    }
+  }
+
+  // Pattern A: Heading-based questions and worked examples (h4)
+  Array.from(container.querySelectorAll('h4')).forEach((h4) => {
+    if (h4.closest('.question-card')) return;
+    const rawClean = getCleanNodeText(h4);
+    if (!/^(?:📌\s*)?(?:Uygulama Örneği|Çözümlü Örnek|Soru\b)/i.test(rawClean)) return;
+
+    const noPinText = rawClean.replace(/^📌\s*/, '');
+    const badgeLabel = /^Soru\b/i.test(noPinText) ? 'SORU' : 'ÖRNEK';
+
+    const siblings = [];
+    let sib = h4.nextElementSibling;
+    while (sib) {
+      const tag = sib.tagName;
+      if (tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'H4') break;
+      if (sib.classList.contains('topic-divider') || sib.classList.contains('lms-extra-region')) break;
+      if (tag === 'HR') {
+        if (sib.nextElementSibling && sib.nextElementSibling.tagName === 'H5') {
+          siblings.push(sib);
+          sib = sib.nextElementSibling;
+          continue;
+        }
+        break;
+      }
+      siblings.push(sib);
+      sib = sib.nextElementSibling;
+    }
+
+    let solIdx = -1;
+    let solMatch = null;
+    for (let i = 0; i < siblings.length; i++) {
+      const m = isSolutionStartNode(siblings[i], false);
+      if (m) {
+        solIdx = i;
+        solMatch = m;
+        break;
+      }
+    }
+
+    const card = document.createElement('section');
+    card.className = 'question-card';
+    h4.parentNode.insertBefore(card, h4);
+
+    h4.classList.add('q-card-title');
+    stripLeadingPin(h4);
+    trimLeadingText(h4);
+    const titleText = document.createElement('span');
+    titleText.className = 'q-title-text';
+    while (h4.firstChild) titleText.appendChild(h4.firstChild);
+
+    const badge = document.createElement('span');
+    badge.className = 'q-badge';
+    badge.textContent = badgeLabel;
+    h4.appendChild(badge);
+    h4.appendChild(titleText);
+    card.appendChild(h4);
+
+    const promptNodes = solIdx === -1 ? siblings : siblings.slice(0, solIdx);
+    const solNodes = solIdx === -1 ? [] : siblings.slice(solIdx);
+
+    promptNodes.forEach((n) => {
+      if (n.tagName === 'BLOCKQUOTE' && /^Sınav Etiketi:/i.test(n.textContent.trim())) {
+        n.classList.add('q-exam-tag');
+      }
+    });
+
+    if (promptNodes.length > 0) {
+      const promptWrap = document.createElement('div');
+      promptWrap.className = 'q-prompt';
+      promptNodes.forEach((n) => promptWrap.appendChild(n));
+      card.appendChild(promptWrap);
+    }
+
+    if (solIdx !== -1) {
+      applySolMode(solNodes, solMatch.mode);
+      if (solNodes.length > 0) {
+        card.appendChild(
+          makeSolutionDetails(
+            solNodes,
+            `Çözümü Göster${solMatch.suffix}`,
+            `Çözümü Gizle${solMatch.suffix}`,
+            false
+          )
+        );
+      }
+    }
+  });
+
+  // Pattern B: Blockquote-based worked examples (> **📌 Çözümlü Örnek ...**)
+  Array.from(container.querySelectorAll('blockquote')).forEach((bq) => {
+    if (bq.closest('.question-card')) return;
+    const firstP = bq.firstElementChild;
+    if (!firstP || firstP.tagName !== 'P') return;
+    const titleClean = getCleanNodeText(firstP);
+    if (!/^📌\s*(?:Çözümlü\s+Örnek|Uygulama\s+Örneği)/i.test(titleClean)) return;
+
+    const card = document.createElement('section');
+    card.className = 'question-card';
+
+    const h4 = document.createElement('h4');
+    h4.className = 'q-card-title';
+    const badge = document.createElement('span');
+    badge.className = 'q-badge';
+    badge.textContent = 'ÖRNEK';
+
+    const titleText = document.createElement('span');
+    titleText.className = 'q-title-text';
+
+    // If firstP wraps title in a single <strong>, unwrap it cleanly
+    const onlyEl = firstP.children.length === 1 && firstP.firstElementChild.tagName === 'STRONG' && !hasTextBeforeFirstElem(firstP);
+    let hasAfterStrong = false;
+    if (onlyEl) {
+      for (let s = firstP.firstElementChild.nextSibling; s; s = s.nextSibling) {
+        if (s.nodeType === 1 || (s.nodeType === 3 && s.nodeValue.trim() !== '')) { hasAfterStrong = true; break; }
+      }
+    }
+    if (onlyEl && !hasAfterStrong) {
+      const strong = firstP.firstElementChild;
+      while (strong.firstChild) titleText.appendChild(strong.firstChild);
+    } else if (onlyEl && hasAfterStrong && firstP.firstElementChild.nextSibling && firstP.firstElementChild.nextSibling.tagName === 'BR') {
+      const strong = firstP.firstElementChild;
+      const br = strong.nextSibling;
+      while (strong.firstChild) titleText.appendChild(strong.firstChild);
+      strong.remove();
+      br.remove();
+      // Leave remaining prompt text inside firstP as a prompt paragraph
+      trimLeadingText(firstP);
+    } else {
+      while (firstP.firstChild) titleText.appendChild(firstP.firstChild);
+    }
+
+    stripLeadingPin(titleText);
+    trimLeadingText(titleText);
+
+    h4.appendChild(badge);
+    h4.appendChild(titleText);
+    card.appendChild(h4);
+
+    if (titleText.parentElement && firstP.childNodes.length === 0) {
+      firstP.remove();
+    } else if (firstP.textContent.trim() === '' && firstP.querySelectorAll('img,.katex').length === 0) {
+      firstP.remove();
+    }
+
+    const rest = Array.from(bq.children);
+    let solIdx = -1;
+    let solMatch = null;
+    for (let i = 0; i < rest.length; i++) {
+      const m = isSolutionStartNode(rest[i], true);
+      if (m) {
+        solIdx = i;
+        solMatch = m;
+        break;
+      }
+    }
+
+    if (solIdx !== -1) {
+      const promptNodes = rest.slice(0, solIdx);
+      const solNodes = rest.slice(solIdx);
+      if (promptNodes.length > 0) {
+        const promptWrap = document.createElement('div');
+        promptWrap.className = 'q-prompt';
+        promptNodes.forEach((n) => promptWrap.appendChild(n));
+        card.appendChild(promptWrap);
+      }
+      applySolMode(solNodes, solMatch.mode);
+      if (solNodes.length > 0) {
+        card.appendChild(
+          makeSolutionDetails(
+            solNodes,
+            `Çözümü Göster${solMatch.suffix}`,
+            `Çözümü Gizle${solMatch.suffix}`,
+            false
+          )
+        );
+      }
+    } else if (rest.length > 0) {
+      card.appendChild(makeSolutionDetails(rest, 'Çözümü Göster', 'Çözümü Gizle', false));
+    }
+
+    bq.replaceWith(card);
+  });
+
+  // Pattern C: Ordered-list conceptual / verbal Q&A banks
+  Array.from(container.querySelectorAll('ol > li')).forEach((li) => {
+    if (li.closest('.question-card')) return;
+    const ul = Array.from(li.children).find((ch) => ch.tagName === 'UL');
+    if (!ul) return;
+    const firstSubLi = ul.firstElementChild;
+    if (!firstSubLi || firstSubLi.tagName !== 'LI') return;
+
+    // Locate leading <em> or <strong> inside firstSubLi (or its first <p>)
+    const host = (firstSubLi.firstElementChild && firstSubLi.firstElementChild.tagName === 'P' && !hasTextBeforeFirstElem(firstSubLi))
+      ? firstSubLi.firstElementChild
+      : firstSubLi;
+    const lead = host.firstElementChild;
+    if (!lead || (lead.tagName !== 'EM' && lead.tagName !== 'STRONG') || hasTextBeforeFirstElem(host)) return;
+    if (!/^(?:Cevap|Çözüm)\s*:?$/i.test(lead.textContent.trim())) return;
+
+    lead.remove();
+    trimLeadingText(host);
+    if (host.firstChild && host.firstChild.nodeType === 3) {
+      host.firstChild.nodeValue = host.firstChild.nodeValue.replace(/^:\s*/, '');
+    }
+
+    const parentOl = li.parentElement;
+    if (parentOl && parentOl.tagName === 'OL') parentOl.classList.add('qa-list');
+    li.classList.add('qa-item');
+
+    let solNodes = [];
+    if (ul.children.length === 1) {
+      if (host === firstSubLi) {
+        const p = document.createElement('p');
+        while (firstSubLi.firstChild) p.appendChild(firstSubLi.firstChild);
+        solNodes = [p];
+      } else {
+        solNodes = Array.from(firstSubLi.childNodes);
+      }
+    } else {
+      solNodes = [ul];
+    }
+
+    const marker = document.createComment('qa-sol');
+    ul.parentNode.insertBefore(marker, ul);
+    const details = makeSolutionDetails(solNodes, 'Cevabı Göster', 'Cevabı Gizle', true);
+    marker.replaceWith(details);
+    if (ul.parentNode === li) ul.remove();
+  });
+
+  // Ensure any remaining <li> inside a .qa-list (e.g. multi-bullet graphic checklist) keeps card styling & collapsed answer
+  Array.from(container.querySelectorAll('ol.qa-list > li:not(.qa-item)')).forEach((li) => {
+    li.classList.add('qa-item');
+    const ul = Array.from(li.children).find((ch) => ch.tagName === 'UL');
+    if (ul) {
+      const marker = document.createComment('qa-sol');
+      ul.parentNode.insertBefore(marker, ul);
+      const details = makeSolutionDetails([ul], 'Cevabı Göster', 'Cevabı Gizle', true);
+      marker.replaceWith(details);
+    }
+  });
+
   // 7. Assign heading IDs and build TOC sidebar
   const usedIds = new Set();
   function getCleanHeadingText(el) {
@@ -598,6 +971,31 @@
       s.textContent = t;
       meta.appendChild(s);
     });
+    const allSols = Array.from(container.querySelectorAll('details.q-solution'));
+    if (allSols.length > 0) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'doc-meta-btn';
+      btn.id = 'toggle-all-solutions';
+      const syncBtn = () => {
+        const anyClosed = allSols.some((d) => !d.open);
+        btn.textContent = anyClosed
+          ? `👁️ Tüm çözümleri aç (${allSols.length})`
+          : `🙈 Tüm çözümleri kapat (${allSols.length})`;
+      };
+      syncBtn();
+      btn.addEventListener('click', () => {
+        const openAll = allSols.some((d) => !d.open);
+        allSols.forEach((d) => { d.open = openAll; });
+        syncBtn();
+        requestAnimationFrame(() => {
+          syncScrollHints();
+          constrainWideInlineMath();
+        });
+      });
+      allSols.forEach((d) => d.addEventListener('toggle', syncBtn));
+      meta.appendChild(btn);
+    }
     h1.insertAdjacentElement('afterend', meta);
   })();
 

@@ -1390,6 +1390,159 @@ blockquote {
   .toc-sidebar:not(.collapsed) { display: block; }
 }
 
+
+/* ---------- Question Cards & Collapsible Solutions ---------- */
+.doc-meta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--link-color);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--link-color) 32%, transparent);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.doc-meta-btn:hover {
+  border-color: var(--link-color);
+  background: color-mix(in srgb, var(--link-color) 18%, transparent);
+}
+
+.question-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 1.5em 0;
+  box-shadow: var(--shadow-sm);
+}
+.question-card .q-card-title {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 1.06em;
+  line-height: 1.4;
+  color: var(--text-heading);
+}
+.q-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--link-color);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--link-color) 28%, transparent);
+  flex-shrink: 0;
+}
+.q-title-text {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.q-exam-tag {
+  margin: 0 0 12px 0;
+  padding: 6px 12px;
+  font-size: 0.85em;
+  border-left: 3px solid var(--tip-border);
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+.q-exam-tag p { margin: 0; }
+.q-prompt > :last-child { margin-bottom: 0; }
+.q-prompt .figure-box { margin: 1.1em auto; }
+
+details.q-solution {
+  margin-top: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+details.q-solution[open] {
+  border-color: color-mix(in srgb, var(--link-color) 40%, var(--border-color));
+}
+summary.q-solution-toggle {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--link-color);
+  background: var(--bg-tertiary);
+  user-select: none;
+  transition: background 0.15s ease;
+}
+summary.q-solution-toggle::-webkit-details-marker { display: none; }
+summary.q-solution-toggle:hover { background: var(--accent-soft); }
+.q-sol-chevron {
+  display: inline-block;
+  transition: transform 0.18s ease;
+  font-size: 12px;
+  line-height: 1;
+}
+details.q-solution[open] > summary .q-sol-chevron { transform: rotate(90deg); }
+details.q-solution[open] > summary .q-sol-label-closed { display: none; }
+details.q-solution:not([open]) > summary .q-sol-label-open { display: none; }
+
+.q-solution-body {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--border-color);
+}
+.q-solution-body > :first-child { margin-top: 0; }
+.q-solution-body > :last-child { margin-bottom: 0; }
+
+/* Conceptual / Verbal Q&A Bank */
+ol.qa-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: qa;
+}
+li.qa-item {
+  counter-increment: qa;
+  position: relative;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 16px 14px 46px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+li.qa-item::before {
+  content: counter(qa);
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--link-color);
+  background: var(--accent-soft);
+}
+li.qa-item > p:first-child { margin-bottom: 8px; }
+details.q-solution-compact { margin-top: 10px; }
+details.q-solution-compact > summary { padding: 8px 12px; font-size: 13px; }
 @media (max-width: 768px) {
   body { font-size: 15px; line-height: 1.65; }
   .vscode-header {
@@ -1489,7 +1642,10 @@ blockquote {
   h2.chapter-banner { margin: 1.9em 0 0.85em 0; padding: 12px 14px; gap: 6px; }
   .chapter-kicker { font-size: 0.52em; padding: 2px 8px; }
   .chapter-heading-text { font-size: 0.98em; }
-  .back-to-top { right: 12px; bottom: 14px; width: 40px; height: 40px; font-size: 16px; }
+  .question-card { padding: 13px 12px; margin: 1.2em 0; border-radius: 12px; }
+  .q-solution-body { padding: 11px 12px 13px; }
+  li.qa-item { padding: 12px 12px 12px 40px; }
+  li.qa-item::before { left: 10px; top: 12px; width: 22px; height: 22px; }  .back-to-top { right: 12px; bottom: 14px; width: 40px; height: 40px; font-size: 16px; }
   .resume-toast { bottom: 14px; font-size: 13px; }
   .resume-text b { max-width: 26ch; }
 }
